@@ -1,6 +1,6 @@
 # DF Game theory for zero-sum games: roadmap
 
-Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved. No tool, generator or lesson is designed here.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Not independently approved. No tool, generator or lesson is designed here.
 
 This is the readable account of the topic. The lookup layer is [catalogues.md](catalogues.md). Mark-by-mark exam chains are in [chains.md](chains.md), and parts that recur across them are in [styles.md](styles.md).
 

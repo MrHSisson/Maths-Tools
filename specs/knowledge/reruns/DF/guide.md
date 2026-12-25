@@ -1,6 +1,6 @@
 # DF Game theory for zero-sum games: entry page
 
-Status: **agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices, play-safe strategies, stable solutions, dominance, optimal mixed strategies including graphs). A level adds DF6 (higher order games as linear programmes).
 
@@ -32,7 +32,7 @@ AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices,
 
 ## Before relying on it
 
-- One agent built each evidence file and one the combined files. Two rounds of agent audits have been run. The first found one blocker (reading a part of a final Simplex tableau), now fixed; the second found none, only smaller faults, now applied. A check of the exam chains and styles and a check of the lines changed after round 2 then found no blocker; their smaller findings are applied. Those last fixes have not been rechecked, and no person has approved any of it.
+- One agent built each evidence file and one the combined files. Two rounds of agent audits have been run. The first found one blocker (reading a part of a final Simplex tableau), now fixed; the second found none, only smaller faults, now applied. A check of the exam chains and styles and a check of the lines changed after round 2 then found no blocker; their smaller findings are applied. A last check of those fixes found no blocker and one column label, since corrected. No person has approved any of it.
 - The books define dominance differently. The exam schemes accept a strategy that ties in places and is beaten elsewhere ([catalogues.md 4.2](catalogues.md)).
 - Several printed statements in the textbooks are wrong, including one conclusion naming the wrong strategies and a claim that dominance always reduces a stable game. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - Legacy entries show other styles only. They never change the order, wording or marks of current questions.

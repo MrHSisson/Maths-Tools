@@ -1,6 +1,6 @@
 # DF textbook notes
 
-Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Not independently approved.
 
 Books: C6 (Cambridge ch.6, cited by PDF page 1-29), H6 (Hodder ch.6, printed pp90-105), O14 (Oxford 14.2-14.3, printed pp444-461) and O30 (Oxford 30.2, printed pp921-931). The worked examples and exercise questions are in cases.md, with defect codes matching those below. Wording here is our own. (J) marks a judgement.
 

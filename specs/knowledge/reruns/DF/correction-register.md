@@ -1,6 +1,6 @@
 # DF Game theory: correction register
 
-Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the two exam records). This register is for faults found **in this folder**.
 
@@ -132,3 +132,7 @@ One fresh auditor, on the lines changed by the round 2 fixes. No blocker, 1 disc
 | No. | What was wrong | Handling |
 |---|---|---|
 | D1 | "The books remove dominated strategies first": only the Oxford strategy boxes do; C6 and H6 test stability first. This supersedes round 2 textbook item 8 | **Fixed** in roadmap 3, catalogues 9.4 and books-notes |
+
+## Last changed-lines check (agent-audit/round-changed2.md)
+
+One fresh auditor, on the lines changed by the last fixes. No blocker, 1 discrepancy (To settle 2 listed chains 4 and 5 and also needed 6), applied. That one label is not rechecked. Where an entry above says a change has not been rechecked, this check covers the round 4 changes.

@@ -1,6 +1,6 @@
 # DF Game theory: current exam record and specification
 
-Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Not independently approved.
 
 Sources: `spec.pdf` (A level Further Mathematics 7367, version 1.1, 19 October 2017, printed pages 30-31), `AS.pdf` (AS 7366, version 1.2, 11 January 2018, printed page 23), `C.pdf` (questions, 16 pages), `Cm.pdf` (mark schemes and examiner reports, 24 pages). Page numbers below are PDF page numbers: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report.
 

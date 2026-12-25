@@ -1,6 +1,6 @@
 # DF Game theory: exam chains
 
-Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Not independently approved.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 
@@ -409,7 +409,7 @@ These are places where current questions mark much the same ask differently and 
 | No. | Chains | Where they differ | Suggested choice |
 |---:|---|---|---|
 | 1 | 3, 9, 10, 14: first mark of a "no stable solution" part | C-1 and C-14 give the M1 for "four or more" of the row minima and column maxima. C-4 asks for the four row minima or the four column maxima. C-9 asks for all the row minima or all the column maxima | Ask for all of both. It meets all four |
-| 2 | 4, 5: showing a stable solution by dominance | C-13 gives the A1 for reaching a 2 × 2 matrix. C-6 gives it only for a 1 × 1 matrix (C-17 also needs 1 × 1, or all the remaining minima and maxima) | Reduce to 1 × 1 when dominance allows it (C-6, C-17); otherwise use row minima and column maxima. Not every stable game reduces that far |
+| 2 | 4, 5, 6: showing a stable solution by dominance | C-13 gives the A1 for reaching a 2 × 2 matrix. C-6 gives it only for a 1 × 1 matrix (C-17 also needs 1 × 1, or all the remaining minima and maxima) | Reduce to 1 × 1 when dominance allows it (C-6, C-17); otherwise use row minima and column maxima. Not every stable game reduces that far |
 | 3 | 8, 13: a tie between play-safe strategies | C-11 needs both tied strategies for the mark. C-18's typical solution writes "R (or P)", which suggests one is enough | Name both (C-11) |
 | 4 | 11, 12, 14, 15, 16: the graph mark | C-8 and C-19 give it for one gain plotted correctly, C-2 for two, C-15 for all three (one slip allowed). C-14 gives it for two gains plotted, or for an equation from any two gains | Draw all the lines. It meets all five |
 | 5 | 18, 19: tableau and iteration | C-5 gives 2 marks for the tableau and 2 for the iteration, C-12 gives 3 and 3. C-12's tableau comes from the student's own problem, which may explain the first but not the second | Keep the split of the chain you build from. If one is needed, C-12 has the finer steps |

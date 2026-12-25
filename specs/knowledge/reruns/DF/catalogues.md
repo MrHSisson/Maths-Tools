@@ -1,6 +1,6 @@
 # DF Game theory: catalogues
 
-Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved. No tool, generator or lesson is designed here.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Not independently approved. No tool, generator or lesson is designed here.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark exam chains are in [chains.md](chains.md), and parts that recur across them are in [styles.md](styles.md).
 
@@ -392,7 +392,7 @@ Current (7): C-5(b) and C-12(b) scheme tableaux head the probability columns P1,
 
 ## 10. Limits
 
-- One agent built each evidence file; the combined files were written by one agent. Two rounds of agent audits, a chain check and a changed-lines check have been run and their findings applied. The first round found one blocker; no later check found one. The fixes made after the last two checks have not been rechecked.
+- One agent built each evidence file; the combined files were written by one agent. Two rounds of agent audits, a chain check and a changed-lines check have been run and their findings applied. The first round found one blocker; no later check found one. A last check of the fixes made after those found no blocker and one column label, since corrected.
 - The current pack prints no series, year or level and has no report for C-11 to C-14, C-18 and C-19.
 - No formula booklet, sample assessment material or specification appendix was read.
 - None of the four textbook extracts prints exercise answers; the exercise answers in cases.md are this folder's own.

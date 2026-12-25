@@ -1,6 +1,6 @@
 # DF Game theory: coverage
 
-Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -72,7 +72,7 @@ None of the four extracts prints answers to its exercises, so exercise results i
 
 ## Not checked
 
-- **The fixes made after the chain check and the changed-lines check have not been rechecked.**
+- The fixes made after the chain check and the changed-lines check were rechecked: no blocker, one column label (corrected; that one label is not rechecked).
 - The fixer re-opened only the pages those findings rest on.
 - The synthesis agent did not re-solve all 46 exam entries or 164 textbook rows; it relied on the records' scripted solutions and checked the rows its rules rest on.
 - Page locators in roadmap.md and catalogues.md were not re-opened one by one.
