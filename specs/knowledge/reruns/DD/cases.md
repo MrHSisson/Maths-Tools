@@ -37,32 +37,32 @@ Sources: C4 (Cambridge ch.4, PDF pages 1-29), H3 (Hodder ch.3). Oxford (O14, O30
 
 | Locator | Clause | Given | Asked | Conditions | What differs | Found |
 |---|---|---|---|---|---|---|
-| C4 WE4.7a p10 | DD2 | max x+2y; 2x+y ≤ 8, y ≥ x, x ≥ 0 | Maximum by sliding objective line | Feasible side shaded here, unlike elsewhere | Objective line | Agrees: (0,8), 16 |
-| C4 WE4.7b p10-11 | DD2 | max x+ky, 0 < k < 2 | k at which the optimal vertex changes | - | Parameter in the objective | Agrees: k = 0.5; the whole edge is optimal there; (8/3,8/3) for k < 0.5. Gradient wording reversed (C4-D7) |
-| C4 WE4.7c p10-11 | DD2 | max 10x+y; first constraint becomes 2x+y ≤ 6 | New optimum | - | Changed constraint and objective | Agrees: (2,2), 22 |
-| C4 WE4.8 p11-12 | DD2 | WE4.1 | Solve | Integers required | Vertex testing, then nearby integer points | Agrees: (25/4,25/8), 275/8 = 34.375; integer (6,3), 33 |
-| C4 WE4.9 p12-13 | DD2 | WE4.8 | Show the integer optimum is at (6,3) | Integer grid, or largest y for each x | Exhaustive check | Table of x = 0 to 10 agrees at every entry. The question calls (6,3) a vertex (C4-D8) |
-| C4 Ex4B Q1 p13 | DD2 | Picture of region ABCD with lines P = 2 and P = 4 | Optimal vertex when minimising (multiple choice) | - | Read from picture | B |
-| C4 Ex4B Q2 p13 | DD2 | Optimal vertex (2.4,5.6), max 3x−y | Maximum value | - | Substitution | 1.6 |
-| C4 Ex4B Q3 p13 | DD2 | Vertices (0,0), (2,0), (3,4), (2,5), (0,3); max 2x+y | Maximum | - | Vertex testing | 10 at (3,4) |
-| C4 Ex4B Q4 p14 | DD2 | 3x+7y ≤ 20, 4x+5y ≤ 20, y ≤ 2, x,y ≥ 0 | Which points are feasible (multiple choice, plural) | - | Two correct options | (0.5,1.5) and (4.5,0.4) |
-| C4 Ex4B Q5 p14 | DD2 | Borders x = 2, y = x, x+y = 5, y = 0 | Vertices | No inequality directions given | Region inferred from the borders | (J: the only region using all four) (2,0), (5,0), (5/2,5/2), (2,2) |
-| C4 Ex4B Q6 p14 | DD2 | Region of Q5; max ax+3y, a > 0, more than one optimal vertex | Maximum value | - | Reverse problem | a = 3, maximum 15 on the edge (5,0) to (5/2,5/2) |
-| C4 Ex4B Q7 p14 | DD2 | max 25x+30y; x/3+y/2 ≤ 24, 2x/3+y/4 ≤ 24 | Solve | x,y ≥ 0 | Fraction coefficients | (24,32), 1560 |
-| C4 Ex4B Q8 p14 | DD2 | max 15x+40y; same constraints | Solve | - | Same region, optimum moves to an axis | (0,48), 1920 |
-| C4 Ex4B Q9 p14 | DD2 | max x+y; 2x+5y ≤ 10.9, x+8y ≤ 12.5 | Solve | Integers | Integer point differs from the vertex | (5,0), 5 (vertex (5.45,0)) |
-| C4 Ex4B Q10 p14-15 | DD2 | max 2x+5y; x+2.4y ≤ 10.9, x+2.6y ≤ 11.1 | Solve | Integers | Two integer optima, one far from the vertex | 21 at (8,1) and (3,3); unrestricted optimum (8.5,1), 22 |
+| C4 WE4.7a p9 | DD2 | max x+2y; 2x+y ≤ 8, y ≥ x, x ≥ 0 | Maximum by sliding objective line | Feasible side shaded here, unlike elsewhere | Objective line | Agrees: (0,8), 16 |
+| C4 WE4.7b p10 | DD2 | max x+ky, 0 < k < 2 | k at which the optimal vertex changes | - | Parameter in the objective | Agrees: k = 0.5; the whole edge is optimal there; (8/3,8/3) for k < 0.5. Gradient wording reversed (C4-D7) |
+| C4 WE4.7c p10 | DD2 | max 10x+y; first constraint becomes 2x+y ≤ 6 | New optimum | - | Changed constraint and objective | Agrees: (2,2), 22 |
+| C4 WE4.8 p10-11 | DD2 | WE4.1 | Solve | Integers required | Vertex testing, then nearby integer points | Agrees: (25/4,25/8), 275/8 = 34.375; integer (6,3), 33 |
+| C4 WE4.9 p11-12 | DD2 | WE4.8 | Show the integer optimum is at (6,3) | Integer grid, or largest y for each x | Exhaustive check | Table of x = 0 to 10 agrees at every entry. The question calls (6,3) a vertex (C4-D8) |
+| C4 Ex4B Q1 p12 | DD2 | Picture of region ABCD with lines P = 2 and P = 4 | Optimal vertex when minimising (multiple choice) | - | Read from picture | B |
+| C4 Ex4B Q2 p12 | DD2 | Optimal vertex (2.4,5.6), max 3x−y | Maximum value | - | Substitution | 1.6 |
+| C4 Ex4B Q3 p12 | DD2 | Vertices (0,0), (2,0), (3,4), (2,5), (0,3); max 2x+y | Maximum | - | Vertex testing | 10 at (3,4) |
+| C4 Ex4B Q4 p13 | DD2 | 3x+7y ≤ 20, 4x+5y ≤ 20, y ≤ 2, x,y ≥ 0 | Which points are feasible (multiple choice, plural) | - | Two correct options | (0.5,1.5) and (4.5,0.4) |
+| C4 Ex4B Q5 p13 | DD2 | Borders x = 2, y = x, x+y = 5, y = 0 | Vertices | No inequality directions given | Region inferred from the borders | (J: the only region using all four) (2,0), (5,0), (5/2,5/2), (2,2) |
+| C4 Ex4B Q6 p13 | DD2 | Region of Q5; max ax+3y, a > 0, more than one optimal vertex | Maximum value | - | Reverse problem | a = 3, maximum 15 on the edge (5,0) to (5/2,5/2) |
+| C4 Ex4B Q7 p13 | DD2 | max 25x+30y; x/3+y/2 ≤ 24, 2x/3+y/4 ≤ 24 | Solve | x,y ≥ 0 | Fraction coefficients | (24,32), 1560 |
+| C4 Ex4B Q8 p13 | DD2 | max 15x+40y; same constraints | Solve | - | Same region, optimum moves to an axis | (0,48), 1920 |
+| C4 Ex4B Q9 p13 | DD2 | max x+y; 2x+5y ≤ 10.9, x+8y ≤ 12.5 | Solve | Integers | Integer point differs from the vertex | (5,0), 5 (vertex (5.45,0)) |
+| C4 Ex4B Q10 p13-14 | DD2 | max 2x+5y; x+2.4y ≤ 10.9, x+2.6y ≤ 11.1 | Solve | Integers | Two integer optima, one far from the vertex | 21 at (8,1) and (3,3); unrestricted optimum (8.5,1), 22 |
 
 ### Section 3: the Simplex algorithm (A level)
 
 | Locator | Clause | Given | Asked | Conditions | What differs | Found |
 |---|---|---|---|---|---|---|
-| C4 WE4.10 p16 | DD3 | WE4.1 constraints | Rewrite with slack variables | - | First use of slacks | Agrees: 5x+6y+s = 50, 2x+4y+t = 25 |
-| C4 WE4.11 p16-17 | DD3 | max 5x−3y+4z; x+y+z ≤ 10, y ≥ 2x, x+3y−z ≥ −6, x,y,z ≥ 0 | Initial tableau | Two constraints must be multiplied into ≤ form | ≥ constraints with zero and negative constants | Agrees: 1 −5 3 −4 0 0 0 0 / 0 1 1 1 1 0 0 10 / 0 2 −1 0 0 1 0 0 / 0 −1 −3 1 0 0 1 6 (columns P x y z s t u) |
-| C4 WE4.12 p17-18 | DD3 | Tableau of WE4.11 | Identify a pivot | Most negative column | A zero ratio | Agrees: x column, ratios 10 and 0, pivot 2. z column (pivot 1, ratio 6) is also legal |
-| C4 WE4.13 p18 | DD3 | Same | One iteration | Pivot 2 | Row operations written out | Agrees: 1 0 0.5 −4 0 2.5 0 0 / 0 0 1.5 1 1 −0.5 0 10 / 0 1 −0.5 0 0 0.5 0 0 / 0 0 −3.5 1 0 0.5 1 6 |
-| C4 WE4.14 p19 (top) | DD4 | Result of WE4.13 | Interpret | - | Basic and non-basic; a constraint at its limit | Agrees: P = 0, x = y = z = 0, s = 10, t = 0, u = 6 (degenerate) |
-| C4 WE4.15 p19 (top)-19 | DD3, DD4 | Same | Another iteration and interpret | Pivot z | Second iteration, not yet optimal | Agrees: 1 0 −13.5 0 0 4.5 4 24 / 0 0 5 0 1 −1 −1 4 / 0 1 −0.5 0 0 0.5 0 0 / 0 0 −3.5 1 0 0.5 1 6. Margin names the wrong column (C4-D9) |
+| C4 WE4.10 p15 | DD3 | WE4.1 constraints | Rewrite with slack variables | - | First use of slacks | Agrees: 5x+6y+s = 50, 2x+4y+t = 25 |
+| C4 WE4.11 p15-16 | DD3 | max 5x−3y+4z; x+y+z ≤ 10, y ≥ 2x, x+3y−z ≥ −6, x,y,z ≥ 0 | Initial tableau | Two constraints must be multiplied into ≤ form | ≥ constraints with zero and negative constants | Agrees: 1 −5 3 −4 0 0 0 0 / 0 1 1 1 1 0 0 10 / 0 2 −1 0 0 1 0 0 / 0 −1 −3 1 0 0 1 6 (columns P x y z s t u) |
+| C4 WE4.12 p16-17 | DD3 | Tableau of WE4.11 | Identify a pivot | Most negative column | A zero ratio | Agrees: x column, ratios 10 and 0, pivot 2. z column (pivot 1, ratio 6) is also legal |
+| C4 WE4.13 p17 | DD3 | Same | One iteration | Pivot 2 | Row operations written out | Agrees: 1 0 0.5 −4 0 2.5 0 0 / 0 0 1.5 1 1 −0.5 0 10 / 0 1 −0.5 0 0 0.5 0 0 / 0 0 −3.5 1 0 0.5 1 6 |
+| C4 WE4.14 p18 | DD4 | Result of WE4.13 | Interpret | - | Basic and non-basic; a constraint at its limit | Agrees: P = 0, x = y = z = 0, s = 10, t = 0, u = 6 (degenerate) |
+| C4 WE4.15 p18 | DD3, DD4 | Same | Another iteration and interpret | Pivot z | Second iteration, not yet optimal | Agrees: 1 0 −13.5 0 0 4.5 4 24 / 0 0 5 0 1 −1 −1 4 / 0 1 −0.5 0 0 0.5 0 0 / 0 0 −3.5 1 0 0.5 1 6. Margin names the wrong column (C4-D9) |
 | C4 WE4.16a p19-20 | DD3, DD4 | Same | Solve to the optimum | - | Only one possible last pivot | Agrees: pivot 5 in y; P = 34.8, x = 0.4, y = 0.8, z = 8.8, slacks 0. A check line is misprinted (C4-D10) |
 | C4 WE4.16b p19-20 | DD3 | Same | Effect of a different first pivot column | - | All legal pivot paths compared | Agrees: the three paths (x,z,y), (z,x,y), (z,y,x) all reach the same tableau in three iterations. The z-then-y tableau (P = 33) is correct |
 | C4 WE4.17 p20-21 | DD3, DD4 | min 2x+5y−6z; x+y+z ≤ 8, 2x−y+z ≤ 4 | Solve by Simplex | Q = −P | Minimisation | Agrees: pivots z (row 3) then y (row 2); Q = 26, P = −26, x = 0, y = 2, z = 6, slacks 0 |
