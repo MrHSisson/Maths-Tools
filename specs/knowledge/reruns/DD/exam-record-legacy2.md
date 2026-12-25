@@ -56,7 +56,7 @@ Every entry was solved from the question pages before any scheme page was opened
 | M-38 | 11 | 36 | 60-61 | 66 | graph; one iteration; link to the graph | A |
 | M-39 | 12 | 36-37 | 62-63 | 66 | formulate; graph; meaning of slacks; practicality | A |
 
-By level (J): AS 25 entries, A 14 entries. Reports exist for 24 entries; there is **no report** for M-10, M-11, M-12, M-13, M-15, M-18, M-20, M-21, M-24, M-26, M-29, M-30, M-31, M-33 or M-34.
+By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there is **no report** for M-10, M-11, M-12, M-13, M-15, M-18, M-20, M-21, M-24, M-26, M-29, M-30, M-31, M-33 or M-34.
 
 ## Where this record disagrees with the schemes (summary)
 
@@ -437,4 +437,207 @@ By level (J): AS 25 entries, A 14 entries. Reports exist for 24 entries; there i
 - **Steps (this record).** Cost = 6(x − floor(x/3)) + (y − floor(y/3)). Integer search: unique minimum £24 at (6, 0).
 - **Scheme (S p28).** M1: checks a vertex under the offer. A1 B1: minimum at (6, 0), £24, buy 6 X packs only. Its note says strictly this is a two-thirds price, giving multiples of 3.
 - **Note (J).** A flat two-thirds price would not move the optimum from (4, 10); the change comes from the offer only applying to complete threes.
+
+## M-15 (16 marks) Stools, armchairs and settees
+
+**Given.** Components (A, B, C): stool (2, 1, 2), armchair (1, 1, 3), settee (2, 1, 3); available 110, 60, 140; profit £20, £10, £30 (Q p15).
+
+### (a) 3 marks
+- **Answer.** Maximise P = 20x + 10y + 30z subject to 2x + y + 2z ≤ 110, x + y + z ≤ 60, 2x + 3y + 3z ≤ 140, x, y, z ≥ 0.
+- **Scheme (S p28).** M1: objective. A1: first constraint and non-negativity. A1: other two.
+
+### (b) 2 marks
+- **Answer.** Rows (0, 1, 1, 1, 0, 1, 0 | 60) and (0, 2, 3, 3, 0, 0, 1 | 140) under the two printed rows.
+- **Scheme (S p28).** M1 A1.
+
+### (c) 5 marks
+- **Given.** Increase x (not the most negative column).
+- **Steps.** Ratios 55, 60, 70; pivot 2 in the first constraint row. Rows (1, 0, 0, −10, 10, 0, 0 | 1100), (0, 1, 1/2, 1, 1/2, 0, 0 | 55), (0, 0, 1/2, 0, −1/2, 1, 0 | 5), (0, 0, 2, 1, −1, 0, 1 | 30).
+- **Scheme (S p29).** M1 A1: pivot made 1. M1: subtracting rows. A1. A1.
+
+### (d) 3 marks
+- **Steps.** z column: ratios 55, 30 (the middle row has 0); pivot 1 in the third constraint row. Rows (1, 0, 20, 0, 0, 0, 10 | 1400), (0, 1, −3/2, 0, 3/2, 0, −1 | 25), (0, 0, 1/2, 0, −1/2, 1, 0 | 5), (0, 0, 2, 1, −1, 0, 1 | 30).
+- **Scheme (S p29).** M1 A1 A1 (ft noted).
+- **Printed defect (S p29).** The circle drawn on this tableau is round a −1 in the s column, not on a pivot.
+
+### (e) 3 marks
+- **Answer.** 25 stools, 0 armchairs, 30 settees; impractical, since buyers would want armchairs to match.
+- **Scheme (S p29).** M1ft A1ft B1: numbers and a comment.
+
+## M-16 (15 marks) Two tractors
+
+**Given.** Maximise P = 2x + 3y with x, y ≥ 0, x + 2y ≤ 30, 3x + 2y ≤ 42, x + y ≤ 16; sketch with Lines 1, 2, 3 and vertices O, A, B, C, D (Q p16).
+
+### (a) 2 marks
+- **Answer.** From the sketch: Line 1 is 3x + 2y = 42 (steepest), Line 2 is x + 2y = 30, Line 3 is x + y = 16.
+- **Scheme (S p29).** B1: one. B1: the other two.
+
+### (b) 3 marks
+- **Answer.** C = (10, 6).
+- **Scheme (S p30).** B1: the pair of equations. A1: either coordinate. A1: (10, 6) (or lines and gradients).
+
+### (c) 4 marks
+- **Given.** O (0, 0), A (0, 15), B (2, 14), D (14, 0) (Q p17).
+- **Steps.** P: 0, 45, 46, 38, 28. So 2 Xtremes and 14 Yltras, P = 46.
+- **Scheme (S p30).** M1: tries the vertices. A1 A1: maximum at (2, 14). A1: 46 with the numbers of each.
+- **Report (R p65).** "most" got (a) to (c); the common error was finding (2, 14) without stating the practical conclusion.
+
+### (d)(i) 2 marks
+- **Ask.** At most 20% of tractors are Yltras: show 4y ≤ x.
+- **Scheme (S p30).** M1: y ≤ 0.2(x + y). A1: 4y ≤ x.
+
+### (d)(ii) 4 marks
+- **Steps.** New corners (0, 0), (14, 0), (12, 3); P at (12, 3) = 33. 12 Xtremes, 3 Yltras.
+- **Scheme (S p31).** M1: the new line crosses the boundary. A1: at (12, 3). M1: maximum there. A1: the numbers.
+- **Report (R p65).** "most found this rather hard".
+
+## M-17 (15 marks) Three-variable tableau
+
+**Given.** Initial tableau, columns P, x, y, z, s, t, u: (1, −3, −2, −2, 0, 0, 0 | 0), (0, 1, 1, 1, 1, 0, 0 | 80), (0, 2, 2, 1, 0, 1, 0 | 150), (0, 2, 3, 3, 0, 0, 1 | 180) (Q p17).
+
+### (a) 1 mark
+- **Answer.** P = 3x + 2y + 2z. **Scheme (S p31).** B1.
+
+### (b)(i) 5 marks
+- **Steps.** x column: ratios 80, 75, 90; pivot 2 in the second constraint row. Rows (1, 0, 1, −1/2, 0, 3/2, 0 | 225), (0, 0, 0, 1/2, 1, −1/2, 0 | 5), (0, 1, 1, 1/2, 0, 1/2, 0 | 75), (0, 0, 1, 2, 0, −1, 1 | 30).
+- **Scheme (S p31).** M1 A1: choice of pivot and making it 1. M1 A1 A1: row operations.
+
+### (b)(ii) 1 mark
+- **Answer.** The objective row still has a negative (−1/2). **Scheme (S p31).** B1.
+
+### (c) 4 marks
+- **Steps.** z column: ratios 10, 150, 15; pivot 1/2 in the first constraint row. Rows (1, 0, 1, 0, 1, 1, 0 | 230), (0, 0, 0, 1, 2, −1, 0 | 10), (0, 1, 1, 0, −1, 1, 0 | 70), (0, 0, 1, 0, −4, 1, 1 | 10).
+- **Scheme (S p32).** M1 A1 A1 A1.
+
+### (d) 2 marks
+- **Answer.** P = 230 at (70, 0, 10). **Scheme (S p32).** B1ft B1ft ("ft near misses").
+
+### (e) 2 marks
+- **Answer.** u = 10, so 2x + 3y + 3z ≤ 180 has slack.
+- **Scheme (S p32).** M1: u ≠ 0 (or test each inequality). A1: the inequality.
+- **Report (R p65).** Numbers were kept easy; "a pleasing number" could interpret them.
+
+## M-18 (15 marks) Vitamin tablets
+
+**Given.** Xtravim: 3, 1, 1 mg of vitamins A, B, C, 2p. Yeasty: 1, 4, 1 mg, 5p. Daily minimum 15, 20, 11 mg (Q p18-19).
+
+### (a) 3 marks
+- **Answer.** 3x + y ≥ 15 (shown), x + 4y ≥ 20, x + y ≥ 11.
+- **Scheme (S p32).** B1 each.
+
+### (b) 4 marks
+- **Steps.** Corners (0, 15), (2, 9), (8, 3), (20, 0), region unbounded above.
+- **Scheme (S p33).** B1ft B1ft B1ft: one per line. B1: region marked.
+
+### (c)(i) 4 marks
+- **Steps.** 2x + 5y at corners: 75, 49, 31, 40. So 8 Xtravim and 3 Yeasty (31p).
+- **Scheme (S p33).** M1: vertices (or a cost line). A1. A1: minimum at (8, 3). B1.
+
+### (c)(ii) 4 marks
+- **Ask.** Mail-order price p of Xtravim such that the old mixture and Xtravim alone both give the new minimum.
+- **Steps.** 8p + 15 = 20p, so p = 1.25 (pence). At that price both cost 25p and other corners cost more.
+- **Scheme (S p33).** M1 A1: minimum at two vertices, one with y = 0. M1: cost line parallel to the edge from (8, 3) to (20, 0). A1: 1.25p.
+
+## M-19 (18 marks) Road, rail and sea
+
+**Given.** 1000 cases: x by road, y by rail, the rest by sea. Sea at least 10% and at most 50%, and at most double the road number. Costs £50, £55, £25 (Q p20).
+
+### (a) 3 marks
+- **Answer.** Sea = 1000 − x − y; 100 ≤ 1000 − x − y ≤ 500 gives 500 ≤ x + y ≤ 900; 1000 − x − y ≤ 2x gives 3x + y ≥ 1000.
+- **Scheme (S p34).** B1 B1 B1.
+- **Printed defects (S p34).** One inequality sign prints as a pound sign; the last line has lost the x ("1000 − − y ≤ 2x").
+- **Report (R p65).** "many" did not see the sea number; the later inequalities were given so they could continue.
+
+### (b) 5 marks
+- **Steps.** Corners A (50, 850), B (250, 250), C (500, 0), D (900, 0).
+- **Scheme (S p34).** M1 A1: axes. A1 A1: three lines. A1: region.
+- **Report (R p65).** "surprisingly many" did not draw the three lines.
+
+### (c)(i) 1 mark
+- **Answer.** 50x + 55y + 25(1000 − x − y) = 25x + 30y + 25 000. **Scheme (S p35).** B1.
+
+### (c)(ii) 4 marks
+- **Steps.** T at corners: A 51 750, B 38 750, C 37 500, D 47 500. £37 500: 500 road, 0 rail, 500 sea.
+- **Scheme (S p35).** M1: vertex check or cost lines. A1: at C (500, 0). A1: 37 500. B1: 500, 0, 500.
+
+### (c)(iii) 5 marks
+- **Ask.** Largest whole-number rail price R at which most cases go by rail.
+- **Steps.** T = 25x + (R − 25)y + 25 000. Only A has rail as the majority. A beats B when 600(R − 25) < 5000, R < 33⅓ (and A beats C for R < 38.2). So R = 33.
+- **Scheme (S p35).** M1: new cost. A1: simplified. B1: A is the only vertex with y ≥ 500. A1: compare gradient with AB, 25/(R − 25) > 3, R < 33⅓, R = 33.
+- **Printed defect (S p35).** Four codes are printed against 5 marks.
+- **Report (R p65).** "only a minority" succeeded in (c), including this "discriminating" final part.
+
+## M-20 (8 marks) Three sofas
+
+**Given.** c, d, e sofas; at least 20 of each; 20, 20, 30 hours, 2000 hours a week; at most half are of the third type (Q p21).
+
+### (a) 3 marks
+- **Answer.** c, d, e ≥ 20; 2c + 2d + 3e ≤ 200; e ≤ (c + d + e)/2.
+- **Scheme (S p36).** B1 B1 B1 ("No need for simplification").
+
+### (b) 2 marks
+- **Answer.** The half condition gives e ≤ c + d, so 2e ≤ 2(c + d); the hours give 2(c + d) ≤ 200 − 3e.
+- **Scheme (S p36).** M1 A1.
+- **Printed defect (S p36).** The note to M1 stops mid-sentence.
+
+### (c) 3 marks
+- **Answer.** 2e ≤ 200 − 3e gives e ≤ 40; at e = 40, c + d = 40, so c = d = 20.
+- **Scheme (S p36).** B1: e ≤ 40. M1 A1: c = d = 20.
+
+## M-21 (13 marks) Tableaux and vertices
+
+**Given.** Initial T0, columns P, x, y, s, t, u: (1, −1, −2, 0, 0, 0 | 0), (0, −1, 1, 1, 0, 0 | 5), (0, 1, 1, 0, 1, 0 | 15), (0, 1, −3, 0, 0, 1 | 3). T1: (1, 0, −5, 0, 0, 1 | 3), (0, 0, −2, 1, 0, 1 | 8), (0, 0, 4, 0, 1, −1 | 12), (0, 1, −3, 0, 0, 1 | 3) (Q p21).
+
+### (a)(i) 5 marks
+- **Steps.** y column: only the second constraint row is positive (ratio 3); pivot 4.
+
+| P | x | y | s | t | u | value |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 5/4 | −1/4 | 18 |
+| 0 | 0 | 0 | 1 | 1/2 | 1/2 | 14 |
+| 0 | 0 | 1 | 0 | 1/4 | −1/4 | 3 |
+| 0 | 1 | 0 | 0 | 3/4 | 1/4 | 12 |
+
+- **Scheme (S p37).** B1: choice of pivot. B1: pivot made 1. M1 A1 A1: row operations.
+
+### (a)(ii) 1 mark
+- **Answer.** u has −1/4 in the objective row. **Scheme (S p37).** B1: still a negative in the top row.
+
+### (b)(i) 2 marks
+- **Given.** T3: (1, 0, 0, 1/2, 3/2, 0 | 25), (0, 0, 0, 2, 1, 1 | 28), (0, 0, 1, 1/2, 1/2, 0 | 10), (0, 1, 0, −1/2, 1/2, 0 | 5) (Q p22).
+- **Answer.** P = 25 at (5, 10). **Scheme (S p38).** B1 B1.
+
+### (b)(ii) 3 marks
+- **Given.** Sketch with O, A (on the y-axis), B, C, D (on the x-axis).
+- **Answer.** T0 = O (0, 0); T1 = D (3, 0); T2 = C (12, 3); T3 = B (5, 10).
+- **Scheme (S p38).** B1: any two. B1: another. B1: another.
+
+### (b)(iii) 2 marks
+- **Answer.** Choose the y column first (the most negative entry): O to A (0, 5), then A to B. Two iterations (checked).
+- **Scheme (S p38).** M1 A1: start by pivoting in the y column.
+
+## M-22 (18 marks) Hampers
+
+**Given.** x tins (300 g, £4), y pots (100 g, £3), z jars (200 g, £1); at most 11 items and 2200 g (Q p22).
+
+### (a) 2 marks
+- **Answer.** x + y + z ≤ 11; 3x + y + 2z ≤ 22. **Scheme (S p38).** B1 B1 (or each in grams; the printed "× 100" has a corrupted sign).
+
+### (b) 1 mark
+- **Answer.** P = 4x + 3y + z. **Scheme (S p38).** B1.
+
+### (c) 3 marks
+- **Ask.** With exactly one jar, show the problem is P = 4x + 3y + 1 with x + y ≤ 10 and one more inequality.
+- **Answer.** z = 1; the other is 3x + y ≤ 20.
+- **Scheme (S p39).** B1: both the profit and x + y ≤ 10 justified. M1 A1: 3x + y ≤ 20.
+- **Report (R p65).** A mark was often lost by not justifying the two given expressions.
+
+### (d) 8 marks
+- **Steps.** Corners (0, 0), (6⅔, 0), (5, 5), (0, 10). P: 1, 27⅔, 36, 31. Five tins and five pots, £36.
+- **Scheme (S p39).** M A1 A1 A1ft: axes and general, each line, region (the first code is printed without a number). M1: three vertices or lines 4x + 3y = C. A1: (5, 5). B1: £36. B1: 5 and 5.
+
+### (e) 4 marks
+- **Steps (this record).** Integer search over x, y, z: unique maximum £38 at (5, 6, 0). The continuous optimum is (5.5, 5.5, 0) at £38.50, not integer.
+- **Scheme (S p40).** M1: try z = 0. A1: x + y ≤ 11, 3x + y ≤ 22. M1: maximise 4x + 3y. A1: x = 5, y = 6, £38.
+- **Report (R p65).** Performance "very mixed"; the last part discriminated.
 
