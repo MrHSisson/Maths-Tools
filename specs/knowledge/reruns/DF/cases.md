@@ -203,3 +203,39 @@ Page numbers are the printed ones (444-461; PDF page + 443). The book prints no 
 | O14 Ex14.3B Q4 p461 (marked Full A Level) | DF5 | 2 5 6 / 5 2 1 | a Graph, show A mixes equally; b value; c why B may use all three; d three equations in q1,q2,q3; e, f express in q and bound | 2×3, three concurrent lines | Infinitely many optimal strategies for B | Value 7/2; q2 = 5/2 − 4q, q3 = 3q − 3/2, 1/2 ≤ q ≤ 5/8, 0 ≤ q2 ≤ 1/2, 0 ≤ q3 ≤ 3/8 |
 
 Totals: worked examples 7 (14.2 three, 14.3 four); exercise rows 14.2A 13, 14.2B 8, 14.3A 12, 14.3B 7.
+
+## O30 (Oxford 30.2)
+
+Printed pages 921-931 (PDF page + 920). The book prints no answers to its exercises. All of this section is DF6 (A level) practice except where a question can be done by earlier methods.
+
+### 30.2 Games as linear programming problems
+
+| Locator | Clause | Given | Asked | Conditions | What differs | Found |
+|---|---|---|---|---|---|---|
+| O30 30.2 E1 p922-924 | DF6 (A level) | 1 −2 / 0 −1 / −1 0 | Simplex: both strategies and value | 3×2; add 2 | Full tableaux; B found from equations | Value −1/2 and q = (1/2,1/2) agree. A (1/4,0,3/4) is optimal, but so is (0,1/2,1/2) and every mix between (defect O30-D2) |
+| O30 30.2 E2 p924-925 | DF6 (A level) | Same game, p3 eliminated: 1 −2 / 0 −1 / −1 0 | Re-solve with two probabilities | Equations with non-zero right-hand sides | Alternative formulation | Tableaux agree; the constraint p1 + p2 ≤ 1 is missing (defect O30-D3) |
+| O30 30.2 E3 p927-928 | DF4, DF3, DF6 (A level) | 0 −1 −1 / −1 0 1 / −2 1 2 | Show mixing needed; A's strategy and value | 3×3 reduced to 3×2; add 2 | Dominance and stability check first | Value −1/2 agrees. Printed conclusion names the wrong rows (defect O30-D4): correct is A1 3/4, A3 1/4; (1/2,1/2,0) is also optimal |
+| O30 30.2 E4 p929-930 | DF6 (A level) | 1 −1 0 / 0 2 1 / 1 1 −1 | A's strategy and value | 3×3, irreducible; add 1 | Four slack variables, several pivots | Agrees: A (1/2,1/2,0), value 1/2 (unstable: 0 and 1, not checked in the book). Two cells misprinted (defect O30-D5). B (5/8,1/8,1/4) or (1/2,0,1/2), not asked |
+| O30 Ex30.2A Q1a p925 | DF6 (A level) | 2 −2 / −2 3 | Simplex: both strategies and value | 2×2 | Simplex demanded where a graph would do | Value 2/9; A (5/9,4/9), B (5/9,4/9) |
+| O30 Ex30.2A Q1b p925 | DF6 (A level) | 7 6 / 5 8 | Simplex: both strategies and value | 2×2 | Simplex demanded where a graph would do | Value 13/2; A (3/4,1/4), B (1/2,1/2) |
+| O30 Ex30.2A Q1c p925 | DF6 (A level) | 5 2 / −1 3 | Simplex: both strategies and value | 2×2 | Simplex demanded where a graph would do | Value 17/7; A (4/7,3/7), B (1/7,6/7) |
+| O30 Ex30.2A Q1d p925 | DF6 (A level) | −2 1 / 3 0 | Simplex: both strategies and value | 2×2 | Simplex demanded where a graph would do | Value 1/2; A (1/2,1/2), B (1/6,5/6) |
+| O30 Ex30.2A Q2a p925 | DF6 (A level) | 1 −1 0 / −2 0 −1 | Simplex: A's strategy and value | 2×3 | A only | Value −1/2; A (1/2,1/2) |
+| O30 Ex30.2A Q2b p925 | DF6 (A level) | 1 −2 / −1 1 / 0 −1 | Simplex: A's strategy and value | 3×2 | A only | Value −1/5; A (2/5,3/5,0) |
+| O30 Ex30.2A Q3a p925-926 | DF3, DF4, DF6 (A level) | −3 −3 / 1 −3 / −2 1 | Stable: play-safe and value; otherwise Simplex for A and value | 3×2 | Dominance (A2 over A1) | Unstable; value −5/7, A (0,3/7,4/7) |
+| O30 Ex30.2A Q3b p925-926 | DF3, DF4, DF6 (A level) | −1 2 / −3 4 / 2 1 | Stable: play-safe and value; otherwise Simplex for A and value | 3×2 | No dominance | Unstable; value 11/8, A (0,1/8,7/8) |
+| O30 Ex30.2A Q3c p925-926 | DF3, DF4, DF6 (A level) | −2 5 3 / 2 3 2 / −1 0 1 | Stable: play-safe and value; otherwise Simplex for A and value | 3×3 | Stable | Stable: play-safe A2, B1; value 2 |
+| O30 Ex30.2A Q3d p925-926 | DF3, DF4, DF6 (A level) | −4 −1 1 / 0 −3 −1 / −1 2 0 | Stable: play-safe and value; otherwise Simplex for A and value | 3×3 | No dominance | Unstable; value −1/2, A (0,1/2,1/2) |
+| O30 Ex30.2A Q3e p925-926 | DF3, DF4, DF6 (A level) | 3 2 −1 3 / −1 0 3 1 / 4 3 2 5 / 2 −1 −2 1 | Stable: play-safe and value; otherwise Simplex for A and value | 4×4 | Reduces to 2×3 | Unstable; A3 over A1 and A4, B2 over B4; value 9/4, A (0,1/4,3/4,0) |
+| O30 Ex30.2A Q3f p925-926 | DF3, DF4, DF6 (A level) | −3 −6 2 −11 / 13 −10 −4 8 / 5 8 4 7 / 4 9 −5 0 | Stable: play-safe and value; otherwise Simplex for A and value | 4×4 | Stable | Stable: play-safe A3, B3; value 4 |
+| O30 Ex30.2B Q1 p931 | DF3, DF6 (A level) | −1 2 1 / 1 −1 −2 / 0 −1 −1 | a Show A must mix; b A's strategy and value; c B's strategy | 3×3 | B asked separately | −1 and 1; value −1/5, A (3/5,2/5,0), B (3/5,0,2/5) |
+| O30 Ex30.2B Q2a p931 | DF3, DF4, DF5 | 0 2 −1 / 2 1 3 | Analyse: both strategies and value | 2×3 | Method not specified | Value 4/3; A (1/3,2/3), B (1/3,2/3,0) |
+| O30 Ex30.2B Q2b p931 | DF3, DF4, DF5 | −3 1 / −1 −4 / 0 −5 | Analyse: both strategies and value | 3×2 | Method not specified | Value −5/3; A (5/9,0,4/9), B (2/3,1/3) |
+| O30 Ex30.2B Q2c p931 | DF3, DF4, DF5 | −2 4 / −1 2 / 4 1 | Analyse: both strategies and value | 3×2 | Method not specified | Value 2; A (1/3,0,2/3), B (1/3,2/3) |
+| O30 Ex30.2B Q2d p931 | DF3, DF4, DF5 | −8 −2 1 / −3 1 4 / 0 −4 −2 | Analyse: both strategies and value | 3×3 reducing to 2×2 | Method not specified | Value −3/2; A (0,1/2,1/2), B (5/8,3/8,0) |
+| O30 Ex30.2B Q2e p931 | DF3, DF4, DF5 | 2 1 5 / 1 −4 4 / 5 2 1 | Analyse: both strategies and value | 3×3 reducing to 2×2 | Method not specified | Value 9/5; A (1/5,0,4/5), B (0,4/5,1/5) |
+| O30 Ex30.2B Q2f p931 | DF3, DF4, DF5 | −2 −1 3 −1 / 2 −1 1 2 / −3 −2 1 −2 / −3 −3 2 −1 | Analyse: both strategies and value | 4×4, players M and N | Method not specified | Stable: (II,II), value −1; M also has optimal mixes, e.g. (3/4,1/4,0,0) |
+| O30 Ex30.2B Q3 p931 | DF1, DF5, DF6 | Rock-paper-scissors, win 1, draw 0 (loss is minus 1 by zero-sum): 0 −1 1 / 1 0 −1 / −1 1 0 | Construct the matrix; find the best strategy | 3×3, symmetric | Context to matrix | Each option 1/3, value 0 |
+| O30 Ex30.2B Q4 p931 | DF1, DF4, DF5 | Nine events: fine £1200, rain −£400; policies cost £500 (pays £1300) and £800 (pays £2400); matrix in £100s, columns rain, fine: −4 12 / 4 7 / 12 4 | a Treat as a game against the weather and advise; b assumptions | Matrix must be built | Nature as opponent | Value £2000/3 per event (£6000 over nine): no insurance 1/3, comprehensive 2/3 (3 and 6 events), basic never; worst-case rain probability 1/3. Assumes figures exact, weather treated as an opponent (no forecast), expected money is what matters |
+
+Totals: worked examples 4; exercise rows 30.2A 12, 30.2B 9.
