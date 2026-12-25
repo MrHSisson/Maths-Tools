@@ -1,0 +1,206 @@
+# DD Linear programming (including the Simplex algorithm): roadmap
+
+Status: self-checked, audit pending, not independently approved. No tool, generator or lesson is designed here.
+
+This is the readable account of the topic. The lookup layer is [catalogues.md](catalogues.md). Mark-by-mark exam chains will be in chains.md, and parts that recur across them in styles.md; neither is written yet.
+
+**Reading the citations.** `spec p29` = A level specification, printed page. `C4` = Cambridge chapter 4 (PDF page), `H3` = Hodder chapter 3 (printed page), `O14` = Oxford section 14.1 and `O30` = Oxford section 30.1 (printed pages). `C-n` = entry in [exam-record-current.md](exam-record-current.md) (current-specification pack), `L-n` = [exam-record-legacy1a.md](exam-record-legacy1a.md) and [exam-record-legacy1b.md](exam-record-legacy1b.md), `M-n` = [exam-record-legacy2.md](exam-record-legacy2.md) (L and M are legacy packs). `Q p`, `S p`, `R p` = question, scheme and report page of the pack. Textbook rows are in [cases.md](cases.md) and [cases-oxford.md](cases-oxford.md). (J) marks a judgement or working of our own; "script" means checked by computer on small cases.
+
+## 1. What is AS and what is A level
+
+| Clause | Specification wording | AS | A level |
+|---|---|---|---|
+| DD1 | Formulate constrained optimisation problems | yes | yes |
+| DD2 | Solve constrained optimisation problems via graphical methods | yes | yes |
+| DD3 | Use the Simplex algorithm for optimising (maximising and minimising) an objective function including the use of slack variables | **no** | yes |
+| DD4 | Interpret a Simplex tableau | **no** | yes |
+
+(spec p29; AS specification p22, which goes from DD2 straight to DE1.) Everything about slack variables, tableaux and Simplex is A level only. Neither page names surplus or artificial variables, two-stage or big-M methods, integer solutions or the objective line.
+
+## 2. The ideas in the order students meet them
+
+### 2.1 What a linear programme is
+
+Choose non-negative quantities (the **decision variables**) to make a linear **objective function** as large or as small as possible, subject to linear inequalities (the **constraints**) (C4 KP4.1 p3; H3 p43; O14 p432). Writing it down is **formulating**.
+
+### 2.2 Formulating (DD1)
+
+Three parts: define the variables, with what they count and in what units; write "Maximise" or "Minimise" and the objective; list the constraints after "Subject to", including x, y ≥ 0 (C4 p3; O14 p432-434). Where whole objects are counted, the variables are also integers: the reports on C-4 and C-9 list the missing statement as a lost mark (R p22-23), while C-14's scheme condones its absence (R p23 adds that students should still be encouraged to state it).
+
+Forms of wording met in the sources, each with the inequality it gives (own examples):
+
+| Wording | Inequality | Seen |
+|---|---|---|
+| "at most 60 hours", "no more than" | 3x + 2y ≤ 60 | throughout |
+| "at least 20" | x ≥ 20 | throughout |
+| "at least twice as many of x as of y" | x ≥ 2y | C4 4A; L-33, L-48 (report: ratio inequalities reversed, R p124) |
+| "x must be at least 40% of the total" | x ≥ 0.4(x + y), so 3x ≥ 2y | M-16, M-1; C4 WE4.6 |
+| the same with three variables | x ≥ 0.4(x + y + z), so 3x ≥ 2y + 2z | L-33, L-49, L-60 |
+| "more of x than of y" | x > y (strict) | L-46(d) |
+
+A percentage of the total is taken of the sum of all the variables, not of one of them. Legacy reports list failure to simplify the inequalities to whole-number coefficients (L-2, L-10, L-15, M-1).
+
+**Three variables reduced to two.** If the question gives an equation linking them (such as z = 2x) or fixes one of them, substitute it everywhere, in the objective as well as the constraints, and the problem can be drawn (C4 WE4.6; O14 WE4, p439; 11 exam entries, §4).
+
+### 2.3 Drawing the region (DD2)
+
+Draw each boundary line (replace the inequality by an equation), then decide which side is allowed. C4, H3 and O14 shade the **unwanted** side and leave the **feasible region** clear (C4 KP4.2 p3; H3 p44; O14 p434-435); C4 WE4.7 shades the region itself and says so (p9). O14 draws a dotted boundary for < or > and a solid one for ≤ or ≥ (p435). Exam reports name faint or unclear shading (L-1), an unlabelled region (M-6, M-8, M-9), lines not drawn (M-19, M-35) and difficulty with lines such as y = x or y = 2x, especially when the two axes have different scales (L-8, L-23, L-28).
+
+### 2.4 Finding the best point
+
+Two methods; both must end with the values of the variables **and** of the objective.
+
+- **Objective line.** Draw one line P = constant, then slide it parallel in the direction that increases P (or decreases C) until it is about to leave the region. The last point touched is optimal (C4 KP4.3 p9; H3 p45; O14 p436). For P = ax + by the gradient is −a/b.
+- **Vertex testing.** Find every vertex (solving the two boundary equations, not reading the graph, C4 p9), evaluate the objective at each and compare (C4 p10; O14 p437).
+
+If the objective line is parallel to a boundary edge that is reached last, **every point of that edge is optimal** (C4 p9; O14 p436). H3 p44's wording ("at a vertex unless…") is inexact: the maximum is still attained at vertices (H3-D3).
+
+Own example. Maximise P = 2x + 3y with x + 2y ≤ 14, x + y ≤ 9, x, y ≥ 0. Vertices (0, 0), (9, 0), (4, 5), (0, 7) give P = 0, 18, 23, 21. So x = 4, y = 5, P = 23.
+
+### 2.5 When the answer must be whole numbers
+
+If the best vertex is not a pair of integers, look at integer points near it, **checking each against every constraint** (H3 p45; O14 p441), or list the best y for each integer x (C4 p10-12). Rounding the vertex is not safe, and the best integer point can be far from the vertex when the objective line is nearly parallel to an edge (C4 p11). H3 says the neighbouring-points check does not guarantee optimality. Ten exam entries need a search for an integer point beyond the continuous optimum (catalogues.md §6). Some questions have several optimal integer points and ask for all of them or for how many (L-21, L-37, L-44, L-50, M-4, M-8, M-24). Where integers are not required, do not round: L-1's report says students assumed them (R p113).
+
+### 2.6 Changing the problem
+
+- **A second objective** on the same region, such as profit after income or a new price (13 entries).
+- **An extra or changed constraint**: redraw that line, find the new vertices, test again (L-46, M-16 and others).
+- **A coefficient as a parameter**: the optimum stays at a vertex while the objective gradient lies between the gradients of the two edges meeting there. C-10: maximum of ax + y stays at (5, 11) for −5/4 ≤ a ≤ 1/4; at each end a whole edge is optimal (J).
+- **Working backwards** from a drawn region to the inequalities (L-32, L-48, L-54, L-55).
+
+### 2.7 Slack variables (A level from here on)
+
+A **slack variable** is the non-negative amount that turns a ≤ constraint into an equation: x + 2y + s = 14, s ≥ 0 (C4 KP4.4 p15; H3 p48; O30 p906). It is the unused amount: s = 0 means that constraint is used up at that point; s > 0 means that much is spare (H3 p48; O30 p914). If a constraint was divided down before the slack was added, the slack is in the divided units (O30 p915).
+
+### 2.8 The initial tableau
+
+Write the objective as P − (its terms) = 0 and put that row first. Then one row per constraint.
+
+| P | x | y | s | t | value |
+|---|---|---|---|---|---|
+| 1 | −2 | −3 | 0 | 0 | 0 |
+| 0 | 1 | 2 | 1 | 0 | 14 |
+| 0 | 1 | 1 | 0 | 1 | 9 |
+
+C4, H3 and O30 all set it out this way (O14 has no Simplex), so a maximisation starts with **negative** entries in the objective row (C4 p15; H3 p48-49; O30 p909). Sources also print the objective row last with the P column near the right (L-41, L-53, L-58, M-3); the signs are the same. Schemes sometimes keep whole numbers by multiplying rows, so the P column holds 2, 3 and so on (L-41, L-45, M-3); then every value is read after dividing by the entry in that variable's column.
+
+The standard algorithm needs: maximise; every constraint other than non-negativity in the form ≤ a non-negative number; all variables non-negative (C4 p15; H3 p51; O30 p915). That makes the origin feasible, and it is where Simplex starts.
+
+### 2.9 One iteration
+
+1. **Pivot column:** any column with a negative objective entry. The books' usual choice is the most negative (C4 p16; H3 p49; O30 p910). Some questions name the column; follow the question.
+2. **Ratio test:** divide each value by the entry in the pivot column, **for positive entries only**. The smallest ratio picks the **pivot row**. A ratio of 0 counts.
+3. Divide the pivot row by the **pivot**.
+4. Add multiples of the new pivot row to every other row, **including the objective row**, so the rest of the column is 0.
+
+Iteration on the example: y is most negative; ratios 14/2 = 7 and 9/1 = 9, so the pivot is the 2.
+
+| P | x | y | s | t | value |
+|---|---|---|---|---|---|
+| 1 | −1/2 | 0 | 3/2 | 0 | 21 |
+| 0 | 1/2 | 1 | 1/2 | 0 | 7 |
+| 0 | 1/2 | 0 | −1/2 | 1 | 2 |
+
+Then x: ratios 14 and 4, pivot the 1/2 in the last row.
+
+| P | x | y | s | t | value |
+|---|---|---|---|---|---|
+| 1 | 0 | 0 | 1 | 1 | 23 |
+| 0 | 0 | 1 | 1 | −1 | 5 |
+| 0 | 1 | 0 | −1 | 2 | 4 |
+
+A negative number appearing in the value column of a constraint row means a wrong pivot row or an arithmetic slip (C4 p17; script).
+
+**Ties.** Two equal ratios: either row (C4 p16; O30 p910 "at random"). Two equally negative columns: C4 takes the earlier one; H3 and O30 state no rule. Either column is a valid pivot.
+
+**Choosing a column that is not the most negative** also works (C4 p16, WE4.16b). The number of iterations can differ, and there are problems where the most negative choice takes more (script). Exam treatment differs by question: see §4.
+
+### 2.10 When to stop, and reading the answer
+
+- **Optimal** when the objective row has **no negative entry** (C4 KP4.8 p18; O30 p908). Say "non-negative" or "no negative values", name the objective row, and say that the maximum has been reached. "All positive" is wrong because zeros are allowed (reports C-8, L-7, L-9).
+- A **basic variable** has a column of 0s with a single 1 (C4 KP4.6 p17; H3 p53); it takes the value in the row holding the 1. Every other variable is **non-basic** and equals 0. Never read a variable's value from the objective row (C4 KP4.7).
+- State **every** variable asked for, including the zeros, and the slacks if asked.
+
+Each tableau corresponds to a vertex of the region (H3 p49; O30 p906-907). In the example the three tableaux are the points (0, 0), (0, 7) and (4, 5). M-21 and M-38 examine this link.
+
+### 2.11 Cases the basic routine does not cover
+
+- **Unbounded.** A negative objective entry whose column has no positive entry: P can be increased for ever. C4 and O30 give no tableau test, and H3's stopping rule is wrong here (H3-D2; its WE3.7 prints an optimum for an unbounded problem, H3-D1). Examined in L-19.
+- **Several optima.** At an optimal tableau, a non-basic variable with objective entry 0 whose ratio test gives a positive minimum can be brought in: a different optimal solution with the same P (script). If every non-basic entry is positive, the optimum is unique (script). No book gives this test. L-13, L-18, M-13 and M-15 have second optima that their schemes do not mention (added to the records).
+- **Degenerate pivot.** A minimum ratio of 0 changes the tableau but not the values or P. In such a case a negative objective entry can remain although the values are already optimal (an allowed route in L-41, J). The game tableaux (C-5, C-11, L-51) start with three zero ratios.
+- **Minimising.** Maximise Q = −P and give P = −Q at the end (C4 KP4.9 p20; O30 p915). The only exam entry is C-8. This still needs the origin to be feasible.
+- **≥ constraints.** Multiply by −1. If the result is ≤ a non-negative number (the original right-hand side was zero or negative), carry on (C4 WE4.11; O30 p915). A constraint such as x + y ≥ 5 gives ≤ −5, the origin is not feasible, and the standard method does not apply: H3 p51 names two-stage and big-M without teaching them; O30 p917 shows a preliminary pivot that it says works only sometimes and calls the proper methods outside its syllabus. **No Simplex question in the 117 exam entries needs more than the standard method** (the v constraints of the game questions have 0 on the right after rearranging).
+- **An unknown coefficient k.** Carry k through the iteration. "Not yet optimal" means some objective entry is negative; "optimal" means all are non-negative; solve the inequalities together (C-15, L-7, L-9, L-13, L-18, L-22).
+- **Equations instead of a tableau.** M-30 and M-34 work in equations, writing P = constant + terms in the non-basic variables; the M-37 and M-38 schemes give equations as an alternative, and M-36's accepts non-tabular working. In that form a **positive** coefficient shows that P can still increase, the opposite look from the tableau row.
+
+## 3. Choosing a method (J)
+
+| Situation | Method |
+|---|---|
+| Two variables | Graph: objective line or vertex testing |
+| Three variables with a linking equation or a fixed value | Reduce to two, then graph |
+| Three or more variables | Simplex (A level) |
+| Few vertices, or integer or several optima in question | Evaluate vertices and nearby integer points |
+| Question about a changing coefficient | Compare the objective gradient with the edge gradients |
+| Minimise, with origin feasible, by Simplex | Maximise the negative |
+| Minimise with ≥ constraints | Graph (two variables) |
+| Question names Simplex, a pivot column or a number of iterations | Do exactly that, even for two variables |
+
+## 4. How it is examined
+
+117 entries, 1444 marks: current-specification pack 18 entries (128 marks), legacy set L 60 (766), legacy set M 39 (550). No pack prints a series, year or paper level, so the level below is a judgement from what each part asks (J): 71 entries (891 marks) need only DD1 and DD2; 46 (553) also need slack variables, tableaux, Simplex or a game converted to a linear programme.
+
+One main family per entry (J; counted by script; IDs in [catalogues.md](catalogues.md) §6):
+
+| Family | Entries | Marks | of which current pack |
+|---|---:|---:|---:|
+| Formulate only | 10 | 69 | 3 |
+| Work from a given region or objective line | 6 | 58 | 1 |
+| Inequalities given: draw and optimise | 7 | 69 | 2 |
+| Context in two variables: formulate or justify, draw, optimise, follow up | 36 | 514 | 5 |
+| Three variables reduced to two, then graph | 11 | 180 | 0 |
+| Range of the objective as a coefficient varies | 1 | 5 | 1 |
+| Three variables reduced, no graph | 1 | 8 | 0 |
+| Simplex: tableau or equations, iterate, interpret | 28 | 347 | 1 |
+| Simplex: finish or continue a printed tableau | 3 | 33 | 0 |
+| Read an optimal tableau | 1 | 1 | 1 |
+| Simplex with an unknown k | 6 | 75 | 1 |
+| Unbounded problem | 1 | 15 | 0 |
+| Minimisation by Simplex | 1 | 8 | 1 |
+| Simplex linked to the graph | 2 | 24 | 0 |
+| Game solved by linear programming (overlaps DF) | 3 | 38 | 2 |
+
+The current pack's Simplex questions are C-2, C-5, C-8, C-11, C-15 and C-18 (44 marks): read a tableau; a game tableau and one iteration; a minimisation; a game as a linear programme; an optimal tableau containing k; formulate and solve three variables. The legacy Simplex questions are longer on average.
+
+**Explaining a pivot** (L-3, L-7, L-11, L-19, L-27, L-29, L-36). Across these entries the schemes and reports look for: which column and why (most negative, or as the question directs), the ratios, which is smallest, and why a negative entry is excluded; what is required differs from entry to entry. L-19 asks why no pivot comes from the z column: both z entries are negative.
+
+**Pivot column other than the most negative.** C-8's report says the other column also earned both marks (R p23). L-36's question names x for the first pivot and its scheme caps the marks if y is used first (S p70). M-37 names y and its scheme takes one mark off for starting with x (S p59). No pack states a general rule.
+
+**Answers without working.** Some schemes say what a bare answer earns for a particular part (L-10, L-17, L-21, L-37, L-50, M-14, M-35; C-1 allows its method mark to be implied by correct values). No scheme pack prints general marking guidance, so nothing more can be said.
+
+## 5. How students go wrong
+
+From the examiner reports in the records (each record entry quotes its own).
+
+| Stage | Error | Examples |
+|---|---|---|
+| Variables | Defined vaguely, or as the wrong quantity (eggs for boxes, flour for cakes); letters A, B used | C-4, C-6, C-14, L-57 |
+| Formulating | Objective or "maximise" left out; integers not stated; percentages of the total; ratio inequality reversed; strict signs; equations instead of inequalities | C-9, C-14, L-12, M-39, L-49, L-48, L-39, L-3, L-5 |
+| Drawing | Lines such as y = x, y = 2x; unequal scales; missing line; region not labelled; shading against an objective line | L-8, L-28, L-10, L-12, M-35, M-8, L-4 |
+| Optimising | No objective line or wrong gradient; wrong vertex; income used for profit; not all quantities stated; no context or unit | L-31, L-35, C-16, L-17, L-20, L-4, M-16 |
+| Integers | Fractional answer kept; assumed when not needed; point outside the region | M-5, L-57, L-1, M-6 |
+| Initial tableau | Slacks missing or no tableau shown; sign errors | L-29, L-41, L-43, L-47, C-5, L-30 |
+| Pivot | Not justified or not stated; wrong column or row; negative entry chosen; pivoting on a row whose entry is 0 | L-3, L-5, L-29, L-13, M-23, C-5 |
+| Stopping and reading | "Positive" for "non-negative"; objective row not named; maximum not declared; zero variables or slacks left out; stopping with negatives left | C-8, L-16, L-9, L-30, M-28, M-3, L-58 |
+| Arithmetic | Fraction slips in row operations | M-3, L-58, L-51 |
+
+## 6. AS against A level
+
+AS: formulating, inequalities in two variables, reducing three variables to two, the feasible region, objective line and vertices, integer solutions, parameter and reverse questions. A level adds slack variables, the Simplex algorithm, reading tableaux, minimisation by Simplex and games converted to linear programmes (DF6). Whether a particular graphical refinement (such as a parameter range) appears on an AS paper cannot be told from the packs, which do not print the level.
+
+## 7. Neighbouring topics (J)
+
+- **GCSE and A level Pure:** straight-line graphs, linear inequalities and regions, simultaneous equations.
+- **DF game theory:** a game without a stable solution becomes a linear programme in the probabilities and the value v; Simplex solves it. Only the Simplex side is covered here; see [../DF/roadmap.md](../DF/roadmap.md).
+- **DA graphs:** C-16 is mainly graph theory, with one graphical part.
+- O14 also holds game theory sections that belong to DF (pages listed in [books-notes-oxford.md](books-notes-oxford.md)).
