@@ -1,8 +1,8 @@
 # DF Game theory for zero-sum games: roadmap
 
-Status: built and audited twice by agents; exam chains still to come. Not independently approved. No tool, generator or lesson is designed here.
+Status: built and audited twice by agents; exam chains written and not yet checked. Not independently approved. No tool, generator or lesson is designed here.
 
-This is the readable account of the topic. The lookup layer is [catalogues.md](catalogues.md). Mark-by-mark exam chains will be in chains.md, which is not written yet.
+This is the readable account of the topic. The lookup layer is [catalogues.md](catalogues.md). Mark-by-mark exam chains are in [chains.md](chains.md), and parts that recur across them are in [styles.md](styles.md). Neither has been checked yet.
 
 **Reading the citations.** `spec p30` = A level specification, printed page. `C6` = Cambridge chapter 6 (PDF page), `H6` = Hodder chapter 6 (printed page), `O14` and `O30` = Oxford sections 14.2-14.3 and 30.2 (printed pages). `C-n` = entry in [exam-record-current.md](exam-record-current.md), `L-n` = entry in [exam-record-legacy.md](exam-record-legacy.md). Textbook rows are in [cases.md](cases.md). (J) marks a judgement or working of our own; "script" means checked by computer on small cases.
 

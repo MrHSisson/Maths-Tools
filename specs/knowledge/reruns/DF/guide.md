@@ -1,6 +1,6 @@
 # DF Game theory for zero-sum games: entry page
 
-Status: **built and audited twice by agents; exam chains still to come. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **built and audited twice by agents; exam chains written and not yet checked. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices, play-safe strategies, stable solutions, dominance, optimal mixed strategies including graphs). A level adds DF6 (higher order games as linear programmes).
 
@@ -8,7 +8,8 @@ AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices,
 |---|---|
 | [roadmap.md](roadmap.md) | The readable layer: scope, the ideas in the order students meet them, choosing a method, how it is examined, how students go wrong |
 | [catalogues.md](catalogues.md) | The lookup layer: where each book starts, scope, vocabulary, facts with where printed, textbook question styles, exam chains over all 46 entries, representations, errors, printed defects |
-| chains.md (not written yet) | Exam chains with the parts, order and guide marks of real questions |
+| [chains.md](chains.md) | Exam chains with the parts, order and guide marks of real questions; not yet checked |
+| [styles.md](styles.md) | Parts that recur across the chains, as a loose judgement layer; not yet checked |
 | [cases.md](cases.md) | 164 textbook rows from worked examples and exercises |
 | [books-notes.md](books-notes.md) | Book by book: sequence, definitions, where books differ, warnings, defects |
 | [exam-record-current.md](exam-record-current.md) | 19 current entries, 129 marks, and the specification clauses |
@@ -22,7 +23,7 @@ AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices,
 |---|---|
 | What is AS and what is A level? | roadmap section 1; catalogues section 2 |
 | Where does each textbook start, and in what order? | catalogues section 1 |
-| What parts and marks did a real question have? | catalogues section 6.2; the exam records for the full solutions |
+| What parts and marks did a real question have? | [chains.md](chains.md); the exam records for the full solutions |
 | What chain families are there, and how many entries? | catalogues section 6.1 |
 | What facts and definitions are used, with variants, and where printed? | catalogues section 4 |
 | What is the key vocabulary and notation? | catalogues section 3 |
@@ -31,7 +32,7 @@ AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices,
 
 ## Before relying on it
 
-- One agent built each evidence file and one the combined files. Two rounds of agent audits have been run. The first found one blocker (reading a part of a final Simplex tableau), now fixed; the second found none, only smaller faults, now applied. The changes made after the second round have not been rechecked, there are no exam chains yet, and no person has approved any of it.
+- One agent built each evidence file and one the combined files. Two rounds of agent audits have been run. The first found one blocker (reading a part of a final Simplex tableau), now fixed; the second found none, only smaller faults, now applied. The changes made after the second round have not been rechecked, chains.md and styles.md have not been checked at all, and no person has approved any of it.
 - The books define dominance differently. The exam schemes accept a strategy that ties in places and is beaten elsewhere ([catalogues.md 4.2](catalogues.md)).
 - Several printed statements in the textbooks are wrong, including one conclusion naming the wrong strategies and a claim that dominance always reduces a stable game. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - Legacy entries show other styles only. They never change the order, wording or marks of current questions.
