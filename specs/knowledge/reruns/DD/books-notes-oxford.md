@@ -1,6 +1,6 @@
 # DD textbook notes (Oxford)
 
-Status: built by one agent, not audited.
+Status: built by one agent and audited once by another; fixes applied and not rechecked. Not independently approved.
 
 ## Books
 

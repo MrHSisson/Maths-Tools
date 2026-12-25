@@ -1,6 +1,6 @@
 # DD Linear programming (including the Simplex algorithm): entry page
 
-Status: **self-checked, audit pending, not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **built and audited once by agents; not finished (second audit and exam chains to come). Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DD. AS covers DD1 and DD2 (formulating; solving graphically). A level adds DD3 and DD4 (the Simplex algorithm, slack variables, interpreting tableaux). Games solved as linear programmes (DF6) appear here only from the Simplex side.
 
@@ -33,7 +33,7 @@ chains.md (mark-by-mark exam chains) and styles.md (parts that recur) are not wr
 
 ## Before relying on it
 
-- One agent built each evidence file and one the combined files. No audit has been run and no person has approved any of it.
+- One agent built each evidence file and one the combined files. Six agents then audited them once (reports in agent-audit/) and their fixes were applied; the fixes are not rechecked and no person has approved any of it.
 - All Simplex content is A level only.
 - Several printed textbook statements are wrong, including an optimum given for an unbounded problem and the stopping rule behind it. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - Legacy entries show other styles only. They never change the order, wording or marks of current questions.

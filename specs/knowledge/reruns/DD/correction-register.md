@@ -1,6 +1,6 @@
 # DD Linear programming: correction register
 
-Status: built and audited once by agents; first-round fixes being applied. Not independently approved.
+Status: built and audited once by agents; first-round fixes applied and not rechecked; not finished (second audit and exam chains to come). Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), [books-notes-oxford.md](books-notes-oxford.md) and the exam records). This register is for faults found **in this folder**.
 

@@ -1,6 +1,6 @@
 # DD Linear programming: coverage
 
-Status: self-checked, audit pending, not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: built and audited once by agents; not finished (second audit and exam chains to come). Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -41,10 +41,28 @@ No extract prints exercise answers except where the books notes say so, so exerc
 - Tested by script: on random small problems (two or three variables, two or three constraints) that the most negative column with a positive-entry ratio test reaches the vertex-enumeration maximum; that a zero objective entry under a non-basic variable with a positive minimum ratio gives another optimum; that with no such zero the optimum is unique; that a column with no positive entry means unbounded; that a wrong pivot row gives a negative value. Forty of the exam problems were also run from their initial tableaux with every admissible pivot (to eight iterations) and their vertices enumerated: apart from L-13, L-18, M-13 and M-15, none of the bounded ones has a second optimum.
 - Source pages re-opened by the synthesis agent: spec p29; AS p22; C4 PDF pp15-18, 20, 21; H3 pp48-53; O30 pp909-911, 915-917; selected scheme, report and question pages behind pivot choice, column-choice credit and the second optima (`Cm.pdf` p23, `C.pdf` p22, `L1.pdf` pp14 and 20, `L1m.pdf` p70, `L2.pdf` pp12, 15 and 36, `L2m.pdf` pp59-60).
 
+## Round 1 audit
+
+Six fresh-context agents, each with its own report in agent-audit/.
+
+| Report | Source pages viewed as images | Files checked |
+|---|---|---|
+| round1-current | `C.pdf` and `Cm.pdf` all; spec and AS pages | current record; current and specification statements in the combined files |
+| round1-legacy1a | `L1.pdf` pp1-32; `L1m.pdf` pp1-58, 113-121 | L-1 to L-28 |
+| round1-legacy1b | `L1.pdf` pp30-62; `L1m.pdf` pp58-112, 121-125 | L-29 to L-60 |
+| round1-legacy2 | `L2.pdf` and `L2m.pdf` all | M-1 to M-39; counts over all 117 entries |
+| round1-books-a | C4 and H3 all | cases, books notes; C4 and H3 statements elsewhere |
+| round1-books-b | O14 and O30 all | cases-oxford, books-notes-oxford; Oxford statements elsewhere |
+
+- Exam entries were solved independently by the auditors of their parts; see each report for what it did not check. The style (T1-T12) of each C4 and H3 row was not re-assigned one by one.
+- The fixer then applied the findings, opening source pages only where a finding needed checking.
+- The random-problem script tests above were not repeated by any auditor.
+
 ## Not checked
 
 - The synthesis agent did not view the other source pages and did not re-solve the 117 exam entries or 162 textbook rows; it relied on the records.
 - Page locators in roadmap.md and catalogues.md were not re-opened one by one.
 - chains.md and styles.md are not written, so there is no mark-by-mark layer yet and no chain check.
-- No audit has been run on any file in this folder.
+- The fixes made after the first audit round have not been checked by anyone else.
+- No second audit has been run.
 - No formulae booklet was among the sources.

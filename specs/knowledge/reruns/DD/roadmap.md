@@ -1,6 +1,6 @@
 # DD Linear programming (including the Simplex algorithm): roadmap
 
-Status: self-checked, audit pending, not independently approved. No tool, generator or lesson is designed here.
+Status: built and audited once by agents; first-round fixes applied and not rechecked. Not independently approved. No tool, generator or lesson is designed here.
 
 This is the readable account of the topic. The lookup layer is [catalogues.md](catalogues.md). Mark-by-mark exam chains will be in chains.md, and parts that recur across them in styles.md; neither is written yet.
 

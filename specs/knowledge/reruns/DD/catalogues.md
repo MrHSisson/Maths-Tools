@@ -1,6 +1,6 @@
 # DD Linear programming (including the Simplex algorithm): catalogues
 
-Status: self-checked, audit pending, not independently approved. No tool, generator or lesson is designed here.
+Status: built and audited once by agents; first-round fixes applied and not rechecked. Not independently approved. No tool, generator or lesson is designed here.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark exam chains will be in chains.md, and parts that recur across them in styles.md; neither is written yet.
 
