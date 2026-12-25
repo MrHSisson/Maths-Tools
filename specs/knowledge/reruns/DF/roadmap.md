@@ -101,7 +101,7 @@ Points that change the answer:
 Once one player's optimum and the value are known:
 
 - only the opposing strategies whose lines pass through the optimum can have a non-zero probability;
-- give those probabilities q, 1 − q (or q, r, 1 − q − r) and set the expected pay-off against each of the first player's **used** strategies equal to the value; a strategy the first player does not use need only not beat the value (J; used in C6 p15, L-2(c), L-7(b)(ii), L-19(c), L-22(c), L-23(d));
+- give those probabilities q, 1 − q (or q, r, 1 − q − r) and set the expected pay-off against each of the first player's **used** strategies equal to the value; a strategy the first player does not use need only not beat the value (J; used in C6 p16, L-2(c), L-7(b)(ii), L-19(c), L-22(c), L-23(d));
 - or repeat the whole method with the negated matrix (C6 p15; H6 p97; O14 p456; L-3(d)).
 
 Be clear whose value is quoted: the column player's is the negative of the row player's.
