@@ -917,3 +917,78 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 - **Scheme (S p57).** M1: replace y = x by y = kx; no effect until (50, 100) falls below the line. A1: 66⅔% there. A1: can increase to 66⅔%. Correct answer with no working is allowed marks.
 - **Report (R p66).** The last part discriminated.
 
+## M-36 (12 marks) Two iterations and slack meanings
+
+**Given.** Maximise P = 300x + 200y subject to 3x + y ≤ 3000 (resource 1), 6x + 5y ≤ 12 000 (resource 2), x, y ≥ 0 (Q p35).
+
+### (a) 2 marks, (b) 6 marks, (c) 2 marks
+- **Answer (a).** 3x + y + s = 3000, 6x + 5y + t = 12 000.
+- **Steps (b), most negative column.** x (−300): ratios 1000, 2000; pivot 3. Rows (1, 0, −100, 100, 0 | 300 000), (0, 1, 1/3, 1/3, 0 | 1000), (0, 0, 3, −2, 1 | 6000). y: ratios 3000, 2000; pivot 3. Rows (1, 0, 0, 100/3, 100/3 | 500 000), (0, 1, 0, 5/9, −1/9 | 1000/3), (0, 0, 1, −2/3, 1/3 | 2000).
+- **Also valid.** y first: ratios 3000, 2400; pivot 5: (1, −60, 0, 0, 40 | 480 000), (0, 9/5, 0, 1, −1/5 | 600), (0, 6/5, 1, 0, 1/5 | 2400); then x with pivot 9/5 gives the same final tableau.
+- **Answer (c).** x = 333⅓, y = 2000.
+- **Scheme (S p57-58).** Marked together as 10: B2: slacks and initial tableau. M1: pivot choice. A2: pivot (1 off each error). M1. A2. M1: answer. A1: clearly stated. Both pivot orders are printed; the solution need not be tabular. Objective row decimals 33.33 are printed for 100/3.
+
+### (d) 2 marks
+- **Answer.** Unused resource 1: 3000, then 0, 0 (x first) or 600, 0 (y first). Unused resource 2: 12 000, then 6000, 0 or 0, 0.
+- **Scheme (S p58).** B1 B1: these sequences; the initial values are not needed explicitly.
+- **Report (R p66).** "The vast majority" solved graphically and omitted (a), (b) and (d).
+
+## M-37 (10 marks) Two iterations, y first
+
+**Given.** Maximise 9x + 10y subject to x + y ≤ 20, 4x + 5y ≤ 94, x, y ≥ 0 (Q p36).
+
+### (a) 2 marks
+- **Answer.** x + y + s = 20, 4x + 5y + t = 94. **Scheme (S p58).** M1 A1.
+
+### (b)(i) 3 marks and (b)(ii) 5 marks
+- **Steps.** y: ratios 20, 18.8; pivot 5. Rows (1, −1, 0, 0, 2 | 188), (0, 1/5, 0, 1, −1/5 | 6/5), (0, 4/5, 1, 0, 1/5 | 94/5). x: ratios 6, 23.5; pivot 1/5. Rows (1, 0, 0, 5, 1 | 194), (0, 1, 0, 5, −1 | 6), (0, 0, 1, −4, 1 | 14). P = 194 at (6, 14).
+- **Scheme (S p59-60).** Marked as 8: M1: first pivot. A2 (1 off each error). M1: second pivot. A2. B1 B1: P = 194 at (6, 14). Equations and tableau forms are both printed. Starting with x instead is allowed with one mark off.
+- **Printed defect (S p59).** One line of the alternative prints T for t.
+- **Report (R p66).** Those using a tableau generally did better than those using equations.
+
+## M-38 (11 marks) Graph, one iteration, link
+
+**Given.** Maximise P = x + 2y subject to 3x + 17y ≤ 170, 7x + 8y ≤ 175 (no x, y ≥ 0 printed in (a)) (Q p36).
+
+### (a) 5 marks
+- **Steps.** With x, y ≥ 0 (J): corners (0, 0) 0, (25, 0) 25, (17, 7) 31, (0, 10) 20. Maximum 31 at (17, 7).
+- **Scheme (S p60).** B1: scales and labels. B1 B1: lines. B1: shading. B1: solution.
+- **Printed defect (Q p36).** Non-negativity is missing from the printed problem; without it the graphical region is unbounded below and to the left, although the maximum is still at (17, 7).
+
+### (b) 5 marks
+- **Steps.** From x = y = 0. y column (most negative): ratios 10, 175/8; pivot 17. P − (11/17)x + (2/17)s = 20; (3/17)x + y + (1/17)s = 10; (95/17)x − (8/17)s + t = 95. Point (0, 10).
+- **Also valid.** x first: ratios 170/3, 25; pivot 7. P − (6/7)y + (1/7)t = 25; (95/7)y + s − (3/7)t = 95; x + (8/7)y + (1/7)t = 25. Point (25, 0).
+- **Scheme (S p61).** M1: scaling. A1: pivoting on 17y. A2 (1 off each error). B1: (0, 10). Or M1, A1 (pivoting 7x), A2, B1: (25, 0).
+- **Printed defect (S p61).** The alternative objective equation has 8/7 where 6/7 is correct.
+- **Report (R p66).** (a) very well done; "Far fewer" managed the iteration; "Few" could identify the point.
+
+### (c) 1 mark
+- **Answer.** Both slacks are 0. **Scheme (S p61).** B1.
+
+## M-39 (12 marks) Chairs and tables
+
+**Given.** £10 000 for materials, £20 a chair and £100 a table; 1950 craftsman hours, 4 and 15; prices £80 and £350; maximise income (Q p36).
+
+### (a) 3 marks
+- **Answer.** Maximise 80c + 350t subject to 20c + 100t ≤ 10 000, 4c + 15t ≤ 1950, c, t ≥ 0 integers.
+- **Scheme (S p62).** B1: "Max 80c + 350t". B1: materials. B1: hours (c, t ≥ 0 listed; integers not mentioned).
+- **Printed defect (Q p36).** The material cost of a chair is printed "20 of materials", without the £.
+- **Report (R p66).** "maximise" was often omitted.
+
+### (b) 6 marks
+- **Steps.** Corners (0, 0), (487.5, 0), (450, 10), (0, 100). Income 39 000, 39 500, 35 000. 450 chairs and 10 tables, £39 500.
+- **Scheme (S p62).** B1: axes labelled and scaled. B1: finance line. B1: hours line. B1: shading. M1: method for optimising (as indicated or by income lines). A1: 450 and 10.
+- **Report (R p66).** Often no justification for choosing (450, 10).
+
+### (c) 2 marks
+- **Answer.** The slacks are the unspent money and unused craftsman hours; both 0.
+- **Scheme (S p63).** B1: both zero. B1 (no text beside it).
+- **Report (R p66).** Good explanations were rare.
+
+### (d) 1 mark
+- **Answer.** 45 chairs to each table is unlikely to sell.
+- **Scheme (S p63).** B1: too many chairs per table, or a reasonable alternative such as lack of tables.
+
+## Not read
+
+Nothing: all 37 question pages and all 66 scheme and report pages were viewed. Printed sketch graphs in the schemes are small and low-resolution; their lines were compared with the equations at viewing size, with closer zooms only at M-6, M-8, M-22, M-38 and where a symbol was in doubt.
