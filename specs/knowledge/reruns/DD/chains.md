@@ -479,3 +479,71 @@ No legacy question below has the same whole set of asks and set-up as a current 
   - (a) [3] Explain why the first condition is x ≤ y (the page misprints it) and write the other two. (b) [5] Draw the region. (c) [5] Fees £1000 and £1500: numbers and maximum income. (d) [3] The German share is to rise above 50%: how high it can go without lowering the maximum income.
 - **M-39** (12). Chairs and tables a month: materials £20 and £100 (the pound sign is missing from the £20 on the page), with £10 000; craftsman time 4 and 15 hours, with 1950; sold at £80 and £350.
   - (a) [3] Formulate to maximise income. (b) [6] Solve graphically. (c) [2] Say what Simplex slack variables would stand for and give their values at the solution. (d) [1] A practical difficulty with the solution.
+
+### Three quantities, cut to two, then a graph
+
+- **L-4** (16). x gold, y silver and z bronze bouquets: roses 6, 4, 3; carnations 6, 6, 4; dahlias 6, 4, 4; at least 420 roses and 480 carnations, at most 720 dahlias.
+  - (a) [3] Three inequalities. (b) y = z: (i) [2] show 6x + 7y ≥ 420, 3x + 5y ≥ 240, 3x + 4y ≤ 360; (ii) [6] with profits £4, £2.50, £2.50, graph with region and objective direction (grid 0 to 120); (iii) [2] maximum profit and numbers. (c) [3] Profits £2, £6, £6: maximum and numbers.
+- **L-8** (14). x soft, y medium and z firm pillows: at least 100 soft and 200 medium, at least 400 in all; £4, £3, £4 with at most £1800; at least 40% medium.
+  - (a) [3] Five inequalities. (b) Twice as many soft as firm: (i) [3] show 3x + 2y ≥ 800, 2x + y ≤ 600, y ≥ x; (ii) [5] draw the region; (iii) [2] greatest total number of pillows; (iv) [1] the number of each.
+- **L-10** (13). x basic, y standard and z luxury hampers: tins 6, 9, 9; packets 9, 6, 9; bottles 6, 12, 18; 600 tins and 600 packets available; at least 480 bottles used.
+  - (a) [4] Three inequalities, simplified. (b) y = z: (i) [2] show x + 3y ≤ 100, 3x + 5y ≤ 200, x + 5y ≥ 80; (ii) [4] draw the region; (iii) [2] greatest total number of hampers; (iv) [1] the number of each.
+- **L-17** (17). x slow, y medium and z fast squash balls: at least 190, 50 and 50, at least 300 in all; £2.50, £2, £2 with at most £1000; at least 60% slow.
+  - (a) [4] Six inequalities. (b) y = z: (i) [2] show x ≥ 190, y ≥ 50, x + 2y ≥ 300, 5x + 8y ≤ 2000, y ≤ x/3; (ii) [7] sold at £3, £2.25, £2.25: graph with region and objective direction (grid x 0 to 450, y 0 to 300, sideways); (iii) [4] maximum profit and numbers.
+- **L-20** (18). x goats, y pigs and z sheep: at least 110 animals; at least as many pigs as goats; pigs and sheep together at most 150; £16, £8, £24 each with £3120; profit £70, £30, £50.
+  - (a) [5] Formulate. (b) 30 sheep: (i) [2] show y ≥ x, 2x + y ≤ 300, x + y ≥ 80, y ≤ 120; (ii) [8] graph with region and objective direction; (iii) [3] maximum profit and numbers.
+- **L-21** (21). x basic, y standard and z luxury widgets use components A, B, C as basic 6, 6, 12; standard 4, 3, 18; luxury 2, 9, 6; 240 A, 300 B, 900 C a day; at least twice as many C components as B must be used.
+  - (a) [8] Four inequalities, simplified. (b) Most widgets, with z = x: (i) [3] show 2x + y ≤ 60, 5x + y ≤ 100, x + y ≤ 50, y ≥ x; (ii) [5] draw the region; (iii) [2] the total number of widgets; (iv) [3] all combinations giving it.
+- **L-44** (15). x dresses, y shirts and z jackets ironed: at least 2, 5 and 2; at most 28 items; 3, 2, 2 minutes each; the iron used 40 to 60 minutes.
+  - (a) [4] Six inequalities. (b) Jackets equal dresses, most items: (i) [2] show x ≥ 2, y ≥ 5, 2x + y ≤ 28, 40 ≤ 5x + 2y ≤ 60; (ii) [7] graph with region and objective direction; (iii) [2] how many of each might be ironed.
+- **M-1** (13). x hatchbacks, y sports cars and z estates: more hatchbacks than the other two together; sports cars at most 15% of all cars; at least as many sports cars as estates; estates fewer than 60% of hatchbacks; £8000, £12 000, £14 000 each, cost minimised.
+  - (a) [7] Formulate with whole-number coefficients. (b) [6] With 6 sports cars, find the minimum cost graphically.
+- **M-7** (17). x screws, y nuts and z bolts: 6, 4, 2 minutes each on a machine for 4 hours a day; 30, 40, 60 seconds each to clean with 55 minutes a day.
+  - (a) [3] Two inequalities. (b) Bolts equal nuts: (i) [2] show x + y ≤ 40 and 3x + 10y ≤ 330; (ii) [4] draw the region; (iii) [3] objective line for total output T and the best vertex; (iv) [1] the maximum T; (v) [4] cleaning time falls to 48 minutes: the greatest number of items.
+- **M-19** (18). 1000 packing cases: x by road, y by rail, the rest by sea; by sea at least 10% and at most 50%, and at most twice the number by road; £50 road, £55 rail, £25 sea.
+  - (a) [3] Number by sea, and show 500 ≤ x + y ≤ 900 and 3x + y ≥ 1000. (b) [5] Draw the region. (c)(i) [1] Show T = 25x + 30y + 25 000. (ii) [4] Minimum cost and numbers by each method. (iii) [5] Rail price drops to £R (a whole number): the largest R for which minimum cost sends most cases by rail.
+- **M-22** (18). Hampers of x chicken tins (300 g), y caviar pots (100 g) and z peach jars (200 g): at most 11 items and 2200 g; profit £4, £3, £1.
+  - (a) [2] Two inequalities. (b) [1] Profit P. (c) [3] With exactly one jar of peaches, show it becomes maximise 4x + 3y + 1 with x + y ≤ 10 and one other inequality to be stated. (d) [8] Solve graphically. (e) [4] With the peach rule dropped, the maximum profit.
+
+### Simplex from a stated problem
+
+- **L-3** (13). Maximise P = x − 2y + 3z subject to x + y + z ≤ 16, x − 2y + 2z ≤ 17, 2x − y + 2z ≤ 19, all ≥ 0. (The page overprints the 2y in the second line.)
+  - (a) [2] Initial tableau. (b)(i) [2] Identify and justify the z pivot. (ii) [3] One iteration. (c)(i) [3] A further one. (ii) [3] Interpret, with slack values.
+- **L-5** (11). Maximise P = 4x + 3y + z subject to 2x + y + z ≤ 25, x + 2y + z ≤ 40, x + y + 2z ≤ 30, all ≥ 0.
+  - (a) [2] Tableau. (b) [3] One iteration from the x column. (c)(i) [3] A further one. (ii) [3] Interpret, with slack values.
+- **L-9** (14). Maximise P = kx + 6y + 5z subject to 2x + y + 4z ≤ 11, x + 3y + 6z ≤ 18, all ≥ 0.
+  - (a) [2] Complete the tableau. (b) [4] One iteration with a y pivot. (c)(i) [2] k = 1: why the maximum is reached, and its value. (ii) [6] k = 3: a further iteration, interpreted.
+- **L-18** (15). Maximise P = 6x + 5y + 3z subject to x + 2y + kz ≤ 8, 2x + 10y + z ≤ 17, all ≥ 0.
+  - (a) [3] Tableau. (b)(i) [4] One iteration with an x pivot. (ii) [2] The maximum is not reached: range of k. (c) [6] k = −1: a further iteration, interpreted.
+- **L-19** (15). Maximise P = 4x − 5y + 6z subject to 6x + 7y − 4z ≤ 30, 2x + 4y − 5z ≤ 8, all ≥ 0.
+  - (a) [3] Tableau. (b)(i) [1] Why no first pivot in the z column. (ii) [2] Identify and justify the first pivot. (iii) [3] One iteration. (iv) [2] x, y, z. (v) [1] Why P has no finite maximum. (c) Maximise Q = 4x − 5y − 20z instead: (i) [2] the new initial tableau and after one iteration; (ii) [1] the maximum Q.
+- **L-29** (13). Maximise P = 5x + 8y + 7z subject to 3x + 2y + z ≤ 12, 2x + 4y + 5z ≤ 16, all ≥ 0.
+  - (a) [3] Tableau. (b)(i) [1] Why the first y pivot is 4. (ii) [6] Two iterations. (iii) [2] P, x, y, z. (iv) [1] Whether the maximum is reached, with a reason.
+- **L-34** (13). Maximise P = 3x + 2y + 4z subject to x + 4y + 2z ≤ 8, 2x + 7y + 3z ≤ 21, all ≥ 0.
+  - (a) [3] Tableau. (b) [3] One iteration with a z pivot. (c)(i) [5] A further one. (ii) [2] Optimal or not, with reason.
+- **L-41** (11). Maximise P = 2x + 3y subject to 2x + y ≤ 20, x + 2y ≤ 20, 5x + 4y ≤ 60 (x, y ≥ 0 not written).
+  - (a) [2] Tableau. (b) [9] Solve, with exact fractions.
+- **L-43** (12). Maximise P = 2x − 3y + z subject to 3x + 6y + z ≤ 72, 4x + 2y + z ≤ 48, x − y + z ≤ 36.
+  - (a) [2] Tableau. (b) [10] Solve, giving P, x, y, z and the slacks.
+- **L-47** (10). Maximise 3x + 6y + 2z subject to x + 3y + 2z ≤ 11, 3x + 4y + 2z ≤ 21, all ≥ 0.
+  - (a) [2] Tableau. (b) [8] Solve.
+- **L-53** (9). Maximise P = 8x + 7y subject to 2x + y ≤ 32, x + y ≤ 20.
+  - (a) [2] Tableau. (b) [7] Solve.
+- **L-58** (11). Maximise P = 4x + 5y + 3z subject to 8x + 5y + 2z ≤ 3, 4x + 6y + 9z ≤ 2, all ≥ 0.
+  - (a) [2] Tableau. (b) [9] Solve, with exact fractions.
+- **M-3** (11). Maximise P = 3x + 5y + 4z subject to 3x + 2y + z ≤ 24, 2x + y + 2z ≤ 20, all ≥ 0.
+  - (a) [2] Tableau. (b) [9] Solve, with exact fractions.
+- **M-13** (17). Batches x, y, z of three painkillers use aspirin, bupro, codeine as 1, 1, 3; 2, 1, 6; 1, 1, 2 units, with 60, 55, 140 available; profit £15, £10, £10.
+  - (a) [3] State the problem. (b) [2] Complete the tableau. (c) [5] One iteration by increasing z. (d) [4] A second. (e) [3] Maximum profit and batches, and why some people might not be happy with it.
+- **M-15** (16). Stools, armchairs and settees (x, y, z) use components A, B, C as 2, 1, 2; 1, 1, 3; 2, 1, 3, with 110, 60, 140; profit £20, £10, £30.
+  - (a) [3] State the problem. (b) [2] Complete the tableau. (c) [5] One iteration by increasing x. (d) [3] A second. (e) [3] Numbers to make, and how practical the answer is.
+- **M-30** (9). Maximise 9x + 10y subject to x + y ≤ 20, 3x + 2y ≤ 48, x, y ≥ 0.
+  - (a) [2] Write with slacks s and t. (b) [3] One iteration increasing x. (c) [4] Given P = 200 − 10s − x, x + y + s = 20, x − 2s + t = 8: why this is solved, the solution, and the number of iterations had y been increased first.
+- **M-34** (9). Maximise P = x + y subject to 4x + 5y ≤ 20, 3x + 2y ≤ 12, x, y ≥ 0.
+  - (a) [2] Write with slacks. (b) [4] One iteration increasing x. (c) [3] Interpret, with slack values and what they mean.
+- **M-36** (12). Maximise P = 300x + 200y subject to 3x + y ≤ 3000 (resource 1), 6x + 5y ≤ 12 000 (resource 2), x, y ≥ 0.
+  - (a) [2] Add slacks. (b) [6] Two iterations showing the maximum is 500 000. (c) [2] x and y. (d) [2] What the slack values mean at each stage.
+- **M-37** (10). Maximise 9x + 10y subject to x + y ≤ 20, 4x + 5y ≤ 94, x, y ≥ 0.
+  - (a) [2] Add slacks s and t. (b)(i) [3] One iteration increasing y. (ii) [5] A second to finish.
+- **M-38** (11). Maximise P = x + 2y subject to 3x + 17y ≤ 170, 7x + 8y ≤ 175 (x, y ≥ 0 not printed).
+  - (a) [5] Solve graphically. (b) [5] One Simplex iteration from x = y = 0, and name the matching point on the graph. (c) [1] Slack values in the final solution.
