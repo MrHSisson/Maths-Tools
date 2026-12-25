@@ -128,7 +128,7 @@ No mathematical error was found in any printed working or graph of WE1-WE5 apart
 
 ### Gaps (J)
 
-- A tie for the pivot **column** is not addressed (it occurs in Ex30.1A Q1a and Ex30.1B Q4).
+- A tie for the pivot **column** is not addressed (it occurs in Ex30.1A Q1a, Ex30.1B Q4 and after the first pivot of WE4).
 - No test in a tableau for several optima (Ex30.1A Q1f has them), unboundedness or infeasibility (met only in Ex30.1B Q12), and nothing on degeneracy.
 - The preliminary pivot has no rule for choosing the row or column when there are several, no check that other rows stay non-negative, and is shown only for one negative row; Ex30.1B Q9b, Q10, Q12 meet harder cases.
 - Why a non-negative objective row proves optimality is not shown (the final row is never rewritten as P = value minus multiples of the non-basic variables). This bears on DD4.
