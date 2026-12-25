@@ -1,0 +1,347 @@
+# DD Linear programming: exam chains
+
+Status: written by one agent from the question and mark scheme pages, not yet checked. Not independently approved.
+
+A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
+
+- **Marks are guide marks from exam-style questions. They are not exam board backed.**
+- The parts, their order and their marks come from the 18 current-specification questions (C-1 to C-18, 128 marks). Legacy questions (L-1 to L-60 and M-1 to M-39, 99 questions, 1316 marks) only show other styles. They never change the current order, wording or marks.
+- "What each mark is for" follows that question's own mark scheme, in my words. M is for method, A for accuracy, B for a stand-alone result, E for an explanation and R for reasoning. F means the scheme follows through an earlier wrong value. "May be implied" is the scheme's "PI". CAO means only the correct answer counts.
+- Each chain has its own rules. Do not carry a rule from one chain to another.
+- No series, year or level is printed on the papers, so "most recent" cannot be used to settle a difference.
+- **AS or A level only is a judgement (J)**, from what each part asks against the specification: DD1 (formulate) and DD2 (graphical solution) are AS and A level; DD3 (Simplex) and DD4 (reading a tableau) are A level only. "AS" means every part can be done with DD1 and DD2, plus any other AS content the row names.
+- One chain (2) rests on two questions with the same asks. Every other chain rests on one question. C-4 is kept apart from chain 2 because its limits and objective are different, and C-13 and C-17 are kept apart because their parts differ.
+- Some parts belong mainly to another Decision topic: C-16(b) and (c) are graph theory (DA), and C-5 and C-11 are games solved by Simplex (DF).
+- A tableau is written row by row in the order of its column headings, with the right-hand value after the upright bar. The headings are given in each row.
+- Under "Legacy-only styles" each line gives the givens, the parts and their marks. It does not give the mark-by-mark awards; those are in the exam records.
+
+## Contents
+
+| Chain | Set-up | Level (J) | Current | Total marks |
+|---|---|---|---|---:|
+| 1. Formulate from a total limit and a ratio | Two cake types, profit | AS | C-4 | 4 |
+| 2. Formulate to make as many items as possible | Two kinds, two supplies | AS | C-6, C-14 | 4 and 4 |
+| 3. Area expression, formulate, limitation, changed constraint | Planting a garden | AS | C-9 | 10 |
+| 4. Draw the region and maximise | Printed inequalities, blank grid | AS | C-1 | 7 |
+| 5. Finish a drawn graph, find the integer optimum, say why it may be wrong | Bakery, printed problem | AS | C-3 | 6 |
+| 6. Explain a drawn line, finish the graph, state an assumption | Bakery boxes | AS | C-12 | 10 |
+| 7. Full graphical solution, then a reason and a dropped limit | Brake and clutch kits | AS | C-13 | 11 |
+| 8. Full graphical solution in one part | Pine and oak tables | AS | C-17 | 8 |
+| 9. Region and maximum, then vertex degrees of a graph | Constraints used on a graph | AS | C-16 | 14 |
+| 10. Circle the optimal vertex | Printed graph with objective line | AS | C-7 | 1 |
+| 11. Range of the objective when one vertex is optimal | Objective ax + y on a triangle | AS | C-10 | 5 |
+| 12. Read the solution from a tableau | Printed tableau, tick one | A level only | C-2 | 1 |
+| 13. Optimality with an unknown constant | Printed optimal tableau | A level only | C-15 | 4 |
+| 14. Turn a minimisation into a maximisation, one iteration, read it | Two variables | A level only | C-8 | 8 |
+| 15. Three variables: inequalities, solve, optimality, modify | Computer repairs | A level only | C-18 | 11 |
+| 16. Game: dominance, tableau, one iteration, missing probability | 4 × 3 game | A level only | C-5 | 6 |
+| 17. Game: formulate, tableau, iteration, read, exploit | 3 × 3 game | A level only | C-11 | 14 |
+
+AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 questions, 44 marks).
+
+---
+
+# AS and A level chains (J)
+
+## 1. Formulate from a total limit and a ratio
+
+**Level (J).** AS. **Set-up.** A short story with two quantities, one total limit and one "at least twice as many" limit, and a profit on each. Formulate only. This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| whole | A shop makes at most 200 cakes in total, blueberry and chocolate. There must be at least twice as many blueberry cakes as chocolate cakes. The profit is 20p on each blueberry cake and 15p on each chocolate cake. The shop wants the greatest profit. Formulate this as a linear programming problem | 4 | B1: two variables defined as **numbers of** cakes. M1: one of x + y ≤ 200, x ≥ 2y, or the objective 20x + 15y (strict signs accepted). A1: both inequalities. A1: says maximise, with the right objective and every constraint right | C-4 |
+
+**This chain's own requirements**
+- C-4: the typical solution also lists x ≥ 0, y ≥ 0 and whole numbers. About a quarter of candidates gained all 4; marks were lost on variables not fully defined, on the inequalities and on not stating whole numbers.
+
+**Other current forms.** Chain 2 formulates with two supply limits.
+
+**Legacy variations.** Formulation-only legacy questions are listed under "Legacy-only styles" (L-2, L-15, L-24, L-33, L-49, L-60, M-20, M-31).
+
+## 2. Formulate to make as many items as possible
+
+**Level (J).** AS. **Set-up.** Two kinds of item, each using two supplies with limits. Make as many items as possible. Formulate, defining the variables. This chain rests on two questions with the same asks.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| whole | A Town box holds 10 chicken eggs and 2 duck eggs. A Country box holds 4 chicken eggs and 8 duck eggs. There are 253 chicken eggs and 151 duck eggs. The farm packs as many boxes as possible. Formulate this, defining the variables | 4 | B1: both variables defined as **numbers of** boxes. M1: one correct non-trivial constraint (strict signs accepted). A1: both. A1: says maximise x + y, with every constraint right | C-6 |
+| whole | An apple cake needs 3 eggs and 100 g of flour. A banana cake needs 2 eggs and 150 g of flour. There are 36 eggs and 1500 g of flour. As many cakes as possible are wanted. Formulate this, defining the variables | 4 | B1: variables defined as **numbers of** cakes. M1: one correct non-trivial constraint (strict signs accepted). A1: both (strict signs accepted). A1: says maximise x + y, with every constraint right (missing "whole numbers" accepted) | C-14 |
+
+**This chain's own requirements**
+- C-6: 10x + 4y ≤ 253 and 2x + 8y ≤ 151, with x, y ≥ 0 and whole numbers. Over half gained 3 or more; some used variables for eggs instead of boxes.
+- C-14: 3x + 2y ≤ 36 and 100x + 150y ≤ 1500. Common losses were no objective or no "maximise", and no non-negativity. A significant number scored zero by using variables for eggs and flour.
+
+**Other current forms.** Chain 1 formulates with a total and a ratio; chain 3(b)(i) formulates from a table.
+
+**Legacy variations.** M-33(a) is also a recipe problem that asks for as many items as possible.
+
+## 3. Area expression, formulate, limitation, changed constraint
+
+**Level (J).** AS. **Set-up.** A table of two plants: garlic cloves at 16 per m² and 15p each, leek seedlings at 36 per m² and 10p each. There is £15 to spend, at least 50 leek seedlings are needed, and there must be at least as many garlic cloves as leek seedlings. x is the number of cloves and y the number of seedlings. This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| (a) | Explain why the total area planted, in m², can be written as x/16 + y/36 | 1 | B1: says how each term relates to an area | C-9 |
+| (b)(i) | The aim is the largest total area. Formulate a linear programming problem | 3 | M1: one correct non-trivial constraint (strict signs accepted). A1: three correct constraints (strict signs accepted). A1: complete, with every constraint right and "maximise" (x ≥ 0 may be included) | C-9 |
+| (b)(ii) | State a limitation of this problem as a model of the situation | 1 | B1: a limitation in context that refers to area (the model ignores how big the garden is) | C-9 |
+| (c)(i) | One constraint is changed. A graph of the new problem is shown (x from 0 to 140, y from 0 to 220), with the lines y = 50, y = x and the line from (0, 200) to (133⅓, 0), and the feasible region labelled between them. By finding which constraint changed, say how the situation may have changed | 2 | E1: the money constraint changed. B1: a financial change (more money or lower cost) or what it means (more plants can be bought) | C-9 |
+| (c)(ii) | Using the graph, find the largest possible total area | 3 | M1: picks out a vertex (may be implied). A1: the right vertex, (100, 50). A1: area 7.6 m² (accept answers that round to it) from correct working; units may be left out | C-9 |
+
+**This chain's own requirements**
+- C-9: the constraints are 15x + 10y ≤ 1500 (pence), y ≥ 50 and y ≤ x, with whole numbers. The report says most who lost the last mark of (b)(i) left out whole numbers.
+- C-9: the scheme's typical answer to (a) says each term is the area "for each" plant. That wording is wrong: x/16 is the area of all x cloves.
+
+**Other current forms.** Chains 1 and 2 are formulation only. Chain 6 also starts from a drawn line.
+
+**Legacy variations.** None as a whole question. L-6(a), L-14(a) and L-23(a) start from a given region or inequalities with a budget.
+
+## 4. Draw the region and maximise
+
+**Level (J).** AS. **Set-up.** A printed linear programming problem and a blank grid from 0 to 30 on each axis. This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| (a) | Maximise P = 3x + 2y subject to x + y ≤ 20, 3x + y ≥ 30 and 2y ≥ x. Draw the feasible region and label it R | 4 | B1: draws x + y = 20. B1: draws 3x + y = 30. B1: draws 2y = x. R1: the whole region right and identified | C-1 |
+| (b) | Solve the problem, stating x, y and P | 3 | M1: coordinates of at least one vertex (may be implied by correct x and y). A1: (40/3, 20/3), or values that round to 13.3 and 6.7. A1: P = 160/3, or a value that rounds to 53.3 | C-1 |
+
+**This chain's own requirements**
+- C-1: x ≥ 0 and y ≥ 0 are not printed. The vertices are (5, 15), (40/3, 20/3) and (60/7, 30/7). The answer is not a pair of whole numbers and whole numbers are not asked for.
+- C-1: the report says just under three quarters gained all of (a), some with the wrong region, and just under half gained all of (b).
+
+**Other current forms.** Chain 9(a) completes a region and maximises on a graph already partly drawn.
+
+**Legacy variations.** L-59: draw the region x + y ≥ 20, y ≤ 2x, x + y ≤ 60, x + 2y ≤ 80 with its objective line (7), then give the greatest value of F = 2x + 5y (2). L-59(b) asks only for the value of F, not x and y. L-1, L-6, L-14 and L-23 are close but use two objectives.
+
+## 5. Finish a drawn graph, find the integer optimum, say why it may be wrong
+
+**Level (J).** AS. **Set-up.** A bakery makes x malt loaves and y rye loaves a day. The stem says the model uses the profit, the time, the ingredients and a minimum of each loaf. Maximise P = 2x + 3y (in pounds) subject to x + 2y ≤ 150, 3x + 2y ≤ 210, x ≥ 20, y ≥ 40, with x and y whole numbers. A graph (x from 20 to 80, y from 40 to 80) shows the line 3x + 2y = 210. This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| (a)(i) | On the graph, draw the line x + 2y = 150 | 1 | B1: the line right | C-3 |
+| (a)(ii) | On the graph, show the feasible region | 1 | B1F: their correct region | C-3 |
+| (b)(i) | Find the number of each loaf that gives the greatest profit | 2 | M1: draws an objective line or finds at least two vertices of their region (may be implied). A1: 30 malt and 60 rye loaves | C-3 |
+| (b)(ii) | Find the greatest profit | 1 | B1F: the profit from their numbers (£240); units may be left out | C-3 |
+| (b)(iii) | Explain why this answer may not be accurate | 1 | B1: a reason, such as the model assumes every loaf is sold | C-3 |
+
+**This chain's own requirements**
+- C-3: the report says over three quarters did well in (b)(i), mostly with an objective line, over 90% gained (b)(ii) and just under half gained (b)(iii).
+
+**Other current forms.** Chain 6(a)(ii) also completes a graph from a context.
+
+**Legacy variations.** Legacy graphical questions on two variables are under "Legacy-only styles"; many ask for a final comment on the answer, for example M-39(d).
+
+## 6. Explain a drawn line, finish the graph, state an assumption
+
+**Level (J).** AS. **Set-up.** A bakery has 900 rolls, 600 teacakes and 450 croissants a day. A Standard box holds 12 rolls, 6 teacakes and 3 croissants and makes £2.50 profit. A Luxury box holds 6 rolls, 6 teacakes and 9 croissants and makes £2.00. The bakery wants the greatest profit. A graph with unlabelled axes (x from 0 to 160, y from 0 to 180) shows the line from (0, 150) to (75, 0). This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| (a)(i) | Explain how the drawn line relates to the situation, defining any variables | 3 | B1: two variables, at least one defined as a **number of** boxes. B1: the equation of the line, or the rolls inequality (any correct form). E1: the line is the boundary of the rolls limit | C-12 |
+| (a)(ii) | Use the graph to find the greatest profit | 6 | M1: at least one non-trivial inequality for teacakes or croissants (may be implied; may appear in (a)(i)). A1: both lines right, with the same variables. A1F: their feasible region (may be implied). M1: draws an objective line or finds a vertex of their region (may be implied). A1: (60, 30) (may be implied). A1: £210 | C-12 |
+| (b) | State an assumption made in solving the problem | 1 | B1: a sensible limitation, about demand, capacity or resources, for example that every box is sold | C-12 |
+
+**This chain's own requirements**
+- C-12: the teacake limit is 6x + 6y ≤ 600 and the croissant limit is 3x + 9y ≤ 450. The graph does not say which variable is on which axis: the drawn line is 12x + 6y = 900 with Standard boxes along the horizontal axis.
+
+**Other current forms.** Chain 5(a) also adds lines to a printed graph.
+
+**Legacy variations.** None as a whole question. Legacy graphical questions on a box or pack mix include M-14 and M-25.
+
+## 7. Full graphical solution, then a reason and a dropped limit
+
+**Level (J).** AS. **Set-up.** A brake kit takes 5 hours, costs £500 to make and gives £2000 profit. A clutch kit takes 3 hours, costs £200 and gives £1000 profit. Each month there are 2500 hours and £200 000, and at least 100 of each kit must be made to meet demand. A blank grid is given. This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| (a) | Use a graphical method to find how many of each kit to make each month for the greatest profit; show the method clearly | 8 | B1: two variables, at least one defined as a **number of** kits. M1: an inequality for time or for cost (equations accepted). A1: both right. M1: both minimum inequalities, each at least 100 (may be implied by the graph). A1: plots x = 100 and y = 100. B1: plots 5x + 3y = 2500 and 5x + 2y = 2000. B1: their feasible region labelled or shaded. R1: states the objective or draws an objective line, and gives the answer in context (only the correct answer; "each month" may be left out) | C-13 |
+| (b) | Give a reason why the company may not be able to make these numbers | 1 | E1: a sensible reason in context | C-13 |
+| (c) | In one month the need to make at least 100 of each is removed. Explain the effect on the answer to (a) | 2 | M1: neither minimum limit is active at the answer. A1: so there is no effect | C-13 |
+
+**This chain's own requirements**
+- C-13: with x brake kits and y clutch kits the answer is 200 brake and 500 clutch kits.
+
+**Other current forms.** Chain 8 is a full graphical solution asked in one part.
+
+**Legacy variations.** Legacy two-variable graphical questions are under "Legacy-only styles"; M-39 also ends with a practical comment.
+
+## 8. Full graphical solution in one part
+
+**Level (J).** AS. **Set-up.** A pine table takes 6 hours and £30 of materials and gives £40 profit. An oak table takes 10 hours and £70 of materials and gives £75 profit. Each month there are 360 hours and £2100. All tables go to a wholesaler who needs at least 10 oak tables a month and at least as many pine as oak. A blank grid is given. This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| whole | Use a graphical method to find how many of each table to make each month for the greatest total profit; show how the answer is found | 8 | B1: two variables, at least one defined as a **number of** tables. B1: the cost inequality (may be implied). B1: the time inequality (may be implied). B1: the three wholesaler inequalities y ≤ x, y ≥ 10 and x ≥ 0 (may be implied). B1: plots both 6x + 10y = 360 and 30x + 70y = 2100. B1: their lines y = x and y = 10 drawn accurately. B1: their region labelled. A1: the optimal vertex and the answer in context, correct answer only | C-17 |
+
+**This chain's own requirements**
+- C-17: with x pine and y oak tables the answer is 35 pine and 15 oak, a profit of £2525. The objective line has gradient −8/15.
+
+**Other current forms.** Chain 7(a) is the other full graphical solution; its marks split the work differently (see "To settle").
+
+**Legacy variations.** Legacy two-variable graphical questions are under "Legacy-only styles".
+
+## 9. Region and maximum, then vertex degrees of a graph
+
+**Level (J).** AS. **Set-up.** The constraints 1 ≤ x ≤ 6, 1 ≤ y ≤ 6, y ≥ x and x + y ≤ 11. A grid from 0 to 20 with x = 1, x = 6, y = 1, y = 6 and x + y = 11 already drawn. Parts (b) and (c) use x and y as vertex degrees of a graph, which is DA work. This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| (a)(i) | Complete the graph to show the feasible region | 2 | M1: draws y = x. A1: the region | C-16 |
+| (a)(ii) | Find the greatest value of 5x + 4y | 2 | M1: works out the value at (5, 6) or (5.5, 5.5). A1: 49.5 | C-16 |
+| (b)(i) | A simple connected graph G has seven vertices of degrees 1, 2, 3, v, w, x and y. Explain why x ≥ 1 and y ≥ 1 | 1 | B1: G is connected | C-16 |
+| (b)(ii) | Explain why x ≤ 6 and y ≤ 6 | 1 | B1: G is simple | C-16 |
+| (b)(iii) | Explain why x + y ≤ 11 | 2 | E1: x and y cannot both be 6. R1: a complete argument | C-16 |
+| (b)(iv) | State another constraint that applies to x and y here | 1 | B1: they are whole numbers | C-16 |
+| (c)(i) | G also has eight edges, and the inequalities of (a)(i) apply. Given v + w = 4, find all possible values of x and y | 3 | M1: uses degree sum = 2 × 8 to find x + y. M1: finds two pairs. A1: all of (1, 5), (2, 4) and (3, 3), and no others (writing them as coordinates is accepted) | C-16 |
+| (c)(ii) | G is also semi-Eulerian. On seven printed dots, draw G | 2 | M1: a connected graph with exactly 8 edges, or lists the degrees 1, 2, 2, 2, 2, 3, 4. A1: a correct graph (several are possible) | C-16 |
+
+**This chain's own requirements**
+- C-16: the degrees must total 16, so v + w + x + y = 10 and x + y = 6.
+- C-16: the reports say only 6% gained both marks in (b)(iii), 10% gained (b)(iv) and about a third gained anything in (c)(i).
+
+**Other current forms.** The same question is used in DA chain 27.
+
+**Legacy variations.** None.
+
+## 10. Circle the optimal vertex
+
+**Level (J).** AS. **Set-up.** A graph of a maximising problem with vertices A (0, 0), B (0, 175), C (75, 125) and D (150, 0), the feasible region labelled and the rest shaded, and an objective line from (0, 50) to (125, 0). This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| whole | Circle the vertex that gives the optimal solution: A, B, C or D | 1 | B1: circles B | C-7 |
+
+**This chain's own requirements**
+- C-7: the boundary lines run from (0, 175) through C and from (0, 250) to (150, 0). The report says just over two thirds chose B, and the common wrong choice was C.
+
+**Other current forms.** None.
+
+**Legacy variations.** None as a one-mark question; many legacy graphical parts ask for the optimal vertex as part of a longer solution.
+
+## 11. Range of the objective when one vertex is optimal
+
+**Level (J).** AS. **Set-up.** Maximise P = ax + y, where a is a constant, on a triangle with vertices (1, 6), (5, 11) and (13, 9). P is greatest at (5, 11). This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| whole | Find the range of possible values of P | 5 | M1: the gradient of one boundary line, or P at two vertices. A1: the gradient of the objective line, or correct P at all vertices. M1: the correct size of at least one critical value of a or of P. A1: both critical values. A1: the correct range (strict signs accepted) | C-10 |
+
+**This chain's own requirements**
+- C-10: −5/4 ≤ a ≤ 1/4, so 4.75 ≤ P ≤ 12.25. The question asks for the range of P, not of a.
+
+**Other current forms.** None.
+
+**Legacy variations.** L-21, L-32, L-54 and L-55 also use an unknown in the objective; see "Legacy-only styles".
+
+---
+
+# A level only chains (J)
+
+## 12. Read the solution from a tableau
+
+**Level (J).** A level only. **Set-up.** A printed final tableau and four boxes to tick. This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| whole | Columns P, x, y, r, s, value. Rows (1, 2/3, 0, 5/3, 0 ∣ 25), (0, 5/3, 0, −1/3, 1 ∣ 7), (0, 1/3, 1, 1/3, 0 ∣ 5). Tick the optimal solution: P = 1, x = 2/3, y = 0; or P = 1, x = 5/3, y = 1; or P = 25, x = 0, y = 5; or P = 25, x = 7, y = 5 | 1 | B1: ticks P = 25, x = 0, y = 5 | C-2 |
+
+**This chain's own requirements**
+- C-2: the report says over three quarters got it right.
+
+**Other current forms.** Chain 14(c)(ii) reads a solution from a tableau and changes it back to a minimisation.
+
+**Legacy variations.** Legacy tableau reading is a part of many longer questions, for example L-7, L-22 and M-23.
+
+## 13. Optimality with an unknown constant
+
+**Level (J).** A level only. **Set-up.** A tableau said to be optimal, with an unknown k in the objective row. This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| (a) | Columns P, x, y, z, r, s, value. Rows (1, k² + k − 6, 0, 0, k − 1, 1 ∣ 20), (0, 0, 0, 1, 1.5, 0 ∣ 6), (0, 0, 1, 0, 0, 0.5 ∣ 86). The tableau is optimal. Find the range of values of k | 3 | M1: at least one correct inequality from the objective row (strict signs accepted). A1: both critical values of the quadratic (equals signs allowed). A1: both conditions together give k ≥ 2 (a strict sign is not accepted) | C-15 |
+| (b) | State the value of s at the optimum | 1 | B1: s = 0 | C-15 |
+
+**This chain's own requirements**
+- C-15: k² + k − 6 ≥ 0 and k − 1 ≥ 0 together give k ≥ 2. The report says many stopped without using k ≥ 1, and the common wrong answer to (b) was 20.
+
+**Other current forms.** Chain 14(c)(i) and chain 15(b)(ii) ask how you know a tableau is optimal.
+
+**Legacy variations.** Legacy questions ask why a tableau is or is not optimal in words, for example L-30, L-45 and M-23; none uses an unknown constant in this way.
+
+## 14. Turn a minimisation into a maximisation, one iteration, read it
+
+**Level (J).** A level only. **Set-up.** Minimise Q = −4x − 3y subject to x + y ≤ 520, 2x − 3y ≤ 570, x ≥ 0 and y ≥ 0. This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| (a) | A new objective P = 4x + 3y and slack variables r and s are brought in. State one more change needed before using the Simplex algorithm | 1 | B1: P must be maximised | C-8 |
+| (b)(i) | Complete the initial tableau, columns P, x, y, r, s, value | 2 | M1: translates the problem with at least one correct row. A1: fully correct: (1, −4, −3, 0, 0 ∣ 0), (0, 1, 1, 1, 0 ∣ 520), (0, 2, −3, 0, 1 ∣ 570) | C-8 |
+| (b)(ii) | Hence do one iteration | 2 | M1: at least one correct row other than the pivot row. A1: fully correct: (1, 0, −9, 0, 2 ∣ 1140), (0, 0, 5/2, 1, −1/2 ∣ 235), (0, 1, −3/2, 0, 1/2 ∣ 285) | C-8 |
+| (c)(i) | The student reaches (1, 0, 0, 18/5, 1/5 ∣ 1986), (0, 0, 1, 2/5, −1/5 ∣ 94), (0, 1, 0, 3/5, 1/5 ∣ 426). Explain how the student can tell the optimum has been reached | 1 | B1: there are no negative values in the objective row | C-8 |
+| (c)(ii) | Find the optimal solution of the **original** problem | 2 | M1: the correct optimal P, or x and y (may be implied by Q). A1: Q = −1986 (with x = 426, y = 94) | C-8 |
+
+**This chain's own requirements**
+- C-8: an iteration that pivots in the y column instead also earns both marks in (b)(ii).
+- C-8: the report says very few gained (a). In (c)(i), saying the objective row is "positive" was not accepted (zeros are there too). Over 60% gained (c)(ii).
+
+**Other current forms.** None.
+
+**Legacy variations.** L-29, L-41 and L-47 also ask for the Simplex method from a stated problem; none changes a minimisation into a maximisation in the same way as this question. See "Legacy-only styles".
+
+## 15. Three variables: inequalities, solve, optimality, modify
+
+**Level (J).** A level only. **Set-up.** A company repairs and sells monitors (3 hours, £40 of parts, £80 profit), hard drives (2 hours, £20, £35) and keyboards (1 hour, £5, £15). There are 360 hours and £2500 a month, and everything goes to a local shop. x, y and z are the numbers of each. The company wants the greatest total profit. This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| (a) | Write down five inequalities for the situation | 3 | B1: one non-trivial inequality, such as 3x + 2y + z ≤ 360. B1: the second, 40x + 20y + 5z ≤ 2500. B1: all three of x, y, z ≥ 0 | C-18 |
+| (b)(i) | Find how many of each item to repair and sell (no method is named) | 6 | M1: their inequalities put into a tableau with two slack variables. A1: a correct pivot from their tableau. M1: updates the two other constraint and objective rows. A1F: a correct pivot in the new tableau. M1: updates the two other rows. E1: reads their final tableau in context, provided its objective row has no negative values | C-18 |
+| (b)(ii) | Explain how you know the answer is optimal | 1 | R1: no further iteration is needed because the objective row has no negative values | C-18 |
+| (b)(iii) | The shop is not getting one of the types of item. Use your answer to (b)(i) to suggest a change to the problem | 1 | E1: a new inequality that forces some hard drives, for example y ≥ 10 | C-18 |
+
+**This chain's own requirements**
+- C-18: the optimum is 28 monitors, 0 hard drives and 276 keyboards.
+- C-18: the reading mark needs a non-negative objective row.
+
+**Other current forms.** Chain 17(b) builds a tableau from the student's own inequalities.
+
+**Legacy variations.** Legacy three-variable Simplex questions from a story are under "Legacy-only styles", for example L-3, L-18, M-13 and M-38.
+
+## 16. Game: dominance, tableau, one iteration, missing probability
+
+**Level (J).** A level only. **Set-up.** A zero-sum game with pay-offs for the row player, rows J1 (2, 7, 6), J2 (5, 5, 1), J3 (4, 3, 8), J4 (1, 6, 4) and columns S1, S2, S3. Mainly game theory (DF). This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| (a) | Explain why the row player should never play J4 | 1 | B1: J4 is dominated by J1 | C-5 |
+| (b)(i) | With p1, p2, p3 the probabilities of J1, J2, J3 and v the value, the problem is: maximise P = v subject to 2p1 + 5p2 + 4p3 ≥ v, 7p1 + 5p2 + 3p3 ≥ v, 6p1 + p2 + 8p3 ≥ v, p1 + p2 + p3 ≤ 1 and each p ≥ 0. Set up the initial tableau (headings P, v, p1, p2, p3, four blank headings and value; five rows) | 2 | M1: four slack headings and at least two correct rows. A1: every row right | C-5 |
+| (b)(ii) | Hence do one iteration | 2 | M1: at least one correct row other than the pivot row. A1: every row right | C-5 |
+| (c) | Part of the final tableau gives p1 = 1/12 and p2 = 1/2. Find the probability that J3 is played | 1 | B1: 5/12 | C-5 |
+
+**This chain's own requirements**
+- C-5: the scheme names the slacks r, s, t, u and pivots in the first constraint row. All three constraint rows with v tie at ratio 0, so other pivots are also valid, though the scheme does not print them.
+- C-5: the report says over half did (b)(i), with sign errors in the slacks; less than half did (b)(ii), often pivoting on the probability-sum row; the common wrong answer to (c) was 0.
+
+**Other current forms.** Chain 17 formulates the game first. The same question is in DF chain 18.
+
+**Legacy variations.** L-51 is a game solved by Simplex (mainly DF).
+
+## 17. Game: formulate, tableau, iteration, read, exploit
+
+**Level (J).** A level only. **Set-up.** A zero-sum game with pay-offs for the row player, rows A1 (3, 1, 4), A2 (2, 3, 2), A3 (6, 2, 1) and columns R1, R2, R3, with no stable solution. p1, p2, p3 and v are defined. Mainly game theory (DF). This chain rests on one question.
+
+| Part | What is asked, and what is given | Marks | What each mark is for | Source |
+|---|---|---:|---|---|
+| (a) | Formulate the game as a linear programming problem | 4 | M1: at least one correct expression. A1: all three inequalities with v. B1: the probability-sum condition. A1: complete, with "maximise", "subject to" and non-negativity | C-11 |
+| (a)(i) on the page, (b)(i) in the scheme | Using the answer to (a), complete the initial tableau (headings P, v, p1, p2, p3, four blank headings and value) | 3 | M1: four slack headings. A1: two correct rows. A1: every row right | C-11 |
+| (a)(ii) on the page, (b)(ii) in the scheme | Do one iteration | 3 | M1: at least one correct row other than the pivot row. A1: at least three correct rows. A1: all correct | C-11 |
+| (c)(i) | Part of the final tableau gives p1 = 0.25, p2 = 0.70, p3 = 0.05. State the optimal mixed strategy | 1 | B1: the strategy with those probabilities | C-11 |
+| (c)(ii) | Find the value of the game for the row player | 1 | B1: 2.45 | C-11 |
+| (d) | The column player always plays R2 and the row player notices. Explain how the answer to (c)(i) changes, and give the greatest expected pay-off | 2 | E1: play A2 every time. E1: pay-off 3 | C-11 |
+
+**This chain's own requirements**
+- C-11: the scheme's typical formulation prints p ≥ 1; it should be p ≥ 0.
+
+**Other current forms.** Chain 16 is the version with the formulation printed. The same question is in DF chain 19.
+
+**Legacy variations.** L-51 is a game solved by Simplex (mainly DF).
