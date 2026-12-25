@@ -253,3 +253,321 @@ Q p7; S p14-15; R p114. Topic DD3, DD4 (J).
 - **Given.** P = kx − 2y + 3z. **Steps.** k/2 + 0 + 3 = 7, so k = 8. Check: the first-iteration objective row is the original one plus 3 × the z row, which gives −k + 6 = −2 (J).
 - **Scheme (S p15).** M1: substitutes their values from (c)(i). A1: k = 8.
 - **Report (R p114).** Most scored the method mark even with wrong values.
+
+## L-8 (14 marks) Pillows: formulate, reduce to two variables, maximise a total
+
+Q p8-9; S p15-18; R p114. Topic DD1, DD2 (J).
+
+**Given.** Soft, medium, firm pillows (x, y, z): at least 100 soft and 200 medium; at least 400 in all; £4, £3, £4 each with at most £1800 spent; at least 40% medium.
+
+### (a) 3 marks: five inequalities
+- **Answer.** x ≥ 100; y ≥ 200; x + y + z ≥ 400; 4x + 3y + 4z ≤ 1800; y ≥ 0.4(x + y + z), that is 3y ≥ 2x + 2z.
+- **Scheme (S p15).** B1: x ≥ 100, y ≥ 200 and the total, OE. B1: cost. B1: the percentage, OE.
+- **Report (R p114).** Most got the first two marks; percentages beat a surprising number.
+
+### (b)(i) 3 marks
+- **Ask.** With twice as many soft as firm, show 3x + 2y ≥ 800, 2x + y ≤ 600, y ≥ x.
+- **Steps.** z = x/2. Total: 1.5x + y ≥ 400. Cost: 6x + 3y ≤ 1800. Share: 3y ≥ 3x.
+- **Scheme (S p16).** M1: one inequality correctly substituted and fully simplified, with evidence (z replaced or the inequality multiplied). A1: the second the same way. A1: the third.
+- **Report (R p114).** Substituting z = 0.5x was too hard for all but the strongest.
+
+### (b)(ii) 5 marks
+- **Steps.** Grid x 0 to 300, y 0 to 500. Lines x = 100, y = 200, y = x, 2x + y = 600, 3x + 2y = 800. Region vertices (100, 250), (100, 400), (200, 200), (400/3, 200).
+- **Scheme (S p16-17).** Lines straight, within ½ square. B1: x = 100 and y = 200. B1: y = x through (100, 100), (200, 200). B1: 2x + y = 600 through (100, 400), (200, 200). B1: 3x + 2y = 800 through (100, 250), (200, 100). B1: all lines correct and region labelled.
+- **Report (R p114).** Many could not draw y = x with unequal axis scales; a surprising number left out x = 100 and y = 200.
+
+### (b)(iii) 2 marks: maximum total
+- **Steps.** Total = x + y + z = 1.5x + y. At vertices: 400, 550, 500, 400. Maximum 550 at (100, 400).
+- **Scheme (S p17).** M1: maximise y + 1.5x (may be implied by an objective line of gradient −1.5). A1: 550.
+
+### (b)(iv) 1 mark
+- **Answer.** 100 soft, 400 medium, 50 firm. **Scheme (S p17).** B1.
+- **Report (R p114), on (iii) and (iv).** Only the strongest found the objective and the three numbers; some did not answer in context.
+
+## L-9 (14 marks) Simplex with an unknown coefficient k
+
+Q p10; S p17-19; R p115. Topic DD3, DD4 (J). Blank tableau grids are printed.
+
+**Given.** Maximise P = kx + 6y + 5z subject to 2x + y + 4z ≤ 11, x + 3y + 6z ≤ 18, all ≥ 0.
+
+### (a) 2 marks
+- **Answer.** Rows (0, 2, 1, 4, 1, 0 | 11) and (0, 1, 3∗, 6, 0, 1 | 18) under the printed objective row (1, −k, −6, −5, 0, 0 | 0).
+- **Scheme (S p17-18).** B1: second row; B1: third row (the 1s in the s and t columns may be swapped).
+- **Report (R p115).** Some left the s and t columns all zero.
+
+### (b) 4 marks: pivot in the y column
+- **Steps.** Ratios 11 and 6; pivot 3.
+
+| P | x | y | z | s | t | value |
+|---|---|---|---|---|---|---|
+| 1 | 2 − k | 0 | 7 | 0 | 2 | 36 |
+| 0 | 5/3 | 0 | 2 | 1 | −1/3 | 5 |
+| 0 | 1/3 | 1 | 2 | 0 | 1/3 | 6 |
+
+- **Scheme (S p18).** B1: pivot 3, identified or used. M1: row operations giving 0 in the pivot column (even from a wrong pivot). A1: first or second row. A1: all (multiples condoned). The B1 and M1 can be earned without slack variables.
+- **Report (R p115).** Pivot usually found; careless arithmetic cost a few.
+
+### (c)(i) 2 marks: k = 1
+- **Answer.** The objective row (1, 1, 0, 7, 0, 2 | 36) has no negative entry, so maximum P = 36.
+- **Scheme (S p18).** E1: no negative values in the top row ("all positive values" scores nothing). B1ft: 36.
+- **Report (R p115).** "Many students" forgot to state the maximum; many confused positive with non-negative.
+
+### (c)(ii) 6 marks: k = 3, iterate and interpret
+- **Steps.** x entry is −1. Ratios 3 and 18; pivot 5/3.
+
+| P | x | y | z | s | t | value |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 41/5 | 3/5 | 9/5 | 39 |
+| 0 | 1 | 0 | 6/5 | 3/5 | −1/5 | 3 |
+| 0 | 0 | 1 | 8/5 | −1/5 | 2/5 | 5 |
+
+Optimal: P = 39, x = 3, y = 5, z = 0, s = t = 0.
+- **Scheme (S p18-19).** M1: pivot 5/3 from the x column used in row operations (follow through their pivot only with slacks present). A1ft: first or last row (one slip from (b) allowed, correct pivot required). A1: all. E1: says optimum reached (needs the M1 and no negatives in the top row). B1ft: 39. B1 cso: x = 3, y = 5, z = 0 (s = t = 0), from a correct final tableau.
+- **Report (R p115).** Quite a few chose the wrong pivot and scored nothing further; few said the maximum was now reached; some left out z = 0.
+
+## L-10 (13 marks) Hampers: formulate, reduce, maximise a total
+
+Q p11-12; S p19-22; R p115. Topic DD1, DD2 (J).
+
+**Given.** Basic, standard, luxury hampers (x, y, z): tins 6, 9, 9; packets 9, 6, 9; bottles 6, 12, 18. 600 tins and 600 packets available; at least 480 bottles must be used.
+
+### (a) 4 marks
+- **Answer.** 2x + 3y + 3z ≤ 200; 3x + 2y + 3z ≤ 200; x + 2y + 3z ≥ 80.
+- **Scheme (S p19-20).** M1: any one correct, simplified or not (strict condoned). A1 CAO for each of the three simplified.
+- **Report (R p115).** Commonest errors: not simplifying, and not seeing that one inequality goes the other way.
+
+### (b)(i) 2 marks
+- **Ask.** With y = z, show x + 3y ≤ 100, 3x + 5y ≤ 200, x + 5y ≥ 80.
+- **Scheme (S p20).** M1: correct substitution into one. A1: all three, each linked to the original inequality.
+
+### (b)(ii) 4 marks
+- **Steps.** Grid x 0 to 120, y 0 to 50. x + 3y = 100 through (10, 30), (40, 20); 3x + 5y = 200 through (0, 40), (50, 10); x + 5y = 80 through (0, 16), (80, 0). Region vertices (0, 16), (0, 100/3), (25, 25), (60, 4).
+- **Scheme (S p21).** Lines straight, within ½ square. B1 for each of the three lines. B1: all correct and region labelled.
+- **Report (R p115).** Much improved, apart from misreading the x scale for the intercept of 3x + 5y = 200, and some poor drawing.
+
+### (b)(iii) 2 marks
+- **Steps.** Total = x + y + z = x + 2y. At vertices 32, 200/3, 75, 68. Maximum 75.
+- **Scheme (S p21).** M1: maximise x + 2y (may be implied; otherwise a correct objective line). A1: 75. The scheme says 75 with no working gets 2 of 2.
+- **Report (R p115).** Far more maximised x + y than x + 2y.
+
+### (b)(iv) 1 mark
+- **Answer.** 25 basic, 25 standard, 25 luxury.
+- **Scheme (S p22).** B1F. "25 of each type" accepted only if (b)(iii) is fully correct; x = 25 = y = z scores B0.
+- **Report (R p115).** Many of those nearly right halved y.
+
+## L-11 (15 marks) Simplex, two iterations, one constraint with a negative coefficient
+
+Q p12-13; S p22-24; R p115-116. Topic DD3, DD4 (J).
+
+**Given.** Maximise P = 3x + 2y + z subject to −x + y + z ≤ 4, 2x + y + 4z ≤ 10, 4x + 2y + 3z ≤ 21. Initial tableau printed:
+
+| P | x | y | z | s | t | u | value |
+|---|---|---|---|---|---|---|---|
+| 1 | −3 | −2 | −1 | 0 | 0 | 0 | 0 |
+| 0 | −1 | 1 | 1 | 1 | 0 | 0 | 4 |
+| 0 | 2∗ | 1 | 4 | 0 | 1 | 0 | 10 |
+| 0 | 4 | 2 | 3 | 0 | 0 | 1 | 21 |
+
+### (a)(i) 2 marks
+- **Steps.** x column: −1 excluded; 10/2 = 5, 21/4 = 5¼; pivot 2.
+- **Scheme (S p22).** E1: both 5 and 5¼ seen with "smallest positive ratio". B1: pivot 2.
+- **Printed defect (S p22, zoom).** The first quotient is printed as 4/−1 followed by "− 4" instead of "= −4".
+- **Report (R p115).** Explanation often inadequate; the report wants some indication why the negative quotient was rejected. The scheme's marking note does not require it (compare L-7, where it does).
+
+### (a)(ii) 5 marks
+
+| P | x | y | z | s | t | u | value |
+|---|---|---|---|---|---|---|---|
+| 1 | 0 | −1/2 | 5 | 0 | 3/2 | 0 | 15 |
+| 0 | 0 | 3/2∗ | 3 | 1 | 1/2 | 0 | 9 |
+| 0 | 1 | 1/2 | 2 | 0 | 1/2 | 0 | 5 |
+| 0 | 0 | 0 | −5 | 0 | −2 | 1 | 1 |
+
+Not optimal: the y entry is negative.
+- **Scheme (S p22-23).** M1: row operations (even wrong pivot). A1: row 1, 2 or 4. A1: a second of them. A1: all (multiples condoned). E1: negative value in the top row (their row must have one).
+
+### (b)(i) 4 marks
+- **Steps.** y ratios 6 and 10; pivot 3/2.
+
+| P | x | y | z | s | t | u | value |
+|---|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 6 | 1/3 | 5/3 | 0 | 18 |
+| 0 | 0 | 1 | 2 | 2/3 | 1/3 | 0 | 6 |
+| 0 | 1 | 0 | 1 | −1/3 | 1/3 | 0 | 2 |
+| 0 | 0 | 0 | −5 | 0 | −2 | 1 | 1 |
+
+- **Scheme (S p23).** M1: pivot their 3/2 in the y column (may be implied). A1: row 1, 3 or 4. A1: a second. A1: all.
+
+### (b)(ii) 4 marks
+- **Ask.** Interpret and write the original inequality that still has slack.
+- **Answer.** Maximum P = 18 at x = 2, y = 6, z = 0; s = t = 0, u = 1; so 4x + 2y + 3z ≤ 21 has slack.
+- **Scheme (S p23-24).** E1: optimum reached (no negatives in top row). B1ft: P = 18. B1ft: x, y, z and s, t, u (at most 2 slips in the tableau). B1: the inequality 4x + 2y + 3z ≤ 21 (tableau must show u as the only non-zero slack).
+- **Report (R p116).** Some omitted z = 0; "Several candidates" gave the value of u instead of writing the inequality.
+
+## L-12 (12 marks) Builder's packs: two-variable minimisation
+
+Q p13-14; S p24-25; R p116. Topic DD1, DD2 (J).
+
+**Given.** DIY pack (x): 200 nails, 200 screws, 100 plugs, £2.50. Trade pack (y): 1000 nails, 1500 screws, 2500 plugs, £15. Need at least 5000 nails, 6000 screws, 4000 plugs.
+
+### (a) 4 marks: formulate
+- **Answer.** Minimise C = 2.5x + 15y subject to x + 5y ≥ 25, 2x + 15y ≥ 60, x + 25y ≥ 40, x, y ≥ 0 and integers.
+- **Scheme (S p24).** B1 for each inequality, OE (ISW). B1: C = 2.5x + 15y (250x + 1500y condoned, no other multiple). No mark is shown for "minimise", non-negativity or integers.
+- **Report (R p116).** "The great majority" got 3 or 4, the lost mark almost always the omitted objective.
+
+### (b)(i) 6 marks
+- **Steps.** Grid x 0 to 30, y 0 to 5. Lines through (0, 5), (25, 0); (0, 4), (30, 0); (15, 1), (30, 0.4). Region above all three, vertices (0, 5), (15, 2), (180/7, 4/7), (40, 0). Objective gradient −1/6.
+- **Scheme (S p24-25).** All points within ½ square. B1 for each line. B1: all correct and region labelled. M1: objective line of gradient −1/6 or −6. A1: −1/6.
+- **Report (R p116).** Many lost graph marks: the unequal scales (especially on x) and careless drawing.
+
+### (b)(ii) 1 mark and (b)(iii) 1 mark
+- **Steps.** C at vertices: 75, 67.5, 510/7, 100. Minimum at x = 15, y = 2 (integers), cost £67.50.
+- **Scheme (S p25).** B1: 15 DIY and 2 trade. B1: £67.50 (6750p or £67.5 condoned).
+- **Report (R p116).** A few did not answer in context; a smaller number omitted the currency unit.
+
+## L-13 (15 marks) Simplex with unknown k: range of k, then k = 20
+
+Q p14-15; S p25-28; R p116. Topic DD3, DD4 (J).
+
+**Given.** Maximise P = 2x + 6y + kz. Initial tableau printed: objective (1, −2, −6, −k, 0, 0, 0 | 0); rows (0, 5, 3, 10, 1, 0, 0 | 15), (0, 7, 6, 4, 0, 1, 0 | 28), (0, 4, 3, 6, 0, 0, 1 | 12).
+
+### (a) 2 marks
+- **Answer.** 5x + 3y + 10z ≤ 15; 7x + 6y + 4z ≤ 28; 4x + 3y + 6z ≤ 12.
+- **Scheme (S p25).** M1: two correct, or all three sides correct with <. A1: all.
+- **Report (R p116).** Quite a large number wrote equations with slack variables.
+
+### (b)(i) 4 marks
+- **Steps.** y ratios 5, 14/3, 4; pivot 3 (bottom row).
+
+| P | x | y | z | s | t | u | value |
+|---|---|---|---|---|---|---|---|
+| 1 | 6 | 0 | 12 − k | 0 | 0 | 2 | 24 |
+| 0 | 1 | 0 | 4 | 1 | 0 | −1 | 3 |
+| 0 | −1 | 0 | −8 | 0 | 1 | −2 | 4 |
+| 0 | 4/3 | 1 | 2 | 0 | 0 | 1/3 | 4 |
+
+- **Scheme (S p26).** B1: pivot 3 identified or used. M1: row operations (even wrong pivot). A1: one of rows 1 to 3. A1: all (multiples condoned).
+
+### (b)(ii) 2 marks
+- **Answer.** 12 − k < 0, so k > 12.
+- **Scheme (S p26).** M1: their 12 − k < 0. A1: k > 12. Special case B1 for k ≥ 13.
+- **Report (R p116).** Errors in handling the inequality were common.
+
+### (c)(i) 4 marks: k = 20
+- **Steps.** z entry −8. Ratios 3/4 and 4/2 = 2 (the −8 row excluded); pivot 4.
+
+| P | x | y | z | s | t | u | value |
+|---|---|---|---|---|---|---|---|
+| 1 | 8 | 0 | 0 | 2 | 0 | 0 | 30 |
+| 0 | 1/4 | 0 | 1 | 1/4 | 0 | −1/4 | 3/4 |
+| 0 | 1 | 0 | 0 | 2 | 1 | −4 | 10 |
+| 0 | 5/6 | 1 | 0 | −1/2 | 0 | 5/6 | 5/2 |
+
+- **Scheme (S p27).** M1: pivot 4 identified or used. A1: one of rows 1, 3, 4. A1: a second. A1: all (multiples condoned).
+- **Report (R p116).** "A large number" chose −8 as pivot and scored nothing more.
+
+### (c)(ii) 3 marks
+- **Answer.** Maximum P = 30 with x = 0, y = 5/2, z = 3/4; s = 0, t = 10, u = 0.
+- **Scheme (S p28).** E1: maximum now reached (no negatives in their top row). B1ft: P, x, y, z (needs 2 marks in (c)(i)). B1 cao: s, t, u (up to 2 slips in the tableau condoned).
+- **Report (R p116).** Very few said the maximum was reached; some left out x = 0; many slack values wrong.
+
+## L-14 (10 marks) Draw a region and maximise two objectives
+
+Q p15-17; S p29-30; R p117. Topic DD2 (J).
+
+**Given.** x, y ≥ 0, x + 4y ≤ 36, 4x + y ≤ 68, y ≤ 2x, y ≥ x/4. Grid x 0 to 20, y 0 to 10 (printed sideways on Q p16).
+
+### (a) 6 marks
+- **Steps.** y = 2x through (0, 0), (4, 8); y = x/4 through (0, 0), (16, 4); 4x + y = 68 through (15, 8), (17, 0); x + 4y = 36 through (4, 8), (12, 6). Region vertices (0, 0), (4, 8), (236/15, 76/15), (16, 4).
+- **Scheme (S p29).** M1: a line y = mx correct to 1 square at the origin. A1: through (0, 0), (4, 8). A1: through (0, 0), (16, 4). B1: the line through (15, 8), (17, 0). B1: the line through (4, 8), (12, 6). B1: region labelled, only with the previous five.
+
+### (b)(i) 2 marks: P = x + 5y
+- **Steps.** Vertex values 0, 44, 616/15, 36. Maximum 44 at (4, 8).
+- **Scheme (S p29).** B1: (4, 8), coordinates stated explicitly. B1: 44.
+
+### (b)(ii) 2 marks: P = 5x + y
+- **Steps.** Vertex values 0, 28, 1256/15 (about 83.7), 84. Maximum 84 at (16, 4); the neighbouring vertex is only just lower.
+- **Scheme (S p30).** B1: (16, 4). B1: 84.
+- **Report (R p117), on (b).** Poorly answered at all abilities, many with no attempt; students read points off a sliding ruler without seeing the optimal points are integer points; coordinates and values often not both given or not matched.
+
+## L-15 (8 marks) Novelty boxes: six inequalities
+
+Q p17; S p30; R p117. Topic DD1 (J).
+
+**Given.** Red, blue, green boxes (x, y, z) of toys A, B, C: red 2, 3, 4; blue 3, 1, 3; green 4, 5, 2. At most 360 A, 300 B, 400 C; more A than B; A and B together at least C; at least 40% of all toys C.
+
+- **Answer.** 2x + 3y + 4z ≤ 360; 3x + y + 5z ≤ 300; 4x + 3y + 2z ≤ 400; 2y > x + z; x + y + 7z ≥ 0; 2x + y ≥ 12z.
+- **Note (J).** x + y + 7z ≥ 0 is automatically true when x, y, z ≥ 0, so that condition of the story restricts nothing; the scheme still asks for it.
+- **Scheme (S p30).** B2,1,0: the three availability limits. M1: their A > their B; A1: 2y > x + z, OE. M1: their A + B ≥ their C; A1: x + y + 7z ≥ 0, OE. M1: their C ≥ 40% of their total; A1: 2x + y ≥ 12z, OE.
+- **Report (R p117).** Full marks very rare, mainly because students did not simplify.
+
+## L-16 (14 marks) Simplex, two iterations, with naming and an equation
+
+Q p17-18; S p31-32; R p117. Topic DD3, DD4 (J).
+
+**Given.** Maximise P = 2x + 4y + 3z. Initial tableau printed: objective (1, −2, −4, −3, 0, 0, 0 | 0); rows (0, 2, 2, 1, 1, 0, 0 | 14), (0, −1, 1, 2, 0, 1, 0 | 6), (0, 4, 4, 3, 0, 0, 1 | 29).
+
+### (a) 1 + 1 marks
+- (i) Name of s, t, u: slack variables. **Scheme (S p31).** E1, the correct word required.
+- (ii) Equation with x, y, z, s: 2x + 2y + z + s = 14. **Scheme (S p31).** B1, exactly this.
+- **Report (R p117).** Quite a few could not recall the word, or wrote an inequality for (ii).
+
+### (b)(i) 4 marks
+- **Steps.** y ratios 7, 6, 29/4; pivot 1.
+
+| P | x | y | z | s | t | u | value |
+|---|---|---|---|---|---|---|---|
+| 1 | −6 | 0 | 5 | 0 | 4 | 0 | 24 |
+| 0 | 4∗ | 0 | −3 | 1 | −2 | 0 | 2 |
+| 0 | −1 | 1 | 2 | 0 | 1 | 0 | 6 |
+| 0 | 8 | 0 | −5 | 0 | −4 | 1 | 5 |
+
+- **Scheme (S p31).** B1: pivot 1 identified, or seen used. M1: row operations (even wrong pivot). A1: row 1, 2 or 4. A1: all.
+
+### (b)(ii) 1 mark
+- **Answer.** The objective row still has a negative entry. **Scheme (S p31).** E1, only if true of their tableau.
+- **Report (R p117).** "there are negative values" scored nothing unless the objective row was named.
+
+### (c)(i) 4 marks
+- **Steps.** x ratios 1/2 and 5/8; pivot 4.
+
+| P | x | y | z | s | t | u | value |
+|---|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 1/2 | 3/2 | 1 | 0 | 27 |
+| 0 | 1 | 0 | −3/4 | 1/4 | −1/2 | 0 | 1/2 |
+| 0 | 0 | 1 | 5/4 | 1/4 | 1/2 | 0 | 13/2 |
+| 0 | 0 | 0 | 1 | −2 | 0 | 1 | 1 |
+
+- **Scheme (S p32).** M1: pivot 4. A1: row 1, 3 or 4 (one slip followed through). A1: another. A1: all.
+
+### (c)(ii) 3 marks
+- **Answer.** Optimal: P = 27, x = 1/2, y = 13/2, z = 0.
+- **Scheme (S p32).** E1: optimum now reached, or maximum indicated (no negatives in top row). B1ft: P. B1 CAO: x, y, z (final tableau allowed one slip).
+- **Report (R p117).** Only those with a correct final tableau earned the x, y, z mark.
+
+## L-17 (17 marks) Squash balls: six inequalities, reduction, profit graph
+
+Q p18-20; S p33-35; R p117. Topic DD1, DD2 (J).
+
+**Given.** Slow, medium, fast balls (x, y, z): at least 190, 50, 50; at least 300 in all; £2.50, £2, £2 each, at most £1000; at least 60% slow.
+
+### (a) 4 marks
+- **Answer.** x ≥ 190, y ≥ 50, z ≥ 50; x + y + z ≥ 300; 2.5x + 2y + 2z ≤ 1000; x ≥ 0.6(x + y + z), that is 2x ≥ 3y + 3z.
+- **Scheme (S p33).** B1: the three minimums. B1: total. B1: cost. B1: percentage. Strict signs penalised on the first two instances only.
+- **Report (R p117).** The total caused more trouble than expected; the percentage was beyond most, some working back from the next part.
+
+### (b)(i) 2 marks
+- **Ask.** With y = z, show x ≥ 190, y ≥ 50, x + 2y ≥ 300, 5x + 8y ≤ 2000, y ≤ x/3.
+- **Scheme (S p33).** M1: at least one clear line showing the substitution. A1: all correct (answer given).
+- **Printed defect (S p33, zoom).** The example of substitution reads x + y = y ≥ 300; it means x + y + y ≥ 300.
+
+### (b)(ii) 7 marks
+- **Given.** Sold at £3, £2.25, £2.25; maximise profit. Grid x 0 to 450, y 0 to 300, printed sideways.
+- **Steps.** Profit per ball 0.50, 0.25, 0.25, so P = 0.5x + 0.5y. Lines x = 190, y = 50, x + 2y = 300 through (0, 150), (300, 0), 5x + 8y = 2000 through (0, 250), (400, 0), y = x/3 through (300, 100). Region vertices (190, 55), (190, 190/3), (6000/23, 2000/23), (320, 50), (200, 50). Objective gradient −1.
+- **Scheme (S p34).** Within ½ square. B1: x = 190 and y = 50. B1: x + 2y = 300. B1: 5x + 8y = 2000. M1: a line y = mx through the origin. A1: through (300, 100). B1: region labelled, all lines correct. B1: a correct objective line.
+- **Report (R p117).** "most" scored at least 5 but seldom more; the objective line was usually missing, or was an income line instead of a profit line.
+
+### (b)(iii) 4 marks
+- **Steps.** P at vertices: 122.5, 380/3, 4000/23, 185, 125. Maximum £185 at x = 320, y = 50: 320 slow, 50 medium, 50 fast.
+- **Scheme (S p35).** M1: the profit expression in x, y, z or in x, y (may be implied). B1: max at (320, 50). A1: £185. B1: the three numbers. The scheme states the marks with no working: £185 alone 3 of 4; the three numbers alone 2 of 4; both 4 of 4.
+- **Report (R p117).** Zero was the most common mark; income used instead of profit; those who found the point often did not give all three numbers, or gave 25 each of medium and fast.
