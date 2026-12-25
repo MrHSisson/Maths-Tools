@@ -63,17 +63,17 @@ Neither file prints answers to any exercise, review or assessment question.
 
 ### Printed defects
 
-- O14-D1, O14-D2 above.
+- O14-D1, O14-D2, O14-D5 above.
 - O14-D3, p436: "As long it crosses" (a word missing).
 - O14-D4, p464: "When it published" (a word missing).
 - O14-N1, Exploration p464: the task never tells the solver that shop numbers are whole, and its suggested set-up then returns about 2.02, 6.65 and 3.33 shops (it ends by asking for the three cells to be interpreted appropriately, which is the only hint). The whole-number optimum is (2, 7, 3).
-- O14-N2, p462 summary (also p906 in O30): "the optimal solution corresponds to a vertex" is too short. p436 allows a whole edge, and WE4's whole-number optimum (15, 14) is not a vertex.
+- O14-N2, p462 summary (also p906 in O30): "the optimal solution corresponds to a vertex" is too short. p436 allows a whole edge, and WE4's whole-number optimum (15, 14) is not a vertex. The running text of p436 also says the last point of contact is a vertex, before the parallel case is mentioned.
 
 No mathematical error was found in any printed working or graph of WE1-WE5 apart from D1 and D2.
 
 ### Gaps (J)
 
-- No infeasible problem; the unbounded region of WE3 is not remarked on.
+- No infeasible problem; the unbounded regions of WE3, WE5 and Ex14.1A Q2c get no remark.
 - No worked graphical case with several optima, although Ex14.1B Q7 has them.
 - Nothing on how the optimum changes when an objective or constraint coefficient changes, or on comparing gradients.
 - The nearby-points search for whole numbers is shown as a choice of "obvious" points with no stated guarantee.
@@ -110,7 +110,7 @@ No mathematical error was found in any printed working or graph of WE1-WE5 apart
 - Objective row first, written from P − (objective) = 0, so the entries start as the **negatives** of the profit coefficients.
 - Maximisation only. To minimise C, maximise P = −C and give C = −P at the end.
 - Optimal when the objective row has **no negative** entry.
-- Entering variable: the most negative entry. Leaving: the smallest θ; a tie is settled at random (p910).
+- Entering variable: the most negative entry (p908 first says either variable could be chosen). Leaving: the smallest θ; a tie is settled at random (p910).
 - Divide the pivot row by the pivot, then combine it into every other row, the objective row included.
 - Rows are numbered on through the tableaux (R1-R3, then R4-R6, ...), each with its operation, for example R4 = R1 + 8×R6.
 - Exact fractions, not decimals (p909); mixed numbers are used in the printed tableaux.

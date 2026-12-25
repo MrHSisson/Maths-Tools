@@ -57,3 +57,4 @@ Six fresh-context auditors (round2-current, round2-legacy1a, round2-legacy1b, ro
 |---|---|---|
 | round2-current | 1-16 | All applied. **Rejected in part** (item 7, and the same list in other reports): L-10 has no percentage condition (`L1.pdf` p11), so it is not listed. C-3 moved from family F4 to F3 (F3 now 8 entries, 75 marks; F4 35, 508) |
 | round2-books-a | D1-D9 and the second note | All applied; blockers are C1 and C8 above. D4: C4 MP4 Q10 retagged T9 and WE4.15 T7 (T7 9, T8 6, T9 25, T10 18). The first note (C4 Ex4B Q7) needed no action |
+| round2-books-b | D1-D7 | All applied; blockers are C3 and C4 above. D1 with current item 7; D3 with books-a D3 |

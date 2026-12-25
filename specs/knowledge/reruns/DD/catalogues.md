@@ -13,7 +13,7 @@ The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md
 | C4 (Cambridge ch.4) | Prior knowledge: shading inequalities, simultaneous equations (pp1-2) | Formulating pp3-8, Ex4A; graphical solutions pp9-14, Ex4B; Simplex pp15-24, Ex4C; checklist pp24-25; mixed practice pp26-29 | Simplex section flagged as second year | 29 pages: whole chapter |
 | H3 (Hodder ch.3) | An opening question, then one formulation (p43) | Formulating p43; graphical pp44-46, Ex3.1 pp46-48; Simplex pp48-53; Ex3.2 pp53-54, Ex3.3 pp54-56; key points p57 | Not flagged | pp43-57 |
 | O14 (Oxford 14.1) | What linear programming is; the three parts of a formulation (p432) | Formulation WE1-2; graphical method and objective line pp434-437; Ex14.1A; strategy, three variables, whole numbers pp439-441; Ex14.1B; summary, review, assessment pp462-466 | One exercise question flagged "Full A Level" (14.1B Q7) | pp431-466; game theory pages belong to DF |
-| O30 (Oxford 30.1) | Recap of the graph; slack variables (p906) | Basic solutions beside the graph pp906-907; tableau and iteration pp908-910; Ex30.1A; context strategy pp913-915; minimisation and ≥ pp915-917; Ex30.1B pp918-920 | A level chapter | pp905-920; no summary or review; no exercise answers |
+| O30 (Oxford 30.1) | Recap of the graph; slack variables (p906) | Basic solutions beside the graph pp906-907; tableau and iteration pp908-910; Ex30.1A; context strategy pp913-915; minimisation and ≥ pp915-917; Ex30.1B pp918-920 | A level by the specification (J); nothing on pp905-920 prints a level | pp905-920; no summary or review; no exercise answers |
 
 All books go formulating, then graph, then (C4, H3, O30) Simplex. Only O14 and O30 split the two halves into different chapters.
 
