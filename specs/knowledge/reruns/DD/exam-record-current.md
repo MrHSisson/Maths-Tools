@@ -188,3 +188,174 @@ Report coverage: reports exist for C-1 to C-9 and C-14 to C-16 (R p22-24). There
 - **Scheme (S p5).** B1 (3.1b): both variables as **number of** boxes. M1 (1.1a): one correct non-trivial constraint; strict condoned. A1 (1.1b): both. A1 (2.5): complete, with maximising x + y and all constraints fully correct.
 - **Report (R p22).** "over half" got 3 or more; the most common loss was variables for numbers of eggs instead of boxes.
 - **Note (script, not asked).** Integer maximum 33, at (19, 14) or (20, 13); the real optimum is (355/18, 251/18).
+
+## C-7 (1 mark) Optimal vertex from an objective line
+
+**Given.** A maximising problem drawn: feasible region with vertices A (0, 0), B (0, 175), C (75, 125), D (150, 0), the unwanted side shaded; boundary lines from (0, 175) through C, and from (0, 250) through C to D; an objective line from (0, 50) to (125, 0) (Q p7).
+- **Ask.** Circle the optimal vertex: A, B, C or D.
+- **Answer.** B. The objective line's gradient is −2/5, less steep than BC (−2/3) and CD (−5/3), so the last vertex it touches moving outwards is B.
+- **Scheme (S p6).** B1 (1.1b): B.
+- **Report (R p22).** "Just over two-thirds" correct; the most common wrong choice was C.
+
+## C-8 (8 marks) A minimisation solved by Simplex
+
+**Given.** Minimise Q = −4x − 3y subject to x + y ≤ 520, 2x − 3y ≤ 570, x ≥ 0, y ≥ 0 (Q p7).
+
+### (a) 1 mark
+- **Given.** The new objective P = 4x + 3y and slacks r, s are introduced (Q p8).
+- **Ask.** State one further change needed to use the Simplex algorithm.
+- **Answer.** The problem becomes: maximise P (in place of minimising Q).
+- **Scheme (S p6).** B1 (1.1b): states P must be maximised.
+- **Report (R p22).** "very few students" noted that the algorithm is used on maximising problems.
+
+### (b)(i) 2 marks
+- **Answer.** Initial tableau (Q p8 gives the headings):
+
+| P | x | y | r | s | value |
+|---|---|---|---|---|---|
+| 1 | −4 | −3 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 1 | 0 | 520 |
+| 0 | 2 | −3 | 0 | 1 | 570 |
+
+- **Scheme (S p6).** M1 (3.1a): at least one correct row. A1 (1.1b): fully correct.
+- **Report (R p23).** "over 90%" got at least one mark, "over 80%" both; mistakes were mixed-up entries or missing slack entries.
+
+### (b)(ii) 2 marks
+- **Ask.** One iteration.
+- **Steps (most negative entry).** Column x. Ratios 520/1 = 520 and 570/2 = 285, so pivot on the 2 in the s row:
+
+| P | x | y | r | s | value |
+|---|---|---|---|---|---|
+| 1 | 0 | −9 | 0 | 2 | 1140 |
+| 0 | 0 | 5/2 | 1 | −1/2 | 235 |
+| 0 | 1 | −3/2 | 0 | 1/2 | 285 |
+
+- **Also valid.** Column y (also negative): only the r row has a positive entry, pivot 1. Rows (1, −1, 0, 3, 0 | 1560), (0, 1, 1, 1, 0 | 520), (0, 5, 0, 3, 1 | 2130).
+- **Scheme (S p6).** M1 (1.1a): at least one correct row other than the pivot row. A1 (1.1b): fully correct. Prints the x-column tableau only.
+- **Report (R p23).** "Just over half" got both. The report states that using the y column, with its different pivot row, "also received both marks, if done correctly". Common errors were arithmetic.
+
+### (c)(i) 1 mark
+- **Given.** The tableau after one further iteration (Q p8): rows (1, 0, 0, 18/5, 1/5 | 1986), (0, 0, 1, 2/5, −1/5 | 94), (0, 1, 0, 3/5, 1/5 | 426).
+- **Ask.** How the student can tell it is optimal. **Answer.** No entry in the objective row is negative.
+- **Scheme (S p7).** B1 (2.4): the objective row has only non-negative values.
+- **Report (R p23).** "just over half" got it; the most common mistake was saying the row is positive, not non-negative.
+
+### (c)(ii) 2 marks
+- **Ask.** The optimal solution of the original problem. **Answer.** x = 426, y = 94, Q = −1986.
+- **Scheme (S p7).** M1 (3.1a): correct optimal P, or correct x and y; PI by correct Q. A1 (3.2a): correct Q.
+- **Report (R p23).** "Over 60%" got both; marks were lost by stopping at x and y or at P.
+
+## C-9 (10 marks) Planting area: explain, formulate, limitation, changed constraint
+
+**Given.** Garlic cloves: 16 per m², 15p each. Leek seedlings: 36 per m², 10p each. £15 to spend; at least 50 seedlings; at least as many cloves as seedlings. x cloves, y seedlings (Q p9).
+
+### (a) 1 mark
+- **Ask.** Why the area is x/16 + y/36. **Answer.** Each clove takes 1/16 m² and each seedling 1/36 m²; x and y of them give the two terms.
+- **Scheme (S p7).** B1 (1.1b): explains how each term relates to the area planted.
+- **Report (R p23).** Found hard by "most students": answers lacked detail, or read 16x as cloves per square metre.
+
+### (b)(i) 3 marks
+- **Answer.** Maximise x/16 + y/36 subject to 15x + 10y ≤ 1500 (that is 3x + 2y ≤ 300), y ≥ 50, x ≥ y, x and y integers.
+- **Scheme (S p7).** M1 (3.3): at least one correct non-trivial constraint; strict condoned. A1 (1.1b): three correct constraints; strict condoned. A1 (2.5): complete, all constraints correct and "maximise" used; x ≥ 0 condoned.
+- **Report (R p23).** "the majority" got 2 of 3; "most students" left out that x and y are integers "and did not gain the final A1 mark". Compare C-14, where the scheme condones a missing integer condition.
+
+### (b)(ii) 1 mark
+- **Ask.** A limitation of the model.
+- **Scheme (S p7).** B1 (3.5b): a limitation in context **with reference to area**: the model takes no account of the size of the garden.
+- **Report (R p23).** "most students" gave no suitable limitation.
+
+### (c)(i) 2 marks
+- **Given.** One constraint is changed; a graph shows the new region (shaded outside), bounded by y = 50, y = x and a line from (0, 200) to (133⅓, 0); vertices (50, 50), (80, 80), (100, 50) (Q p10).
+- **Ask.** Identify the changed constraint and say how the situation may have changed.
+- **Steps.** The sloping line is now 3x + 2y = 400, so the money constraint changed: for example £20 to spend, or both prices down to three-quarters (11.25p and 7.5p) (J for the second).
+- **Scheme (S p8).** E1 (3.5a): the money constraint has changed. B1 (2.2b): a change in the finances (more money, or lower costs) or its effect (more plants can be bought).
+- **Report (R p23).** "most students" identified the constraint; "fewer students" explained its meaning.
+
+### (c)(ii) 3 marks
+- **Ask.** Largest possible total area, using the graph.
+- **Steps.** Areas at the vertices: (50, 50) 325/72 ≈ 4.51; (80, 80) 65/9 ≈ 7.22; (100, 50) 275/36 ≈ 7.64. Largest 7.64 m², at 100 cloves and 50 seedlings (integers).
+- **Scheme (S p8).** M1 (3.4): identifies a vertex (PI). A1 (1.1b): correct optimal vertex. A1 (1.1b): area, AWRT 7.6 from correct working; missing units condoned.
+- **Report (R p23).** "Many students" succeeded; errors were choosing a non-optimal vertex; the best answers tabulated every vertex with its area, which avoids keeping an objective line's gradient.
+
+## C-10 (5 marks) Range of P when the optimum stays at one vertex
+
+**Given.** Maximise P = ax + y, a a constant. Triangle with vertices (1, 6), (5, 11), (13, 9) drawn on a grid; P is maximised at (5, 11) (Q p11).
+- **Ask.** The range of possible values of P.
+- **Steps.** P(5, 11) = 5a + 11 must be at least P(1, 6) = a + 6, so a ≥ −5/4; and at least P(13, 9) = 13a + 9, so a ≤ 1/4. So 19/4 ≤ P ≤ 49/4 (4.75 to 12.25).
+- **Other method.** Compare the objective gradient −a with the edge gradients 5/4 and −1/4: −1/4 ≤ −a ≤ 5/4.
+- **Scheme (S p9).** M1 (3.1a): gradient of one constraint line, or P at two vertices. A1 (1.1b): gradient of the objective line, or correct P at all three vertices. M1 (3.1a): correct size of at least one critical value of a or of P. A1 (1.1b): both critical values. A1 (1.1b): correct range for P; strict inequalities condoned.
+- **Note (J).** At each end value of a a whole edge is optimal; (5, 11) is still a maximum, so the ends belong to the range.
+- **Report.** None.
+
+## C-11 (14 marks) Game as a linear programme and Simplex (DF with Simplex)
+
+**Given.** Zero-sum game with no stable solution. Row player's matrix, rows A1: 3, 1, 4. A2: 2, 3, 2. A3: 6, 2, 1 (columns R1, R2, R3). p1, p2, p3 and value v defined (Q p12). No strategy is dominated.
+
+### (a) 4 marks
+- **Answer.** Maximise P = v subject to 3p1 + 2p2 + 6p3 ≥ v, p1 + 3p2 + 2p3 ≥ v, 4p1 + 2p2 + p3 ≥ v, p1 + p2 + p3 ≤ 1, p1, p2, p3 ≥ 0.
+- **Scheme (S p9).** M1 (3.1a): at least one correct expression in p1, p2, p3. A1 (1.1b): all three inequalities with v. B1 (1.1b): the condition on the sum of the probabilities. A1 (1.1b): full formulation with the words "maximise" and "subject to" and the non-negativity conditions.
+- **Printed defect (S p9).** The typical solution ends p1, p2, p3 ≥ 1; it should be ≥ 0.
+
+### (b)(i) 3 marks (printed on the question page as "(a)(i)")
+- **Answer** (initial tableau):
+
+| P | v | p1 | p2 | p3 | s1 | s2 | s3 | s4 | value |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | −1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | −3 | −2 | −6 | 1 | 0 | 0 | 0 | 0 |
+| 0 | 1 | −1 | −3 | −2 | 0 | 1 | 0 | 0 | 0 |
+| 0 | 1 | −4 | −2 | −1 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+
+- **Scheme (S p10).** M1 (3.1a): four slack variables in the headings. A1 (1.1b): two correct rows. A1 (1.1b): all rows. (It prints the headings S1 to S4 and P1 to P3 with capitals.)
+
+### (b)(ii) 3 marks
+- **Ask.** One iteration.
+- **Steps.** Pivot column v; the three constraint rows with a 1 there all have ratio 0, so any of them may be the pivot row.
+- **First constraint row (the scheme's tableau):**
+
+| P | v | p1 | p2 | p3 | s1 | s2 | s3 | s4 | value |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0 | −3 | −2 | −6 | 1 | 0 | 0 | 0 | 0 |
+| 0 | 1 | −3 | −2 | −6 | 1 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 2 | −1 | 4 | −1 | 1 | 0 | 0 | 0 |
+| 0 | 0 | −1 | 0 | 5 | −1 | 0 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+
+- **Second constraint row (also valid):** rows (1, 0, −1, −3, −2, 0, 1, 0, 0 | 0), (0, 0, −2, 1, −4, 1, −1, 0, 0 | 0), (0, 1, −1, −3, −2, 0, 1, 0, 0 | 0), (0, 0, −3, 1, 1, 0, −1, 1, 0 | 0), (0, 0, 1, 1, 1, 0, 0, 0, 1 | 1).
+- **Third constraint row (also valid):** rows (1, 0, −4, −2, −1, 0, 0, 1, 0 | 0), (0, 0, 1, 0, −5, 1, 0, −1, 0 | 0), (0, 0, 3, −1, −1, 0, 1, −1, 0 | 0), (0, 1, −4, −2, −1, 0, 0, 1, 0 | 0), (0, 0, 1, 1, 1, 0, 0, 0, 1 | 1).
+- **Scheme (S p10).** M1 (3.1a): at least one non-pivot row correct. A1 (1.1b): at least three rows. A1 (1.1b): all rows. Silent on the other two pivot rows.
+
+### (c)(i) 1 mark
+- **Given.** Part of the final tableau: p1 = 0.25, p2 = 0.70, p3 = 0.05 (Q p13).
+- **Scheme (S p11).** B1 (3.2a): that mixed strategy.
+
+### (c)(ii) 1 mark
+- **Steps.** Expected gain against each of R1, R2, R3 is 2.45, so the value is 2.45.
+- **Scheme (S p11).** B1 (2.2a): 3 × 0.25 + 2 × 0.70 + 6 × 0.05 = 2.45.
+- **Check (script).** Every tie choice reaches the optimum after four iterations, with value 49/20 and the same probabilities.
+
+### (d) 2 marks
+- **Ask.** The column player now always plays R2: how should the strategy change, and what is the best expected pay-off.
+- **Answer.** Always play A2 (the largest entry in column R2); pay-off 3.
+- **Scheme (S p11).** E1 (2.4): play A2 each time. E1 (3.2a): maximum expected pay-off 3.
+- **Report.** None for any part.
+
+## C-12 (10 marks) Bakery boxes: finish a graphical solution
+
+**Given.** Daily 900 rolls, 600 teacakes, 450 croissants. Standard box: 12 rolls, 6 teacakes, 3 croissants, profit £2.50. Luxury box: 6, 6, 9, profit £2.00. A grid 0-160 by 0-180 with unlabelled axes shows one line from (0, 150) to (75, 0) (Q p14-15).
+
+### (a)(i) 3 marks
+- **Ask.** How the drawn line relates to the problem, defining variables.
+- **Steps.** With x standard and y luxury boxes, the line is 2x + y = 150, the boundary of 12x + 6y ≤ 900 (rolls). The intercepts fix which axis is which (J).
+- **Scheme (S p11).** B1 (3.3): two variables, at least one defined as "number of". B1 (1.1b): equation of the line or the rolls inequality (ACF). E1 (2.4): says clearly that the line is the boundary of the rolls constraint.
+
+### (a)(ii) 6 marks
+- **Ask.** Use the graph to find the maximum profit.
+- **Steps.** Add x + y = 100 (teacakes, 6x + 6y ≤ 600) and x + 3y = 150 (croissants, 3x + 9y ≤ 450). Vertices (0, 0), (75, 0), (60, 30), (0, 50); the teacake line never bounds the region. P = 2.5x + 2y: 187.5, 210, 100. Maximum £210 at 60 standard and 30 luxury.
+- **Scheme (S p12).** M1 (3.3): at least one non-trivial inequality from teacakes or croissants (PI; may be in (a)(i)). A1 (1.1b): correct lines for both, variables used consistently. A1F (1.1b): their feasible region (PI). M1 (1.1a): objective line or a vertex of their region (PI). A1 (1.1b): (60, 30) (PI). A1 (3.4): £210. The printed graph shows all three lines and FR.
+
+### (b) 1 mark
+- **Ask.** An assumption made in (a)(ii).
+- **Scheme (S p13).** B1 (3.5b): a plausible assumption showing a limitation (demand, capacity, resources), for example that every box made is sold.
+- **Report.** None for any part.
