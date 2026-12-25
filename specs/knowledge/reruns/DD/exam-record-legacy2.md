@@ -780,3 +780,140 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 - **Scheme (S p48).** B1: £850. B1 B1: (25, 0, 15). Slack values are not asked for by the scheme.
 - **Report (R p66).** Attempts were very good, including the row arithmetic.
 
+## M-29 (15 marks) Jam and jelly
+
+**Given.** Jam recipe (2 jars): 0.5 kg strawberries, 1 kg sugar, 1 lemon. Jelly recipe (10 jars): 6 kg, 7 kg, 2 lemons. Stock 45 kg, 60 kg, 40 (Q p30).
+
+### (a) 3 marks
+- **Answer.** ½x + 6y ≤ 45 (explained as strawberries), x + 7y ≤ 60, x + 2y ≤ 40.
+- **Scheme (S p48).** B1: explanation. B1 B1: the two others.
+- **Printed defect (S p48).** The explanation says "sugar" where strawberries are meant.
+
+### (b) 4 marks
+- **Steps.** Corners (0, 0), (40, 0), (32, 4), (18, 6), (0, 7.5).
+- **Scheme (S p49).** B1 each line, B1 region.
+
+### (c) 4 marks
+- **Ask.** Most jars that might be needed.
+- **Steps.** Jars 2x + 10y: 80, 104, 96, 75. Maximum 104 at (32, 4).
+- **Scheme (S p49).** M1 A1: vertices (or a sliding line). M1: jars = 2x + 10y. A1: 104.
+- **Printed defect (S p49).** The sliding line is given as J = 4x + 10y; it should be 2x + 10y.
+
+### (d) 4 marks
+- **Given.** Equal numbers of jars of jam and jelly.
+- **Steps.** 2x = 10y, x = 5y; the line leaves the region at (25, 5) on x + 7y = 60: 50 jars of each.
+- **Scheme (S p49).** M1: 2x = 10y. M1: y = 0.2x. M1: leaves at (25, 5). A1: 50 of each.
+
+## M-30 (9 marks) Simplex written as equations
+
+**Given.** Maximise 9x + 10y subject to x + y ≤ 20, 3x + 2y ≤ 48, x, y ≥ 0 (Q p32).
+
+### (a) 2 marks
+- **Answer.** x + y + s = 20, 3x + 2y + t = 48. **Scheme (S p50).** M1 A1.
+
+### (b) 3 marks
+- **Steps.** Increase x: ratios 20, 16; second equation. x = 16 − (2/3)y − (1/3)t; P = 144 + 4y − 3t; (1/3)y + s − (1/3)t = 4; x + (2/3)y + (1/3)t = 16.
+- **Scheme (S p50).** M1/A2: bring in x, giving the lines above.
+
+### (c) 4 marks
+- **Given.** After two further iterations: P = 200 − 10s − x, x + y + s = 20, x − 2s + t = 8.
+- **Answer.** (i) Raising x or s from zero lowers P. (ii) x = 0, y = 20, P = 200 (s = 0, t = 8). (iii) One iteration if y is increased first (checked).
+- **Scheme (S p50).** B1: negative coefficients of s and x in the objective. B1 B1: P = 200 at (0, 20). B1: one iteration.
+
+## M-31 (12 marks) Hotel ground floor
+
+**Given.** Restaurant, bar and lounge share 500 m². Profit per night £0.75 and £1 per m² (restaurant, bar). Refurbishing £1250, £1000, £800 per m², total £500 000. Lounge at least 150 m² (Q p32-33).
+
+### (a) 6 + 1 + 3 marks
+- **Ask.** Three-variable formulation (6); why it is not easily solved graphically (1); eliminate the lounge variable (3). No solving.
+- **Answer.** x, y, z = areas of restaurant, bar, lounge in m². Maximise 0.75x + y subject to x + y + z = 500, 1250x + 1000y + 800z ≤ 500 000, z ≥ 150, x, y ≥ 0. Three variables would need a three-dimensional picture. With z = 500 − x − y: 9x + 4y ≤ 2000 and x + y ≤ 350, x, y ≥ 0.
+- **Scheme (S p50-51).** M1 A1: variable definitions. B1: maximise 0.75x + y. B1: x + y + z = 500 ("≤" accepted). A1: 1250x + 1000y + 800z ≤ 500 000, reducing to 450x + 200y ≤ 100 000.
+- **Printed defects (S p51).** z ≥ 150 and x + y ≤ 350 do not appear; no answer is given for the graphical explanation; the substitution is printed as "9500 − x − y" (should be 500 − x − y).
+
+### (b) 2 marks
+- **Ask.** How a staff-number limit differs from the other constraints, and why it cannot be modelled.
+- **Scheme (S p51).** B1 ("integer"): staff come in whole numbers. B1: for instance half a person in each of two rooms becomes two people.
+- **Printed defect (S p51).** Labelled (d). The question's total of 12 is printed beside it.
+- **Note (J).** The staff number is a step function of area (rounded up), so it is not linear; the question's "proportional to the floor area" ignores the rounding that the scheme relies on.
+
+## M-32 (19 marks) Pans and crockery
+
+**Given.** Crockery sets at least twice pan sets; at most 28 sets; weights 1 and 2 kg, at most 50 kg (Q p33).
+
+### (a) 4 marks
+- **Answer.** x pans, y crockery: y ≥ 2x, x + y ≤ 28, x + 2y ≤ 50.
+- **Scheme (S p51).** M1: variables. A1 A1 A1.
+
+### (b) 5 marks
+- **Steps.** Corners (0, 0), (0, 25), (6, 22), (9⅓, 18⅔).
+- **Scheme (S p52).** M1 A1: axes and shading. A1 A1 A1: lines.
+
+### (c) 5 marks
+- **Given.** £2 and £3.
+- **Steps.** 2x + 3y: 75, 78, 74⅔. Six pan sets, 22 crockery sets, £78.
+- **Scheme (S p52).** B1 M1: P = 2x + 3y, profit line or vertex method. A1: the middle vertex B. A1: x = 6, y = 22. B1: £78.
+
+### (d) 5 marks
+- **Given.** Pan profit £4.
+- **Steps.** Continuous optimum (9⅓, 18⅔); integer optimum (9, 19), £93, unique.
+- **Scheme (S p53).** B1: P = 4x + 3y. M1 A1: C = (9⅓, 18⅔). M1 A1: best integer solution (9, 19).
+- **Report (R p66).** "the most disappointing responses"; attempts sketchy.
+
+## M-33 (10 marks) Pancakes and Yorkshire puddings
+
+**Given.** 1 kg flour, 2.4 l milk, 15 eggs. 8 pancakes use 100 g, 300 ml, 2 eggs; 6 puddings use 100 g, 200 ml, 1 egg. As many items as possible (Q p34).
+
+### (a) 3 marks
+- **Answer.** With x, y batches: maximise N = 8x + 6y subject to x + y ≤ 10, 3x + 2y ≤ 24, 2x + y ≤ 15, x, y ≥ 0.
+- **Accepted alternative (J).** Variables as numbers of items (X = 8x, Y = 6y) give the same optimum (32, 36).
+- **Scheme (S p53).** B1: objective. B2: constraints (1 off each error).
+- **Printed defect (S p53).** The egg inequality sign prints as a pound sign.
+
+### (b) 6 marks
+- **Steps.** Corners (0, 10) 60, (4, 6) 68, (6, 3) 66, (7.5, 0) 60. Four pancake batches and six pudding batches, 68 items.
+- **Scheme (S p54).** M1: clear axes. A2: constraint lines (1 off each error or omission). B1: shading. M1: valid method for a vertex. A1: 68 items, c.a.o. (the two batch numbers are shown with these two codes).
+- **Note.** The scheme sketch shades the feasible region itself (S p54).
+
+### (c) 1 mark
+- **Answer.** No change: the optimum uses 2 × 4 + 6 = 14 eggs. **Scheme (S p54).** B1 c.a.o.
+
+## M-34 (9 marks) One iteration and interpretation
+
+**Given.** Maximise P = x + y subject to 4x + 5y ≤ 20, 3x + 2y ≤ 12, x, y ≥ 0 (Q p34).
+
+### (a) 2 marks
+- **Answer.** 4x + 5y + s = 20, 3x + 2y + t = 12. **Scheme (S p54).** M1 A1.
+
+### (b) 4 marks
+- **Steps.** Increase x: ratios 5, 4; second equation. P = 4 + (1/3)y − (1/3)t; (7/3)y + s − (4/3)t = 4; x + (2/3)y + (1/3)t = 4.
+- **Scheme (S p55).** M1: determining the pivot. A1 A1 A1: the three equations. A tableau is not printed.
+
+### (c) 3 marks
+- **Answer.** P = 4 at (4, 0); s = 4, so 4 units of the first resource are unused; t = 0, so the second is fully used. Not optimal yet (the optimum is 32/7 at (20/7, 12/7)).
+- **Scheme (S p55).** B1ft: P = 4 at (4, 0). B1: s = 4, slack in the first. B1: t = 0, second tight (follow through).
+
+## M-35 (16 marks) Language courses
+
+**Given.** x French (1 tutorial hour), y German (2 hours); 250 hours; at least 50% German; at most 150 students (Q p35).
+
+### (a) 3 marks
+- **Answer.** German at least half means y ≥ x; x + y ≤ 150; x + 2y ≤ 250.
+- **Scheme (S p55).** B1: the equivalence. B1 B1.
+- **Printed defect (Q p35).** The condition to be explained prints as "x, < y": a stray comma and a strict sign where ≤ is meant.
+
+### (b) 5 marks
+- **Steps.** Corners (0, 0), (75, 75), (50, 100), (0, 125).
+- **Scheme (S p56).** M1 A1: shading and so on. A1 A1 A1: lines.
+- **Report (R p66).** "many" drew only two of the three lines.
+
+### (c) 5 marks
+- **Given.** £1000 French, £1500 German.
+- **Steps.** 187 500, 200 000, 187 500. 50 French, 100 German, £200 000.
+- **Scheme (S p56).** B1: objective (may be implied). M1 A1: profit line or vertex check. B1: (50, 100). B1: £200 000.
+
+### (d) 3 marks
+- **Ask.** Highest German proportion that keeps that income.
+- **Steps.** (50, 100) stays feasible up to 100/150 = 66⅔%.
+- **Scheme (S p57).** M1: replace y = x by y = kx; no effect until (50, 100) falls below the line. A1: 66⅔% there. A1: can increase to 66⅔%. Correct answer with no working is allowed marks.
+- **Report (R p66).** The last part discriminated.
+
