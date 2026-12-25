@@ -12,7 +12,7 @@ Every entry was solved from the question pages before any scheme page was opened
 
 ## Index of entries
 
-39 entries, 543 marks (totals as printed on the question pages; each scheme total agrees). All 39 are linear programming; none belongs mainly to spanning trees, route inspection, travelling salesman or shortest path. Level (J): "AS" means no part needs DD3 or DD4 (Simplex, slack variables, tableaux); "A" means at least one does.
+39 entries, 550 marks (totals as printed on the question pages; each scheme total agrees). All 39 are linear programming; none belongs mainly to spanning trees, route inspection, travelling salesman or shortest path. Level (J): "AS" means no part needs DD3 or DD4 (Simplex, slack variables, tableaux); "A" means at least one does.
 
 | ID | Marks | Q p | S p | R p | What is examined | Level (J) |
 |---|---:|---|---|---|---|---|
@@ -166,7 +166,7 @@ By level (J): AS 25 entries, A 14 entries. Reports exist for 24 entries; there i
 **Given.** x cardigans, y jumpers per machinist per week. At least 5 and 20. Wool 3 and 3.5 ounces (210 available); buttons 6 and 2 (180); machine time 30 and 40 minutes, at least 20 hours (Q p4).
 
 ### (a) 4 marks
-- **Answer.** x ≥ 5, y ≥ 20, 3x + 3.5y ≤ 210, 6x + 2y ≤ 180, 30x + 40y ≥ 1200. (That is five or more inequalities counting x ≥ 5 and y ≥ 20 separately; the question asks for five.)
+- **Answer.** x ≥ 5, y ≥ 20, 3x + 3.5y ≤ 210, 6x + 2y ≤ 180, 30x + 40y ≥ 1200. These are the five asked for.
 - **Scheme (S p11).** B1: x ≥ 5 and y ≥ 20, both. B1: wool. B1: buttons, or equivalent. B1: time.
 
 ### (b) 5 marks
@@ -243,3 +243,198 @@ By level (J): AS 25 entries, A 14 entries. Reports exist for 24 entries; there i
 - **Scheme (S p16).** B1: 3x + 10y ≤ 288. M1 A1: intersection (16, 24). B1: 64.
 - **Printed defect (S p16).** This part is labelled (c).
 - **Report (R p64).** "a good discriminating request".
+
+## M-8 (19 marks) Insurance policies
+
+**Given.** x pension and y life policies a week. At least 3 of each; 60 and 20 minutes of explanation, 15 hours available; annual premium £600 and £120, total at least £4800; commission £48 and £36 (Q p7).
+
+### (a)(i) 1 mark
+- **Answer.** 60x + 20y ≤ 900, so 3x + y ≤ 45. **Scheme (S p17).** B1: using time.
+
+### (a)(ii) 3 marks
+- **Answer.** x ≥ 3, y ≥ 3, 5x + y ≥ 40.
+- **Scheme (S p17).** B1 + B1: x ≥ 3, y ≥ 3. B1: 600x + 120y ≥ 4800 or simplified.
+- **Report (R p65).** "a number" wrote two non-negativity inequalities here.
+
+### (b)(i) 5 marks
+- **Steps.** Quadrilateral with corners (3, 25), (3, 36), (14, 3), (7.4, 3).
+- **Scheme (S p17).** B1 suitable scales. B1: x = 3, y = 3. B1F: 3x + y = 45. B1F: 5x + y = 40. B1F: correct quadrilateral.
+- **Printed defect (S p17).** The sketch is inaccurate: its 5x + y = 40 line meets the x-axis near 9 instead of 8, and the circle marked E sits near y = 30, below the true vertex (3, 36).
+
+### (b)(ii) 2 marks
+- **Steps.** 48x + 36y = 576 is 4x + 3y = 48, through (12, 0) and (0, 16). Moving it outwards, the last vertex is (3, 36).
+- **Scheme (S p18).** B1: line 4x + 3y = 48. B1: E marked.
+
+### (c)(i) 2 marks
+- **Answer.** x = 3, y = 36. **Scheme (S p18).** B1F + B1F, from their quadrilateral.
+
+### (c)(ii) 1 mark
+- **Answer.** £1440 × 45 = £64 800. **Scheme (S p18).** B1F.
+
+### (d)(i) 2 marks
+- **Given.** Commission becomes £90 and £18; she was paid £1170.
+- **Steps.** 5x + y = 65 inside the region: (10, 15), (11, 10), (12, 5) (complete list).
+- **Scheme (S p18).** M1: 90x + 18y = 1170, the three pairs listed. A1 cao: any correct pair.
+
+### (d)(ii) 3 marks
+- **Steps.** 90x + 18y at corners: (14, 3) £1314; (3, 36) £918; (3, 25) and (7.4, 3) £720.
+- **Scheme (S p18).** B1F + B1F: x = 14, y = 3. B1 cao: £1314.
+- **Report (R p65).** Later parts answered less well; scales too small "in some" cases; the feasible region must be clearly indicated.
+
+## M-9 (14 marks) Car hire fleet
+
+**Given.** x Alpha cars at £12 500, y Beta at £7500, £187 500 in total; at least 10 cars; yearly running £1000 and £2000, limit £29 000 (Q p8).
+
+### (a) 3 marks
+- **Ask.** Show x + y ≥ 10, 5x + 3y ≤ 75, x + 2y ≤ 29.
+- **Scheme (S p19).** e1: cost 12 500x + 7500y ≤ 187 500 (note: "Equalities missing"). E1: insurance. E1: demand. "penalise by −1 once".
+- **Printed defects (S p19).** The cost result is printed 5x + y ≤ 75; the first code is a lower-case e1.
+- **Report (R p65).** The results had to be justified, not copied.
+
+### (b)(i) 5 marks
+- **Steps.** Corners (10, 0), (15, 0), (9, 10), (0, 14.5), (0, 10).
+- **Scheme (S p19).** B1 suitable scales. B1 × 3 for the inequalities (printed with a corrupted multiplication sign). B1 region.
+- **Report (R p65).** "some" did not indicate the region.
+
+### (b)(ii) 3 marks
+- **Answer.** Objective line P = 1200x + 1200y (parallel to x + y = constant); vertex (9, 10).
+- **Scheme (S p20).** M1 A1: profit line. B1: vertex.
+
+### (b)(iii) 3 marks
+- **Answer.** x = 9, y = 10, £22 800.
+- **Scheme (S p20).** B1: x, y. M1: 9 × 1200 + 10 × 1200. A1F: £22 800.
+
+## M-10 (15 marks) Necklaces and bracelets
+
+**Given.** Works up to 7 days; one necklace each working day and on some days also a bracelet; at most 10 items a week. x necklaces, y bracelets (Q p8).
+
+### (a) 3 marks
+- **Answer.** One necklace per working day gives 0 ≤ x ≤ 7; a bracelet only on a working day gives y ≤ x (so 0 ≤ y ≤ 7); also x + y ≤ 10.
+- **Scheme (S p20).** B1: range of x, and likewise y. B1: y ≤ x with reason. B1: x + y ≤ 10.
+
+### (b) 4 marks
+- **Steps.** Corners (0, 0), (7, 0), (7, 3), (5, 5).
+- **Scheme (S p21).** B1 B1 B1ft: one per boundary line, follow-through on the third. B1: region. The sketch shows y = x, x = 7, x + y = 10.
+
+### (c)(i) 4 marks
+- **Steps.** 20x + 10y at corners: 0, 140, 170, 150. So 7 necklaces and 3 bracelets.
+- **Scheme (S p21).** M1: vertices or a profit line. A1: vertices. A1: maximum at (7, 3). B1: the sentence giving 3 bracelets.
+
+### (c)(ii) 4 marks
+- **Ask.** New bracelet price so that the best plan needs only 5 days; smallest price.
+- **Steps.** 20x + By moves the optimum from (7, 3) to (5, 5) when B passes 20. At B = 20 the points (5, 5), (6, 4), (7, 3) all give £200.
+- **Scheme (S p22).** M1: wants the maximum of 20x + By at (5, 5). A1: B < 20 gives (7, 3). M1: B ≥ 20 gives (5, 5). A1: at least £20.
+- **Alternative (J).** At exactly £20 five days is one optimum among three; a price just above £20 makes it the only one.
+
+## M-11 (12 marks) Read and finish a tableau
+
+**Given.** Tableau, columns P, x, y, z, s, t, u, v, value: (1, −2, 0, 0, 2, 0, 0, 1 | 60), (0, −2, 0, 1, 1, 0, 0, −1 | 15), (0, 1, 0, 0, 2, 1, 0, 2 | 25), (0, 2, 0, 0, −1, 0, 1, 1 | 40), (0, 1, 1, 0, 0, 0, 0, 4 | 30) (Q p10).
+
+### (a) 1 mark
+- **Answer.** Slack variables. **Scheme (S p22).** B1.
+
+### (b) 1 mark
+- **Answer.** 4. **Scheme (S p22).** B1.
+
+### (c) 5 marks
+- **Steps.** x column (−2): ratios 25/1 = 25, 40/2 = 20, 30/1 = 30; pivot 2 in the fourth row. No tie.
+
+| P | x | y | z | s | t | u | v | value |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | 100 |
+| 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 55 |
+| 0 | 0 | 0 | 0 | 5/2 | 1 | −1/2 | 3/2 | 5 |
+| 0 | 1 | 0 | 0 | −1/2 | 0 | 1/2 | 1/2 | 20 |
+| 0 | 0 | 1 | 0 | 1/2 | 0 | −1/2 | 7/2 | 10 |
+
+- **Scheme (S p22).** M1 A1: choice of pivot and making it 1. M1 A1: row operations. A1.
+
+### (d) 3 marks
+- **Answer.** No negative entry in the objective row; P = 100 at x = 20, y = 10, z = 55.
+- **Scheme (S p23).** B1: no negatives in top row. B1ft: P = 100. B1ft: x, y, z.
+
+### (e) 2 marks
+- **Answer.** s = u = v = 0, t = 5; one inequality has slack.
+- **Scheme (S p23).** B1: values. B1: one.
+
+## M-12 (15 marks) Two pizza bases
+
+**Given.** x Romano (150 g flour, 50 g butter, 1 egg), y Sardino (300 g, 20 g, 1 egg). 7.5 kg flour, 1 kg butter, 30 eggs (Q p10).
+
+### (a) 3 marks
+- **Answer.** x + 2y ≤ 50, 5x + 2y ≤ 100, x + y ≤ 30.
+- **Scheme (S p23).** B1 each: flour, butter, eggs.
+
+### (b) 4 marks
+- **Steps.** Corners (0, 0), (20, 0), (13⅓, 16⅔), (10, 20), (0, 25).
+- **Scheme (S p24).** B1ft (no description beside it), B1ft one per line, B1ft region.
+
+### (c) 4 marks
+- **Given.** Profit £1 and £1.50.
+- **Steps.** At corners: 20, 38⅓, 40, 37.5. Make 10 Romano and 20 Sardino.
+- **Scheme (S p24).** M1: vertices or profit lines. A1: the five vertices. A1: maximum at (10, 20). B1: the statement of 20 Sardinos.
+
+### (d) 4 marks
+- **Given.** Profit £2 and £1.50.
+- **Steps.** Continuous optimum (13⅓, 16⅔) = £51⅔, not integer. Integer search: (13, 17) with £51.50, the unique best.
+- **Scheme (S p24-25).** M1: maximum of 2x + 1.5y. A1: reached at (13⅓, 16⅔) but fractions of a pizza are impractical. M1: searches nearby integer points. A1: (13, 17).
+- **Printed defect (S p24).** The scheme's labels are shifted: the question's (c) has no label and its (d) is labelled (c) and then (d).
+
+## M-13 (17 marks) Three painkillers
+
+**Given.** Batches x, y, z. Ingredient use (aspirin, bupro, codeine): (1, 1, 3), (2, 1, 6), (1, 1, 2); available 60, 55, 140; profit £15, £10, £10. Table printed with columns by ingredient (Q p12).
+
+### (a) 3 marks
+- **Answer.** Maximise P = 15x + 10y + 10z subject to x + 2y + z ≤ 60, x + y + z ≤ 55, 3x + 6y + 2z ≤ 140, x, y, z ≥ 0.
+- **Scheme (S p25).** B1: objective. B1: one inequality. B1: the other two.
+
+### (b) 2 marks
+- **Answer.** Rows (0, 1, 1, 1, 0, 1, 0 | 55) and (0, 3, 6, 2, 0, 0, 1 | 140) under the two printed rows (columns P, x, y, z, s, t, u).
+- **Scheme (S p25).** B1: coefficients of x, y, z. B1: slacks.
+
+### (c) 5 marks
+- **Given.** The question directs increasing z (not the most negative column).
+- **Steps.** Ratios 60, 55, 70; pivot 1 in the second constraint row.
+
+| P | x | y | z | s | t | u | value |
+|---|---|---|---|---|---|---|---|
+| 1 | −5 | 0 | 0 | 0 | 10 | 0 | 550 |
+| 0 | 0 | 1 | 0 | 1 | −1 | 0 | 5 |
+| 0 | 1 | 1 | 1 | 0 | 1 | 0 | 55 |
+| 0 | 1 | 4 | 0 | 0 | −2 | 1 | 30 |
+
+- **Scheme (S p26).** M1 A1: pivot. M1 A1: row operations. A1.
+
+### (d) 4 marks
+- **Steps.** x column: ratios 55, 30; pivot 1 in the third constraint row. Rows (1, 0, 20, 0, 0, 0, 5 | 700), (0, 0, 1, 0, 1, −1, 0 | 5), (0, 0, −3, 1, 0, 3, −1 | 25), (0, 1, 4, 0, 0, −2, 1 | 30).
+- **Scheme (S p26).** M1 A1.
+- **Printed defect (S p26).** Only M1 A1 (2 codes) against 4 marks.
+
+### (e) 3 marks
+- **Answer.** £700 with 30, 0 and 25 batches; people who want Yourelax get none.
+- **Scheme (S p26).** B1ft: £700. B1ft: the batches. B1: a reason such as no Yourelax is made.
+
+## M-14 (16 marks) Mixed packs of nails, screws and hooks
+
+**Given.** Pack X: 1000 nails, 1500 screws, 500 hooks, £6. Pack Y: 100 of each, £1. Needs 5000, 6000, 3000 (Q p13).
+
+### (a) 4 marks
+- **Answer.** 10x + y ≥ 50 (shown), 15x + y ≥ 60, 5x + y ≥ 30.
+- **Scheme (S p27).** B1: nails. A1: screws unsimplified. A1: 15x + y ≥ 60. A1: hooks, 5x + y ≥ 30.
+- **Printed defects (S p27).** The screws line reads 1500x + 100y ≥ 60 (should be 6000); the hooks line is headed "enough nails".
+
+### (b) 5 marks
+- **Steps.** Region above all three lines; corners (0, 60), (2, 30), (4, 10), (6, 0).
+- **Scheme (S p27).** B1 B1 B1: one per line. M1 A1: feasible region.
+- **Report (R p65).** "a minority" took the wrong region.
+
+### (c) 4 marks
+- **Steps.** C = 6x + y at corners: 60, 42, 34, 36. So 4 X packs and 10 Y packs, £34 (unique integer minimum).
+- **Scheme (S p27).** M1: vertex check or lines and gradients. A1 A1: (4, 10), value 34. B1: statement. Special case B2 for the correct answer alone (printed "sc B2 for cao").
+
+### (d) 3 marks
+- **Given.** Three identical packs for the price of two.
+- **Steps (this record).** Cost = 6(x − floor(x/3)) + (y − floor(y/3)). Integer search: unique minimum £24 at (6, 0).
+- **Scheme (S p28).** M1: checks a vertex under the offer. A1 B1: minimum at (6, 0), £24, buy 6 X packs only. Its note says strictly this is a two-thirds price, giving multiples of 3.
+- **Note (J).** A flat two-thirds price would not move the optimum from (4, 10); the change comes from the offer only applying to complete threes.
+
