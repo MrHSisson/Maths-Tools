@@ -1,8 +1,8 @@
 # DD Linear programming (including the Simplex algorithm): roadmap
 
-Status: built and audited twice by agents; second-round fixes not yet rechecked; exam chains still to come. Not independently approved. No tool, generator or lesson is designed here.
+Status: built and audited twice by agents; second-round fixes not yet rechecked; exam chains written and not yet checked. Not independently approved. No tool, generator or lesson is designed here.
 
-This is the readable account of the topic. The lookup layer is [catalogues.md](catalogues.md). Mark-by-mark exam chains will be in chains.md, and parts that recur across them in styles.md; neither is written yet.
+This is the readable account of the topic. The lookup layer is [catalogues.md](catalogues.md). Exam chains with parts, order and guide marks are in [chains.md](chains.md), and parts that recur across them in [styles.md](styles.md); neither is checked yet.
 
 **Reading the citations.** `spec p29` = A level specification, printed page. `C4` = Cambridge chapter 4 (PDF page), `H3` = Hodder chapter 3 (printed page), `O14` = Oxford section 14.1 and `O30` = Oxford section 30.1 (printed pages). `C-n` = entry in [exam-record-current.md](exam-record-current.md) (current-specification pack), `L-n` = [exam-record-legacy1a.md](exam-record-legacy1a.md) and [exam-record-legacy1b.md](exam-record-legacy1b.md), `M-n` = [exam-record-legacy2.md](exam-record-legacy2.md) (L and M are legacy packs). `Q p`, `S p`, `R p` = question, scheme and report page of the pack. Textbook rows are in [cases.md](cases.md) and [cases-oxford.md](cases-oxford.md). (J) marks a judgement or working of our own; "script" means checked by computer on small cases.
 

@@ -1,6 +1,6 @@
 # DD Linear programming (including the Simplex algorithm): entry page
 
-Status: **built and audited twice by agents; second-round fixes not yet rechecked; exam chains still to come. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **built and audited twice by agents; second-round fixes not yet rechecked; exam chains written and not yet checked. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DD. AS covers DD1 and DD2 (formulating; solving graphically). A level adds DD3 and DD4 (the Simplex algorithm, slack variables, interpreting tableaux). Games solved as linear programmes (DF6) appear here only from the Simplex side.
 
@@ -8,6 +8,8 @@ AQA Further Maths, Decision, section DD. AS covers DD1 and DD2 (formulating; sol
 |---|---|
 | [roadmap.md](roadmap.md) | The readable layer: scope, the ideas in the order students meet them, choosing a method, how it is examined, how students go wrong |
 | [catalogues.md](catalogues.md) | The lookup layer: where each book starts, scope, vocabulary, facts with where printed, textbook question styles, exam chain families over all 117 entries, representations, errors, printed defects |
+| [chains.md](chains.md) | Exam chains with the parts, order and guide marks of real questions, legacy styles and differences to settle (not yet checked) |
+| [styles.md](styles.md) | Parts that recur across the chains, as a loose layer (not yet checked) |
 | [cases.md](cases.md), [cases-oxford.md](cases-oxford.md) | 162 textbook rows from worked examples and exercises |
 | [books-notes.md](books-notes.md), [books-notes-oxford.md](books-notes-oxford.md) | Book by book: sequence, definitions, where books differ, warnings, defects |
 | [exam-record-current.md](exam-record-current.md) | 18 current entries, 128 marks, and the specification clauses |
@@ -16,15 +18,13 @@ AQA Further Maths, Decision, section DD. AS covers DD1 and DD2 (formulating; sol
 | [coverage.md](coverage.md) | What was read, what was checked, what was not |
 | [correction-register.md](correction-register.md) | Faults found in this folder |
 
-chains.md (mark-by-mark exam chains) and styles.md (parts that recur) are not written yet.
-
 ## Where to find an answer
 
 | Question | Go to |
 |---|---|
 | What is AS and what is A level? | roadmap section 1; catalogues section 2 |
 | Where does each textbook start, and in what order? | catalogues section 1 |
-| What parts and marks did a real question have? | the exam records |
+| What parts and marks did a real question have? | [chains.md](chains.md); the exam records for the full solutions |
 | What chain families are there, and how many entries? | catalogues section 6 |
 | What facts and conventions are used, with variants, and where printed? | catalogues section 4; roadmap section 2 |
 | What is the key vocabulary and notation? | catalogues section 3 |

@@ -93,7 +93,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 **Other current forms.** Chains 1 and 2 are formulation only. Chain 6 also starts from a drawn line.
 
-**Legacy variations.** None as a whole question. L-6(a), L-14(a) and L-23(a) start from a given region or inequalities with a budget.
+**Legacy variations.** None as a whole question. M-7(b)(v) and M-33(c) also ask about the effect of a changed limit.
 
 ## 4. Draw the region and maximise
 
@@ -129,7 +129,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 **Other current forms.** Chain 6(a)(ii) also completes a graph from a context.
 
-**Legacy variations.** Legacy graphical questions on two variables are under "Legacy-only styles"; many ask for a final comment on the answer, for example M-39(d).
+**Legacy variations.** Legacy graphical questions on two variables are under "Legacy-only styles"; M-39(d) also ends with a comment on the answer.
 
 ## 6. Explain a drawn line, finish the graph, state an assumption
 
@@ -216,7 +216,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 **Other current forms.** None.
 
-**Legacy variations.** None as a one-mark question; many legacy graphical parts ask for the optimal vertex as part of a longer solution.
+**Legacy variations.** None as a one-mark question. M-6(b)(ii), M-8(b)(ii) and M-9(b)(ii) ask for the optimal vertex as one part of a longer solution.
 
 ## 11. Range of the objective when one vertex is optimal
 
@@ -231,7 +231,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 **Other current forms.** None.
 
-**Legacy variations.** L-21, L-32, L-54 and L-55 also use an unknown in the objective; see "Legacy-only styles".
+**Legacy variations.** M-4(d), M-10(c)(ii), M-18(c)(ii) and M-19(c)(iii) also find an unknown price in the objective from facts about the optimum.
 
 ---
 
@@ -266,7 +266,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 **Other current forms.** Chain 14(c)(i) and chain 15(b)(ii) ask how you know a tableau is optimal.
 
-**Legacy variations.** Legacy questions ask why a tableau is or is not optimal in words, for example L-30, L-45 and M-23; none uses an unknown constant in this way.
+**Legacy variations.** L-13(b)(ii), L-18(b)(ii) and L-22(b)(ii) find the values of an unknown k for which a tableau is not yet optimal, and L-9(c)(i) explains why one is optimal when k = 1.
 
 ## 14. Turn a minimisation into a maximisation, one iteration, read it
 
@@ -305,7 +305,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 **Other current forms.** Chain 17(b) builds a tableau from the student's own inequalities.
 
-**Legacy variations.** Legacy three-variable Simplex questions from a story are under "Legacy-only styles", for example L-3, L-18, M-13 and M-38.
+**Legacy variations.** M-13 and M-15 are three-variable Simplex questions from a story.
 
 ## 16. Game: dominance, tableau, one iteration, missing probability
 
@@ -354,7 +354,7 @@ Places where current questions, or their schemes, differ. No series or year is p
 
 | No. | Chains | Where they differ | Suggested choice |
 |---|---|---|---|
-| 1 | 1, 2, 3 | Chain 3's report says leaving out whole numbers lost the last formulation mark; C-14's scheme accepts that omission; the C-4 and C-6 typical answers state them but the schemes do not say whether they are needed | State whole numbers in every formulation |
+| 1 | 1, 2, 3 | The C-4 and C-9 reports list leaving out whole numbers as a lost mark; C-14's scheme accepts that omission; the C-6 typical answer states them but its scheme does not say whether they are needed | State whole numbers in every formulation |
 | 2 | 1, 2, 6, 7, 8 | C-4, C-6 and C-14 need both variables defined as "number of"; C-12, C-13 and C-17 need only one | Define both as "number of" |
 | 3 | 7, 8 | Two 8-mark full graphical solutions share the marks differently: C-13 has method marks for the time or cost inequality and the minimum limits; C-17 has a mark each for cost, time and the three wholesaler limits, with no method marks | Keep the split of the chain you build from |
 | 4 | 1, 2, 4 | Non-negativity: C-9's scheme allows x ≥ 0 to be included; the C-14 report lists missing non-negativity as a loss; C-1 does not print it at all | Print x ≥ 0 and y ≥ 0 in the question, and expect it in formulations |
@@ -365,7 +365,7 @@ Places where current questions, or their schemes, differ. No series or year is p
 
 ## Legacy-only styles
 
-No legacy question below has the same whole set of asks and set-up as a current question (L-59 does, and sits under chain 4). The number in square brackets is the mark for that part. Givens are in my words. Strict signs and whole-number conditions are as the question states them. Awards mark by mark are in the exam records.
+No legacy question below has the same whole set of asks and set-up as a current question (L-59 comes closest, and sits under chain 4). The number in square brackets is the mark for that part. Givens are in my words. Strict signs and whole-number conditions are as the question states them. Awards mark by mark are in the exam records.
 
 ### Draw a region, then use two objectives
 
