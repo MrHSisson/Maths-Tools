@@ -345,3 +345,72 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 **Other current forms.** Chain 16 is the version with the formulation printed. The same question is in DF chain 19.
 
 **Legacy variations.** L-51 is a game solved by Simplex (mainly DF).
+
+---
+
+## To settle
+
+To be filled after the legacy lines.
+
+---
+
+## Legacy-only styles
+
+No legacy question below has the same whole set of asks and set-up as a current question (L-59 does, and sits under chain 4). The number in square brackets is the mark for that part. Givens are in my words. Strict signs and whole-number conditions are as the question states them. Awards mark by mark are in the exam records.
+
+### Draw a region, then use two objectives
+
+- **L-1** (10). x + y ≤ 60, 2x + y ≤ 80, y ≥ 20, x ≥ 15, y ≥ x. Blank grid, 0 to 60 on each axis.
+  - (a) [5] Draw the constraints and show the feasible region.
+  - (b)(i) [2] Find the maximum of P = x + 4y, with x and y. (b)(ii) [3] The same for P = 4x + y.
+- **L-6** (10). y ≥ 20, x + y ≥ 25, 5x + 2y ≤ 100, y ≤ 4x, y ≥ 2x. Grid x 0 to 20, y 0 to 60.
+  - (a) [6] Draw and show the feasible region.
+  - (b) [4] Find the minimum of P = x + 2y and of P = −x + y, with x and y each time.
+- **L-14** (10). x ≥ 0, y ≥ 0, x + 4y ≤ 36, 4x + y ≤ 68, y ≤ 2x, y ≥ x/4. Grid x 0 to 20, y 0 to 10, printed sideways.
+  - (a) [6] Draw and show the feasible region.
+  - (b)(i) [2] Maximum of P = x + 5y, with coordinates. (b)(ii) [2] Maximum of P = 5x + y, with coordinates.
+- **L-23** (9). x + y ≤ 30, 2x + y ≤ 40, y ≥ 5, x ≥ 4, y ≥ x/2. Blank grid.
+  - (a) [5] Draw and show the feasible region.
+  - (b)(i) [2] Maximum of F = 3x + y. (b)(ii) [2] Maximum of F = x + 3y.
+
+### Read a drawn region
+
+- **L-32** (12). A drawn region, unwanted sides hatched, bounded by the line x = 20, the line y = 10, the line through (0, 100) and (100, 0), the line of gradient 1 through (0, 40), and the line through (20, 120) and (80, 0). No equations are printed.
+  - (a)(i) [2] Maximum of 2x + 3y. (a)(ii) [2] Maximum of 3x + 2y. (a)(iii) [2] Minimum of −2x + y.
+  - (b) [6] Find the five inequalities that define the region.
+- **L-48** (10). A drawn region bounded by x = 7, y = 7, the line through (0, 0) and the marked point (10, 20), the line through (0, 0) and (30, 10), the line from (0, 20) to (40, 0) and the line from (0, 15) to (20, 0).
+  - (a) [7] Find the six inequalities.
+  - (b) [3] Find the maximum of 2x + 5y and the point where it occurs.
+- **L-54** (9). A hatched region bounded by a vertical line near x = 2, y = 2, x = 20, y = 20, the line from (0, 8) to (8, 0) and the line from (0, 24) to (24, 0). The left line is drawn at 2.5 on the page; the scheme takes x ≥ 2.
+  - (a) [4] Find the six inequalities.
+  - (b)(i) [2] Maximum of x + 3y. (b)(ii) [3] Minimum of −x + 2y.
+- **L-55** (11). A hatched region bounded by both axes, the line from (0, 50) to (50, 0), the line from (0, 200) to (100, 0) and the line from (0, 120) through the marked point (50, 100).
+  - (a)(i) [3] Maximum of 2x + 3y. (a)(ii) [2] Minimum of 4x + y.
+  - (b) [6] Find the five inequalities.
+- **M-16** (15). A factory makes x Xtreme and y Yltra tractors. Maximise P = 2x + 3y subject to x ≥ 0, y ≥ 0, x + 2y ≤ 30, 3x + 2y ≤ 42, x + y ≤ 16. A sketch shades the region, with Lines 1, 2, 3 and vertices O, A, B, C, D (the sketch is not to scale).
+  - (a) [2] State the equations of Lines 1, 2 and 3.
+  - (b) [3] Solve 3x + 2y = 42 and x + y = 16 and state the coordinates of C.
+  - (c) [4] Given O (0, 0), A (0, 15), B (2, 14) and D (14, 0), solve the problem completely.
+  - (d)(i) [2] At most 20% of the tractors made can be Yltras: show this is 4y ≤ x. (d)(ii) [4] How many of each should now be made to maximise P?
+
+### Formulate, with no graph or Simplex
+
+- **L-2** (8). Balloon packs: gold, silver and bronze (x, y, z each hour) hold balloon types A, B, C as gold 2, 3, 6; silver 3, 4, 2; bronze 5, 3, 2. At most 400 of each type an hour; at least 1000 balloons packed; more type A than type B; type C at most 40% of all balloons.
+  - [8] Six inequalities besides x, y, z ≥ 0, simplified.
+- **L-15** (8). Novelty boxes: red, blue and green (x, y, z a day) hold toys A, B, C as red 2, 3, 4; blue 3, 1, 3; green 4, 5, 2. At most 360 A, 300 B, 400 C; more A than B; A and B together at least as many as C; at least 40% of all toys type C.
+  - [8] Six inequalities besides non-negativity, simplified.
+- **L-24** (8). Hinges: basic, standard and luxury (x, y, z a day) use components A, B, C as basic 2, 3, 1; standard 4, 2, 3; luxury 3, 4, 5. At most 360 A, 270 B, 450 C; at least 720 components used in all; at least 40% of components used are type A.
+  - [8] Five inequalities besides non-negativity, simplified.
+- **L-33** (8). Plain, bland and ordinary widgets (x, y, z a day) need minutes on machines A, B, C: plain 5, 12, 24; bland 4, 8, 12; ordinary 3, 10, 18. A runs 3 hours a day, B 4 hours, C 9 hours. More plain than bland, more bland than ordinary, and at least 40% of output plain.
+  - [8] Six inequalities besides non-negativity, with simplified whole-number coefficients.
+- **L-49** (7). A family buys x bottles of ordinary red, y of vintage red and z of white a year: at least 10 of each and 100 in all; £2, £5 and £3 a bottle with at most £400; vintage red at least 40% of all bottles; white at most 60% of the two reds together.
+  - [7] Seven inequalities, simplified where possible.
+- **L-60** (6). Hanging baskets: standard, superior and luxury (x, y, z a day) use ivy, lobelia and primula as 1, 2, 3; 2, 3, 3; 3, 5, 4. At least 30 ivy, 50 lobelia and 40 primula a day, at most 200 plants in all, and at least 40% of plants lobelia.
+  - [6] Five inequalities, simplified where possible.
+- **M-20** (8). Sofas: Chesterfields, Darleys and Edales (c, d, e a week). At least 20 of each; a Chesterfield or Darley takes 20 man-hours and an Edale 30, with 2000 available; at most half the sofas are Edales.
+  - (a) [3] Write all the conditions as inequalities in c, d, e.
+  - (b) [2] Deduce that 2e ≤ 2(c + d) ≤ 200 − 3e.
+  - (c) [3] Hence show that at most 40 Edales can be made; for 40 Edales, how many Chesterfields and Darleys?
+- **M-31** (12). A hotel owner splits 500 m² between restaurant, bar and lounge. The restaurant earns about £0.75 per m² a night and the bar about £1; refurbishment costs £1250, £1000 and £800 per m², with £500 000 in all; the lounge earns nothing but should be at least 150 m².
+  - (a) [6] Formulate a three-variable problem maximising profit per night (one equality for area, two inequalities). Then [1] explain why it cannot easily be solved graphically, and [3] use the equality to remove the lounge variable, giving a two-variable problem (not solved).
+  - (b) [2] Staff needed are proportional to floor area in each room and staff are limited: explain how this constraint differs from the others, and why it cannot be put in the model.
