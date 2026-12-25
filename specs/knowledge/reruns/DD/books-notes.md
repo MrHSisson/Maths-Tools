@@ -2,9 +2,37 @@
 
 Status: built by one agent, not audited.
 
-Books: C4 (Cambridge ch.4, cited by PDF page 1-29) and H3 (Hodder ch.3). Oxford (O14, O30) is in books-notes-oxford.md. The worked examples and exercise questions are in cases.md, with defect codes matching those below. Wording here is our own. (J) marks a judgement.
+Books: C4 (Cambridge ch.4, cited by PDF page 1-29) and H3 (Hodder ch.3, cited by printed page 43-57, which is PDF page 1-15). Oxford (O14, O30) is in books-notes-oxford.md. The worked examples and exercise questions are in cases.md, with defect codes matching those below. Wording here is our own. (J) marks a judgement.
 
 Specification (spec page 29 and AS page 22): DD1 formulate constrained optimisation problems; DD2 solve them by graphical methods; DD3 use the Simplex algorithm to maximise and minimise, including slack variables; DD4 interpret a Simplex tableau. DD1 and DD2 are AS and A level. DD3 and DD4 are A level only.
+
+## Read first: printed errors not to copy
+
+| Code | Where | What is printed | What is right |
+|---|---|---|---|
+| H3-D1 | H3 pp51-53, WE3.7 | Minimum of 2x+y−3z is −9.5 at (0.5, 0, 3.5) | The problem is unbounded: no minimum. (0,10,22) is feasible and gives −56 |
+| H3-D2 | H3 p53, Step 7 | Stop when no variable has a negative objective coefficient and a positive entry elsewhere in its column | A negative objective coefficient with no positive entry means the objective is unbounded, not that the optimum is reached |
+| C4-D2 | C4 p5, WE4.4 | Cost 120−x+2y | 120+x+2y |
+| C4-D1 | C4 pp5-6, WE4.5 | A constraint with its y missing | 4x+3y ≥ 15.625 |
+| C4-D11 | C4 p21 | Three tableaux, one meant to be correct | All three have a wrong sign |
+| C4-D12 | C4 p22, Ex4C Q5 | Next pivot for a maximisation | The problem is unbounded |
+
+## Where the books differ
+
+| Point | C4 | H3 |
+|---|---|---|
+| Names of quantities | Variables, objective function, constraints; non-negativity constraints also called "trivial" | "Control variables", objective function, "constrained optimisation" |
+| Graph | Unwanted side shaded (WE4.7 shades the region and says so); "optimum vertex", "objective lines" | Unwanted side shaded; feasible region R; "objective line method" |
+| Integer solutions | Check points near the optimum, overlay a grid, or tabulate the best y for each x; warns the answer may be far from the vertex | Check neighbouring integer points; says this does not guarantee optimality |
+| Slack names | s, t, u or s1, s2 | s1, s2, s3 |
+| Tableau | P, variables, slacks, unnamed right-hand column | P, variables, slacks, "Value", plus an "Equation" column of circled numbers that keep counting up; pivot element circled |
+| Row reference | "Row 1" is the objective row | By equation number |
+| Pivot column | Any negative; usually the most negative, earliest on a tie | Any negative; the most negative is "conventional"; "ratio test" for the row |
+| Basic variable | Column of 0s and a single 1 | p50: appears in only one row (non-basic: in more than one). p53: a single 1 and otherwise zeros |
+| Stopping | No negative entry in the objective row | As H3-D2 (wrong for unbounded cases); in WE3.6, all coefficients positive |
+| Minimising | Maximise Q = −P, given non-negative variables and a feasible origin | "Sometimes" by maximising −P, still lettered P |
+| Restrictions on Simplex | Maximise; ≤ with non-negative right-hand side; variables non-negative | ≤ form and non-negative right-hand side; names two-stage and big-M as the variations for ≥ |
+| Second year or A level marking | Simplex section flagged Y2 | Not flagged |
 
 ## C4 (Cambridge)
 
@@ -69,3 +97,48 @@ Specification (spec page 29 and AS page 22): DD1 formulate constrained optimisat
 
 ### Outside the specification
 Nothing in the chapter needs a method beyond DD1-DD4 (J). The matrix-equation view of a tableau (p16) is an aside, and the chapter points forward to Simplex in game theory (p20), which is topic DF. There is no two-stage or big-M method: every Simplex problem starts with the origin feasible.
+
+## H3 (Hodder)
+
+### Sequence
+1. Opening question and section 1, formulating (p43): one example.
+2. Section 2, solving graphically (pp44-46): shading, objective line, vertex values, integer points, minimisation with ≥ constraints. WE3.2-3.4, Activity 3.1, Exercise 3.1 (pp46-48, 10 questions, several marked as from MEI papers).
+3. Section 3, Simplex (pp48-53): slack variables, equations beside the tableau, ratio test, pivot column and row, basic variables, second iteration, restrictions, minimising with three variables. WE3.5-3.7.
+4. Exercise 3.2 (pp53-54, 5 questions) and Exercise 3.3 (pp54-56, 8 questions); learning outcomes and key points (p57). The learning outcomes repeat the wording of DD1-DD4.
+
+### Definitions and notation
+- Linear programming solves logistical problems with linear constraints; the objective function is what is to be maximised or minimised; x and y are control variables (p43).
+- Feasible region: where all constraints hold; vertices are its corners (p44).
+- Slack variable: the non-negative amount added to make a ≤ constraint an equation; the larger it is, the further the point is from that line (p48).
+- Ratio test: divide each right-hand value by the pivot-column entry and take the lowest; only rows with a positive entry count (pp49, 52).
+- Objective row written P − (objective) = 0; the start is the origin, P = 0 (pp48-49).
+- Each iteration moves to another vertex when there are two control variables (p49).
+- Pivot row is divided to make the pivot 1, then added to or subtracted from the other rows (pp49-50).
+- Reading a tableau: non-basic variables are zero; basic ones take the right-hand value (pp50, 53).
+
+### Warnings and advice the book gives
+- Integer answers: consider neighbouring points inside the region; state the answer in context (p45).
+- Show the ratio test working and name the pivot row (margin, p50).
+- The most negative column need not give the biggest gain in the end (p49).
+- Restrictions: ≤ constraints and non-negative right-hand values; this does not apply to the objective row (p51).
+- The pivot-column entry must be positive, otherwise the objective would fall (p52).
+
+### Printed defects
+
+| Code | Where | What is printed | What is right |
+|---|---|---|---|
+| H3-D1 | pp51-53, WE3.7 | An optimum for an unbounded problem. The tableaux themselves are arithmetically right | No minimum exists: (x, y, z) = (1/2 + t/2, t, 7/2 + 7t/2) is feasible for every t ≥ 0 with value −19/2 − 17t/2 |
+| H3-D2 | p53, WE3.7 Step 7 | A stopping rule that ends on an unbounded column | See above |
+| H3-D3 | p44 | The maximum is at a vertex unless the objective line has the gradient of a constraint line | It is still attained at a vertex; then a whole edge is optimal |
+| H3-D4 | p46 Ex3.1 Q1 and p47 Q5 | Non-negativity not stated | Needed in general; these two answers are the same either way |
+| H3-D5 | p54, Ex3.2 Q5 | "tempoary" | Spelling only |
+
+The figure for WE3.4 (p46) labels the meeting of y = 3 and y = 3x as C, which is outside the feasible region.
+
+### Outside the specification
+The two-stage Simplex and big-M methods are named on p51 and not taught. Nothing else in the chapter goes beyond DD1-DD4 (J).
+
+## Gaps that both books leave (J)
+- Neither says how to recognise an unbounded problem from a tableau.
+- Neither discusses degenerate (zero-ratio) pivots, although both set them.
+- Multiple optima are seen through examples (C4 WE4.7b, Ex4C Q8; H3 Ex3.3 Q5); neither gives the tableau sign of them (a zero objective entry under a non-basic variable).
