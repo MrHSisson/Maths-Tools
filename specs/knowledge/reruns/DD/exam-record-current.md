@@ -28,7 +28,7 @@ Notes on the wording:
 
 ## Index of entries
 
-18 entries in `C.pdf`, 128 marks (totals added from the part marks; every scheme total agrees). Topic, clauses and level are judgements (J) from what each part asks against the clauses; the pack prints none of them. "AS" means every part can be done with DD1-DD2; "A" means at least one part needs DD3, DD4 or DF6.
+18 entries in `C.pdf`, 128 marks (totals added from the part marks; every scheme total agrees). Topic, clauses and level are judgements (J) from what each part asks against the clauses; the pack prints none of them. "AS" means no part needs DD3, DD4 or DF6; "A" means at least one does.
 
 | ID | Marks | Q p | S p | R p | What is examined | Topic and clauses (J) | Level (J) |
 |---|---:|---|---|---|---|---|---|
