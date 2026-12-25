@@ -66,7 +66,7 @@ Report coverage: reports exist for C-1 to C-9 and C-14 to C-16 (R p22-24). There
 - **Steps.** Line x + y = 20 through (0, 20) and (20, 0). Line 3x + y = 30 through (0, 30) and (10, 0). Line 2y = x through (0, 0) and (30, 15). R is below the first, on or above the second, on or above the third: a triangle with vertices (5, 15), (40/3, 20/3), (60/7, 30/7).
 - **Scheme (S p2).** B1 (1.1b): x + y = 20. B1 (1.1b): 3x + y = 30. B1 (1.1b): 2y = x. R1 (2.2a): fully correct region, identified. The printed figure shades the unwanted side and writes R in the triangle.
 - **Report (R p22).** "just under three-quarters" got all four; "The vast majority" drew all three lines, then "some students" chose the wrong region.
-- **Note (J).** The missing non-negativity conditions do not matter: the three constraints already force x ≥ 5 and y ≥ 30/11 or more.
+- **Note (J).** The missing non-negativity conditions do not matter: the three constraints already force x ≥ 5 and y ≥ 30/7.
 
 ### (b) 3 marks
 - **Ask.** Solve: state x, y and P.

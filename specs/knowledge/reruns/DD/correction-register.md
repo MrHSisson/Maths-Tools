@@ -22,3 +22,9 @@ Reports are in [agent-audit/](agent-audit/). Six auditors; repeated findings are
 | B4 | legacy1a B2 | writing inequalities back from a printed tableau, and related slack asks, were missing | `L2.pdf` pp28, 29; records | **Fixed**: roadmap 2.8, 4; catalogues 4, 6. **Rejected in part**: M-28(a) formulates from a table of hours (`L2.pdf` p29), it does not read a tableau; M-17(a) asks for the objective only |
 | B5 | books-a B1 | tableau reading rule had no exception for two unit columns in one row | C4 PDF p23; case rows Ex4C Q7, Q9 | **Fixed**: roadmap 2.10; catalogues 3, 4 |
 | B6 | books-a B2 | price, cost and resource change follow-ups were missing | H3 pp47, 48, 54, 56; records M-4, M-5, M-7, M-10, M-14, M-18, M-25, M-33, M-35; `L2.pdf` p34 | **Fixed**: roadmap 2.6; catalogues 4, 5, 6. The auditor had not looked at the exam records: graphical versions are examined, the reading from a final tableau is textbook only |
+
+## Round 1 audit: discrepancies
+
+| Report | Items | Handling |
+|---|---|---|
+| round1-current | D1-D12 | All applied: DD4 count (current 6); current report errors added to catalogues 8 and roadmap 5; features completed; wording list, vocabulary, representations; C-15 described as a form without iteration; 13 three-variable entries; stopping wording; working-backwards examples; C-1 note corrected to y ≥ 30/7; bare-answer list |
