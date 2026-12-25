@@ -641,3 +641,142 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 - **Scheme (S p40).** M1: try z = 0. A1: x + y ≤ 11, 3x + y ≤ 22. M1: maximise 4x + 3y. A1: x = 5, y = 6, £38.
 - **Report (R p65).** Performance "very mixed"; the last part discriminated.
 
+## M-23 (10 marks) One more iteration with four slacks
+
+**Given.** Columns P, x, y, z, s, t, u, v: (1, 0, 0, −4, 2, 1, 0, 0 | 43), (0, 1, 0, −4, 1, −1, 0, 0 | 17), (0, 0, 1, 2, 0, 2, 0, 0 | 26), (0, 0, 0, 4, −1, 1, 1, 0 | 36), (0, 0, 0, 1, 1, 2, 1, 1 | 10) (Q p23).
+
+### (a) 5 marks
+- **Steps.** z column: ratios 26/2 = 13, 36/4 = 9, 10/1 = 10; pivot 4 in the third constraint row.
+
+| P | x | y | z | s | t | u | v | value |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 1 | 2 | 1 | 0 | 79 |
+| 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 53 |
+| 0 | 0 | 1 | 0 | 1/2 | 3/2 | −1/2 | 0 | 8 |
+| 0 | 0 | 0 | 1 | −1/4 | 1/4 | 1/4 | 0 | 9 |
+| 0 | 0 | 0 | 0 | 5/4 | 7/4 | 3/4 | 1 | 1 |
+
+- **Scheme (S p40).** M1 A1: choice of pivot and reducing it to 1. M1: zeros elsewhere. A1 A1.
+- **Report (R p65).** The common mistake was the wrong pivot; "Some" did not compare the three ratios and take the lowest.
+
+### (b) 3 marks
+- **Answer.** No negative in the objective row; P = 79 at x = 53, y = 8, z = 9.
+- **Scheme (S p41).** B1. B1ft: 79. B1: values.
+
+### (c) 2 marks
+- **Answer.** Four inequalities; one (the v one) has slack.
+- **Scheme (S p41).** B1 B1.
+
+## M-24 (16 marks) Two loaves
+
+**Given.** x cottage (500 g flour, 50 g butter), y farmhouse (300 g, 150 g); 4.5 kg flour, 1.5 kg butter; at most 12 loaves (Q p24).
+
+### (a)(i) 3 marks
+- **Answer.** 5x + 3y ≤ 45 (shown); x + 3y ≤ 30.
+- **Scheme (S p41).** B1: 500x + 300y ≤ 4500. M1: 50x + 150y ≤ 1500. A1: x + 3y ≤ 30.
+
+### (a)(ii) 1 mark
+- **Answer.** x + y ≤ 12. **Scheme (S p41).** B1.
+
+### (b) 4 marks
+- **Steps.** Corners (0, 0), (9, 0), (4.5, 7.5), (3, 9), (0, 10).
+- **Scheme (S p42).** B1 for each line and B1 for the region.
+
+### (c) 4 marks
+- **Steps.** 30x + 60y: 0, 270, 585, 630, 600. Three cottage, nine farmhouse (£6.30).
+- **Scheme (S p42).** M1: vertices (or lines, gradients). A1ft A1ft: maximum at (3, 9) ("ft first A1 A1 on sensible regions"). A1: statement.
+
+### (d) 4 marks
+- **Given.** Cottage profit becomes 90p.
+- **Steps.** Continuous optimum (4.5, 7.5) = 855p, not integer. Integer maximum 840p at **two** points, (4, 8) and (6, 5).
+- **Scheme (S p42).** M1/A1: maximum at (4.5, 7.5). M1 A1: nearby integer points give 840p at (4, 8) (and at (6, 5)).
+
+## M-25 (14 marks) Mixed boxes of bricks
+
+**Given.** Need 6000 red, 9000 blue, 12 000 green. Xtra box: 100, 200, 300; Ybuild box: 200, 100, 100. Axes supplied on a separate page (Q p26-28).
+
+### (a) 3 marks
+- **Answer.** x + 2y ≥ 60, 2x + y ≥ 90, 3x + y ≥ 120.
+- **Scheme (S p43).** M1. A1: any one. A1: other two. Simplification not necessary.
+
+### (b) 4 marks
+- **Steps.** Corners (0, 120), (30, 30), (40, 10), (60, 0).
+- **Scheme (S p43).** M1 A1 A1 A1: one line, other two, region.
+- **Report (R p65).** "many" labelled the wrong region as feasible.
+
+### (c) 4 marks
+- **Steps.** x + y at corners: 120, 60, 50, 60. Minimum 50 boxes (at (40, 10)).
+- **Scheme (S p43).** M1 A1: objective lines drawn or vertex calculations, full method needed. B1: (40, 10). B1: 50.
+- **Report (R p65).** "very few" gave a systematic method for minimising x + y.
+
+### (d) 3 marks
+- **Ask.** More red bricks are needed and the minimum is now 55 boxes: how many of each.
+- **Steps.** The red line moves out to meet 2x + y = 90 where x + y = 55: (35, 20). That corresponds to 7500 red bricks.
+- **Scheme (S p44).** M1: any sensible method. A1 A1: 35 Xtra, 20 Ybuild.
+
+## M-26 (14 marks) Read a tableau, two iterations
+
+**Given.** Columns P, x, y, s, t, u: (1, −2, −3, 0, 0, 0 | 0), (0, 1, 2, 1, 0, 0 | 20), (0, 1, 1, 0, 1, 0 | 11), (0, 4, 1, 0, 0, 1 | 23) (Q p28).
+
+### (a) 3 marks
+- **Answer.** x + 2y ≤ 20, x + y ≤ 11, 4x + y ≤ 23; P = 2x + 3y.
+- **Scheme (S p44).** M1 A1: inequalities. B1: objective (with the third).
+
+### (b) 6 marks
+- **Steps.** Increase y: ratios 10, 11, 23; pivot 2. Rows (1, −1/2, 0, 3/2, 0, 0 | 30), (0, 1/2, 1, 1/2, 0, 0 | 10), (0, 1/2, 0, −1/2, 1, 0 | 1), (0, 7/2, 0, −1/2, 0, 1 | 13). Point (0, 10); x still has −1/2.
+- **Scheme (S p44).** M1: pivot at 2. M1 M1 A1: pivot made 1, entries made 0, c.a.o. A1ft: the point. B1: still a negative in the top row.
+
+### (c) 5 marks
+- **Steps.** x column: ratios 20, 2, 26/7; pivot 1/2 in the second constraint row. Rows (1, 0, 0, 1, 1, 0 | 31), (0, 0, 1, 1, −1, 0 | 9), (0, 1, 0, −1, 2, 0 | 2), (0, 0, 0, 3, −7, 1 | 6). P = 31 at (2, 9); s = t = 0, u = 6.
+- **Scheme (S p45).** M1 A1 A1ft: tableau. B1: maximum 31 at (2, 9). B1: slack values.
+
+## M-27 (15 marks) Two kinds of fish
+
+**Given.** At least 2 of the first kind; at least as many of the second as the first; between 6 and 10 fish (Q p28).
+
+### (a) 3 marks
+- **Answer.** x ≥ 2, y ≥ x, 6 ≤ x + y ≤ 10.
+- **Scheme (S p45).** M1: 2 ≤ x ≤ y. A1 A1: 6 ≤ x + y ≤ 10.
+
+### (b) 6 marks
+- **Steps.** Corners (2, 4), (3, 3), (5, 5), (2, 8).
+- **Scheme (S p46).** M1: axes. A1 × 4: four lines, followed through from sensible answers. A1: region.
+
+### (c) 4 marks
+- **Given.** £2 and £4 each.
+- **Steps.** (2, 4) £20, (3, 3) £18, (5, 5) £30, (2, 8) £36. Minimum £18, maximum £36.
+- **Scheme (S p46-47).** B1: C = 2x + 4y. M1: cost line or vertices. A1: the four values. B1: both £18 and £36.
+
+### (d) 2 marks
+- **Answer.** £18, £20, £22, ..., £36 (every even number; confirmed by listing all 14 integer points).
+- **Scheme (S p47).** M1: integers from 18 to 36. A1: only the even ones, listed.
+- **Report (R p66).** "very well done on the whole"; "sometimes after a lot of wasteful effort". Writing a point (2, 8) as 2x + 8y was common, not penalised.
+
+## M-28 (14 marks) Three items, three stages
+
+**Given.** Hours per item at stages 1 to 3: X (1, 1, 0), Y (12, 2, 3), Z (4, 1, 2); available 100, 40, 30. Profit £10, £40, £40 (Q p29).
+
+### (a) 3 marks
+- **Answer.** x + 12y + 4z ≤ 100, x + 2y + z ≤ 40, 3y + 2z ≤ 30. **Scheme (S p47).** M1 A1 A1.
+
+### (b) 1 mark
+- **Answer.** P = 10x + 40y + 40z. **Scheme (S p47).** B1.
+
+### (c)(i) 2 marks
+- **Given.** Columns P, x, y, z, s, t, u: (1, 0, −20, −30, 0, 1, 0 | 400), (0, 0, 10, 3, 1, −1, 0 | 60), (0, 1, 2, 1, 0, 1, 0 | 40), (0, 0, 3, 2, 0, 0, 1 | 30).
+- **Answer.** s = 60, t = 0, u = 30. **Scheme (S p47).** M1 A1.
+- **Report (R p66).** The most common error: reading s and u but not seeing t = 0.
+
+### (c)(ii) 1 mark
+- **Answer.** Negative entries remain in the objective row. **Scheme (S p47).** B1.
+
+### (c)(iii) 4 marks
+- **Given.** Pivot in the z column. Ratios 20, 40, 15; pivot 2 in the last row.
+- **Answer.** Rows (1, 0, 25, 0, 0, 1, 15 | 850), (0, 0, 11/2, 0, 1, −1, −3/2 | 15), (0, 1, 1/2, 0, 0, 1, −1/2 | 25), (0, 0, 3/2, 1, 0, 0, 1/2 | 15).
+- **Scheme (S p48).** M1 M1 A1 A1: pivot and rows.
+
+### (c)(iv) 3 marks
+- **Answer.** £850 with 25, 0 and 15 items (s = 15, t = u = 0).
+- **Scheme (S p48).** B1: £850. B1 B1: (25, 0, 15). Slack values are not asked for by the scheme.
+- **Report (R p66).** Attempts were very good, including the row arithmetic.
+
