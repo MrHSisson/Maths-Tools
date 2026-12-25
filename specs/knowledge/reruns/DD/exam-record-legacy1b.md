@@ -14,7 +14,69 @@ Every entry was solved from the question pages before its scheme pages were open
 
 **Reading the awards.** "M1: ..." gives what the scheme puts beside that mark, in other words. "Bare answer" notes are inferences (J) unless the scheme states a rule.
 
-<!--INDEX-->
+**Pages viewed as images:** Q p30-62; S p58-112; R p121-125; zooms where a sign, entry or line position was in doubt. Not viewed by this half: Q p1-29 (the count of 28 earlier questions rests on the printed numbers in the text layer, checked at the p30-32 boundary), S p1-57 and R p113-120 (questions 1 to 28).
+
+## Index of entries
+
+32 entries, 400 marks (totals as printed on the question pages). Topic, clauses and level are judgements (J) from what each part asks against specification clauses DD1 to DD4 and DF; the pack prints none of them. "AS" means no part needs DD3, DD4 or DF; "A" means at least one does.
+
+| ID | Marks | Q p | S p | R p | What is examined | Topic and clauses (J) | Level (J) |
+|---|---:|---|---|---|---|---|---|
+| L-29 | 13 | 32 | 58-60 | 121 | three-variable tableau, two iterations | DD3, DD4 | A |
+| L-30 | 14 | 32-33 | 60-61 | 121 | constraints from a tableau; two iterations; interpret | DD3, DD4 | A |
+| L-31 | 16 | 33-34 | 62-64 | 122 | show constraints; graph; minimum and maximum | DD1, DD2 | AS |
+| L-32 | 12 | 35 | 64-65 | 122 | given region: optima and inequalities | DD1, DD2 | AS |
+| L-33 | 8 | 36 | 66 | 122 | formulate with ratio and percentage conditions | DD1 | AS |
+| L-34 | 13 | 36 | 66-67 | 122 | three-variable tableau, two iterations, optimality | DD3, DD4 | A |
+| L-35 | 16 | 37-38 | 68-69 | 122 | formulate; graph; two profit functions | DD1, DD2 | AS |
+| L-36 | 14 | 38-39 | 69-71 | 122 | constraints from a tableau; pivot reason; two iterations | DD3, DD4 | A |
+| L-37 | 16 | 39-41 | 71-73 | 123 | formulate; graph; edge of optima, count of integer points | DD1, DD2 | AS |
+| L-38 | 13 | 41-42 | 73-74 | 123 | show a constraint; formulate; graph | DD1, DD2 | AS |
+| L-39 | 12 | 43 | 74-76 | 123 | constraints from a tableau; two iterations; slacks | DD3, DD4 | A |
+| L-40 | 14 | 43-44 | 77-79 | 123 | justify constraints; graph; redundant constraint; maximum | DD1, DD2 | AS |
+| L-41 | 11 | 45 | 79-80 | 123 | tableau and full Simplex with a tied ratio | DD3, DD4 | A |
+| L-42 | 15 | 45-46 | 81-82 | 123 | formulate; graph; integer total over several hours | DD1, DD2 | AS |
+| L-43 | 12 | 47 | 82-83 | 123 | tableau with negative objective coefficient; full Simplex | DD3, DD4 | A |
+| L-44 | 15 | 47-48 | 84-86 | 124 | formulate in three variables; reduce; graph; several optima | DD1, DD2 | AS |
+| L-45 | 12 | 49 | 86-87 | 124 | read an optimal tableau; full Simplex | DD3, DD4 | A |
+| L-46 | 16 | 49-50 | 88-89 | 124 | show constraints; graph; strict extra condition | DD1, DD2 | AS |
+| L-47 | 10 | 50-51 | 89-92 | 124 | tableau and full Simplex | DD3, DD4 | A |
+| L-48 | 10 | 51 | 93 | 124 | given region: six inequalities and a maximum | DD1, DD2 | AS |
+| L-49 | 7 | 51 | 94 | 124 | formulate with two percentage conditions | DD1 | AS |
+| L-50 | 16 | 52-53 | 95-97 | 124 | formulate; graph; count of integer optima | DD1, DD2 | AS |
+| L-51 | 18 | 54-55 | 97-99 | 124 | zero-sum game as a linear programme | DF with DD3, DD4 | A |
+| L-52 | 14 | 55-56 | 99-101 | 125 | formulate; graph; maximum with a spending condition | DD1, DD2 | AS |
+| L-53 | 9 | 57 | 101-102 | 125 | tableau and full Simplex | DD3 | A |
+| L-54 | 9 | 57 | 103 | 125 | given region: inequalities, maximum, minimum | DD1, DD2 | AS |
+| L-55 | 11 | 58 | 104-105 | 125 | given region: maximum, minimum, inequalities | DD1, DD2 | AS |
+| L-56 | 11 | 59 | 105-106 | 125 | constraints from a partial tableau; two iterations | DD3, DD4 | A |
+| L-57 | 17 | 59-60 | 107-109 | 125 | formulate; graph; minimum and integer maximum | DD1, DD2 | AS |
+| L-58 | 11 | 60 | 109-110 | 125 | tableau and full Simplex, exact fractions | DD3 | A |
+| L-59 | 9 | 61-62 | 111 | 125 | graph given inequalities; maximum | DD2 | AS |
+| L-60 | 6 | 62 | 112 | 125 | formulate with a percentage condition | DD1 | AS |
+
+By level (J): 19 entries (240 marks) AS; 13 entries (160 marks) A. Parts of an A entry may use only AS skills. L-51 is mainly game theory (DF); no entry is mainly spanning trees, route inspection, travelling salesman or shortest path. Every entry has a report (R p121-125).
+
+## Right answers without working
+
+No scheme page for L-29 to L-60 states a general rule. Per entry with a Simplex solve, what the scheme attaches to final values alone is below; whether bare values would be credited is inference (J).
+
+| Entry | Marks attached to stated values, apart from tableau work | Condition printed |
+|---|---|---|
+| L-29 | (b)(iii) B1ft P, B1 x, y, z (2 of 13) | follow-through on P |
+| L-30 | (c)(ii) B1ft values, B1 CSO | final tableau must be correct for the CSO mark |
+| L-34 | none; (c)(ii) asks only optimality | |
+| L-36 | (b)(iii) B1ft P, B1ft x, y | P follow-through only after three method marks and an optimum |
+| L-39 | (b)(ii) B1ft, B1ft; (iii) B1ft | follow-through only with no negatives in the top row |
+| L-41 | (b) B1 P, B1 x, B1 y (3 of 9) | none printed |
+| L-43 | (b) B1 P, B1 x, y, z, B1 slacks (3 of 10) | none printed |
+| L-45 | (a)(ii) is a reading task; (b) one B1 for conclusion and values (1 of 9) | |
+| L-47 | (b) B1 P, B1 x, y, z (2 of 8) | none printed |
+| L-53 | (b) B1 P, B1 x, y (2 of 7) | none printed |
+| L-56 | (b)(ii) B1 P, B1 x and y (2 of 11) | none printed |
+| L-58 | (b) A1F P, A1F x, y, z (2 of 9) | P "if all +ve"; fractions required |
+
+On graphical parts the usual award is M1 for an extreme point or objective line and A1 for the value, so a correct optimum would normally imply the method (J).
 
 ---
 
