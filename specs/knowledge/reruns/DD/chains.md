@@ -414,3 +414,68 @@ No legacy question below has the same whole set of asks and set-up as a current 
 - **M-31** (12). A hotel owner splits 500 m² between restaurant, bar and lounge. The restaurant earns about £0.75 per m² a night and the bar about £1; refurbishment costs £1250, £1000 and £800 per m², with £500 000 in all; the lounge earns nothing but should be at least 150 m².
   - (a) [6] Formulate a three-variable problem maximising profit per night (one equality for area, two inequalities). Then [1] explain why it cannot easily be solved graphically, and [3] use the equality to remove the lounge variable, giving a two-variable problem (not solved).
   - (b) [2] Staff needed are proportional to floor area in each room and staff are limited: explain how this constraint differs from the others, and why it cannot be put in the model.
+
+### Two variables: formulate or justify, then solve graphically
+
+- **L-12** (12). A DIY pack (x) holds 200 nails, 200 screws and 100 plugs and costs £2.50; a trade pack (y) holds 1000, 1500 and 2500 and costs £15. At least 5000 nails, 6000 screws and 4000 plugs are needed, at minimum cost.
+  - (a) [4] Formulate. (b)(i) [6] Graph with feasible region and the direction of an objective line. (ii) [1] Numbers of packs. (iii) [1] Minimum cost.
+- **L-26** (15). Locks, x standard and y large: at most 100 and 80; at least 60 in all; more large than standard; 2 and 8 screws each, at least 320 screws used; costs £1.50 and £3, minimised.
+  - (a) [5] Formulate. (b) [6] Graph with feasible region and objective direction. (c) [4] x and y at minimum cost, and the cost.
+- **L-28** (13). A pool x m wide and y m long: width at least 2 and length at least 5; length at least twice and at most three times the width; £1000 per metre of width and £500 per metre of length, with £9000.
+  - (a) [1] Show one constraint gives 2x + y ≤ 18. (b) [3] Four further inequalities. (c) [6] Draw the region. (d) [3] Greatest width, with the length.
+- **L-31** (16). x excellent and y luxury party packs: 5 and 10 balloons (1500 available); 32 and 8 sweets (4000 available); at least 50 of each and 140 in all; sold at 80p and £1.20. Grid 0 to 200.
+  - (a) [4] Show x + 2y ≤ 300, 4x + y ≤ 500, x ≥ 50, y ≥ 50, x + y ≥ 140. (b)(i) [8] Graph with region and objective line. (ii) [2] Maximum income and packs. (iii) [2] Minimum income and packs.
+- **L-35** (16). x palms, y conifers: 10 to 80 palms, 5 to 40 conifers, at most 100 trees; 20 and 60 litres of water a day with 3000 available; profit £2 and £1. Grid x 0 to 100, y 0 to 50, printed sideways.
+  - (a) [5] Formulate. (b) [7] Graph with region and objective direction. (c) [2] Maximum profit. (d) [2] Profits become £1 and £4: new maximum and numbers.
+- **L-37** (16). x large and y medium pizzas: at least 40 of each, at least 120 and at most 400 in all; 4 and 2 minutes each with four workers for five hours; profit £3 and £1. Grid x 0 to 450, y 0 to 650, sideways, unequal scales.
+  - (a) [1] Show 2x + y ≤ 600. (b) [3] Formulate. (c) [5] Graph with region and objective line. (d) [2] Maximum daily profit. (e)(i) [3] Profit becomes £2 on each: new maximum. (ii) [2] How many different combinations give it. (The scheme awards 3 for (d) and 2 for (e)(i).)
+- **L-38** (13). x executive and y luxury chocolate boxes an hour: at least 15 of each and 35 in all; 20 and 10 dark, 12 and 18 milky chocolates, 600 of each available; profit £1.50 and £1.
+  - (a) [1] Show 2x + 3y ≤ 100. (b) [4] Formulate. (c) [6] Graph with region and objective line. (d) [2] Maximum hourly profit.
+- **L-40** (14). x wooden and y plastic sunbeds: at least 30 wooden and 60 plastic, at most 200; £40 and £12 each with £3600; 2 and 3 m², at least 300 m² in all; at least 50% more plastic than wooden.
+  - (a) [4] Give a reason for each of x ≥ 30, y ≥ 60, x + y ≤ 200, 2x + 3y ≥ 300, 10x + 3y ≤ 900, 2y ≥ 3x. (b) [6] Draw the region. (c) [1] Which inequality does not affect it. (d) [3] 4 points per wooden and 5 per plastic: maximum and numbers.
+- **L-42** (15). x luxury and y standard cracker boxes an hour: at least 5 of each, at most 25 standard; 20 and 10 toys, 600 available; standard at least half of luxury; profit £3 and £1.
+  - (a) [2] Show 2y ≥ x and 2x + y ≤ 60. (b) [2] Formulate. (c) [5] Graph with region and objective direction. (d) [2] Maximum hourly profit. (e) [4] Profit becomes £2 a box; boxes made for exactly 7 hours, only complete boxes sold: maximum profit and two combinations.
+- **L-46** (16). x standard and y luxury bouquets: 3 and 6 roses, 6 and 3 carnations, 4 and 4 lilies, with 600, 600 and 480; profit £1.50 and £2.50.
+  - (a) [3] Show x + 2y ≤ 200, 2x + y ≤ 200, x + y ≤ 120. (b) [7] Graph with region and objective direction. (c) [2] Maximum daily profit. (d) [4] One day more standard than luxury are made: maximum profit.
+- **L-50** (16). x standard and y luxury gift boxes a day: at least 20 of each, at least 70 in all; machine A used at least 100 minutes, B at most 5 hours, C at most 8 hours; minutes per box 2, 3, 4 (standard) and 1, 2, 4 (luxury); most boxes wanted. Grid 0 to 170.
+  - (a) [6] Formulate. (b) [6] Graph with region. (c)(i) [2] Maximum number of boxes. (ii) [2] How many different combinations give it.
+- **L-52** (14). x attackers at £3m (2 points each) and y defenders at £1m (1 point): spend at most £12m and at least £6m; gain at least 5 points; at least one of each.
+  - (a) [4] Write the inequalities. (b) [5] Draw the region. (c)(i) [2] Maximum points. (ii) [3] The numbers giving most points when exactly £11m is spent.
+- **L-57** (17). x analogue and y digital televisions: component A 2 and 4 each with 50; component B 3 and 1 with 24; at least 2 of each, at most 20 in all; profit £20 and £25.
+  - (a) [5] Formulate for minimum and maximum daily income. (b) [6] Graph with region and objective direction. (c) [6] Minimum and maximum daily income.
+- **M-2** (15). x toy trains and y prams: 8 wheels and 2 stickers per train, 8 and 3 per pram; 7200 wheels and 2200 stickers; at least 300 of each and 800 in all; sold at £20 and £25.
+  - (a) [5] Formulate (minimum and maximum income). (b) [6] Diagram with region and objective direction. (c) [4] Minimum and maximum total income.
+- **M-4** (18). x houses and y bungalows: 12 to 16 dwellings, at least 4 of each; plots of 450 and 600 m² (land £50 per m², at most £450 000); floor areas 200 and 150 m² (building £100 per m², at most £300 000).
+  - (a) [5] Show 12 ≤ x + y ≤ 16, x ≥ 4, y ≥ 4, 3x + 4y ≤ 60, 4x + 3y ≤ 60. (b) [5] Draw the region. (c) [2] £10 000 profit per dwelling: the least profit sure to be made, and all pairs giving it. (d) [6] Both sold at price £S and the maximised profit is £190 000: largest and smallest S.
+- **M-5** (17). x cardigans and y jumpers a week: at least 5 and 20; 3 and 3.5 ounces of wool (210 available), 6 and 2 buttons (180); 30 and 40 minutes on a machine that must be used at least 20 hours.
+  - (a) [4] Five inequalities. (b) [5] Draw the region. (c)(i) [2] Objective line for pay of £3 and £2.50. (ii) [2] x, y and the maximum pay. (d) [4] Pay becomes £2.50 and £4: new maximum.
+- **M-6** (15). x standard and y luxury doors: both need 90 minutes on machine A (20 hours a week); 60 and 120 minutes on machine B (25 hours); profit £10 and £12.
+  - (a) [3] Show x ≥ 0, y ≥ 0, 3x + 3y ≤ 40, x + 2y ≤ 25. (b)(i) [5] Draw the region. (ii) [3] Draw an objective line and indicate the vertex V that could give the maximum. (iii) [1] Why this maximum cannot be achieved. (iv) [3] x, y and the maximum profit.
+- **M-8** (19). x pension and y life policies a week: at least 3 of each; 60 and 20 minutes each with 15 hours; annual premium £600 and £120, total at least £4800; commission £48 and £36.
+  - (a)(i) [1] Show 3x + y ≤ 45. (ii) [3] Three further inequalities. (b)(i) [5] Draw the region. (ii) [2] Draw the line for £576 commission; hence the best vertex. (c)(i) [2] x and y. (ii) [1] Income over a 45-week year. (d) Commission becomes £90 and £18: (i) [2] one possible pair giving £1170; (ii) [3] maximum commission.
+- **M-9** (14). x Alpha cars at £12 500 and y Beta cars at £7500: at least 10 cars, at most £187 500; yearly costs £1000 and £2000 with at most £29 000; £1200 profit per car.
+  - (a) [3] Show x + y ≥ 10, 5x + 3y ≤ 75, x + 2y ≤ 29. (b)(i) [5] Draw the region. (ii) [3] Objective line and the best vertex. (iii) [3] x, y and the maximum.
+- **M-10** (15). A jeweller works up to 7 days a week, makes one necklace each working day and on some days also a bracelet, at most 10 items; x necklaces, y bracelets.
+  - (a) [3] Explain 0 ≤ x ≤ 7, 0 ≤ y ≤ 7, y ≤ x and write one more inequality. (b) [4] Draw the region on a grid. (c)(i) [4] Necklaces £20 and bracelets £10: how many of each for most income. (ii) [4] The bracelet price rises so that the most income needs only five working days: the least new price.
+- **M-12** (15). x Romano and y Sardino pizza bases: flour 150 g and 300 g (7.5 kg), butter 50 g and 20 g (1 kg), one egg each (30 eggs).
+  - (a) [3] Show x + 2y ≤ 50 and 5x + 2y ≤ 100, and give the egg inequality. (b) [4] Draw the region. (c) [4] Profit £1 and £1.50: how many of each. (d) [4] Profit £2 and £1.50: how many of each.
+- **M-14** (16). x packs at £6 (1000 nails, 1500 screws, 500 hooks) and y packs at £1 (100 of each); 5000 nails, 6000 screws and 3000 hooks needed.
+  - (a) [4] Show 10x + y ≥ 50 and give the screw and hook inequalities. (b) [5] Draw the region. (c) [4] Packs for minimum cost. (d) [3] With three identical packs for the price of two: packs for minimum cost.
+- **M-18** (15). x Xtravim tablets (vitamins A, B, C: 3, 1, 1 mg) and y Yeasty tablets (1, 4, 1 mg) a day; at least 15, 20 and 11 mg.
+  - (a) [3] Show 3x + y ≥ 15 and give the B and C inequalities. (b) [4] Draw the region. (c)(i) [4] Tablets cost 2p and 5p: how many of each for minimum cost. (ii) [4] Xtravim is cheaper by mail order; the minimum can now be reached with the same mixture or with Xtravim alone: find the mail-order price.
+- **M-24** (16). x cottage loaves (500 g flour, 50 g butter) and y farmhouse loaves (300 g, 150 g); 4.5 kg flour, 1.5 kg butter; at most 12 loaves.
+  - (a)(i) [3] Show 5x + 3y ≤ 45 and give the butter inequality. (ii) [1] Inequality for at most 12 loaves. (b) [4] Draw the region. (c) [4] 30p and 60p a loaf: how many of each. (d) [4] 90p and 60p: maximum profit.
+- **M-25** (14). A model needs 6000 red, 9000 blue and 12 000 green bricks; x Xtra boxes (100, 200, 300) and y Ybuild boxes (200, 100, 100).
+  - (a) [3] Three inequalities. (b) [4] Draw the region. (c) [4] Least total number of boxes. (d) [3] More red bricks are now needed and the least number of boxes is 55: how many of each.
+- **M-27** (15). x X-ray fish and y Yellowtails: at least 2 X-ray; at least as many Yellowtails as X-ray; 6 to 10 fish.
+  - (a) [3] Inequalities. (b) [6] Draw the region. (c) [4] At £2 and £4 each: minimum and maximum total cost. (d) [2] List all possible total costs.
+- **M-29** (15). x jam recipes (0.5 kg strawberries, 1 kg sugar, 1 lemon, makes 2 jars) and y jelly recipes (6 kg, 7 kg, 2 lemons, makes 10 jars); 45 kg strawberries, 60 kg sugar, 40 lemons.
+  - (a) [3] Explain x/2 + 6y ≤ 45 and give two similar inequalities. (b) [4] Draw the region. (c) [4] The same jars are used for both: the most jars that might be needed. (d) [4] Equal numbers of jars of jam and jelly: the most of each.
+- **M-32** (19). A trader stocks pans and crockery sets: crockery at least twice pans; at most 28 sets; 1 kg and 2 kg each, at most 50 kg.
+  - (a) [4] Introduce two variables and write each condition. (b) [5] Draw the region. (c) [5] £2 and £3 profit: numbers and maximum. (d) [5] Pan profit rises to £4: how the numbers to stock change.
+- **M-33** (10). A chef has 1 kg flour, 2.4 litres of milk and 15 eggs. 8 pancakes use 100 g, 300 ml and 2 eggs; 6 small Yorkshire puddings use 100 g, 200 ml and 1 egg. As many items as possible are wanted.
+  - (a) [3] Formulate. (b) [6] Solve graphically. (c) [1] Effect if only 14 eggs are available.
+- **M-35** (16). x French and y German students: at least 50% study German; at most 150 students; 1 and 2 tutorial hours a week each, at most 250 hours.
+  - (a) [3] Explain why the first condition is x ≤ y (the page misprints it) and write the other two. (b) [5] Draw the region. (c) [5] Fees £1000 and £1500: numbers and maximum income. (d) [3] The German share is to rise above 50%: how high it can go without lowering the maximum income.
+- **M-39** (12). Chairs and tables a month: materials £20 and £100 (the pound sign is missing from the £20 on the page), with £10 000; craftsman time 4 and 15 hours, with 1950; sold at £80 and £350.
+  - (a) [3] Formulate to maximise income. (b) [6] Solve graphically. (c) [2] Say what Simplex slack variables would stand for and give their values at the solution. (d) [1] A practical difficulty with the solution.
