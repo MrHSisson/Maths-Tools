@@ -532,3 +532,230 @@ Q p51; S p94; R p124. Topic (J): DD1; AS.
 - **Scheme (S p94).** B1: the three minimums. B1: total. B1: cost. M1: y ≥ (2/5)(x + y + z). A1: its simplified form, any three-term version accepted. M1 A1: z ≤ (3/5)(x + y), with no further simplification shown.
 - **Printed defect (S p94).** The simplified line reads "3y ≥ 2<x + 2z" for 3y ≥ 2x + 2z.
 - **Report (R p124).** "The majority" found the three simple inequalities; the other two were harder (percentages, and x + y + z as the total).
+
+## L-50 (16 marks) Gift boxes: formulate, graph, count the optimal combinations
+
+Q p52-53; S p95-97; R p124. Topic (J): DD1, DD2; AS.
+
+**Given.** x standard, y luxury boxes a day. At least 20 of each, at least 70 in total. Machine A at least 100 minutes, B at most 5 hours, C at most 8 hours; minutes per box 2, 3, 4 (standard) and 1, 2, 4 (luxury). Maximise the number of boxes. Grid 0 to 170 on both axes.
+
+### (a) 6 marks
+- **Answer.** Maximise N = x + y; x ≥ 20, y ≥ 20, x + y ≥ 70, 2x + y ≥ 100, 3x + 2y ≤ 300, 4x + 4y ≤ 480.
+- **Scheme (S p95).** B1: x ≥ 20 and y ≥ 20 (one lost for strict signs). B1: x + y ≥ 70. B1: 2x + y ≥ 100. B1: 3x + 2y ≤ 300. B1: x + y as the objective. B1: 4x + 4y ≤ 480 or equivalent.
+
+### (b) 6 marks
+- **Steps.** Region is a hexagon: (20, 60), (20, 100), (60, 60), (260/3, 20), (50, 20), (30, 40).
+- **Scheme (S p96).** B1: x = 20 and y = 20. B1 × 4: the other lines. B1F: feasible region, may be implied; follow-through only if the region is a hexagon.
+- **Printed note.** The scheme's figure draws 3x + 2y = 300 inaccurately (it starts above 150 on the y axis, and the marked point A sits near (70, 55)); the text gives A as (60, 60), which is correct (S p96-97).
+
+### (c)(i) 2 marks
+- **Answer.** 120.
+- **Scheme (S p96).** M1: a point on their region giving the maximum (printed x = 20, y = 100). A1: total 120.
+
+### (c)(ii) 2 marks
+- **Ask.** Number of different combinations giving that total.
+- **Answer.** 41 (x = 20 to 60, whole numbers, on x + y = 120).
+- **Scheme (S p97).** M1: a range of solutions in their region considered, (20, 100) to (60, 60). A1: 41. Special case: 40 scores 1.
+- **Report (R p124).** "the majority" did well; "very few" used other letters; "many" omitted the objective function in (a); "Many" scored full marks in (b); (c)(i) well answered; "very few" got (c)(ii), the commonest wrong answers being 2, 1 and 40.
+
+## L-51 (18 marks) Zero-sum game solved as a linear programme (mainly game theory)
+
+Q p54-55; S p97-99; R p124. Topic (J): DF (game theory), using DD3 and DD4; A level.
+
+**Given.** Pay-off matrix for the row player, rows I, II, III against columns I, II, III: (4, 2, 6), (2, 10, 1), (3, 1, 5). A tableau for the row player's problem, columns P, v, p₁, p₂, r, s, t, u, value: (1, −1, 0, 0, 0, 0, 0, 0 | 0); (0, 0, 1, 1, 1, 0, 0, 0 | 1); (0, 1, −4, −2, 0, 1, 0, 0 | 0); (0, 1, −2, −10, 0, 0, 1, 0 | 0); (0, 1, −6, −1, 0, 0, 0, 1 | 0). A final tableau: (5, 0, 0, 0, 18, 4, 1, 0 | 18); (0, 0, 0, 10, 2, 1, −1, 0 | 2); (0, 0, 10, 0, 8, −1, 1, 0 | 8); (0, 5, 0, 0, 18, 4, 1, 0 | 18); (0, 0, 0, 0, 14, −13, 3, 10 | 14) (checked by hand against the constraints: correct).
+
+### (a) 1 mark
+- **Answer.** Row I beats row III in every column (4 > 3, 2 > 1, 6 > 5).
+- **Scheme (S p97).** E1: I dominates III.
+
+### (b) 3 marks
+- **Answer.** v ≤ 4p₁ + 2p₂; v ≤ 2p₁ + 10p₂; v ≤ 6p₁ + p₂.
+- **Scheme (S p97).** B1 × 3; any p₃ terms ignored.
+
+### (c)(i) 4 marks
+- **Ask.** One iteration.
+- **Steps.** Pivot must be in the v column. All three candidate rows have value 0, so all ratios are 0: a **three-way tie**. Results for the objective row: pivot in the s row (1, 0, −4, −2, 0, 1, 0, 0 | 0); t row (1, 0, −2, −10, 0, 0, 1, 0 | 0); u row (1, 0, −6, −1, 0, 0, 0, 1 | 0).
+- **Scheme (S p97).** M1: row reduction. A1: only one non-zero entry left in the v column. A1: top row correct. A1: all correct (the last two marked "OE"). The printed tableau pivots on the t row.
+- **Alternative (J).** The s-row and u-row pivots are equally valid; the scheme prints neither and does not say whether "OE" covers them.
+
+### (c)(ii) 1 mark
+- **Answer.** The objective row still has negative entries.
+- **Scheme (S p98).** E1: negative values.
+
+### (c)(iii) 3 marks
+- **Ask.** Show the value is 3 3/5 and give the row player's strategy.
+- **Answer.** 5P = 18; p₁ = 4/5, p₂ = 1/5.
+- **Scheme (S p98).** B1: value from 5P = 18. B1: p₁. B1: p₂.
+
+### (d) 6 marks
+- **Ask.** The column player's optimal mixed strategy, given the value.
+- **Answer.** Columns I, II, III with probabilities 4/5, 1/5, 0.
+- **Scheme (S p99).** M1: probabilities p, q, 1 − p − q. M1: two equations from the row player's strategies I and II, each set to 3 3/5. A1: simplified pair (5p + 10q = 6, 5p + 45q = 13). B1: q = 1/5. B1: p = 4/5.
+- **Printed defect.** The listed awards add to 5 for a 6-mark part (S p99).
+- **Report (R p124).** (a), (b) well answered; method for (c)(i) known "but there were many numerical slips"; integer working was not penalised; (d) did not need Simplex, and those using p, q, 1 − p − q were "usually" successful.
+
+## L-52 (14 marks) Football transfers: inequalities, graph, maximum points and a spending condition
+
+Q p55-56; S p99-101; R p125. Topic (J): DD1, DD2; AS.
+
+**Given.** x attackers at £3m giving 2 points, y defenders at £1m giving 1 point; £12m to spend, at least £6m; at least 5 points; at least one of each. Grid x 0 to 11, y 0 to 16, axes not lettered.
+
+### (a) 4 marks
+- **Answer.** x ≥ 1, y ≥ 1, 6 ≤ 3x + y ≤ 12, 2x + y ≥ 5.
+- **Scheme (S p99).** B1: x ≥ 1 and y ≥ 1 (one lost for ">"). B1 + B1: the two spending limits (other letters a, d condoned). B1: 2x + y ≥ 5.
+
+### (b) 5 marks
+- **Scheme (S p100).** B1: x = 1, y = 1. B1 × 3: the three other lines (the award prints as "B1 Ч 3", a printing fault for × 3). B1: feasible region, CAO.
+- **Printed note.** In the scheme's figure the x-axis numbers do not line up with the tick marks (the line 3x + y = 12 ends at the fourth tick but under the label 5).
+
+### (c)(i) 2 marks
+- **Answer.** 11 points (1 attacker, 9 defenders).
+- **Scheme (S p100).** M1: x = 1, y = 9. A1: 11.
+
+### (c)(ii) 3 marks
+- **Ask.** Numbers giving most points when exactly £11m is spent.
+- **Answer.** 1 attacker, 8 defenders (10 points).
+- **Scheme (S p101).** M1: 3x + y = 11, may be implied. M1: points in the (c) region or on its line considered. A1: x = 1, y = 8.
+- **Printed note.** One of the sample points quoted beside the second M1, (2, 3), spends £9m, not £11m (S p101).
+- **Report (R p125).** Mistakes in (a) were often recovered in the diagram; x + y < 12 was a common wrong inequality; (c)(i) well answered, "fewer" got (c)(ii).
+
+## L-53 (9 marks) Two-variable Simplex
+
+Q p57; S p101-102; R p125. Topic (J): DD3; A level.
+
+**Given.** Maximise P = 8x + 7y subject to 2x + y ≤ 32, x + y ≤ 20. (x, y ≥ 0 is not written.)
+
+### (a) 2 marks
+- **Scheme (S p101).** M1: tableau (columns x, y, r, s, P, value; objective row last). A1: all correct.
+- **Printed defect (S p101, checked at zoom).** The objective row's value prints as 20; it is 0, and the scheme's later working uses 0.
+
+### (b) 7 marks
+- **Steps.** x first: ratios 16, 20, pivot 2; then y: ratios 32, 8, pivot 1/2. P = 152, x = 12, y = 8, slacks 0.
+- **Scheme (S p102).** M1: row reduction. M1: pivot used. A1. M1: row reduction. M1: pivot used. B1: P = 152. B1: x = 12, y = 8. Integer row multiples are used.
+- **Alternative (J, script).** y first (ratios 32, 20, pivot 1), then x (pivot 1): same final values.
+- **Report (R p125).** Better than on earlier papers; "A number" used integers throughout and scored full marks; "Some" did not see that negatives in the profit row meant not yet optimal.
+
+## L-54 (9 marks) Given feasible region: six inequalities, a maximum and a minimum
+
+Q p57; S p103; R p125. Topic (J): DD1, DD2; AS.
+
+**Given.** A hatched region with lines labelled from the axes: a vertical boundary by the tick 2, y = 2, x = 20, y = 20, the line from (0, 8) to (8, 0) and the line from (0, 24) to (24, 0).
+
+### (a) 4 marks
+- **Answer.** x ≥ 2, y ≥ 2, x ≤ 20, y ≤ 20, x + y ≥ 8, x + y ≤ 24.
+- **Scheme (S p103).** B1: x ≥ 2 and y ≥ 2. B1: x ≤ 20 and y ≤ 20. B1: x + y ≥ 8. B1: x + y ≤ 24. One lost for strict signs.
+- **Printed defect, important (Q p57; measured from a 300 dpi render).** The left boundary is drawn at x = 2.5, one small square to the right of the tick labelled 2 (y = 2 is drawn correctly). A candidate reading the graph would write x ≥ 2.5; the scheme takes x ≥ 2.
+
+### (b)(i) 2 marks
+- **Ask.** Maximum of x + 3y. **Answer.** 64 at (4, 20).
+- **Scheme (S p103).** M1 beside the four points (2, 20), (4, 20), (20, 4), (20, 2). A1: 64.
+
+### (b)(ii) 3 marks
+- **Ask.** Minimum of −x + 2y. **Answer.** −16 at (20, 2).
+- **Scheme (S p103).** M1 A1: at (20, 2). A1: −16.
+- **Note (J).** Neither optimum depends on where the left boundary is drawn.
+- **Report (R p125).** (a) and (b)(i) done well, "all but the best" failed the minimum; substituting the corner points would have been acceptable.
+
+## L-55 (11 marks) Given feasible region: maximum, minimum, five inequalities
+
+Q p58; S p104-105; R p125. Topic (J): DD1, DD2; AS.
+
+**Given.** A hatched region: both axes, the line from (0, 50) to (50, 0), the line from (0, 200) to (100, 0) and the line from (0, 120) through the marked point (50, 100).
+
+### (a)(i) 3 marks
+- **Ask.** Maximum of 2x + 3y. **Answer.** 400 at (50, 100).
+- **Scheme (S p104).** M1: extreme points (0, 120), (50, 100), (100, 0). A1: their values 360, 400, 200 (any of), or an objective line. A1: 400, CAO.
+
+### (a)(ii) 2 marks
+- **Ask.** Minimum of 4x + y. **Answer.** 50 at (0, 50).
+- **Scheme (S p104).** M1: points (0, 50), (50, 0). A1: 50 (or by objective line).
+
+### (b) 6 marks
+- **Answer.** x ≥ 0, y ≥ 0, x + y ≥ 50, 2x + y ≤ 200, 2x + 5y ≤ 600.
+- **Scheme (S p105).** B1: x ≥ 0, y ≥ 0 (strict allowed). B1: x + y ≥ 50. M1: negative gradient; A1: 2x + y ≤ 200. M1: fractional gradient; A1: 2x + 5y ≤ 600.
+- **Report (R p125).** Said to be the first question in this format, with "very good" responses; "a number" gave the maximum in (a)(ii); hardest was 2x + 5y ≤ 600, "frequently" given as "x + 2.5 ≤ 120" (quoted as printed).
+
+## L-56 (11 marks) Partial tableau with a negative coefficient: constraints and two iterations
+
+Q p59; S p105-106; R p125. Topic (J): DD3, DD4; A level.
+
+**Given.** Columns x, y, r, s, t, value: (4, 3, 1, 0, 0 | 33); (−1, 1, 0, 1, 0 | 4); (2, 5, 0, 0, 1 | 27). No objective row. Objective in (b): P = 2x + 2y.
+
+### (a) 2 marks
+- **Answer.** 4x + 3y ≤ 33, −x + y ≤ 4, 2x + 5y ≤ 27.
+- **Scheme (S p105).** M1: the first. A1: the other two.
+
+### (b)(i) 7 marks
+- **Ask.** Solve, first pivot in x, at most two iterations.
+- **Steps.** x ratios 33/4 and 27/2 (the −1 row is excluded), pivot 4. Objective row then (1, 0, −1/2, 1/2, 0, 0 | 33/2). y ratios 11, 7, 3; pivot 7/2 (third constraint row). Final: (1, 0, 0, 3/7, 0, 1/7 | 18); (0, 1, 0, 5/14, 0, −3/14 | 6); (0, 0, 0, 1/2, 1, −1/2 | 7); (0, 0, 1, −1/7, 0, 2/7 | 3).
+- **Scheme (S p105-106).** M1: pivot 4 in x. m1: row operations. A1. M1: second pivot. m1: row operations. A1. B1: all positive, so optimal. Main version uses integer row multiples; an alternative in fractions is printed with the same awards.
+- **Printed note (S p106).** The second pivot is headed "Pivot about x, 7"; it is in the y column.
+
+### (b)(ii) 2 marks
+- **Answer.** P = 18, x = 6, y = 3.
+- **Scheme (S p106, printed as part "(c)").** B1: P = 18 (from 14P = 252). B1: both x = 6 and y = 3.
+- **Report (R p125).** (a): "A significant number" said the expressions exceeded the values instead of being at most them; (b) well answered by "the majority", with fraction slips; integer working was not penalised; "A handful" pivoted only once and ignored the remaining negatives.
+
+## L-57 (17 marks) Televisions: formulate, graph, minimum and integer maximum
+
+Q p59-60; S p107-109; R p125. Topic (J): DD1, DD2; AS.
+
+**Given.** x analogue, y digital. Component A: 2 and 4 each, 50 available; B: 3 and 1, 24 available; at least 2 of each, at most 20 in total; profit £20 and £25, called daily income T. Grid 0 to about 32 on both axes.
+
+### (a) 5 marks
+- **Answer.** 2x + 4y ≤ 50, 3x + y ≤ 24, x + y ≤ 20, x ≥ 2, y ≥ 2; T = 20x + 25y.
+- **Scheme (S p107).** B1 each: component A (strict signs lose 1), component B, the total (beside it "A & B −1", not explained), both lower bounds, and T.
+
+### (b) 6 marks
+- **Steps.** Region (2, 2), (2, 23/2), (23/5, 51/5), (22/3, 2). x + y ≤ 20 never touches the region.
+- **Scheme (S p108).** B1 × 3: the three sloping lines (award prints as "B1 Ч 3"). B1: x = 2 and y = 2. B1F: closed region marked. B1: objective line.
+
+### (c) 6 marks
+- **Ask.** Minimum and maximum daily income.
+- **Answer.** Minimum £90 at (2, 2). The corner maximum is £347 at (4.6, 10.2), not whole; the best whole point is (3, 11): £335.
+- **Scheme (S p109).** M1: £90 at (2, 2), from extreme points of their region. A1. B2,1: points (3, 11), (4, 10), (5, 9) considered near the corner. B2: maximum £335 (B1 for 330 or 325).
+- **Report (R p125).** "very few" fully correct; "A significant number" used A and B as variables; "The majority" found the minimum but the maximum defeated "all but the most able"; "many" said to make 4.6 and 10.2 televisions.
+
+## L-58 (11 marks) Three variables: Simplex to exact fractions
+
+Q p60; S p109-110; R p125. Topic (J): DD3; A level.
+
+**Given.** Maximise P = 4x + 5y + 3z subject to 8x + 5y + 2z ≤ 3, 4x + 6y + 9z ≤ 2, x, y, z ≥ 0.
+
+### (a) 2 marks
+- **Scheme (S p109).** B1 B1: tableau (objective row last; pivot 6 starred).
+
+### (b) 9 marks
+- **Steps.** y first: ratios 3/5, 1/3, pivot 6 (second row). Then x: ratios 2/7, 1/2, pivot 14/3 (28 in the scheme's integer rows). P = 13/7, x = 2/7, y = 1/7, z = 0, slacks 0.
+- **Scheme (S p110).** M1: pivot chosen. M1: attempt at zeros. A1: CAO. "As above" with M1 M1 M1 for the second iteration, then A1. M1: all positive, so optimal. A1F: P = 78/42 = 13/7, if all positive. A1F: z = 0, x, y as fractions.
+- **Printed defect (S p110, checked at zoom).** The listed awards add to 10 for a 9-mark part.
+- **Alternative routes (J, script).** x first, then y; or z first, y, x (three iterations). Same answer.
+- **Report (R p125).** "The majority" got the method marks, with many fraction slips; integer working was not penalised; "Some" did not know the final objective row must have no negatives.
+
+## L-59 (9 marks) Graph from given inequalities
+
+Q p61-62; S p111; R p125. Topic (J): DD2; AS.
+
+**Given.** x + y ≥ 20, y ≤ 2x, x + y ≤ 60, x + 2y ≤ 80; maximise F = 2x + 5y. Grid 0 to about 95.
+
+### (a) 7 marks
+- **Steps.** Draw four lines and an objective line.
+- **Scheme (S p111).** B1 × 4: lines. B1F: region, which must be a pentagon. M1: objective line. A1: correct.
+- **Printed note (J).** x, y ≥ 0 is not stated; the pentagon (20/3, 40/3), (16, 32), (40, 20), (60, 0), (20, 0) needs y ≥ 0. Without it the region is unbounded below, though the maximum is unchanged.
+
+### (b) 2 marks
+- **Answer.** F = 192 at (16, 32).
+- **Scheme (S p111).** M1: extreme points considered. A1: 192.
+- **Report (R p125).** "usually well answered"; marks were lost in (b) through a wrong objective line in (a), though corner points would still have earned them.
+
+## L-60 (6 marks) Hanging baskets: five inequalities
+
+Q p62; S p112; R p125. Topic (J): DD1; AS.
+
+**Given.** x standard, y superior, z luxury baskets. Ivy, lobelia, primula per basket: (1, 2, 3), (2, 3, 3), (3, 5, 4). At least 30 ivy, 50 lobelia, 40 primula, at most 200 plants, at least 40% lobelia.
+
+- **Ask (6 marks).** Five inequalities, simplified where possible.
+- **Answer.** x + 2y + 3z ≥ 30, 2x + 3y + 5z ≥ 50, 3x + 3y + 4z ≥ 40, 3x + 4y + 6z ≤ 100, z ≥ 2x + y.
+- **Scheme (S p112).** B1 each for ivy, lobelia, primula; B1: 6x + 8y + 12z ≤ 200 or equivalent; M1: lobelia set against a fraction of the plant total; A1: z ≥ 2x + y or equivalent.
+- **Printed defect (S p112, checked at zoom).** The fraction beside the M1 prints as 2/3; 40% is 2/5. The final line z ≥ 2x + y follows from 2/5, not 2/3.
+- **Report (R p125).** Weaker candidates formed the inequalities "horizontally", for example "x + 2y + 3z < 30"; "Many of the better candidates" could not manipulate the 40% condition.
