@@ -59,7 +59,7 @@ Own example. Maximise P = 2x + 3y with x + 2y ≤ 14, x + y ≤ 9, x, y ≥ 0. V
 
 ### 2.5 When the answer must be whole numbers
 
-If the best vertex is not a pair of integers, look at integer points near it, **checking each against every constraint** (H3 p45; O14 p441), or list the best y for each integer x (C4 p10-12). Rounding the vertex is not safe, and the best integer point can be far from the vertex when the objective line is nearly parallel to an edge (C4 p11). H3 says the neighbouring-points check does not guarantee optimality. Ten exam entries need a search for an integer point beyond the continuous optimum (catalogues.md §6). Some questions have several optimal integer points and ask for all of them or for how many (L-21, L-37, L-44, L-50, M-4, M-8, M-24). Where integers are not required, do not round: L-1's report says students assumed them (R p113).
+If the best vertex is not a pair of integers, look at integer points near it, **checking each against every constraint** (H3 p45; O14 p441), or list the best y for each integer x (C4 p10-12). Rounding the vertex is not safe, and the best integer point can be far from the vertex when the objective line is nearly parallel to an edge (C4 p11). H3 says the neighbouring-points check does not guarantee optimality. Ten exam entries need a search for an integer point beyond the continuous optimum (catalogues.md §6). Some questions have several optimal integer points and ask for all of them or for how many (L-21, L-26, L-37, L-44, L-50, M-4, M-24). Where integers are not required, do not round: L-1's report says students assumed them (R p113).
 
 ### 2.6 Changing the problem
 
