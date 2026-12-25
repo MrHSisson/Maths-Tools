@@ -18,6 +18,7 @@ Specification (spec and AS pages): DF1 pay-off matrices; DF2 play-safe strategie
 | O14-D2 | O14 p448 margin | Dominance can always reduce a stable game to its saddle cells | False: rows 0 4 1 / 4 0 1 / 1 1 1 have a saddle point (row 3, column 3) and no dominance at all |
 | O14-D5 | O14 pp458-460 | In a 2×n (or n×2) game the other player uses only two of the n strategies | False when three or more lines meet at the optimum; the book's own 14.3B Q4 (p461) is such a game |
 | O14-D1, O14-D3 | O14 pp447, 450 | Stability compares with the minimum of the row maxima | Minimum of the column maxima |
+| O14-D9 | O14 p445 | The play-safe outcome 1 of an unstable game is called the value of the game to player A | That game has maximin 1, minimax 3 and value 13/7 |
 | C6-D1 | C6 p11, WE6.7c | One reason compares two columns the wrong way round | Conclusion still right |
 | C6-D3 | C6 p9, Ex6A Q8 | Data said to be constant-sum | One pair totals −4, the other fourteen total 4 |
 | C6-D5 | C6 p15, WE6.12 | If the opponent does not play optimally the row player expects more than the value | At least the value: some opponent strategies still give exactly the value |
@@ -134,6 +135,7 @@ No answers are printed; an answer sheet is referred to.
 - O14-D6 (p459, Example 4): one working line prints −q + 3(1 − q); it should be −q + 4(1 − q). The result 4 − 5q is right.
 - O14-D7 (p461, 14.3B Q3): the stem speaks of A playing A1 and A2 with probabilities p1 and p2, but the only optimal strategy is (1/2, 0, 1/2). It needs p3 = 1 − p1 − p2, not stated.
 - O14-D8 (minor): extra closing brackets in two p454 lines; the pronouns for A and B on p452 reverse those of p445.
+- O14-D9 (p445, added at synthesis): the card game used to introduce play-safe is unstable (maximin 1, minimax 3, value 13/7), but the text calls the play-safe outcome 1 its value. p446 goes on to show that it is unstable. The same kind of slip as O30-D1.
 
 ### Gaps (J)
 - 14.2B Q1 asks to "analyse" games that are unstable before mixed strategies have been taught; Q1c needs linear programming and Q1e has no dominance at all, so their mixed solutions are A level work.

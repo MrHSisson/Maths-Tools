@@ -340,6 +340,7 @@ Codes and full detail: [books-notes.md](books-notes.md).
 | O30-D4 | p928 | conclusion names the wrong two rows | A1 3/4, A3 1/4 |
 | O30-D2 | p924 | A should never play A2 | (0, 1/2, 1/2) is also optimal |
 | O30-D1 | p921 | the play-safe outcome of an unstable game is called its value | the value is 1, not 3 |
+| O14-D9 | p445 | the same slip on the opening card game | the value is 13/7, not 1 |
 | O30-D3 | p924 | p1 + p2 ≤ 1 omitted | needed |
 | H6-D1 | pp.101-102 | a transpose without sign changes is called the same game swapped, value 1/2 | its value is 2/3 |
 | O14-D2 | p448 | dominance can always reduce a stable game to its saddle cells | false |
