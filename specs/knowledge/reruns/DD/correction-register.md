@@ -59,3 +59,4 @@ Six fresh-context auditors (round2-current, round2-legacy1a, round2-legacy1b, ro
 | round2-books-a | D1-D9 and the second note | All applied; blockers are C1 and C8 above. D4: C4 MP4 Q10 retagged T9 and WE4.15 T7 (T7 9, T8 6, T9 25, T10 18). The first note (C4 Ex4B Q7) needed no action |
 | round2-books-b | D1-D7 | All applied; blockers are C3 and C4 above. D1 with current item 7; D3 with books-a D3 |
 | round2-legacy1a | D1-D15 | All applied (D1-D3 with current item 7; D6 with current item 5); the blocker is C2 above. D11: the same overstatement corrected in the L-22 record |
+| round2-legacy1b | D1-D20 | All applied (D5 with current item 5, D6 with legacy1a D7, D9 earlier with C9, D8 with the current-pack round). D7: M-3 added as well, by the same scheme-credit test; blockers are C9 and C10 above |

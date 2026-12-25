@@ -302,7 +302,7 @@ Q p38-39; S p69-71; R p122. Topic (J): DD3, DD4; A level.
 - **Ask.** How optimality is known; final P, x, y.
 - **Answer.** No negative in the objective row; P = 42, x = 6, y = 2 (r = 1, s = t = 0, not asked).
 - **Scheme (S p71).** E1: no negative in the top row. B1ft: P = 42 (follow-through only if the three method marks were scored and an optimum reached). B1ft: x = 6, y = 2.
-- **Report (R p122, whole question).** "A small number" seemed unprepared for Simplex; "most" scored high marks apart from "a few" numerical slips; stating the pivot value at each stage is advised.
+- **Report (R p122, whole question).** "A small number" seemed unprepared for Simplex; "most" scored high marks apart from "a few" numerical slips; stating the pivot value at each stage is advised. A few did not seem to know how a pivot is chosen (R p122).
 
 ## L-37 (16 marks) Pizzas: formulate, graph, two profit structures, count of optima
 
@@ -358,6 +358,7 @@ Q p41-42; S p73-74; R p123. Topic (J): DD1, DD2; AS.
 ### (c) 6 marks
 - **Steps.** Region vertices (15, 20), (15, 23⅓), (20, 20), (22.5, 15), (20, 15).
 - **Scheme (S p74).** B1: x = 15 and y = 15. B1 each for the other three lines. B1: feasible region. B1: objective line. (The raised 3 in "x ³ 15" on S p74 is a printing fault for ≥.)
+- **Printed defect (S p74, checked at zoom).** The scheme figure draws the line y = 15 at about 12.5, so its region is too low. The text and answers are right.
 
 ### (d) 2 marks
 - **Ask.** Maximum hourly profit.
@@ -388,7 +389,7 @@ Q p43; S p74-76; R p123. Topic (J): DD3, DD4; A level.
 ### (b)(iii) 1 mark
 - **Answer.** r = 0, s = 0, t = 7.
 - **Scheme (S p76).** B1ft.
-- **Report (R p123).** (a): inequalities were "often" given as equations with slacks; "Quite a few" used <, > or ≥. (b): well understood apart from "a few" slips; those using fractions and row operations did best; this tableau form is said to be likely in future; values in (ii) and (iii) got full credit provided no negatives remained in the top row.
+- **Report (R p123).** (a): inequalities were "often" given as equations with slacks; "Quite a few" used <, > or ≥. (b): well understood apart from "a few" slips; those using fractions and row operations did best; this tableau form is said to be likely in future; values in (ii) and (iii) got full credit provided no negatives remained in the top row. Some evidently did not know how the pivot is identified (R p122).
 
 ## L-40 (14 marks) Sunbeds: justify constraints, graph, redundant constraint, points objective
 
@@ -459,7 +460,7 @@ Q p45-46; S p81-82; R p123. Topic (J): DD1, DD2; AS.
 - **Steps.** Hourly maximum of 2x + 2y is £85 at (17.5, 25), not whole. If half-made boxes carry over, the day limits are 7 times the hourly ones: maximum 297 boxes, £594, at (122, 175) or (123, 174) boxes in the day.
 - **Scheme (S p82).** M1: P = 2x + 2y, maximum at (17.5, 25). B1 B1: the hourly points (17, 25) and (18, 24). A1: £594 (CAO), built as £510 for six hours plus £84 for one.
 - **Disagreement (J).** The wording is ambiguous. The scheme lets six hours earn the fractional rate and needs whole boxes only in the seventh; if every hour must finish whole boxes, the day maximum is 7 × 84 = £588. The "two combinations" the scheme accepts are hourly ones, not day totals.
-- **Report (R p123).** (c) well answered but "a significant number" could not draw 2y = x; "very few" got (e); integers were needed "only for the seventh hour".
+- **Report (R p123).** Only the best argued (a) convincingly; (c) well answered but "a significant number" could not draw 2y = x; "very few" got (e); integers were needed "only for the seventh hour".
 
 ## L-43 (12 marks) Three variables, a negative objective coefficient
 
@@ -750,7 +751,7 @@ Q p59; S p105-106; R p125. Topic (J): DD3, DD4; A level.
 ### (b)(i) 7 marks
 - **Ask.** Solve, first pivot in x, at most two iterations.
 - **Steps.** x ratios 33/4 and 27/2 (the −1 row is excluded), pivot 4. Objective row then (1, 0, −1/2, 1/2, 0, 0 | 33/2). y ratios 11, 7, 3; pivot 7/2 (third constraint row). Final: (1, 0, 0, 3/7, 0, 1/7 | 18); (0, 1, 0, 5/14, 0, −3/14 | 6); (0, 0, 0, 1/2, 1, −1/2 | 7); (0, 0, 1, −1/7, 0, 2/7 | 3).
-- **Scheme (S p105-106).** M1: pivot 4 in x. m1: row operations. A1. M1: second pivot. m1: row operations. A1. B1: all positive, so optimal. Main version uses integer row multiples; an alternative in fractions is printed with the same awards.
+- **Scheme (S p105-106).** M1: pivot 4 in x. m1: row operations. A1. M1: second pivot. m1: row operations. A1. B1: all positive, so optimal. Main version uses integer row multiples; an alternative in fractions is printed with much the same awards (it shows M1 for the first row operations where the main version shows m1).
 - **Printed note (S p106).** The second pivot is headed "Pivot about x, 7"; it is in the y column.
 
 ### (b)(ii) 2 marks
@@ -766,7 +767,7 @@ Q p59-60; S p107-109; R p125. Topic (J): DD1, DD2; AS.
 
 ### (a) 5 marks
 - **Answer.** 2x + 4y ≤ 50, 3x + y ≤ 24, x + y ≤ 20, x ≥ 2, y ≥ 2; T = 20x + 25y.
-- **Scheme (S p107).** B1 each: component A (strict signs lose 1), component B, the total (beside it "A & B −1", not explained), both lower bounds, and T.
+- **Scheme (S p107).** B1 each: component A (strict signs lose 1), component B (equalities lose 1), the total (beside it "A & B −1", not explained; (J) it fits the report's remark that many used A and B as variables), both lower bounds, and T.
 
 ### (b) 6 marks
 - **Steps.** Region (2, 2), (2, 23/2), (23/5, 51/5), (22/3, 2). x + y ≤ 20 never touches the region.
@@ -776,7 +777,7 @@ Q p59-60; S p107-109; R p125. Topic (J): DD1, DD2; AS.
 - **Ask.** Minimum and maximum daily income.
 - **Answer.** Minimum £90 at (2, 2). The corner maximum is £347 at (4.6, 10.2), not whole; the best whole point is (3, 11): £335.
 - **Scheme (S p109).** M1: £90 at (2, 2), from extreme points of their region. A1. B2,1: points (3, 11), (4, 10), (5, 9) considered near the corner. B2: maximum £335 (B1 for 330 or 325).
-- **Report (R p125).** "very few" fully correct; "A significant number" used A and B as variables; "The majority" found the minimum but the maximum defeated "all but the most able"; "many" said to make 4.6 and 10.2 televisions.
+- **Report (R p125).** "very few" fully correct; "A significant number" used A and B as variables; "The majority" found the minimum but the maximum defeated "all but the most able"; "many" said to make 4.6 and 10.2 televisions. Full marks needed integer points near (4.6, 10.2) to be tested.
 
 ## L-58 (11 marks) Three variables: Simplex to exact fractions
 
@@ -792,7 +793,7 @@ Q p60; S p109-110; R p125. Topic (J): DD3, DD4; A level.
 - **Scheme (S p110).** M1: pivot chosen. M1: attempt at zeros. A1: CAO. "As above" with M1 M1 M1 for the second iteration, then A1. M1: all positive, so optimal. A1F: P = 78/42 = 13/7, if all positive. A1F: z = 0, x, y as fractions.
 - **Printed defect (S p110, checked at zoom).** The listed awards add to 10 for a 9-mark part.
 - **Alternative routes (J, script).** x first, then y; or z first, y, x (three iterations). Same answer.
-- **Report (R p125).** "The majority" got the method marks, with many fraction slips; integer working was not penalised; "Some" did not know the final objective row must have no negatives.
+- **Report (R p125).** "The majority" got the method marks, with many fraction slips; integer working was not penalised; "Some" did not know the final objective row must have no negatives. Those working in integers throughout were "very successful" (R p125).
 
 ## L-59 (9 marks) Graph from given inequalities
 
