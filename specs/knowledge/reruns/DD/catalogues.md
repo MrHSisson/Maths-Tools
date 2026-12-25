@@ -37,12 +37,12 @@ An entry can count under several clauses. DF6 (A level, game as a linear program
 | Item | Where it appears | Standing (J) |
 |---|---|---|
 | Integer solutions | All four books' graphical work; 10 exam entries | Not named; inside DD2 through context |
-| Parameter or range for a coefficient | C4 WE4.7b; C-10, M-4, M-10, M-18, M-19, M-35 | Inside DD2 |
+| Parameter or range for a coefficient | C4 WE4.7b, Ex4A Q8, Ex4B Q6, MP4 Q7, MP4 Q12; C-10, M-4, M-10, M-18, M-19, M-35 | Inside DD2 |
 | Unbounded Simplex problem | L-19; C4 Ex4C Q5; H3 WE3.7 | Inside DD4 |
 | Minimisation by Simplex | C-8; C4 WE4.17; O30 p915 | Named in DD3 |
 | ≥ constraints in Simplex with infeasible origin | O30 p917, WE4, Ex30.1B Q9, Q10, Q12 | Not named; no exam entry needs it; O30 calls general methods outside its syllabus |
 | Two-stage, big-M, artificial variables | Named only, H3 p51 | Not named; no exam entry |
-| Equality constraints, shifted origin, diagnosing infeasibility | O30 Ex30.1B Q2, Q11, Q12 | Not named; no exam entry |
+| Equality constraints, shifted origin, diagnosing infeasibility | O30 Ex30.1B Q2, Q11, Q12; H3 Ex3.1 Q8 (a fixed total), Q10(iii) (no feasible point) | Not named; no exam entry |
 | Spreadsheet solver | O14 p464 | Outside |
 
 ### 2.3 Level of exam entries (J)
@@ -86,20 +86,20 @@ A level: C-2, C-5, C-8, C-11, C-15, C-18; L-3, L-5, L-7, L-9, L-11, L-13, L-16, 
 |---|---|---|
 | A linear programme: linear objective, linear inequality constraints, non-negative variables | C4 KP4.1 p3; H3 p43; O14 p432 | |
 | Feasible region | C4 KP4.2 p3; H3 p44; O14 p435 | C4, H3, O14 shade the unwanted side; C4 WE4.7 shades the region |
-| Optimum by sliding the objective line; a whole edge optimal if parallel | C4 KP4.3 p9; H3 p45; O14 p436 | H3 p44 wording inexact (H3-D3) |
+| Optimum by sliding the objective line; a whole edge optimal if parallel | objective line: C4 KP4.3 p9; H3 pp44, 46; O14 p436. Whole edge: C4 p9; O14 p436 | H3 never states that a whole edge is optimal, and its p44 wording is inexact (H3-D3) |
 | Vertex testing | C4 p10; O14 p437 | |
 | Gradient of the objective line P = ax + by is −a/b | used in C4 p10 WE4.7 | C4 KP4.3 states a y = mx + c form that needs a positive y coefficient (C4-D6) |
 | Integer solutions: test nearby points against every constraint | C4 pp10-12; H3 p45; O14 p441 | H3: no guarantee |
 | Slack variable s ≥ 0 | C4 KP4.4 p15; H3 p48; O30 p906 | |
 | Standard form | C4 KP4.5 p15; H3 p51; O30 pp907, 915 | maximise; ≤ non-negative constant; variables ≥ 0 |
-| Objective row from P − (objective) = 0 | C4 p15; H3 pp48-49; O30 p909 | some schemes put the row last (L-41, L-53, L-58, M-3) |
+| Objective row from P − (objective) = 0 | C4 p15; H3 pp48-49; O30 pp907-908 | some schemes put the row last (L-41, L-53, L-58, M-3); a constant term in the objective goes in the value column (C4 p15, Ex4C Q9, MP4 Q8) |
 | Pivot column: a negative objective entry, usually the most negative | C4 p16; H3 p49; O30 p910 | column tie: C4 takes the earlier; H3, O30 silent |
 | Pivot row: smallest ratio over positive entries | C4 p16; H3 pp49, 52; O30 pp908-910 | row tie: either |
 | Basic variables | C4 KP4.6 p17; H3 pp50, 53; O30 p907 | H3 p50 and p53 define it differently. One per constraint row: if two unit columns share a row only one is basic (C4 Ex4C Q7, Q9) |
 | Reading values | C4 KP4.7 pp17-18; H3 pp50, 53 | |
 | Optimal when no negative entry in the objective row | C4 KP4.8 p18; O30 p908; H3 p53 | H3's version fails for unbounded cases (H3-D2) |
-| Minimise P by maximising −P | C4 KP4.9 p20; O30 p915; H3 p52 (WE3.7) | needs a feasible origin |
-| ≥ with zero or negative constant: multiply by −1 | C4 pp15-16; O30 p915 | otherwise not standard (O30 p917, H3 p51) |
+| Minimise P by maximising −P | C4 KP4.9 p20; O30 p915; H3 p51 (WE3.7) | needs a feasible origin |
+| ≥ with zero or negative constant: multiply by −1 | C4 pp15-16; H3 p51 (WE3.7); O30 p915 | otherwise not standard (O30 p917, H3 p51) |
 | A percentage "of the total" is of the total the wording names | used in C4 pp5-7, O14 pp441-442 | may cover only some variables, or weight them by what each one contains (roadmap §2.2) |
 | Initial tableau read backwards: constraint rows give the inequalities, the objective row with signs changed gives P | asked in H3 pp54, 56; O30 pp913, 918-919 | exam: L-13, L-22, L-25, L-30, L-36, L-39, L-56, M-26, M-17 |
 | Rise in price (or fall in cost) needed for an unmade product: its objective-row entry at the final tableau (J) | asked in H3 pp54, 56, not stated | strictly more than the entry; equal gives a tie; textbook only |
@@ -130,7 +130,7 @@ Facts that no book states, with our check (J): a zero objective entry under a no
 
 Each row has one primary style, so a style can also occur inside rows counted elsewhere: for example H3 has no T5 row but asks sensitivity questions inside Ex3.1 Q7, Ex3.2 Q5(iii), Ex3.3 Q7(iii) and Q8(iv).
 
-Reading a given tableau (T8) is practised in C4 only; Oxford goes from tableau back to the problem in a few exercise questions without a worked example.
+Reading a given tableau (T8) is a primary style in C4 only. H3 (Ex3.2 Q5(i), Ex3.3 Q7(i)) and Oxford (O30 Ex30.1A Q2, Q4; Ex30.1B Q5) also start from a printed tableau, inside solving questions.
 
 ## 6. Exam chain families
 
@@ -267,7 +267,7 @@ Examiner reports (each record entry quotes its report) and book warnings.
 
 ### Books
 
-Full tables: [books-notes.md](books-notes.md) (C4-D1 to D14, H3-D1 to D5) and [books-notes-oxford.md](books-notes-oxford.md) (O14-D1 to D4, N1, N2; O30-D1 to D4). The ones that change mathematics: H3-D1 and H3-D2 (an unbounded problem given an optimum, and the stopping rule behind it); C4-D1, D2 (wrong constraint and cost); C4-D11, D12 (tableaux with a sign error; a next pivot asked for an unbounded problem).
+Full tables: [books-notes.md](books-notes.md) (C4-D1 to D15, H3-D1 to D6) and [books-notes-oxford.md](books-notes-oxford.md) (O14-D1 to D4, N1, N2; O30-D1 to D4). The ones that change mathematics: H3-D1 and H3-D2 (an unbounded problem given an optimum, and the stopping rule behind it); C4-D1, D2 (wrong constraint and cost); C4-D11, D12 (tableaux with a sign error; a next pivot asked for an unbounded problem).
 
 ### Exam packs
 

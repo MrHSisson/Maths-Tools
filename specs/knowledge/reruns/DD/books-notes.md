@@ -91,18 +91,19 @@ Specification (spec page 29 and AS page 22): DD1 formulate constrained optimisat
 | C4-D9 | p18, WE4.15 margin | Zeros created in the x column | The pivot column is z. The margin panel is also cut off at its right edge |
 | C4-D10 | p19, WE4.16a | Check written as x+y+x = 10 | x+y+z = 10 |
 | C4-D11 | p21, Work it out 4.1 | All three tableaux show +4 for z in the second constraint; headed P | The constraint has −4z; the objective column is for Q = −P |
-| C4-D12 | p22, Ex4C Q5 | Next pivot asked for a maximisation | The problem is unbounded |
+| C4-D12 | p22, Ex4C Q5 | Next pivot asked for a maximisation | The problem is unbounded (in the x column). A next pivot can still be given: z is also negative and the 3 in that column (ratio 0) is legal |
 | C4-D13 | p26, Mixed Q1 | Four points given as the vertices | (5,3) is inside the triangle of the other three |
 | C4-D14 | p3, KP4.2 | The end of the box is overprinted by the next heading | Layout only |
+| C4-D15 | p10, WE4.7(c) | The figure still shades up to 2x + y = 8, where shading means feasible | The constraint is now 2x + y ≤ 6; the vertices in the text are right |
 
 ### Outside the specification
-Nothing in the chapter needs a method beyond DD1-DD4 (J). The matrix-equation view of a tableau (p16) is an aside, and the chapter points forward to Simplex in game theory (p20), which is topic DF. There is no two-stage or big-M method: every Simplex problem starts with the origin feasible.
+Nothing in the chapter needs a method beyond DD1-DD4 (J). The matrix-equation view of a tableau (p16) is an aside, and the chapter points forward to Simplex in game theory (p20), which is topic DF. There is no two-stage or big-M method. Every Simplex problem can be started from the origin, but Ex4C Q10 as set (with z ≥ 4) is not in standard form until z is eliminated or shifted.
 
 ## H3 (Hodder)
 
 ### Sequence
 1. Opening question and section 1, formulating (p43): one example.
-2. Section 2, solving graphically (pp44-46): shading, objective line, vertex values, integer points, minimisation with ≥ constraints. WE3.2-3.4, Activity 3.1, Exercise 3.1 (pp46-48, 10 questions, several marked as from MEI papers).
+2. Section 2, solving graphically (pp44-46): shading, objective line, vertex values, integer points, minimisation with ≥ constraints. WE3.2-3.4, Activity 3.1, Exercise 3.1 (pp46-48, 10 questions, two (Q6, Q7) marked as from MEI papers).
 3. Section 3, Simplex (pp48-53): slack variables, equations beside the tableau, ratio test, pivot column and row, basic variables, second iteration, restrictions, minimising with three variables. WE3.5-3.7.
 4. Exercise 3.2 (pp53-54, 5 questions) and Exercise 3.3 (pp54-56, 8 questions); learning outcomes and key points (p57). The learning outcomes repeat the wording of DD1-DD4.
 
@@ -129,9 +130,10 @@ Nothing in the chapter needs a method beyond DD1-DD4 (J). The matrix-equation vi
 |---|---|---|---|
 | H3-D1 | pp51-53, WE3.7 | An optimum for an unbounded problem. The tableaux themselves are arithmetically right | No minimum exists: (x, y, z) = (1/2 + t/2, t, 7/2 + 7t/2) is feasible for every t ≥ 0 with value −19/2 − 17t/2 |
 | H3-D2 | p53, WE3.7 Step 7 | A stopping rule that ends on an unbounded column | See above |
-| H3-D3 | p44 | The maximum is at a vertex unless the objective line has the gradient of a constraint line | It is still attained at a vertex; then a whole edge is optimal |
+| H3-D3 | p44 | The maximum is at a vertex unless the objective line has the gradient of a constraint line | It is still attained at a vertex; a whole edge is optimal only if the parallel constraint line is the edge where the objective line leaves the region |
 | H3-D4 | p46 Ex3.1 Q1 and p47 Q5 | Non-negativity not stated | Needed in general; these two answers are the same either way |
 | H3-D5 | p54, Ex3.2 Q5 | "tempoary" | Spelling only |
+| H3-D6 | p56, Ex3.3 Q6 | A full stop stands where a comma is needed after the first time value | Harmless |
 
 The figure for WE3.4 (p46) labels the meeting of y = 3 and y = 3x as C, which is outside the feasible region.
 
