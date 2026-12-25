@@ -1,0 +1,50 @@
+# DD Linear programming: coverage
+
+Status: self-checked, audit pending, not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+
+## Specification
+
+| Source | Pages | What was taken |
+|---|---|---|
+| A-level Further Mathematics 7367, v1.1, 19 October 2017 (`spec.pdf`) | printed p29 | DD1-DD4 |
+| AS page (`AS.pdf`; no code or version visible) | printed p22 | DD1, DD2 (the next heading is DE1) |
+
+## Exam packs
+
+| Pack | Pages | Read by the record builders | Entries | Marks | Entries with a report |
+|---|---:|---|---:|---:|---:|
+| Current questions `C.pdf` / schemes and reports `Cm.pdf` | 22 / 24 | all (`Cm.pdf` p1 carries no content) | 18 | 128 | 12 |
+| Legacy `L1.pdf` / `L1m.pdf` | 62 / 125 | all, in two halves | 60 | 766 | 60 |
+| Legacy `L2.pdf` / `L2m.pdf` | 37 / 66 | all (`L2m.pdf` p1 carries no content) | 39 | 550 | 24 |
+| **All** | | | **117** | **1444** | **96** |
+
+- No report: C-10, C-11, C-12, C-13, C-17, C-18; M-10, M-11, M-12, M-13, M-15, M-18, M-20, M-21, M-24, M-26, M-29, M-30, M-31, M-33, M-34.
+- The records state that questions were solved from the question pages before the scheme pages were opened.
+- No pack prints a series, year or level.
+
+## Textbooks
+
+| Extract | Pages | Rows | Note |
+|---|---:|---:|---|
+| C4 Cambridge ch.4 | 29 | 72 | the notes file does not itself state which pages were viewed |
+| H3 Hodder ch.3 (printed pp43-57) | 15 | 31 | the same |
+| O14 Oxford 14.1 and end of chapter (pp431-466) | 36 | 26 | all pages stated as viewed; game theory pages (DF) listed, not reviewed |
+| O30 Oxford 30.1 (pp905-920) | 16 | 33 | all pages stated as viewed |
+| **All** | **96** | **162** | |
+
+No extract prints exercise answers except where the books notes say so, so exercise results in the case files are the builders' own.
+
+## Checks at synthesis
+
+- All eight evidence files were read in full.
+- Recounted by script: the exam index tables against every entry heading (117 entries, 1444 marks; AS 71 entries, 891 marks; A level 46, 553); textbook rows by book and style, each row once (162); chain-family membership, each entry exactly once; clause and feature counts. Tags and families are hand-made judgements; only the counting is mechanical.
+- Tested by script: on random small problems (two or three variables, two or three constraints) that the most negative column with a positive-entry ratio test reaches the vertex-enumeration maximum; that a zero objective entry under a non-basic variable with a positive minimum ratio gives another optimum; that with no such zero the optimum is unique; that a column with no positive entry means unbounded; that a wrong pivot row gives a negative value. Forty of the exam problems were also run from their initial tableaux with every admissible pivot (to eight iterations) and their vertices enumerated: apart from L-13, L-18, M-13 and M-15, none of the bounded ones has a second optimum.
+- Source pages re-opened by the synthesis agent: spec p29; AS p22; C4 PDF pp15-18, 20, 21; H3 pp48-53; O30 pp909-911, 915-917; selected scheme, report and question pages behind pivot choice, column-choice credit and the second optima (`Cm.pdf` p23, `C.pdf` p22, `L1.pdf` pp14 and 20, `L1m.pdf` p70, `L2.pdf` pp12, 15 and 36, `L2m.pdf` pp59-60).
+
+## Not checked
+
+- The synthesis agent did not view the other source pages and did not re-solve the 117 exam entries or 162 textbook rows; it relied on the records.
+- Page locators in roadmap.md and catalogues.md were not re-opened one by one.
+- chains.md and styles.md are not written, so there is no mark-by-mark layer yet and no chain check.
+- No audit has been run on any file in this folder.
+- No formulae booklet was among the sources.
