@@ -33,7 +33,7 @@ chains.md (mark-by-mark exam chains) and styles.md (parts that recur) are not wr
 
 ## Before relying on it
 
-- One agent built each evidence file and one the combined files. Six agents then audited them once (reports in agent-audit/) and their fixes were applied; the fixes are not rechecked and no person has approved any of it.
+- One agent built each evidence file and one the combined files. Two rounds of six auditing agents followed (reports in agent-audit/) and their fixes were applied; the second round's fixes are not rechecked and no person has approved any of it.
 - All Simplex content is A level only.
 - Several printed textbook statements are wrong, including an optimum given for an unbounded problem and the stopping rule behind it. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - Legacy entries show other styles only. They never change the order, wording or marks of current questions.

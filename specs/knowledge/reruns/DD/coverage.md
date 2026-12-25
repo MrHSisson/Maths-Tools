@@ -58,11 +58,27 @@ Six fresh-context agents, each with its own report in agent-audit/.
 - The fixer then applied the findings, opening source pages only where a finding needed checking.
 - The random-problem script tests above were not repeated by any auditor.
 
+## Round 2 audit
+
+Six more fresh-context agents, each with its own report in agent-audit/.
+
+| Report | Source pages viewed as images, as each report states | Files checked |
+|---|---|---|
+| round2-current | `C.pdf`, `Cm.pdf`, spec and AS pages all; a few legacy and C4 pages | current record; current statements in the combined files |
+| round2-legacy1a | `L1.pdf` pp1-32; `L1m.pdf` pp1-58, 113-121; a few other pages | L-1 to L-28 |
+| round2-legacy1b | `L1.pdf` pp30-62; `L1m.pdf` pp58-112, 121-125 | L-29 to L-60 |
+| round2-legacy2 | `L2.pdf` and `L2m.pdf` all | M-1 to M-39 |
+| round2-books-a | C4 and H3 all | 72 C4 and 31 H3 rows, books notes; C4 and H3 statements elsewhere |
+| round2-books-b | O14 and O30 all (59 rows) | cases-oxford, books-notes-oxford; Oxford statements elsewhere |
+
+- They raised 10 distinct blockers, including one false rule (an objective coefficient as a parameter). All are in [correction-register.md](correction-register.md) with the discrepancies.
+- The replacement parameter rule was tested by script on random regions, bounded and unbounded, with vertical edges and side vertices.
+- The fixer opened source pages only where a finding needed checking.
+
 ## Not checked
 
 - The synthesis agent did not view the other source pages and did not re-solve the 117 exam entries or 162 textbook rows; it relied on the records.
 - Page locators in roadmap.md and catalogues.md were not re-opened one by one.
 - chains.md and styles.md are not written, so there is no mark-by-mark layer yet and no chain check.
-- The fixes made after the first audit round have not been checked by anyone else.
-- No second audit has been run.
+- The fixes made after the second audit round have not been checked by anyone else. A check limited to the changed lines is the next step.
 - No formulae booklet was among the sources.

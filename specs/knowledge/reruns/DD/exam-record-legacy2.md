@@ -1,6 +1,6 @@
 # DD Linear programming: legacy exam record, set 2 (M-1 to M-39)
 
-Status: built by one agent and audited once by another; fixes applied and not rechecked. Not independently approved.
+Status: built by one agent and audited twice by others; second-round fixes not yet rechecked. Not independently approved.
 
 Sources: `L2.pdf` (questions, 37 pages) and `L2m.pdf` (mark schemes and examiner reports, 66 pages). Page numbers below are PDF page numbers: `Q p` = `L2.pdf`, `S p` = `L2m.pdf` scheme, `R p` = `L2m.pdf` report. Every page of both files was viewed as an image. `L2m.pdf` p1 is blank apart from the footer, p2-63 are schemes, p64-66 are reports.
 
@@ -8,7 +8,7 @@ Every entry was solved from the question pages before any scheme page was opened
 
 **Series, year and level:** neither file prints a series, year, paper code or level beside any question. No entry can be dated from the pack. The reports refer to "A level" or "Advanced level" candidates (R p64-65, at M-6 and M-8) and to "previous specifications" (R p65, M-25).
 
-**Scheme conventions:** `L2m.pdf` prints no general marking guidance and no key to its codes. Codes met: M1, m1, A1, A2, B1, B2, E1, e1, G2, A1F, B1F, B1ft, A1ft, cao, sc. No assessment-objective codes. "Scheme silent" means the page says nothing on that point. Where no statement about a bare answer is recorded, the scheme gives none.
+**Scheme conventions:** `L2m.pdf` prints no general marking guidance and no key to its codes. Codes met: M1, m1, A1, A2, B1, B2, E1, e1, G2, A1F, B1F, B2F, B1ft, A1ft, M1ft, cao, sc. No assessment-objective codes. "Scheme silent" means the page says nothing on that point. Where no statement about a bare answer is recorded, the scheme gives none.
 
 ## Index of entries
 
@@ -66,6 +66,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 | M-5(d) | Scheme's integer points give £232.50 and £231; the true maximum is £233.50 at (7, 54). | S p13 |
 | M-6(b) | Scheme's graph draws 3x + 3y = 40 as x + y = 15. | S p14 |
 | M-14(a) | Scheme prints the screws inequality with 60 for 6000 and calls the hooks line "nails". | S p27 |
+| M-23 | The printed tableau is not a possible Simplex tableau (u column holds 1 in two rows). | Q p23 |
 | M-31(a) | Scheme omits the lounge constraint z ≥ 150, so x + y ≤ 350 is missing. | S p50-51 |
 | M-38(b) | Scheme's alternative objective equation has 8/7 where 6/7 is correct. | S p61 |
 | M-9(a) | Scheme prints 5x + y ≤ 75 for 5x + 3y ≤ 75. | S p19 |
@@ -89,7 +90,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 - **Steps.** x > z + 6; x + z ≥ 34; z ≤ 6; 5z < 3x. Axes x and z. C = 8000x + 14000z + 72 000. Corners of the region: (34, 0), (28, 6), and unbounded to the right. Cost at (34, 0) is £344 000; at (28, 6) it is £380 000. Answer 34 hatchbacks, 6 sports, 0 estates.
 - **Scheme (S p3).** M1: substitutes y = 6 (x + z ≥ 34). A1F: at least two of z ≤ 6, 3x > 5z. G2: "one for each line" (the printed sketch has only x + z = 34 and z = 6; x > z + 6 is listed without a line). M1: considers extreme points (x = 34, z = 0). A1: £344 000, c.a.o.
 - **Accepted alternative (S p4).** Algebraic route with no graph: z ≤ 6, x > 6 + z, 102 − 3z ≤ 3x, so x ≥ 28; examine the points from (28, 6) to (34, 0); marks B1, M1, A1, B1, M1, A1.
-- **Printed defects (S p4).** The alternative prints "x > 10" and "Minimum at (38 × 8) + (6 × 12)"; the minimum is 34 × 8 + 6 × 12 = 344 (thousands).
+- **Printed defect (S p4).** The alternative prints "Minimum at (38 × 8) + (6 × 12)"; 34 × 8 is meant (the minimum is 344, in thousands). Its "x > 10" is right (3x > 5z at z = 6) but weaker than x ≥ 28.
 - **Report (R p64).** "The majority" formed three-variable inequalities; "many" lacked percentage knowledge; weak simplification to integer coefficients. "Many" substituted y = 6, "very few" solutions were complete.
 
 ## M-2 (15 marks) Toy trains and prams
@@ -211,7 +212,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 ### (b)(iv) 3 marks
 - **Steps.** Integer search: (1, 12) gives £154, the unique maximum.
 - **Scheme (S p15).** A1: considering points such as (1, 11) £142, (1, 12) £154. A1 cao: x = 1, y = 12, £154, with (2, 11) £152 and (2, 12) outside. Only two codes are printed for the 3 marks.
-- **Report (R p64).** Suitable scale needed, and the feasible region should be clearly indicated; (b)(iv) was challenging, with answers outside the region.
+- **Report (R p64).** Suitable scale needed (some scales were so small that correct later parts became impossible), and the feasible region should be clearly indicated; (b)(iv) was challenging, with answers outside the region.
 
 ## M-7 (17 marks) Screws, nuts and bolts
 
@@ -473,7 +474,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 
 ### (a) 2 marks
 - **Answer.** From the sketch: Line 1 is 3x + 2y = 42 (steepest), Line 2 is x + 2y = 30, Line 3 is x + y = 16.
-- **Printed defect (Q p16).** The sketch is not to scale: C is drawn near (8, 8.5) instead of (10, 6), and Line 1 meets the y axis near 20 instead of 21.
+- **Printed defect (Q p16).** The sketch is not to scale: C is drawn near (8, 8.5) instead of (10, 6), and Line 3 meets the x axis near 17 instead of 16 (Line 1 meets the y axis close to 21, within reading accuracy).
 - **Scheme (S p29).** B1: one. B1: the other two.
 
 ### (b) 3 marks
@@ -661,6 +662,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 | 0 | 0 | 0 | 0 | 5/4 | 7/4 | 3/4 | 1 | 1 |
 
 - **Scheme (S p40).** M1 A1: choice of pivot and reducing it to 1. M1: zeros elsewhere. A1 A1.
+- **Printed defect (Q p23, checked at zoom; script).** The u column has 1 in both the third and the fourth constraint rows, so u is not basic in one row: z = s = t = 0 would give u = 36 and v = −26. With 0 for the last row's u entry the tableau would be valid. The pivot, P = 79, (53, 8, 9) and v = 1 are unaffected (that row's new u entry would be −1/4, not 3/4). Do not reuse it as a model.
 - **Report (R p65).** The common mistake was the wrong pivot; "Some" did not compare the three ratios and take the lowest.
 
 ### (b) 3 marks
@@ -833,7 +835,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 ### (a) 6 + 1 + 3 marks
 - **Ask.** Three-variable formulation (6); why it is not easily solved graphically (1); eliminate the lounge variable (3). No solving.
 - **Answer.** x, y, z = areas of restaurant, bar, lounge in m². Maximise 0.75x + y subject to x + y + z = 500, 1250x + 1000y + 800z ≤ 500 000, z ≥ 150, x, y ≥ 0. Three variables would need a three-dimensional picture. With z = 500 − x − y: 9x + 4y ≤ 2000 and x + y ≤ 350, x, y ≥ 0.
-- **Scheme (S p50-51).** M1 A1: variable definitions. B1: maximise 0.75x + y. B1: x + y + z = 500 ("≤" accepted). A1: 1250x + 1000y + 800z ≤ 500 000, reducing to 450x + 200y ≤ 100 000.
+- **Scheme (S p50-51).** M1 A1: variable definitions. B1: maximise 0.75x + y. B1: x + y + z = 500 ("≤" accepted). A1: 1250x + 1000y + 800z ≤ 500 000, reducing to 450x + 200y ≤ 100 000. Codes are printed for only 5 of the 10 marks of (a), 7 of the question's 12.
 - **Printed defects (S p51).** z ≥ 150 and x + y ≤ 350 do not appear; no answer is given for the graphical explanation; the substitution is printed as "9500 − x − y" (should be 500 − x − y).
 
 ### (b) 2 marks
@@ -950,7 +952,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 - **Steps.** y: ratios 20, 18.8; pivot 5. Rows (1, −1, 0, 0, 2 | 188), (0, 1/5, 0, 1, −1/5 | 6/5), (0, 4/5, 1, 0, 1/5 | 94/5). x: ratios 6, 23.5; pivot 1/5. Rows (1, 0, 0, 5, 1 | 194), (0, 1, 0, 5, −1 | 6), (0, 0, 1, −4, 1 | 14). P = 194 at (6, 14).
 - **Scheme (S p59-60).** Marked as 8: M1: first pivot. A2 (1 off each error). M1: second pivot. A2. B1 B1: P = 194 at (6, 14). Equations and tableau forms are both printed. Starting with x instead is allowed with one mark off.
 - **Printed defect (S p59).** One line of the alternative prints T for t.
-- **Report (R p66).** Those using a tableau generally did better than those using equations.
+- **Report (R p66).** Those using the simplex tableau generally did better than those using what the report calls the simplex method (read here as equations, J); it calls the tableau approach preferable and this a recurrent theme.
 
 ## M-38 (11 marks) Graph, one iteration, link
 

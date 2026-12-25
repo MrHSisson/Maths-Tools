@@ -60,3 +60,4 @@ Six fresh-context auditors (round2-current, round2-legacy1a, round2-legacy1b, ro
 | round2-books-b | D1-D7 | All applied; blockers are C3 and C4 above. D1 with current item 7; D3 with books-a D3 |
 | round2-legacy1a | D1-D15 | All applied (D1-D3 with current item 7; D6 with current item 5); the blocker is C2 above. D11: the same overstatement corrected in the L-22 record |
 | round2-legacy1b | D1-D20 | All applied (D5 with current item 5, D6 with legacy1a D7, D9 earlier with C9, D8 with the current-pack round). D7: M-3 added as well, by the same scheme-credit test; blockers are C9 and C10 above |
+| round2-legacy2 | 1-29 | All applied (8 with legacy1a D5; parts of 10, 12-14, 19, 22 and 28 in earlier batches); blockers are C4-C7 above. 2: the claimed "x > 10" defect withdrawn. 6: the Line 1 measurement withdrawn and Line 3 recorded instead. 10: M-22 added as L-19 left the list, so the count stays 13 |
