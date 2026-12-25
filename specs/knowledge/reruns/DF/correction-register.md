@@ -1,6 +1,6 @@
 # DF Game theory: correction register
 
-Status: built and audited once by agents; not finished (second audit and exam chains to come). Not independently approved.
+Status: built and audited twice by agents; exam chains still to come. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the two exam records). This register is for faults found **in this folder**.
 
@@ -12,7 +12,7 @@ Defects printed **in the sources** are listed elsewhere ([catalogues.md section 
 
 ## Audit round 1
 
-Three fresh auditors: current pack and specification, legacy pack, textbooks. Reports are in agent-audit/. 1 blocker, 33 numbered discrepancies and a list of omissions. Each finding was checked against its source page before it was applied. None was rejected. The changes have not been rechecked.
+Three fresh auditors: current pack and specification, legacy pack, textbooks. Reports are in agent-audit/. 1 blocker, 33 numbered discrepancies and a list of omissions. Each finding was checked against its source page before it was applied. None was rejected. Round 2 then audited the changed folder afresh.
 
 ### Current pack and specification (round1-current)
 
@@ -62,3 +62,45 @@ Three fresh auditors: current pack and specification, legacy pack, textbooks. Re
 | ID | What was wrong | Handling |
 |---|---|---|
 | F-1 | roadmap 2.9 said linear programming is for games where neither player has two strategies, and that L-23 has the same inequalities as the three-probability form. L-23 has two probabilities (a 2 × 3) and writes v ≤ | **Fixed** in roadmap 2.9 and 3 |
+
+## Audit round 2
+
+Three fresh auditors, same three parts (reports agent-audit/round2-*.md). No blocker. 10 discrepancies for the current pack, 13 for the legacy pack, 11 for the textbooks. Each was checked against its source page before it was applied. These changes have not been rechecked.
+
+### Current pack and specification (round2-current)
+
+| No. | What was wrong | Handling |
+|---|---|---|
+| 1 | "Not zero" read as general for a probability missing from a part tableau | **Fixed** in catalogues 4.4 |
+| 2 | The no-graph route was called legacy only | **Fixed** in roadmap 4 and catalogues 7 (C-14(c) takes an equation; graph mark may be implied) |
+| 3 | Equating two expressions given without "no stable solution" | **Fixed** in roadmap 2.6 and catalogues 2.2 |
+| 4 | C-6(a) missing from the entries where ties are accepted | **Added** |
+| 5, 6 | C-11(b) demand and the C-10(a) answers missing | **Added** to roadmap and catalogues 6.3 |
+| 7 | C-3 min of column maxima is 1 from x = 2, not x = 1 | **Fixed** in the current record |
+| 8 | Capital P headings in the C-5 and C-12 scheme tableaux | **Added** to printed defects (now 7) |
+| 9, 10 | C-14(a)(ii) not cited for the bounds; C-15 report clue | **Added** |
+
+### Legacy pack (round2-legacy)
+
+| No. | What was wrong | Handling |
+|---|---|---|
+| D1-D6 | Printed defects not listed (L-27(b), L-20(b), L-15(c)(i), L-17(d)(i), L-18(c), L-19(b)(i), L-22(a)) | **Added**; the table has 30 rows |
+| D7, D10, D11 | Report findings missing or entries missing from error rows | **Added** |
+| D8, D9 | Two error rows in roadmap 5 incomplete or mislabelled | **Fixed** |
+| D12, D13 | L-8(a) and L-21(b) missing from tie lists; "or probability" unsupported | **Fixed** |
+
+### Textbooks (round2-books)
+
+| No. | What was wrong | Handling |
+|---|---|---|
+| 1 | Condition missing from the 2 × 2 step | **Fixed** (with current 3) |
+| 2 | "Pure strategy" meaning wrong for the pages cited | **Fixed** |
+| 3 | H6 writes both matrices until p92 | **Fixed** |
+| 4 | O30 Ex30.2B Q1 can be done without DF6 | **Fixed** in cases.md; DF4 rows 51, DF5 63 |
+| 5 | DF4 label on rows with nothing to remove | **Kept**; the reading of the label is now stated in catalogues 2.1, with the ten rows (the auditor listed nine; C6 Ex6B Q7 is the tenth) |
+| 6 | O14 14.3B Q3 is DF6 work in an unflagged part | **Added** to cases, roadmap 6, catalogues 1, books-notes |
+| 7 | Constant-sum games listed as outside the specification | **Fixed** in roadmap 7 |
+| 8 | Order of dominance and stability test not recorded | **Added** to roadmap 3, catalogues 9.4, books-notes |
+| 9 | O30's second formulation missing from roadmap and catalogues | **Added** |
+| 10 | H6 p102 omission | **Added** as H6-D6 |
+| 11 | Locators and small wording | **Fixed**, including the O14 p460 label |

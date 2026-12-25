@@ -1,12 +1,12 @@
 # DF Game theory: current exam record and specification
 
-Status: built and audited once by agents; not finished. Not independently approved.
+Status: built and audited twice by agents; exam chains still to come. Not independently approved.
 
 Sources: `spec.pdf` (A level Further Mathematics 7367, version 1.1, 19 October 2017, printed pages 30-31), `AS.pdf` (AS 7366, version 1.2, 11 January 2018, printed page 23), `C.pdf` (questions, 16 pages), `Cm.pdf` (mark schemes and examiner reports, 24 pages). Page numbers below are PDF page numbers: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report.
 
 Every game here was solved from the question page before any scheme page was opened, by an exact-fraction script that found the row minima, column maxima, dominance, the value and every optimal mixed strategy for both players. Both Simplex questions had every tied pivot computed. Judgements are marked (J). Questions are described, not copied. Players are called by their strategy letters or as "the row player" and "the column player". In every matrix below the entries are the row player's pay-offs, listed row by row in column order.
 
-**Series, year and level:** `C.pdf` and `Cm.pdf` print none on any page. No entry can be dated, or assigned to an AS or A level paper, from the pack itself. One weak clue, not a date (J): the scheme prints assessment-objective codes in the `1.1a` style for C-1 to C-14 (S p2-16) and in the `AO1.1a` style for C-15 to C-19 (S p17-21).
+**Series, year and level:** `C.pdf` and `Cm.pdf` print none on any page. No entry can be dated, or assigned to an AS or A level paper, from the pack itself. One weak clue, not a date (J): the scheme prints assessment-objective codes in the `1.1a` style for C-1 to C-14 (S p2-16) and in the `AO1.1a` style for C-15 to C-19 (S p17-21). Also, the C-15 report calls part (b) the final question on the paper (R p24).
 
 **Scheme conventions:** `Cm.pdf` prints no general marking guidance and no key to its codes (M1, A1, B1, B1F, E1, R1, A1F, PI, CAO, CSO, OE). Where an entry says "scheme silent", the page says nothing on that point.
 
@@ -112,7 +112,7 @@ Report coverage: reports exist for C-1 to C-10 and C-15 to C-17 (R p22-24). Ther
 - **Ask.** Show only one value of x is possible, fully justified.
 - **Steps.** Row minima: −2, −3, min(−1, x). Column maxima: 4, max(−1, x), 1. A stable solution needs max of row minima = min of column maxima. Cases: x ≤ −2 gives max of row minima −2 but min of column maxima −1, unequal; x = −1 gives −1 and −1, equal; x = 0 gives −1 and 0; x ≥ 1 gives −1 and 1. So x = −1 only.
 - **Scheme (S p5).** M1 (3.1a): at least four row minima and column maxima. A1 (1.1b): the row minima as −2, −3, "−1 or x", or the column maxima as 4, "x or −1", 1. A1 (2.2a): max of row minima = "−1 or x". A1 (1.1b): min of column maxima = "−1 or x". B1 (1.1b): states or uses the equality condition. R1 (2.1): complete argument that −1 is the only value.
-- **Where we disagree.** The scheme's shorthand "−1 or x" for both quantities is not true for every x: for x ≤ −2 the max of row minima is −2 (from B1), not x, and for x ≥ 1 the min of column maxima is 1 (from M3), not x. The conclusion x = −1 is correct; a full argument needs the cases above (J).
+- **Where we disagree.** The scheme's shorthand "−1 or x" for both quantities is not true for every x: for x ≤ −2 the max of row minima is −2 (from B1), not x, and for x ≥ 2 the min of column maxima is 1 (from M3), not x. The conclusion x = −1 is correct; a full argument needs the cases above (J).
 - **Accepted alternatives.** Scheme silent. The integer condition is not needed: x = −1 is the only real value too (J).
 - **Report (R p22).** "a spread of marks"; "Many students" found at least four of the six; "About one-third" identified "−1 or x" for both quantities, but "very few students" then showed why −1 is the only value.
 
@@ -497,6 +497,7 @@ Facts about these pages only; marking detail is per entry above and nothing here
 | C-12(a) | S p12 | Typical solution prints p1, p2, p3 ≥ 1; should be ≥ 0 |
 | C-12 | Q p11 | The tableau parts are labelled (a)(i), (a)(ii) after part (a); there is no (b) label (the scheme calls them (b)) |
 | C-13 | Q p12 | The matrix is not said to be for either player (J) |
+| C-5(b), C-12(b) | S p6, p12-13 | Scheme tableaux head the probability columns P1, P2, P3 (capitals, beside the objective P); the question grids use p1, p2, p3 |
 
 ## Read and not read
 

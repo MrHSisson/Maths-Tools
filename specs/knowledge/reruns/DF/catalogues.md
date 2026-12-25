@@ -1,6 +1,6 @@
 # DF Game theory: catalogues
 
-Status: built and audited once by agents; not finished (second audit and exam chains to come). Not independently approved. No tool, generator or lesson is designed here.
+Status: built and audited twice by agents; exam chains still to come. Not independently approved. No tool, generator or lesson is designed here.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains will be in chains.md, which is not written yet.
 
@@ -14,7 +14,7 @@ In every matrix the entries are the row player's pay-offs.
 |---|---|---|---|---|
 | C6 (Cambridge ch.6) | Which games are two-person and simultaneous; the pay-off matrix (p3) | Matrices, zero-sum, play-safe, stable solutions, value pp.3-7, Ex6A pp.8-10; dominance, mixed strategies, p graph, column player pp.11-16; linear programming pp.17-20; Ex6B pp.20-23; checklist pp.23-24; mixed practice pp.25-29 | Linear programming badged second year (p17) | 29 pages: whole chapter. No exercise answers |
 | H6 (Hodder ch.6) | Matching pennies and a pay-off matrix (p90) | Matrices pp.90-91; play-safe and stable pp.91-93, Ex6.1; dominance pp.94-95, Ex6.2; mixed strategies pp.95-100, Ex6.3; linear programming pp.100-104, Ex6.4; key points p105 | Not badged in the extract | pp.90-105. No exercise answers |
-| O14 (Oxford 14.2-14.3) | A card game between two players (p444) | 14.2 pp.444-451: zero-sum, matrices, play-safe, stable solution, value, saddle point, dominance, five-step strategy, Ex14.2A, 14.2B. 14.3 pp.452-461: why safe play fails, expectation, graph, column player, six-step strategy (p458), 2 × n and n × 2, Ex14.3A, 14.3B | Two questions flagged "Full A Level" (14.2B Q3, 14.3B Q4) | pp.444-461. No exercise answers |
+| O14 (Oxford 14.2-14.3) | A card game between two players (p444) | 14.2 pp.444-451: zero-sum, matrices, play-safe, stable solution, value, saddle point, dominance, five-step strategy, Ex14.2A, 14.2B. 14.3 pp.452-461: why safe play fails, expectation, graph, column player, six-step strategy (p458), 2 × n and n × 2, Ex14.3A, 14.3B | Two questions flagged "Full A Level" (14.2B Q3, 14.3B Q4). 14.3B Q3 is unflagged but is DF6 work | pp.444-461. No exercise answers |
 | O30 (Oxford 30.2) | Recap of zero-sum games, play-safe and expectation (pp.921-922) | Adding a constant; two worked Simplex examples; Ex30.2A; eight-step strategy (p926); two more examples; Ex30.2B (p931) | A level chapter | pp.921-931. No exercise answers |
 
 Order (J): C6, H6 and O14 each go matrix, play-safe, stable solution, then dominance, then mixed strategies. C6 and H6 put linear programming at the end of the same chapter; Oxford puts it in a separate chapter (O30).
@@ -41,7 +41,7 @@ Order (J): C6, H6 and O14 each go matrix, play-safe, stable solution, then domin
 
 Of the 164 rows, 38 are worked examples or starters and 126 are exercise questions.
 
-Some rows sit loosely in their style (J): C6 MP Q12 (S11) is solved in parts b and c; S12 includes C6 MP Q10 (no method asked; dominance leaves a 2 × 2) and O30 Ex30.2A Q3c and Q3f (stable, so no Simplex).
+Some rows sit loosely in their style (J): C6 MP Q12 (S11) is solved in parts b and c; S12 includes C6 MP Q10 (no method asked; dominance leaves a 2 × 2) O30 Ex30.2A Q3c and Q3f (stable, so no Simplex); and O30 Ex30.2B Q1 (no method named; B3 weakly dominates B2, so it can be done by graph from B's side).
 
 ## 2. Scope
 
@@ -54,18 +54,18 @@ Clause wording: A level 7367 v1.1 printed pp.30-31; AS 7366 v1.2 printed p.23. W
 | DF1 | Pay-off matrices | yes | C-6, C-10, C-11, C-15 (4) | L-3, L-4, L-11, L-12, L-17, L-26 (6) | 17 |
 | DF2 | Play-safe strategies; value | yes | C-3, C-4, C-6, C-9, C-11, C-12, C-13, C-16, C-17, C-18 (10) | 13 | 31 |
 | DF3 | Prove a stable solution exists or not | yes | C-1, C-3, C-4, C-6, C-9, C-13, C-14, C-17 (8) | 17 | 67 |
-| DF4 | Dominated strategies | yes | C-1, C-2, C-5, C-7, C-8, C-9, C-15, C-18, C-19 (9) | 18 | 50 |
-| DF5 | Optimal mixed strategies, including graphs | yes | C-1, C-2, C-8, C-14, C-15, C-18, C-19 (7) | 25 | 62 |
+| DF4 | Dominated strategies | yes | C-1, C-2, C-5, C-7, C-8, C-9, C-15, C-18, C-19 (9) | 18 | 51 |
+| DF5 | Optimal mixed strategies, including graphs | yes | C-1, C-2, C-8, C-14, C-15, C-18, C-19 (7) | 25 | 63 |
 | DF6 | Higher order games as linear programmes; solve | **no** | C-2, C-5, C-10, C-12 (4) | L-23 (1) | 36 |
 
-A row or entry can use several clauses. Legacy lists for DF2 to DF5 are in [exam-record-legacy.md](exam-record-legacy.md) (column "Clauses").
+A row or entry can use several clauses. For textbook rows DF4 means the instruction invites a dominance check; ten such rows have nothing to remove (C6 Ex6B Q7; O14 14.2B Q1e, 14.3B Q1c, Q1d; O30 30.2A Q3b, Q3d, 30.2B Q2a, Q2b, Q2c, Q4). Legacy lists for DF2 to DF5 are in [exam-record-legacy.md](exam-record-legacy.md) (column "Clauses").
 
 ### 2.2 Edges of the specification (J unless a page is given)
 
 | Item | Position |
 |---|---|
 | Linear programming (DF6) | A level only: it is in the A level list (spec pp.30-31) and not in the AS list (AS p23). |
-| Graphical method | Named in DF5 ("including"). It is not said to be the only method; an equation is enough for a 2 × 2 (C-1, C-18). |
+| Graphical method | Named in DF5 ("including"). It is not said to be the only method; an equation is enough for a 2 × 2 with no stable solution (C-1, C-18). |
 | Saddle point | Not named in the specification. Books use it (H6 p92, O14 p446). Legacy entries ask for saddle points (L-1(b), L-21(a)(ii), L-26(c)); no current entry does. |
 | Maximin, minimax | Not named in the specification; a current scheme allows the words (C-17). |
 | Play-safe | Named in DF2. |
@@ -101,7 +101,7 @@ Parts that need only AS skills inside an A level entry: C-2(a), C-5(a), C-12(d),
 | Saddle point | Entry least in its row and greatest in its column | second name for a stable solution (H6 p92, O14 p446) |
 | Value of the game | Expected pay-off to the row player when both play optimally | "value for" a named player (C-15, L-5(a)(iii)); O14 14.3 E4 uses capital V for the column player's value |
 | Dominates; is dominated by | Section 4.2 | "weakly dominates" (C6 p11) |
-| Mixed strategy | Choosing strategies at random with fixed probabilities | "pure strategy" = always one choice (O14 p452) |
+| Mixed strategy | Choosing strategies at random with fixed probabilities | "pure-strategy game" = both players always play safe (O14 pp445, 452; O30 p921) |
 | Optimal mixed strategy | The mix with the largest guaranteed expected pay-off | "best strategy" (O14 p453) |
 | Expected pay-off | Sum of pay-off × probability | "expected gain" (most exam entries); "expectation" E(x) (O14 p453) |
 | Probability letters | p, 1 − p for two; p1, p2, p3 in a linear programme | p, q, 1 − p − q for the column player (L-2(c)); q, r (H6); x for the column player (C6 pp16-17); sin² θ, cos² θ (C-14) |
@@ -125,7 +125,7 @@ No formula booklet is among the sources, so whether any of these is supplied in 
 | Stable solution exactly when max(row minima) = min(column maxima) | C6 p6; H6 p93 ("if and only if"); O14 p446 | O14 prints "row maxima" twice (section 9) |
 | Value of a stable game = that common number (to the row player) | C6 p6; H6 p92; O14 p446 | |
 | Saddle point: least in row and greatest in column | O14 p446; H6 p92 | several possible, all equal in value (script) |
-| max(row minima) ≤ value ≤ min(column maxima) | not printed as a statement (J, script) | strict in an unstable 2 × 2; can be an equality in larger games |
+| max(row minima) ≤ value ≤ min(column maxima) | not printed as a statement (J, script) | strict in an unstable 2 × 2; can be an equality in larger games. C-14(a)(ii) asks for the strict interval and condones weak signs |
 
 ### 4.2 Dominance
 
@@ -137,7 +137,7 @@ No formula booklet is among the sources, so whether any of these is supplied in 
 | "Better or of equal value" (informal) | H6 p94 | |
 | A dominated strategy need never be played; delete it and look again | C6 p11; H6 p94; O14 p448 | |
 
-**What the exam accepts (J, from the schemes):** a strategy that is equalled in some places and beaten in the others may be removed: C-7 (2 > 1, others equal), C-9(a), C-17(a) (alternative route), C-18(b), C-18(c)(i) (only after column Z has gone), C-19, L-19(a), L-20(a). No entry involves two identical lines, so the sources do not settle that case.
+**What the exam accepts (J, from the schemes):** a strategy that is equalled in some places and beaten in the others may be removed: C-6(a) (alternative route), C-7 (2 > 1, others equal), C-9(a), C-17(a) (alternative route), C-18(b), C-18(c)(i) (only after column Z has gone), C-19, L-19(a), L-20(a); the L-8(a) report calls such an argument correct. No entry involves two identical lines, so the sources do not settle that case.
 
 **What holds (script):** removing dominated strategies, strict or weak, keeps the value. Removing a weakly dominated one can lose some optimal strategies or saddle points (the H6 Ex6.2 Q1 row in cases.md). Dominance does not always reduce a stable game to one entry (rows 0 4 1 / 4 0 1 / 1 1 1).
 
@@ -148,7 +148,7 @@ No formula booklet is among the sources, so whether any of these is supplied in 
 | Expected pay-off = sum of pay-off × probability | O14 p453 | |
 | Unstable game: use a mixed strategy to maximise the minimum expected pay-off | C6 p12; H6 pp.95-96; O14 pp.452-453 | |
 | Graph the expected pay-offs for 0 ≤ p ≤ 1; take the highest point of the lower boundary | C6 p13; H6 pp.96-99; O14 pp.453-455 | the highest point can be at an end (C6 p13), which in a two-strategy player's graph happens only for a stable game (J, script) |
-| Value to the column player = minus the value to the row player | C6 p15; H6 p97; O14 p445 | |
+| Value to the column player = minus the value to the row player | C6 p15; H6 pp.95, 98; O14 p445 | |
 | Column player: negate and repeat, or set expectations equal to the known value | C6 p15; H6 p97; O14 p456 | only rows actually used must equal the value (J) |
 | n × 2 games: solve from the column player's side | H6 p98; O14 pp.459-460 | equivalently, in the row player's pay-offs, the lowest point of the upper boundary (O14 p456, shown for a 2 × 2) |
 
@@ -158,11 +158,12 @@ No formula booklet is among the sources, so whether any of these is supplied in 
 |---|---|---|
 | Add a constant so entries are non-negative | C6 p17; O30 p922 | H6 p101 asks for strictly positive |
 | Value of the original game = value found − constant; strategies unchanged | H6 p101; O30 pp.922-924 | |
-| Maximise the value variable subject to value ≤ expected pay-off against each column, sum of probabilities ≤ 1, all ≥ 0 | C6 p17; H6 pp.101-102; O30 p923 | the exam writes (column expression) ≥ v (C-2(b), C-5, C-10, C-12); L-23 asks for v ≤ |
+| Maximise the value variable subject to value ≤ expected pay-off against each column, sum of probabilities ≤ 1, all ≥ 0 | C6 pp.17-18; H6 pp.101-102 (the general programme on p102 leaves out v ≥ 0, H6-D6); O30 p923 | the exam writes (column expression) ≥ v (C-2(b), C-5, C-10, C-12); L-23 asks for v ≤ |
+| Second form: write the last probability as 1 minus the others | O30 pp.924-925 | no sum row; column rows have non-zero right-hand sides; p1 + p2 ≤ 1 is still needed (O30-D3). Not used by an exam entry |
 | Objective | | m, or m − constant (C6); P = v − k (H6); P = v then subtract (O30, exam) |
 | Simplex: initial tableau, pivot until the objective row has no negative entry | O30 p926; H6 pp.102-103 | C6 quotes package output |
 | Reading a full final tableau: basic variable = its row's value divided by its coefficient; non-basic = 0 | O30 p926 (step 7: read the values off); H6 p103 (worked from a full tableau); L-23(c)(iii) for unscaled rows | the coefficient is 1 only if pivot rows were scaled |
-| Reading part of a final tableau | exam only: C-5(c), C-12(c) | a probability not shown comes from the sum being 1; a value not shown comes from a column expression that holds with equality (the smallest one). Not zero |
+| Reading part of a final tableau | exam only: C-5(c), C-12(c) | a probability not shown comes from the sum being 1; a value not shown comes from a column expression that holds with equality (the smallest one). Do not assume zero: work it out from the sum |
 
 No exam entry adds a constant: every matrix used in a linear programme there has all entries positive (C-2(b), C-5, C-10, C-12, L-23).
 
@@ -274,7 +275,7 @@ Some rows of S8 turn out to be stable (for example O14 14.2B Q1b, Q1d, Q1f); the
 | Unknown letter in the matrix or probabilities | 3 | 3 |
 | Linear programming | 4 | 1 |
 | Saddle points by name | 0 | 3 |
-| Explain or interpret in words beyond dominance and stability | 6 (C-6, C-9, C-10, C-12, C-18 and, loosely, C-14(a)(ii)) | 6 (L-3, L-4, L-11, L-12, L-17, L-23) |
+| Explain or interpret in words beyond dominance and stability | 7 (C-6, C-9, C-10, C-11, C-12, C-18 and, loosely, C-14(a)(ii)) | 6 (L-3, L-4, L-11, L-12, L-17, L-23) |
 
 ## 7. Diagrams and representations
 
@@ -282,7 +283,7 @@ Some rows of S8 turn out to be stable (for example O14 14.2B Q1b, Q1d, Q1f); the
 |---|---|---|
 | Pay-off matrix | Boxed table, row player's name at the left and column player's above, strategy labels on both edges; a reduced matrix may be printed without labels (C-15(a)(ii)) | all books; all exam entries |
 | Pairs in each cell | (row score, column score) for games that are not zero-sum as scored | C6 pp.3-4, Ex6A Q4, Q6, Q8 |
-| Row-minimum column and column-maximum row | Extra margin beside the matrix, chosen values circled or arrowed | C6 p6; H6 pp.91-92; O14 p446 |
+| Row-minimum column and column-maximum row | Extra margin beside the matrix, chosen values circled or arrowed | C6 p6; H6 pp.92, 95; O14 p446 |
 | Reduced matrix after dominance | Matrix redrawn with a line removed | C6 p12; H6 pp.94-95; O14 p448 |
 | Expected pay-off graph | p on 0 to 1; one straight line per opposing strategy; a second vertical line at p = 1 | C6 pp.13-16 (region under the lines); H6 pp.96-99; O14 pp.453-460 (shaded bands on the rejected side) |
 | Upper-boundary graph | Column player's side in the row player's pay-offs | O14 p456 (2 × 2); gives the same value for C-15(b), whose scheme does not mention it (J) |
@@ -290,7 +291,7 @@ Some rows of S8 turn out to be stable (for example O14 14.2B Q1b, Q1d, Q1f); the
 | Part of a final tableau | Probability columns and the value column only; no v, P or slack columns | C-5(c) (p1 and p2 only), C-12(c) (all three) |
 | Part-blank pay-off matrix to complete | One entry given; rebuilt from a printed linear programme | C-10(b) |
 
-No exam question page in either pack prints axes for the graph; the candidate draws it. Three legacy reports say the ruled lines of the answer booklet may serve as the scale (L-4, L-6, L-7). Current schemes give a graph mark; one legacy scheme (L-25(c)(i)) also credits solving all three crossings with no graph.
+No exam question page in either pack prints axes for the graph; the candidate draws it. Three legacy reports say the ruled lines of the answer booklet may serve as the scale (L-4, L-6, L-7). Current schemes give a graph mark, which C-2, C-8 and C-19 mark as possibly implied and C-14 lets an equation replace; one legacy scheme (L-25(c)(i)) spells out solving all three crossings with no graph.
 
 ## 8. Errors
 
@@ -304,14 +305,14 @@ Current reports exist only for C-1 to C-10 and C-15 to C-17. Every legacy entry 
 | Stability | No argument for why only one value of x works | C-3 |
 | Stability | Equality shown but not linked back to the value of the game | C-17 |
 | Stability | Row maxima and column minima taken | C-17 |
-| Play-safe | Strategies not named, or stated wrongly beside right values | L-8, L-16 |
+| Play-safe | Strategies not named, or stated wrongly beside right values | L-7, L-8, L-16 |
 | Play-safe | Reason for the strategy inadequate | L-4, L-11, L-15 |
 | Play-safe | Best reply given without the explanation from the opponent's play-safe strategy | C-9 |
 | Saddle points | Not identified | L-1, L-26 |
 | Dominance | "Dominates" and "is dominated by" reversed, or no dominance stated | C-8, C-15 |
 | Dominance | Reason is "the others are better" instead of naming the dominating strategy and comparing | L-2, L-4, L-5 |
-| Dominance | Wrong line deleted, or an extra false claim added | C-9; L-4, L-5, L-8, L-11 |
-| Dominance | Dominated strategy not removed before the mixed strategy | C-2 |
+| Dominance | Wrong line deleted, or an extra false claim added | C-9; L-4, L-5, L-8, L-11, L-25 |
+| Dominance | Dominated strategy not removed before the mixed strategy (in L-5 some still succeeded with three lines) | C-2; L-5 |
 | Dominance | Dominance argument offered to show a stable solution rarely earned more than one method mark | L-5 |
 | Value | Value of the game not stated | L-2, L-20 |
 | Value | Value for the column player given with the row player's sign, or as 0 | L-5 |
@@ -327,9 +328,9 @@ Current reports exist only for C-1 to C-10 and C-15 to C-17. Every legacy entry 
 | Mixed strategy | All pairs solved instead of using a graph | C-8 |
 | Mixed strategy | Value written as 1 − p, or taken from an unused line | L-9; L-8, L-13, L-15 |
 | Mixed strategy | p and p − 1 used | C-15; L-19, L-20 |
-| Mixed strategy | Algebra and bracket slips | C-1, C-15; L-5, L-10, L-15 |
+| Mixed strategy | Algebra and bracket slips | C-1, C-15; L-5, L-10, L-13, L-15 |
 | Other player | Expressions not set equal to the value | L-2, L-13 |
-| Other player | Three probabilities not used or not managed | L-7, L-19, L-22 |
+| Other player | Three probabilities not used or not managed (L-9: parts of two set-ups mixed in one expression) | L-7, L-9, L-19, L-22 |
 | Other player | Only one player's strategy given when both were asked | L-27 |
 | Linear programming | Matrix or inequalities transposed; inequality the wrong way | C-2, C-10 |
 | Linear programming | Conditions explained without the three probabilities, or by dominance | C-10 |
@@ -372,17 +373,18 @@ Codes and full detail: [books-notes.md](books-notes.md).
 
 ### 9.2 Other textbook defects
 
-C6-D1 (p11), C6-D2 (p14, sketch), C6-D3 (p9, data not constant-sum), C6-D4, C6-D6 (wording), C6-D7 (pp.23-24, checklist gives only strict dominance); H6-D2 (p103, two tableau entries), H6-D3 (p102), H6-D4 (p95, trivial question), H6-D5 (p104, game not zero-sum as scored); O14-D4, D6, D7, D8; O30-D5 (p930, tableau sign).
+C6-D1 (p11), C6-D2 (p14, sketch), C6-D3 (p9, data not constant-sum), C6-D4, C6-D6 (wording), C6-D7 (pp.23-24, checklist gives only strict dominance); H6-D2 (p103, two tableau entries), H6-D3 (p102), H6-D4 (p95, trivial question), H6-D5 (p104, game not zero-sum as scored), H6-D6 (p102, v ≥ 0 left out of the general programme); O14-D4, D6, D7, D8; O30-D5 (p930, tableau sign).
 
 ### 9.3 Exam pack defects
 
-Current (6): C-1(b) typical solution; C-3(a) scheme shorthand "−1 or x" (J); C-10 question prints p ≤ 0 for ≥ 0; C-12(a) typical solution prints ≥ 1 for ≥ 0; C-12 part labels; C-13 matrix owner not stated (J). Legacy: 23 rows in the record's table, mostly scheme slips; none changes a final answer.
+Current (7): C-5(b) and C-12(b) scheme tableaux head the probability columns P1, P2, P3; C-1(b) typical solution; C-3(a) scheme shorthand "−1 or x" (J); C-10 question prints p ≤ 0 for ≥ 0; C-12(a) typical solution prints ≥ 1 for ≥ 0; C-12 part labels; C-13 matrix owner not stated (J). Legacy: 30 rows in the record's table, mostly scheme slips; none changes a number in a final answer, but L-27(b) gives a probability to the wrong strategy and L-20(b) mislabels two rows.
 
 ### 9.4 Where the sources differ
 
 | Point | Difference | What this folder does (J) |
 |---|---|---|
 | Dominance | strict and weak (C6), informal (H6), one definition with ties (O14) | weak form with lines not identical, as the schemes accept |
+| Order of the first steps | books check dominance first (O14 pp450, 458; O30 p926; H6 p98) | stability test first (J): removing a weakly dominated line can lose a play-safe strategy |
 | Constant before Simplex | non-negative (C6, O30), strictly positive (H6) | not needed for any exam matrix |
 | Direction of the constraint | v ≤ expected (books, L-23), expected ≥ v (current pack) | same statement |
 | "Saddle point" | second name for stable solution (books); asked as positions (legacy) | keep both |
@@ -390,7 +392,7 @@ Current (6): C-1(b) typical solution; C-3(a) scheme shorthand "−1 or x" (J); C
 
 ## 10. Limits
 
-- One agent built each evidence file; the combined files were written by one agent. One round of agent audits has been run and its findings applied; the changes have not been rechecked.
+- One agent built each evidence file; the combined files were written by one agent. Two rounds of agent audits have been run and their findings applied; the second found no blocker. The changes made after the second round have not been rechecked.
 - The current pack prints no series, year or level and has no report for C-11 to C-14, C-18 and C-19.
 - No formula booklet, sample assessment material or specification appendix was read.
 - None of the four textbook extracts prints exercise answers; the exercise answers in cases.md are this folder's own.

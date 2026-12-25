@@ -43,7 +43,7 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["DF", {
     title: "Game Theory", handoff: "decision/DF-game-theory",
-    status: "Built and audited once by agents; not finished (second audit and exam chains to come). Not independently approved.",
+    status: "Built and audited twice by agents; exam chains still to come. Not independently approved.",
     sections: [...start, ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],

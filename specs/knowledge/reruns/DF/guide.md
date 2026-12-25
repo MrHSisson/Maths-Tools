@@ -1,6 +1,6 @@
 # DF Game theory for zero-sum games: entry page
 
-Status: **built and audited once by agents; not finished (second audit and exam chains to come). Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **built and audited twice by agents; exam chains still to come. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices, play-safe strategies, stable solutions, dominance, optimal mixed strategies including graphs). A level adds DF6 (higher order games as linear programmes).
 
@@ -31,7 +31,7 @@ AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices,
 
 ## Before relying on it
 
-- One agent built each evidence file and one the combined files. One round of agent audits has been run; it found one blocker (reading a part of a final Simplex tableau), now fixed. The fixes have not been rechecked, there are no exam chains yet, and no person has approved any of it.
+- One agent built each evidence file and one the combined files. Two rounds of agent audits have been run. The first found one blocker (reading a part of a final Simplex tableau), now fixed; the second found none, only smaller faults, now applied. The changes made after the second round have not been rechecked, there are no exam chains yet, and no person has approved any of it.
 - The books define dominance differently. The exam schemes accept a strategy that ties in places and is beaten elsewhere ([catalogues.md 4.2](catalogues.md)).
 - Several printed statements in the textbooks are wrong, including one conclusion naming the wrong strategies and a claim that dominance always reduces a stable game. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - Legacy entries show other styles only. They never change the order, wording or marks of current questions.

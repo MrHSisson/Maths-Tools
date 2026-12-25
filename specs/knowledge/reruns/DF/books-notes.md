@@ -1,6 +1,6 @@
 # DF textbook notes
 
-Status: built and audited once by agents; not finished. Not independently approved.
+Status: built and audited twice by agents; exam chains still to come. Not independently approved.
 
 Books: C6 (Cambridge ch.6, cited by PDF page 1-29), H6 (Hodder ch.6, printed pp90-105), O14 (Oxford 14.2-14.3, printed pp444-461) and O30 (Oxford 30.2, printed pp921-931). The worked examples and exercise questions are in cases.md, with defect codes matching those below. Wording here is our own. (J) marks a judgement.
 
@@ -32,14 +32,15 @@ Specification (spec and AS pages): DF1 pay-off matrices; DF2 play-safe strategie
 | Players | Named people or lettered strategies | Player 1 and player 2 | A and B; X and Y in some questions |
 | Play-safe | Best of the worst outcomes; row maximin, column minimax; there may be more than one | Same idea; max(row minima), min(column maxima) | Maximin and minimax strategies; "pure-strategy game" when both play safe |
 | Stable solution | Row maximin = column minimax | Stable solution, saddle point, equilibrium; an "if and only if" test | Saddle point as a second name; first defined as neither player gaining by leaving play-safe (p446) |
-| Dominance | Two terms: dominates (strictly better in every entry) and weakly dominates (at least as good, lines not identical). The checklist (pp23-24) gives only the strict one | One informal idea, "better or equal", so effectively weak | One definition that includes ties (p447); no strict or weak names |
+| Dominance | Two terms: dominates (strictly better in every entry) and weakly dominates (at least as good, lines not identical). The checklist (pp23-24) gives only the strict one | One informal idea, "better or equal", so effectively weak | One definition that includes ties (p448); no strict or weak names |
 | Value | To the row player; the column player's is the negative | Player 1's expected pay-off | To the row player (p446). O14 Example 4 uses capital V for the value to B (= −v), but 14.3B Q3 uses V for the value of the game |
 | Mixed strategy variables | p and 1 − p; x for the column player's probability (pp16-17); p1, p2, ... for LP | p; player 2 uses q, or q, r, 1 − q − r | p, q, v; p1, p2, p3 for LP |
 | Solving for the column player | Uses the known value (pp15-16) or equates the column player's two expressions (pp16-17); mentions reformulating with that player on rows (p15) | Negate for player 2's expectations | Negate and maximise −v (p456, p459), or set expectations equal to the known value |
 | Constant added before Simplex | Makes entries non-negative | Makes entries strictly positive (it adds 3 and 2 in its examples, the smallest whole numbers that do so) | Non-negative (O30 p922) |
 | Objective | Maximise the new variable m, or m minus the constant | P = v − k | P = v, subtract the constant at the end |
 | Variable names | m; slacks s, t, u, v, w (so v is a slack here) | v; slacks s1, s2, s3 | v; slacks s, t, u, or s1 to s4 |
-| Probability sum | Sum ≤ 1 | Sum ≤ 1, with a justification | Sum ≤ 1 (O30 p923); or substitute for the last probability (p924) |
+| Probability sum | Sum ≤ 1, with the reason (pp17-18) | Sum ≤ 1, with a justification | Sum ≤ 1, with the reason (O30 p923); or substitute for the last probability (p924) |
+| Order of the first steps | Not compared here | Check dominance first (p98) | Dominance before the stability test (O14 pp450, 458; O30 p926). Removing a weakly dominated strategy first can lose a play-safe strategy or saddle point (O14 14.2B Q1b) |
 | Tableau | Columns M, m, p's, slacks and an unnamed right-hand column; a package is the usual route | Full iterations with a "Value" column | Full iterations with a "Value" column and row operations |
 
 Practical warnings for a combined account (J): state which dominance test is being used; do not use v for a slack; say whether the value quoted is before or after the constant is removed.
@@ -92,7 +93,7 @@ Practical warnings for a combined account (J): state which dominance test is bei
 6. Learning outcomes and key points (p105). No labelled activities.
 
 ### Definitions and notation
-- From Section 2 on only player 1's matrix is written.
+- From p92 on only player 1's matrix is written (margin note; Section 2 starts with both players' matrices).
 - Value of the game: player 1's pay-off under the solution.
 - A player with a dominated strategy will never use it.
 - Mixed-strategy answers should end by stating the probabilities, and say that a dominated strategy is never used (p99 margin notes).
@@ -104,6 +105,7 @@ Practical warnings for a combined account (J): state which dominance test is bei
 - H6-D3 (p102): a statement that λ and p are all positive should name λ and μ.
 - H6-D4 (p95, Ex6.2 Q5): the question is trivial as printed: column C dominates column A whatever x is.
 - H6-D5 (p104, Ex6.4 Q6): the scores given (3-2, 1-0, 1-1) have totals 5, 1 and 2, so the game is not zero-sum as scored. Score differences give the usual rock-paper-scissors matrix (J).
+- H6-D6 (p102, minor): the general linear programme lists only p1, p2, p3 ≥ 0 and leaves out v ≥ 0, which p101 says is needed and Example 6.6 writes; its objective is a small p, the letter used for the probabilities.
 - Imprecision (J): pp95 and 105 tie mixed strategies to matrices that are 2×n or n×2. Any game without a stable solution needs them; only the graphical method is limited to two lines of play.
 
 ### Limits to note
@@ -135,7 +137,7 @@ No answers are printed; an answer sheet is referred to.
 - O14-D5 (p458 text, p459 and p460 margins): "only two strategies are used" is not general.
 - O14-D6 (p459, Example 4): one working line prints −q + 3(1 − q); it should be −q + 4(1 − q). The result 4 − 5q is right.
 - O14-D7 (p461, 14.3B Q3): the stem speaks of A playing A1 and A2 with probabilities p1 and p2, but the only optimal strategy is (1/2, 0, 1/2). It needs p3 = 1 − p1 − p2, not stated.
-- O14-D8 (minor): extra closing brackets in two p454 lines; the pronouns for A and B on p452 reverse those of p445.
+- O14-D8 (minor): extra closing brackets in two p454 lines; the pronouns for A and B on p452 reverse those of p445; the graph lines on p460 are labelled v where the text uses V.
 - O14-D9 (p445, added at synthesis): the card game used to introduce play-safe is unstable (maximin 1, minimax 3, value 13/7), but the text calls the play-safe outcome 1 its value. p446 goes on to show that it is unstable. The same kind of slip as O30-D1.
 
 ### Gaps (J)
@@ -143,6 +145,7 @@ No answers are printed; an answer sheet is referred to.
 
 ### Outside the specification, and level flags
 - 14.2B Q3 and 14.3B Q4 are flagged "Full A Level" by the book. Their content is DF1-DF5 (J), so the flag is the book's course split, not the specification's.
+- 14.3B Q3 (p461) carries no flag but asks for the inequalities of a 3 × 3 game, which is DF6 (A level) work.
 - 14.3B Q4 d-f, the whole family of optimal strategies for B, goes beyond finding one optimal strategy (J).
 
 ## O30 (Oxford 30.2)

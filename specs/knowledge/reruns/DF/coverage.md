@@ -1,6 +1,6 @@
 # DF Game theory: coverage
 
-Status: built and audited once by agents; not finished (second audit and exam chains to come). Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: built and audited twice by agents; exam chains still to come. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -49,9 +49,15 @@ None of the four extracts prints answers to its exercises, so exercise results i
 - Result: 1 blocker (reading a part of a final Simplex tableau) and discrepancies; all applied (correction-register.md).
 - The fixer re-opened only the pages the findings rest on.
 
+## Audit round 2
+
+- Three fresh agents. Current: every page of `C.pdf`, `Cm.pdf`, `spec.pdf` and `AS.pdf`, 19 entries solved again. Legacy: every page of `L1.pdf` and `L1m.pdf`, 27 entries. Textbooks: all 74 pages and 164 rows (the specification split was checked from the text layer only).
+- Result: no blocker; discrepancies all applied (correction-register.md).
+- The fixer re-opened only the pages the findings rest on.
+
 ## Not checked
 
-- **The changes made after round 1 have not been rechecked**, and a second audit has not been run. No chain check.
+- **The changes made after round 2 have not been rechecked.** No chain check.
 - chains.md and styles.md do not exist yet.
 - The synthesis agent did not re-solve all 46 exam entries or 164 textbook rows; it relied on the records' scripted solutions and checked the rows its rules rest on.
 - Page locators in roadmap.md and catalogues.md were not re-opened one by one.

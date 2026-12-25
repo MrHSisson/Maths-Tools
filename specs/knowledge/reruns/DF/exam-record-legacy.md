@@ -1,6 +1,6 @@
 # DF Game theory: legacy exam record
 
-Status: built and audited once by agents; not finished. Not independently approved.
+Status: built and audited twice by agents; exam chains still to come. Not independently approved.
 
 Sources: `L1.pdf` (legacy exam questions, 18 pages) and `L1m.pdf` (65 pages: p1 blank, p2-57 mark schemes, p58-65 examiner reports). Page numbers below are PDF page numbers: `Q p` = `L1.pdf`, `S p` = `L1m.pdf` scheme, `R p` = `L1m.pdf` report.
 
@@ -227,7 +227,7 @@ All 27 entries are DF. None belongs mainly to another Decision topic; L-23 also 
 - **Ask.** Show there is a stable solution and state the play-safe strategies.
 - **Steps.** Row minima −4, −3, −7: max −3. Column maxima −3, 6, 8: min −3. II and A.
 - **Scheme (S p14).** M1: both sets attempted, two errors condoned. A1: all correct. E1: max(row min) = min(col max) = −3, with both quantities named (arrows condoned only alongside the names). B1: II and A.
-- **Report (R p60).** "rarely scored full marks"; "Quite a few" drew arrows to −3 and gave no explicit statement.
+- **Report (R p60).** "rarely scored full marks"; "Quite a few" drew arrows to −3 and gave no explicit statement about the play-safe strategies.
 
 ### (b)(i) 7 marks
 - **Ask.** The row player's optimal mixed strategy; show the value is 3/2.
@@ -285,7 +285,7 @@ All 27 entries are DF. None belongs mainly to another Decision topic; L-23 also 
 - **Steps.** C1, C2, C3 with p, q, 1 − p − q: 12p + 8q − 5 = 7/13 and 4 − 6p − 5q = 7/13. p = 0, q = 9/13: C1 0, C2 9/13, C3 4/13.
 - **Scheme (S p22).** M1: any correct expression. A1: either equation with p, q terms simplified. m1 A1 (CSO): solution. E1: final strategy (0.692 and 0.308 condoned). **Alternative:** E1 for reasoning from (a) that C1 has probability 0, then M1, A1, A1, E1 on the two equations 3r − 5s = 7/13 and −r + 4s = 7/13.
 - **Why C1 is unused (J).** At p = 5/13 it would give the row player 19/13, more than the value.
-- **Report (R p61).** "A large number" made no attempt; "A few" used C1 never played, down to a single equation, and scored full marks where explained; "one or two" tried the Simplex method, described as not in the specification of that unit, and scored nothing.
+- **Report (R p61).** "A large number" made no attempt; others, partly remembering the method, wrote a mixture such as 7p + 3(1 − p) − 5(1 − p − q), which scored nothing; "A few" used C1 never played, down to a single equation, and scored full marks where explained; "one or two" tried the Simplex method, described as not in the specification of that unit, and scored nothing.
 
 ## L-10 (10 marks) A stable game, then an unknown entry found from the value
 
@@ -434,6 +434,7 @@ All 27 entries are DF. None belongs mainly to another Decision topic; L-23 also 
 ### (c)(i) 3 marks
 - **Ask.** R1 with p, R2 with 1 − p: the three expected gains, simplified. **Answer.** C1 8p − 3; C2 3p − 1; C3 5 − 6p.
 - **Scheme (S p36).** M1: any correct gain unsimplified. A1: one correct simplified. A1: all correct simplified.
+- **Printed defect (S p36).** The unsimplified C2 gain is printed p − (1 − p) = 3p − 1; the first term should be 2p.
 - **Report (R p63).** "usually correct"; "some" slips in simplifying.
 
 ### (c)(ii) 2 marks
@@ -501,6 +502,7 @@ All 27 entries are DF. None belongs mainly to another Decision topic; L-23 also 
 - **Steps.** R2 with p, R3 with 1 − p. Gains: C1 3p − 2; C2 8p − 3; C3 4 − 5p. C1 meets C3 at p = 3/4: R2 3/4, R3 1/4.
 - **Traps.** C2 meets C3 at p = 7/13, above the boundary; C1 meets C2 at p = 1/5, a lower corner.
 - **Scheme (S p41-42).** M1: one expression. A1: all. M1: plot on 0 ≤ p ≤ 1. A1: graph (mirror image condoned). M1: their highest point, using any two lines. A1: 3/4. E1 (ft): statement of the strategy.
+- **Printed defect (S p41).** The graph is not to scale: 4 on the left is level with 5 on the right, and the optimum is drawn at about p = 0.6 on the axis, not 3/4.
 - **Report (R p63).** Say what p is, "often" not done; "many candidates" picked the wrong point; "many were following a recipe".
 
 ### (d)(ii) 1 mark
@@ -525,6 +527,7 @@ All 27 entries are DF. None belongs mainly to another Decision topic; L-23 also 
 - **Steps.** P1 with p. Gains: Q1 5p − 1; Q2 5 − 2p; Q3 7p − 2. Q1 meets Q2 at p = 6/7: P1 6/7, P2 1/7 (value 23/7, not asked).
 - **Traps.** Q2 meets Q3 at p = 7/9, above the boundary; Q1 meets Q3 at p = 1/2, a lower corner.
 - **Scheme (S p43).** M1: at least two attempted. A1: three correct, simplified. M1: plot. A1: graph. M1: highest point of the region below the lines. A1: 6/7. B1 (ft): the strategy.
+- **Printed defect (S p43).** −2 is drawn about 3.4 units below zero, so the lower corner appears near p = 0.65, not 1/2 (the optimum is placed correctly).
 - **Report (R p64).** "Most candidates" attempted the gains; say what p is; "Many" graphs were not accurate enough; "Very few" labelled the axes; "several candidates" chose two lines arbitrarily; a mirror-image graph was hard to follow when the direction of p was not stated.
 
 ## L-19 (13 marks) 2 × 3 after one dominated row, then one probability of the column player
@@ -541,6 +544,7 @@ All 27 entries are DF. None belongs mainly to another Decision topic; L-23 also 
 - **Steps.** I with p. Gains: 2 + 2p; 3 − 4p; 1 + p. The second meets the third at p = 2/5: I 2/5, II 3/5.
 - **Traps.** The first meets the second at p = 1/6, above the boundary; the first and third do not meet for 0 ≤ p ≤ 1.
 - **Scheme (S p44).** M1: the probability. A2,1,0: the three gains. M1 A1: graph. A1: p = 2/5. B1: the two probabilities.
+- **Printed defect (S p44).** The two vertical axes of the graph have different scales and their zeros are not level.
 
 ### (b)(ii) 1 mark
 - **Ask.** Show the value is 7/5. **Scheme (S p44).** B1: V = 1 + 2/5.
@@ -567,7 +571,7 @@ All 27 entries are DF. None belongs mainly to another Decision topic; L-23 also 
 - **Ask.** Both players' optimal strategies and the value (Q p14).
 - **Steps.** A: II with p, III with 1 − p: p + 2 = 3 − 2p, p = 1/3. A: I 0, II 1/3, III 2/3. Value 7/3. B: I with q, II with 1 − q: 2q + 1 = 3 − q, q = 2/3. B: I 2/3, II 1/3, III 0.
 - **Scheme (S p46-47).** M1: p and 1 − p. M1: a gain of the form kp + c(1 − p). A1: both gains correct. A1: p = 1/3. B1F: value. M1: q and 1 − q. M1: a gain of the same form in q. A1: the second gain and the equation. A1: q = 2/3 (also from 2q + 1 = 7/3). No graph is asked for.
-- **Printed defect (S p47).** The value line reads "Value of games 1 = 2 1/3".
+- **Printed defects (S p47).** The value line reads "Value of games 1 = 2 1/3". In the column player's working the row player's remaining strategies are labelled I and II; they are II and III.
 - **Report (R p64).** (a) "well answered", (b) "a good discriminator"; "a number of candidates" used p and p − 1; "Some" did not state the value.
 
 ## L-21 (12 marks) Stable solution in 3 × 4, then an unknown x from the value
@@ -596,6 +600,7 @@ All 27 entries are DF. None belongs mainly to another Decision topic; L-23 also 
 ### (a) 3 marks
 - **Steps.** Row minima 1, 1, 2: max 2. Column maxima 7, 4, 6: min 4. 2 ≠ 4.
 - **Scheme (S p49).** M1: maximum of row minima. A1: column maxima and minimum 4. E1: 2 ≠ 4.
+- **Printed defect (R p64).** The report says "no play safe solution" where no stable solution is meant (J).
 
 ### (b) 2 marks
 - **Ask.** Why the row player never uses II, and the reduced matrix.
@@ -722,7 +727,8 @@ All 27 entries are DF. None belongs mainly to another Decision topic; L-23 also 
 ### (b) 9 marks
 - **Ask.** Both players' optimal strategies and the value.
 - **Steps.** A: I with p, III with 1 − p: 2p + 3 = 5 − 3p, p = 2/5. A: I 2/5, II 0, III 3/5. B: I with q: 3q + 2 = 5 − 2q, q = 3/5. B: I 3/5, II 2/5, III 0. Value 19/5.
-- **Scheme (S p57).** M1: A's probabilities and the equation (or graph). A1, A1. M1. A1: p = 2/5. M1: B's probabilities. A1: B's equation. B1: q = 3/5. B1: value 3 4/5. **Special case:** A and B interchanged, at most 7 (2 off wherever the solution stops). The scheme writes p and q only; it does not print the final strategies in words.
+- **Scheme (S p57).** M1: A's probabilities and the equation (or graph). A1, A1. M1. A1: p = 2/5. M1: B's probabilities. A1: B's equation. B1: q = 3/5. B1: value 3 4/5. **Special case:** A and B interchanged, at most 7 (2 off wherever the solution stops). The scheme does not print the final strategies in words.
+- **Printed defect (S p57).** The scheme gives probability 1 − p to the row player's strategy II, the row part (a) has removed; it should be III (I 2/5, III 3/5).
 - **Report (R p65).** "many excellent solutions", algebraic or graphical; "A few" thought only A's strategy was needed.
 
 ---
@@ -740,7 +746,7 @@ Facts about these pages only. Nothing here is a marking rule, and the legacy pac
 - **Unknown in the matrix:** L-6 (x < 2), L-10(b) and L-21(b) (x from the value).
 - **Negated matrix for the other player:** L-3(d). **Value or pay-off for the column player:** L-3(d)(iii), L-5(a)(iii), L-26(a).
 - **Linear programming:** L-23 only (inequalities as v ≤, sum ≤ 1, no constant added; all entries positive).
-- **Ties.** Play-safe ties exist in L-12, L-13, L-14(b), L-20, L-26 and L-27 (computed by script); only L-26(c) asks for something that depends on them. The one algorithm tie is in L-23(c)(i).
+- **Ties.** Play-safe ties exist in L-12, L-13, L-14(b), L-20, L-21(b) (with x = 3), L-26 and L-27 (computed by script); only L-26(c) asks for something that depends on them. The one algorithm tie is in L-23(c)(i).
 - **Shape of the optimum:** in every three-line game here the optimum is the crossing of one rising and one falling line, never a point where all three meet (J).
 - **Right answer with no working.** No scheme states a general rule. PI is printed in L-1(a) and L-4(c)(i); L-13(a)(i) gives a special case of B1 for p read from the graph.
 
@@ -753,17 +759,23 @@ Facts about these pages only. Nothing here is a marking rule, and the legacy pac
 | L-12(d)(i) | S p28 | C3 gain ends "−1 + 4"; should be −1 + 4p |
 | L-15(a)(ii) | S p35 | "2 ≠ 1"; should be 2 ≠ −1 |
 | L-15(c)(i) | S p36 | A division sign where a colon is meant after C2 and C3 |
+| L-15(c)(i) | S p36 | Unsimplified C2 gain printed p − (1 − p); should be 2p − (1 − p) |
 | L-16(a) | S p37 | Letter C missing before subscript 3 |
 | L-16(b) | S p38 | A mark code printed "Al" for A1; "l" also stands for 1 in (c)(i) |
 | L-16(c)(i) | S p38 | "Expected game" for expected gain |
 | L-16(c)(ii) | S p39 | Three codes for a 2-mark part |
 | L-17 | R p63 | "/?" printed where p is meant |
+| L-17(d)(i) | S p41 | Graph not to scale; optimum drawn at about p = 0.6, not 3/4 |
+| L-18(c) | S p43 | −2 drawn too low, so the lower corner appears near p = 0.65, not 1/2 |
 | L-19(a) | S p44 | "Or" printed with a zero |
+| L-19(b)(i) | S p44 | The two vertical axes of the graph have different scales and zeros |
 | L-19(c) | S p45 | Two routes interleaved; codes beside them total 6 for a 4-mark part |
 | L-20(b) | S p46 | A stray "1" in the comment about p and 1 − p |
 | L-20(b) | S p47 | "Value of games 1 = 2 1/3" |
+| L-20(b) | S p47 | Row player's remaining strategies labelled I and II; they are II and III |
 | L-21(a)(i) | S p47 | A comma missing in the list of row minima |
 | L-21(b) | Q p14 | "playa" |
+| L-22(a) | R p64 | "No play safe solution" for no stable solution (J) |
 | L-22(c) | S p50 | Second equation has no equals sign |
 | L-23(c)(i) | S p51 | Tableau heads the first column p, not P |
 | L-23(c)(iii) | Q p16 | Apostrophe missing in a possessive |
@@ -771,12 +783,13 @@ Facts about these pages only. Nothing here is a marking rule, and the legacy pac
 | L-24(b) | S p53 | Codes total 9 for 8 marks; wrong player letter and name; graph inaccurate (J) |
 | L-25(a) | S p54 | One code for a 2-mark part |
 | L-26(b) | S p56 | Backslash in place of a "therefore" sign (J) |
+| L-27(b) | S p57 | Probability 1 − p given to strategy II, which has been removed; should be III |
 
 Also: the L-6 report numbers part (c) as (b), and prints "Inart" for "In part" (R p59-60).
 
 ## Where this record disagrees with the schemes
 
-No scheme's final answer disagrees with the script on any value, probability or saddle point. The differences are the printed slips above, plus two points of method (J): L-19(c) assumes p = 0 without giving a reason, and L-25(c)(i) selects the middle crossing rather than testing the lower boundary.
+No scheme's final answer disagrees with the script on any value, probability or saddle point, although L-27(b) attaches one probability to the wrong strategy label and L-20(b) mislabels two rows in its working. The differences are the printed slips above, plus two points of method (J): L-19(c) assumes p = 0 without giving a reason, and L-25(c)(i) selects the middle crossing rather than testing the lower boundary.
 
 ## Read and not read
 
