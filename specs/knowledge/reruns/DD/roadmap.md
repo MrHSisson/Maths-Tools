@@ -45,10 +45,12 @@ Forms of wording met in the sources, each with the inequality it gives (own exam
 
 | Case | Wording | Inequality | Seen |
 |---|---|---|---|
-| every variable counts one item | "x is at least 40% of all the items" | two kinds: x ≥ 0.4(x + y), so 3x ≥ 2y; three kinds: x ≥ 0.4(x + y + z), so 3x ≥ 2y + 2z | M-16 (two kinds); M-1, L-33, L-49 (three kinds) |
+| every variable counts one item | "x is at least 40% of all the items" | two kinds: x ≥ 0.4(x + y), so 3x ≥ 2y; three kinds: x ≥ 0.4(x + y + z), so 3x ≥ 2y + 2z | M-16, M-35 (two kinds); L-8, L-17, L-33, L-49, M-1 (three kinds) |
 | only some of the variables are in the total | "z is no more than 60% of x and y together" | z ≤ 0.6(x + y), so 5z ≤ 3x + 3y | L-49; C4 WE4.6 |
-| variables count packs or products, so the total is weighted | x packs hold 1 red and 4 white, y packs hold 3 red and 2 white; "at least 40% of all the balls are red" | x + 3y ≥ 0.4(5x + 5y), so y ≥ x | L-2, L-15, L-24, L-60; mixtures, O14 WE5 |
-| a percentage of a fixed quantity | "at least 20% of the 500 pounds goes on these two" (4 and 5 pounds each) | 4x + 5y ≥ 100 | C4 WE4.5 |
+| a percentage of one other variable | "y is at most 60% of x" | y ≤ 0.6x, so 5y ≤ 3x | M-1 (estates fewer than 60% of hatchbacks, strict) |
+| variables count packs or products, so the total is weighted | x packs hold 1 red and 4 white, y packs hold 3 red and 2 white; "at least 40% of all the balls are red" | x + 3y ≥ 0.4(5x + 5y), so y ≥ x | L-2, L-15, L-24, L-60 |
+| variables are amounts, each only partly the thing counted: plain total, weighted part | x litres are half juice, y litres a fifth juice; "the mixture is at least 30% juice" | 0.5x + 0.2y ≥ 0.3(x + y), so y ≤ 2x | O14 WE5, Ex14.1B Q2, Q4 |
+| a percentage of a fixed quantity | "at least 20% of the 500 pounds goes on these two" (4 and 5 pounds each) | 4x + 5y ≥ 100 | C4 WE4.5; M-19 (10% and 50% of 1000 cases, with the third amount written as 1000 − x − y) |
 
 Legacy reports list failure to simplify the inequalities to whole-number coefficients (L-2, L-10, L-15, M-1).
 
@@ -63,7 +65,7 @@ Draw each boundary line (replace the inequality by an equation), then decide whi
 Two methods. Give **what the question asks for**, which differs from question to question: the numbers only (C-3(b)(i), where profit is the next part; C-13(a)), the value of the objective only (C-16(a)(ii), L-32(a), L-55(a)), both, or just which vertex (C-7). The marks of each question are in the exam records.
 
 - **Objective line.** Draw one line P = constant, then slide it parallel in the direction that increases P (or decreases C) until it is about to leave the region. The last point touched is optimal (C4 KP4.3 p9; H3 pp44, 46; O14 p436). For P = ax + by the gradient is −a/b.
-- **Vertex testing.** Find every vertex (solving the two boundary equations, not reading the graph, C4 p9), evaluate the objective at each and compare (C4 p10; O14 p437).
+- **Vertex testing.** Find every vertex, evaluate the objective at each and compare (C4 p10; O14 p437; H3 pp44-45). C4 advises solving the two boundary equations rather than reading the graph (p9). A question may direct otherwise ("use the graph": C-9(c)(ii), C-12(a)(ii)), and some schemes give the method mark for one vertex (C-1(b), C-9(c)(ii), C-12(a)(ii)) or two (C-3(b)(i)).
 
 If the objective line is parallel to a boundary edge that is reached last, **every point of that edge is optimal** (C4 p9; O14 p436). H3 p44's wording ("at a vertex unless…") is inexact: the maximum is still attained at vertices (H3-D3).
 
@@ -103,7 +105,7 @@ C4, H3 and O30 all set it out this way (O14 has no Simplex), so the objective-ro
 
 **The reverse: from a printed initial tableau back to the problem.** Each constraint row, read without its slack column, is one inequality (≤ the value). The objective row gives P = its value minus (its entries × the variables): the signs change back, and a value other than 0 is a constant in P (C4 MP4 Q8(a) p27: a row 0, 2, −3 with value 23 is P = 23 − 2y + 3z). Exam entries that open this way: L-13(a), L-22(a), L-25(a), L-30(a), L-36(a), L-39(a), L-56(a) and M-26(a) ask for the inequalities (M-26 for the objective too); M-17(a) asks for the objective. The report on L-30 names a wrong sign and slacks left in (R p121). In the books: C4 MP4 Q8(a); H3 Ex3.2 Q5(i), Ex3.3 Q7(i); O30 Ex30.1A Q2, Q4 and Ex30.1B Q5.
 
-**Related asks about slacks.** Name the variables s, t, u and write one equation (L-16(a)); write the constraints as equations (M-30(a), M-34(a), M-36(a)); state the slack values (L-30, L-39, M-26(c), M-28(c)(i) partway through); say which original inequality, or how many, still has slack (L-7(b)(ii), L-11(b)(ii), L-27(d), M-17(e)); explain what the slacks mean (M-34(c), M-36, M-39(c)).
+**Related asks about slacks.** Name the variables s, t, u and write one equation (L-16(a)); write the constraints as equations (M-30(a), M-34(a), M-36(a)); state the slack values, a common ending (L-3(c)(ii), L-5(c)(ii), L-13(c)(ii), L-25(c)(ii), L-27(d), L-30(c)(ii), L-39(b)(iii), L-43(b), M-11(e), M-26(c), M-28(c)(i) partway through, M-34(c), M-36(d), M-38(c), M-39(c), C-15(b), where the slack is non-basic and so 0); say which original inequality, or how many, still has slack (L-7(b)(ii), L-11(b)(ii), L-27(d), M-17(e)); explain what the slacks mean (M-34(c), M-36, M-39(c)).
 
 The standard algorithm needs: maximise; every constraint other than non-negativity in the form ≤ a non-negative number; all variables non-negative (C4 p15; H3 p51; O30 p915). That makes the origin feasible, and it is where Simplex starts.
 
@@ -147,7 +149,7 @@ Each tableau with no negative value in a constraint row corresponds to a vertex 
 ### 2.11 Cases the basic routine does not cover
 
 - **Unbounded.** A negative objective entry whose column has no positive entry: P can be increased for ever. C4 and O30 give no tableau test, and H3's stopping rule is wrong here (H3-D2; its WE3.7 prints an optimum for an unbounded problem, H3-D1). Examined in L-19; O30 Ex30.1B Q12c is a textbook case, and Q12b one with no feasible point.
-- **Several optima.** At an optimal tableau, a non-basic variable with objective entry 0 whose ratio test gives a positive minimum can be brought in: a different optimal solution with the same P (script). If every non-basic entry is positive, the optimum is unique (script). No book gives this test. L-13, L-18, M-13 and M-15 have second optima that their schemes do not mention (added to the records).
+- **Several optima.** At an optimal tableau, a non-basic variable with objective entry 0 whose ratio test gives a positive minimum can be brought in: a different optimal solution with the same P (script). A zero entry whose column has no positive entry also means more than one optimum, without limit (J; C-15 at k = 2 has an x column of zeros). If every non-basic entry is positive, the optimum is unique (script). No book gives this test. L-13, L-18, M-13 and M-15 have second optima that their schemes do not mention (added to the records).
 - **Degenerate pivot.** A minimum ratio of 0 changes the tableau but not the values or P. In such a case a negative objective entry can remain although the values are already optimal (an allowed route in L-41, J). The game tableaux (C-5, C-11, L-51) start with three zero ratios.
 - **Minimising.** On a graph, slide the objective line the other way or take the smallest vertex value: 16 legacy entries ask for a minimum this way, some for both the minimum and the maximum of one objective (L-31, L-57, M-2, M-27); none in the current pack (catalogues.md §6). By Simplex (A level), maximise Q = −P and give P = −Q at the end (C4 KP4.9 p20; O30 p915); the only exam entry that minimises by Simplex is C-8. This still needs the origin to be feasible.
 - **≥ constraints.** Multiply by −1. If the result is ≤ a non-negative number (the original right-hand side was zero or negative), carry on (C4 WE4.11; O30 p915). A constraint such as x + y ≥ 5 gives ≤ −5, the origin is not feasible, and the standard method does not apply: H3 p51 names two-stage and big-M without teaching them; O30 p917 shows a preliminary pivot that it says works only sometimes and calls the proper methods outside its syllabus. **No Simplex question in the 117 exam entries needs more than the standard method** (the v constraints of the game questions have 0 on the right after rearranging).
@@ -163,7 +165,8 @@ Several questions end by asking the student to step outside the calculation. Eac
 |---|---|---|
 | Why the profit may not be accurate | C-3(b)(iii), 1 mark | it assumes every item made is sold (R p22: just under half gave a plausible reason) |
 | A limitation of the model | C-9(b)(ii), 1 mark | one in context **with reference to area** (the size of the garden); R p23: most gave none that was suitable |
-| An assumption made | C-12(b), 1 mark | a plausible one about demand, capacity or resources, for example that every box is sold |
+| An assumption made | C-12(b), 1 mark | a plausible one that shows a limitation of the model; the scheme names demand, capacity and resources as examples, for instance that every box is sold |
+| A constraint still missing | C-16(b)(iv), 1 mark | x and y must be integers; 10% scored it (R p24) |
 | Why the numbers may not be achievable | C-13(b), 1 mark | a plausible reason in context, for example fewer working hours than planned |
 | Is the answer sensible? | M-13(e), M-15(e), inside a 3-mark part | a remark on what the plan means: none of one product is made, or buyers would want the matching item |
 | Why one limit cannot be modelled | M-31(b), 2 marks | people come in whole numbers, so the limit is not linear |
@@ -194,8 +197,8 @@ One main family per entry (J; counted by script; IDs in [catalogues.md](catalogu
 |---|---:|---:|---:|
 | Formulate only | 10 | 69 | 3 |
 | Work from a given region or objective line | 6 | 58 | 1 |
-| Inequalities given: draw and optimise | 7 | 69 | 2 |
-| Context in two variables: formulate or justify, draw, optimise, follow up | 36 | 514 | 5 |
+| Inequalities given: draw and optimise | 8 | 75 | 3 |
+| Context in two variables: formulate or justify, draw, optimise, follow up | 35 | 508 | 4 |
 | Three variables reduced to two, then graph | 11 | 180 | 0 |
 | Range of the objective as a coefficient varies | 1 | 5 | 1 |
 | Three variables reduced, no graph | 1 | 8 | 0 |
@@ -216,7 +219,7 @@ The current pack's Simplex questions are C-2, C-5, C-8, C-11, C-15 and C-18 (44 
 
 **Pivot column other than the most negative.** C-8's report says the other column also earned both marks (R p23). L-36's question names x for the first pivot and its scheme caps the marks if y is used first (S p70). M-37 names y and its scheme takes one mark off for starting with x (S p59). No pack states a general rule.
 
-**Answers without working.** Some schemes say what a bare answer earns for a particular part (L-10, L-17, L-21, M-14, M-35; C-1, C-3(b)(i), C-8(c)(ii) and C-9(c)(ii) allow a method mark to be implied by correct values; L-37 and L-50 print only a special case for one particular wrong answer). No scheme pack prints general marking guidance, so nothing more can be said.
+**Answers without working.** Some schemes say what a bare answer earns for a particular part (L-10, L-17, L-21, M-14, M-35; C-1, C-3(b)(i), C-8(c)(ii) and C-9(c)(ii) allow a method mark to be implied by correct values; C-12(a)(ii) marks four of its six marks as ones that can be implied, and C-17 three; L-37 and L-50 print only a special case for one particular wrong answer). No scheme pack prints general marking guidance, so nothing more can be said.
 
 ## 5. How students go wrong
 
@@ -225,8 +228,8 @@ From the examiner reports in the records (each record entry quotes its own).
 | Stage | Error | Examples |
 |---|---|---|
 | Variables | Defined vaguely, or as the wrong quantity (eggs for boxes, flour for cakes); letters A, B used | C-4, C-6, C-14, L-57 |
-| Formulating | Objective or "maximise" left out; integers not stated; percentages of the total; ratio inequality reversed; strict signs; equations instead of inequalities | C-9, C-14, L-12, M-39, L-49, L-48, L-39, L-22, L-25, L-30 |
-| Drawing | Lines such as y = x, y = 2x; unequal scales; missing line; wrong region chosen; region not labelled; shading against an objective line | L-8, L-28, L-10, L-12, M-35, C-1, C-16, M-8, L-4 |
+| Formulating | A constraint left out or formed wrongly (C-4, C-6); objective or "maximise" left out; integers not stated; percentages of the total; ratio inequality reversed; strict signs; equations instead of inequalities | C-9, C-14, L-12, M-39, L-49, L-48, L-39, L-22, L-25, L-30 |
+| Drawing | Lines such as y = x, y = 2x; unequal scales; missing line (C-16: y = x not drawn); wrong region chosen; region not labelled; shading against an objective line | L-8, L-28, L-10, L-12, M-35, C-1, C-16, M-8, L-4 |
 | Optimising | No objective line or wrong gradient; wrong vertex; income used for profit; not all quantities stated; no context or unit | L-31, L-35, C-16, L-17, L-20, L-4, M-16 |
 | Integers | Fractional answer kept; assumed when not needed; point outside the region; integer points not looked for; points on an optimal edge miscounted | M-5, L-57, L-1, M-6, L-26, L-37, L-50 |
 | Initial tableau | Slacks missing or no tableau shown; sign errors | L-29, L-41, L-43, L-47, C-5, L-3, L-5, L-9, L-18 |

@@ -50,3 +50,9 @@ Six fresh-context auditors (round2-current, round2-legacy1a, round2-legacy1b, ro
 | C8 | books-a B2 | reading a tableau backwards dropped the constant in P | C4 PDF p27 | **Fixed**: roadmap 2.8; catalogues 4 |
 | C9 | legacy1b B1 | F2 chain fitted none of four region-given entries | `L1.pdf` pp35, 51, 57, 58; `L2.pdf` p16; `C.pdf` p7 | **Fixed**: four forms in catalogues 6 |
 | C10 | legacy1b B2 | graphical minimisation had no family or feature row | question pages of all 16 entries; search of all records for minimum asks | **Fixed**: catalogues 6 (two feature rows, chains F3-F5); roadmap 2.11 |
+
+## Round 2 audit: discrepancies
+
+| Report | Items | Handling |
+|---|---|---|
+| round2-current | 1-16 | All applied. **Rejected in part** (item 7, and the same list in other reports): L-10 has no percentage condition (`L1.pdf` p11), so it is not listed. C-3 moved from family F4 to F3 (F3 now 8 entries, 75 marks; F4 35, 508) |

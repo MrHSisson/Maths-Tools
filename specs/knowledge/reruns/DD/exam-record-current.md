@@ -186,7 +186,7 @@ Report coverage: reports exist for C-1 to C-9 and C-14 to C-16 (R p22-24). There
 - **Ask.** Formulate as a linear programming problem, defining variables.
 - **Answer.** x = number of Town boxes, y = number of Country boxes. Maximise P = x + y subject to 10x + 4y ≤ 253, 2x + 8y ≤ 151, x, y ≥ 0, integers.
 - **Scheme (S p5).** B1 (3.1b): both variables as **number of** boxes. M1 (1.1a): one correct non-trivial constraint; strict condoned. A1 (1.1b): both. A1 (2.5): complete, with maximising x + y and all constraints fully correct.
-- **Report (R p22).** "over half" got 3 or more; the most common loss was variables for numbers of eggs instead of boxes.
+- **Report (R p22).** "over half" got 3 or more; the most common loss was variables for numbers of eggs instead of boxes; others made an error in, or left out, an inequality.
 - **Note (script, not asked).** Integer maximum 33, at (19, 14) or (20, 13); the real optimum is (355/18, 251/18).
 
 ## C-7 (1 mark) Optimal vertex from an objective line
@@ -252,6 +252,7 @@ Report coverage: reports exist for C-1 to C-9 and C-14 to C-16 (R p22-24). There
 ### (a) 1 mark
 - **Ask.** Why the area is x/16 + y/36. **Answer.** Each clove takes 1/16 m² and each seedling 1/36 m²; x and y of them give the two terms.
 - **Scheme (S p7).** B1 (1.1b): explains how each term relates to the area planted.
+- **Printed defect (S p7).** The typical solution calls x/16 the area for each garlic clove, and y/36 the area for each seedling; they are the areas for all x cloves and all y seedlings.
 - **Report (R p23).** Found hard by "most students": answers lacked detail, or read 16x as cloves per square metre.
 
 ### (b)(i) 3 marks
