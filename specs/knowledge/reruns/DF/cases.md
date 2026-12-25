@@ -78,3 +78,65 @@ Sources: C6 (Cambridge ch.6, PDF pages 1-29), H6 (Hodder ch.6), O14 (Oxford 14.2
 | C6 MP Q14 p29 | DF3, DF2, DF4, DF5 | P,Q,R by A,B,C: 12 −6 x / x −2 18 / 7 15 0 | a i maximin and minimax; ii never stable; iii why C is never play-safe; b i x making P dominated; ii rows strategy; iii columns strategy | Unknown entry | Hardest item: piecewise minimax | maximin 0; minimax 12 (x ≤ 12), x (12 to 15), 15 (x ≥ 15); C's maximum is at least 18; P dominated by Q for 12 ≤ x ≤ 18 (weakly at the ends); Q 3/7, R 4/7; A 0, B 18/35, C 17/35; value 54/7 |
 
 Activities: C6 has none labelled as such. Exercise totals: Ex6A 9, Ex6B 11, Mixed practice 14; worked examples 17; one before-you-start question.
+
+## H6 (Hodder)
+
+Page numbers are the printed ones (90-105); PDF page 1 is printed page 90. Rows are player 1. No answers to the exercises are printed in the extract.
+
+### Sections 1-2: pay-off matrices and play-safe strategies
+
+| Locator | Clause | Given | Asked | Conditions | What differs | Found |
+|---|---|---|---|---|---|---|
+| H6 Ex6.1 Q1 p93 | DF1 | A,B by A,B,C: 2 0 1 / −1 3 −4 | i Player 2's matrix; ii most player 2 can win; iii most they can lose | Transpose and reverse signs | Matrix from the other side | Rows A,B,C of player 2: −2 1 / 0 −3 / −1 4; win 4; lose 3 |
+| H6 Ex6.1 Q2 p93 | DF2 | A,B,C square: 0 1 1 / −1 5 2 / 4 −2 −3 | i Outcome if both play safe; ii player 2 hears player 1's intention; iii the reverse | - | Exploiting a known play-safe | (A,C): 1; then (A,A): 0; then (B,C): 2 |
+| H6 Ex6.1 Q3 p93 | DF3 | 4×3: 4 −1 2 / 0 −3 −2 / −3 −2 6 / −5 −4 3 | Show a stable solution and value | - | - | (A,B), value −1 |
+| H6 Ex6.1 Q4(i) p93 | DF2 | 1 −1 / 2 0 | Play-safe strategies | - | Sizes vary across i-iv | B and B |
+| H6 Ex6.1 Q4(ii) p93 | DF2 | 3 2 0 1 / 1 −2 −1 0 | As above | - | 2×4 | A and C |
+| H6 Ex6.1 Q4(iii) p93 | DF2 | −2 1 4 / 0 2 −1 / 3 −3 0 | As above | - | 3×3 | B and B |
+| H6 Ex6.1 Q4(iv) p93 | DF2 | 1 3 / 2 0 / 4 −1 | As above | - | 3×2 | A and B |
+| H6 Ex6.1 Q5 p93 | DF3 | Matrices of Q4 | Stable solutions and values | - | - | (i) (B,B) value 0; (ii) (A,C) value 0; (iii), (iv) none |
+| H6 Ex6.1 Q6 p93 | DF3 | 2×2: a b / d c with a < b < c < d | Show a stable solution exists | Algebraic | General proof | (B,B), value c |
+
+### Section 3: dominated strategies
+
+| Locator | Clause | Given | Asked | Conditions | What differs | Found |
+|---|---|---|---|---|---|---|
+| H6 Ex6.2 Q1 p94 | DF4 | 3×4: 2 1 3 3 / 0 0 −1 0 / 1 1 0 0 | Options i player 1 and ii player 2 should never choose | Weak dominance needed for part of it | Iterated reduction to 1×1 | A over B (strict) and C (weak); then column B alone. Never: player 1 B, C; player 2 A, C, D; value 1. (1/3, 0, 2/3) is also optimal for player 1 although C is weakly dominated |
+| H6 Ex6.2 Q2 p94 | DF4 | Matrices of Ex6.1 Q4 | Dominated strategies and reduced matrix | - | Some do not reduce | (i) to 1×1 (B,B); (ii) to 1×1 (A,C); (iii) and (iv) no dominance |
+| H6 Ex6.2 Q3 p95 | DF3, DF4 | 3×5: 1 0 −1 2 3 / 1 2 0 1 2 / 2 1 −1 4 3 | i Stable solution without reducing, value; ii reduce fully | - | Order of the two methods fixed | (B,C), value 0; reduces to 1×1 |
+| H6 Ex6.2 Q4 p95 | DF4, DF3 | 5×4: 2 −1 0 4 / 0 6 2 2 / 4 0 1 1 / 1 −3 −1 2 / −2 3 1 −3 | Reduce fully and show no stable solution | - | Largest reduction | Remove rows D, E and column D (weak): 3×3 2 −1 0 / 0 6 2 / 4 0 1; maximin 0, minimax 2 (value 8/5, rows B 3/5, C 2/5) |
+| H6 Ex6.2 Q5 p95 | DF4 | 2×3: 2 x 1 / 1 4 0 | For which x can it be reduced | Unknown entry | Trivial as printed | Column C dominates column A for every x, so always (defect H6-D4); C also dominates B when x ≥ 1 |
+
+### Section 4: optimal mixed strategies
+
+| Locator | Clause | Given | Asked | Conditions | What differs | Found |
+|---|---|---|---|---|---|---|
+| H6 E6.1 p95 | DF3 | 1 2 / 3 −1 (the reduced Table 6.23) | Stable solution or not | - | Lead-in to E6.2 | Agrees: 1 and 2 |
+| H6 E6.2 p97 | DF5 | Table 6.23 | Required p for player 1 | - | Equate two lines | Agrees: p = 0.8, value 1.4 |
+| H6 E6.3 p97-98 | DF5 | Same game | Player 2's probabilities and expected pay-off | Signs reversed | Column player | Agrees: q = 0.6, −1.4 |
+| H6 E6.4 p98-99 | DF5 | 0 −1 2 / 2 3 −2 | Expressions for three options and draw the lines | No dominance | 2×3 graph; value read from two of three lines | Agrees: 2−2p, 3−4p, 4p−2; p = 5/8, value 1/2 |
+| H6 E6.5 p99 | DF5 | Same game | Player 2's probabilities | Uses value from E6.4 | Two unknowns q, r, third 1−q−r | Agrees: q = 0, r = 1/2 |
+| H6 Ex6.3 Q1 p100 | DF3, DF5 | 3 2 / 1 4 | Show unstable; value by mixed strategy | - | - | maximin 2, minimax 3; p = 3/4, value 5/2 |
+| H6 Ex6.3 Q2 p100 | DF4, DF5 | 4×2: 1 2 / 3 0 / −1 0 / −1 4 | i Choices never made; ii value | More than two rows | n×2 | C is dominated (by A strictly, by B and D weakly); value 3/2; player 2 (1/2, 1/2); player 1 not unique, e.g. (3/4, 1/4, 0, 0) or (0, 5/8, 0, 3/8) |
+| H6 Ex6.3 Q3(i) p100 | DF5 | 1 4 / 5 3 | Value for player 1 | - | 2×2 | 17/5 |
+| H6 Ex6.3 Q3(ii) p100 | DF5 | −1 2 5 / 9 7 3 | As above | - | 2×3 | 4 |
+| H6 Ex6.3 Q3(iii) p100 | DF5 | −1 5 / 2 4 / 7 3 | As above | - | 3×2 | 19/5 |
+| H6 Ex6.3 Q4 p100 | DF5 | 3 −1 / 2 4 | Both strategies and graph from player 1's side | Graph required | - | p = 1/3, q = 5/6, value 7/3 |
+| H6 Ex6.3 Q5 p100 | DF5 | 5 2 −3 / −1 4 6 | Value | - | 2×3 | 9/5 (p = 7/15) |
+| H6 Ex6.3 Q6 p100 | DF4, DF5 | 4 3 2 / −2 1 4 / 2 1 5 | Both strategies and value | 3×3 that reduces | Dominance then 2×2 | C over B (weak), then column B over A; player 1 (4/5, 0, 1/5), player 2 (0, 3/5, 2/5), value 13/5 |
+
+### Section 5: linear programming (DF6, A level)
+
+| Locator | Clause | Given | Asked | Conditions | What differs | Found |
+|---|---|---|---|---|---|---|
+| H6 E6.6 p102-103 | DF6 (A level) | 1 2 / 3 −1 | Value by the Simplex method | Add 2; full tableaux shown | Full Simplex iterations printed | Value 7/5 and p agree; two final-tableau entries misprinted (defect H6-D2) |
+| H6 Ex6.4 Q1 p104 | DF6 (A level) | 1 3 / 2 0 / 4 −1 | Formulate the LP | Entries made positive | 3×2 | add 2: v ≤ 3p1+4p2+6p3, v ≤ 5p1+2p2+p3, sum ≤ 1, P = v−2 (value 13/7) |
+| H6 Ex6.4 Q2 p104 | DF6 (A level) | 3 2 / 1 4 | Value by Simplex | No shift needed | - | 5/2 |
+| H6 Ex6.4 Q3 p104 | DF6 (A level) | Matrices of Ex6.3 Q3 | Values by Simplex | - | Three games | 17/5; 4; 19/5 |
+| H6 Ex6.4 Q4 p104 | DF6 (A level) | −2 −1 / −3 0 / 1 −2 | Formulate and write the initial equations | Add at least 4 for positive entries | Negative entries | add 4: v ≤ 2p1+p2+5p3, v ≤ 3p1+4p2+2p3, P = v−4 (value −1, p = (0, 1/2, 1/2)) |
+| H6 Ex6.4 Q5 p104 | DF6 (A level) | 4 −3 / −1 2 | Initial tableau | Add at least 4 | 2×2 | add 4: v ≤ 8p1+3p2, v ≤ p1+6p2 (value 1/2) |
+| H6 Ex6.4 Q6 p104 | DF1, DF5 | Rock-paper-scissors with scores 3-2, 1-0, 1-0 and 1-1 draws | Construct a matrix; best strategy for each | Scores are not constant-sum | Matrix built from score differences (J) | With differences: standard matrix, each option 1/3, value 0. Totals are 5, 1 and 2, so the game is not zero-sum as scored (defect H6-D5) |
+| H6 Ex6.4 Q7 p104 | DF3 | 3×2: 2 x / 0 3 / 1 2 | x giving a stable solution | Unknown entry | - | x ≥ 2 (value 2) |
+| H6 Ex6.4 Q8 p104 | DF1, DF2 | Board game: win is the highest common factor of the two numbers chosen from 24, 30, 45 | i Play-safe numbers and Janet's win; ii expected win if John chooses at random | Matrix must be built | Context with a random opponent | 24 6 3 / 6 30 15 / 3 15 45; Janet 30, John 24, win 6; expected 17 keeping 30 (21 by switching to 45) |
+
+Activities: H6 has no labelled activities; the matching-pennies box on p90 is an unnumbered introduction with no question. Totals: worked examples 6; exercise questions Ex6.1 6, Ex6.2 5, Ex6.3 6, Ex6.4 8.
