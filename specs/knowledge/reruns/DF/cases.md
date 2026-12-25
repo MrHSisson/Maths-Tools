@@ -140,3 +140,66 @@ Page numbers are the printed ones (90-105); PDF page 1 is printed page 90. Rows 
 | H6 Ex6.4 Q8 p104 | DF1, DF2 | Board game: win is the highest common factor of the two numbers chosen from 24, 30, 45 | i Play-safe numbers and Janet's win; ii expected win if John chooses at random | Matrix must be built | Context with a random opponent | 24 6 3 / 6 30 15 / 3 15 45; Janet 30, John 24, win 6; expected 17 keeping 30 (21 by switching to 45) |
 
 Activities: H6 has no labelled activities; the matching-pennies box on p90 is an unnumbered introduction with no question. Totals: worked examples 6; exercise questions Ex6.1 6, Ex6.2 5, Ex6.3 6, Ex6.4 8.
+
+## O14 (Oxford 14.2-14.3)
+
+Page numbers are the printed ones (444-461; PDF page + 443). The book prints no answers to its exercises.
+
+### 14.2 Zero-sum games
+
+| Locator | Clause | Given | Asked | Conditions | What differs | Found |
+|---|---|---|---|---|---|---|
+| O14 14.2 E1 p446-447 | DF2, DF3 | 8 6 9 6 / 4 3 −2 2 / 10 −1 1 5 | Show stable; find value | 3×4 | Two column play-safe strategies | Agrees: value 6, A1 with B2 or B4. Printed concluding line says row maxima (defect O14-D1) |
+| O14 14.2 E2 p448 | DF4, DF3 | 5 3 3 / −2 7 −1 | Reduce by dominance; strategies and value | 2×3 | Reduction goes all the way to 1×1; uses weak dominance | Agrees: column 3 over column 2, then row 1 over row 2, then column 3 over column 1; (A1,B3), value 3 |
+| O14 Ex14.2A Q1a p449 | DF2, DF3 | 5 3 9 / 4 7 6 / 2 4 5 | Play-safe, stable or not, value | 3×3 | Unstable | A A2, B B1; maximin 4, minimax 5 |
+| O14 Ex14.2A Q1b p449 | DF2, DF3 | 9 −2 3 / −1 −4 2 / 4 6 3 | Play-safe, stable or not, value | 3×3 | Stable | Value 3 at (A3,B3) |
+| O14 Ex14.2A Q1c p449 | DF2, DF3 | 6 −1 4 / −1 −3 5 | Play-safe, stable or not, value | 2×3 | Stable, negative value | Value −1 at (A1,B2) |
+| O14 Ex14.2A Q1d p449 | DF2, DF3 | −1 3 / 2 7 / 6 −2 | Play-safe, stable or not, value | 3×2 | Unstable | A A2, B B1; 2 and 6 |
+| O14 Ex14.2A Q1e p449 | DF2, DF3 | 4 −2 5 9 / 2 1 3 5 / 3 −1 −8 4 | Play-safe, stable or not, value | 3×4 | Stable | Value 1 at (A2,B2) |
+| O14 Ex14.2A Q1f p449 | DF2, DF3 | 3 2 7 10 / 5 5 7 8 / −3 2 −5 6 | Play-safe, stable or not, value | 3×4 | Two saddle points | Value 5 at (A2,B1) and (A2,B2); B may play B1 or B2 |
+| O14 Ex14.2A Q2 p449 | DF1 | Game 1d: −1 3 / 2 7 / 6 −2 | Write player B's pay-off matrix | Zero-sum | Transpose and change signs | Rows B1, B2; columns A1-A3: 1 −2 −6 / −3 −7 2 |
+| O14 Ex14.2A Q3a p449 | DF4, DF3 | −1 2 / 2 3 / 4 −2 | Reduce by dominance; strategies and value if stable | 3×2 | One row removed | A2 over A1: 2 3 / 4 −2; unstable (mixed value 16/7, not asked) |
+| O14 Ex14.2A Q3b p449 | DF4, DF3 | 4 −1 4 / −1 −3 −4 | Reduce by dominance; strategies and value if stable | 2×3 | Reduces to one cell | A1 over A2, then B2 over B1 and B3 (B3 weak against B1); stable, (A1,B2), value −1 |
+| O14 Ex14.2A Q3c p449 | DF4, DF3 | 3 1 6 / 2 5 3 / 0 2 3 | Reduce by dominance; strategies and value if stable | 3×3 | Weak row dominance | A2 over A3 (tie in one entry), B1 over B3: 3 1 / 2 5; unstable |
+| O14 Ex14.2A Q3d p449 | DF4, DF3 | −6 −2 1 / 3 −1 −2 / −4 3 1 | Reduce by dominance; strategies and value if stable | 3×3 | Weak row dominance | A3 over A1, then B3 over B2: rows A2,A3 columns B1,B3 = 3 −2 / −4 1; unstable |
+| O14 Ex14.2A Q3e p449 | DF4, DF3 | −2 2 −3 −1 / −1 2 1 −1 / −2 −3 −4 −3 | Reduce by dominance; strategies and value if stable | 3×4 | Reduces to one row; two saddle points | A2 over A1 (weak) and A3; B1 and B4 over B2 and B3; stable, value −1, A2 with B1 or B4 |
+| O14 Ex14.2A Q3f p449 | DF4, DF3 | 3 4 2 / −1 2 1 / 1 2 4 / 2 1 −3 | Reduce by dominance; strategies and value if stable | 4×3 | Two rows removed | A1 over A2 and A4, then B1 over B2: rows A1,A3 columns B1,B3 = 3 2 / 1 4; unstable |
+| O14 14.2 E3 p450 | DF4, DF3 | 0 −3 5 −9 / 5 −8 −2 10 / 3 10 6 9 / 4 11 −3 2 | Reduce, play-safe, stable or not | 4×4 | Six-step strategy applied | Agrees: A3 over A1, then B3 over B4; A A3, B B1; 3 and 5, unstable (mixed value 18/5, not asked) |
+| O14 Ex14.2B Q1a p451 | DF2-DF4 | −4 6 8 / −2 −8 10 / −5 0 3 | Analyse the game | 3×3 | Unstable | A1 over A3, B1 over B3: −4 6 / −2 −8; play-safe A1, B1; maximin −4, minimax −2. Beyond the section: value −11/4, A (3/8,5/8,0), B (7/8,1/8,0) |
+| O14 Ex14.2B Q1b p451 | DF2-DF4 | 5 −2 6 / 3 −4 −1 / −2 −2 3 / 1 −5 −2 | Analyse the game | 4×3 | Two saddle points in one column | Value −2, stable; A A1 or A3, B B2 |
+| O14 Ex14.2B Q1c p451 | DF2-DF4 | 4 0 1 −2 / 3 1 −3 −1 / −1 4 3 0 / −2 2 1 −1 | Analyse the game | 4×4 | Unstable; reduces only to 3×3 | A3 over A4, B4 over B2; play-safe A3, B4; −1 and 0. Beyond the section: value −1/5, A (0,1/5,4/5,0), B (1/5,0,0,4/5); a 3×3 needs linear programming (A level) |
+| O14 Ex14.2B Q1d p451 | DF2-DF4 | 3 −1 −1 0 / 2 2 1 1 / 1 1 0 3 / −1 −2 1 2 | Analyse the game | 4×4 | Stable | Value 1 at (A2,B3) |
+| O14 Ex14.2B Q1e p451 | DF2-DF4 | −2 −5 3 −11 / 13 −10 −4 8 / 5 8 −2 7 / 4 9 −5 0 | Analyse the game | 4×4 | No dominance at all | Play-safe A3, B3; −2 and 3, unstable. Beyond the section: value −1/23, A (9/23,0,14/23,0), B (0,0,18/23,5/23) |
+| O14 Ex14.2B Q1f p451 | DF2-DF4 | 2 2 0 1 0 / 1 0 −1 1 −2 / 1 3 −1 4 −1 / 4 2 0 1 0 | Analyse the game | 4×5 | Four saddle points | Value 0, stable; A A1 or A4, B B3 or B5 |
+| O14 Ex14.2B Q2 p451 | DF1, DF2, DF3 | X picks from {3,5,9}, Y from {2,6,7}, d = difference; d > 2: Y pays X d pounds, else X pays Y 2d pounds | a Construct X's matrix; b play-safe and explain instability; c change one number in Y's set to make it stable | Matrix built from a rule | Open answer in c | a −2 3 4 / 3 −2 −4 / 7 3 −4; b X plays 3, Y plays 6, −2 ≠ 3; c many answers, all giving value 3: replace 2 by 0 or by 8 or more, or replace 7 by 0, 1, 3, 4, 5 or 12 or more (whole numbers not already in the set) |
+| O14 Ex14.2B Q3 p451 (marked Full A Level) | DF1-DF3 | Constant total of 6 points, table of score pairs; converted by subtracting 3: 1 0 −1 / −1 −3 0 / 3 1 2 | a Construct the matrix; b play-safe strategies and saddle point; c score after ten plays | Constant-sum conversion | Only constant-sum context in the section; level flag is the book's (content is DF1-DF3) | a as shown; b A3, B2, value 1; c 40 to 20 (each play scores (4,2)) |
+
+### 14.3 Mixed-strategy games
+
+| Locator | Clause | Given | Asked | Conditions | What differs | Found |
+|---|---|---|---|---|---|---|
+| O14 14.3 E1 p454-455 | DF3, DF5 | 2 −1 / −2 3 | a Show unstable; b A's mixed strategy; c value; d B's strategy | 2×2 | Full 2×2 with graph; B solved from the negated matrix | Agrees: p = 5/8, value 1/2, q = 1/2 |
+| O14 14.3 E2 p456 | DF5 | −1 5 / 4 −3 | Analyse from the column player's side; find q and v | 2×2 | Uses v ≥ lines and minimises | Agrees: q = 8/13, value 17/13. Margin note belongs to E1 (defect O14-D4) |
+| O14 Ex14.3A Q1a p457 | DF3, DF5 | −2 4 / 3 2 | Decide whether mixing is needed; both strategies and value | 2×2 | Unstable | Value 16/7; A (1/7,6/7), B (2/7,5/7) |
+| O14 Ex14.3A Q1b p457 | DF3, DF5 | 4 2 / −1 3 | Decide whether mixing is needed; both strategies and value | 2×2 | Unstable | Value 7/3; A (2/3,1/3), B (1/6,5/6) |
+| O14 Ex14.3A Q1c p457 | DF3, DF5 | 5 −3 / 3 2 | Decide whether mixing is needed; both strategies and value | 2×2 | Stable (decide whether mixing is needed) | Pure: (A2,B2), value 2 |
+| O14 Ex14.3A Q1d p457 | DF3, DF5 | 1 4 / 4 3 | Decide whether mixing is needed; both strategies and value | 2×2 | Unstable | Value 13/4; A (1/4,3/4), B (1/4,3/4) |
+| O14 Ex14.3A Q2a p457 | DF3, DF5 | 2 −2 / −2 3 | Show mixing is needed; both strategies and value | 2×2 | Proof of instability first | Value 2/9; A (5/9,4/9), B (5/9,4/9) |
+| O14 Ex14.3A Q2b p457 | DF3, DF5 | 7 6 / 5 8 | Show mixing is needed; both strategies and value | 2×2 | Proof of instability first | Value 13/2; A (3/4,1/4), B (1/2,1/2) |
+| O14 Ex14.3A Q2c p457 | DF3, DF5 | 5 2 / −1 3 | Show mixing is needed; both strategies and value | 2×2 | Proof of instability first | Value 17/7; A (4/7,3/7), B (1/7,6/7) |
+| O14 Ex14.3A Q2d p457 | DF3, DF5 | −2 1 / 2 0 | Show mixing is needed; both strategies and value | 2×2 | Proof of instability first | Value 2/5; A (2/5,3/5), B (1/5,4/5) |
+| O14 Ex14.3A Q3a p457 | DF5 | −6 2 / 1 −2 | Work from the column player's side; strategy and value v | 2×2 | Column player's view required | q = 4/11, value −10/11 (A (3/11,8/11)) |
+| O14 Ex14.3A Q3b p457 | DF5 | 9 7 / 3 10 | Work from the column player's side; strategy and value v | 2×2 | Column player's view required | q = 1/3, value 23/3 |
+| O14 Ex14.3A Q3c p457 | DF5 | −5 2 / 1 −4 | Work from the column player's side; strategy and value v | 2×2 | Column player's view required | q = 1/2, value −3/2 |
+| O14 Ex14.3A Q4 p457 | DF3, DF4, DF5 | −1 3 7 −1 / 1 5 4 2 / 3 2 3 3 | a Show unstable; b reduce by dominance; c A's strategy and value; d B's strategy | 3×4 | Weak dominance needed to reach 2×2 | 2 and 3; B1 over B3 and B4 (ties), A2 over A1: rows A2,A3 columns B1,B2 = 1 5 / 3 2; A (0,1/5,4/5), value 13/5, B (3/5,2/5,0,0) |
+| O14 14.3 E3 p458-459 | DF5 | 4 2 −1 / −3 −2 5 | Optimal strategies for both and value | 2×3 | One of three lines unused | Agrees: p = 7/10, value 4/5, B (0,3/5,2/5) |
+| O14 14.3 E4 p459-460 | DF5 | −4 1 / 0 −2 / 1 −4 | As above | 3×2 | Solved from the column side; V = −v | Agrees: q = 3/7, value −8/7, A (2/7,5/7,0). One working line misprinted (defect O14-D6) |
+| O14 Ex14.3B Q1a p460-461 | DF4, DF5 | −8 −2 1 / −3 3 4 / 0 −4 −2 | Optimal strategy for each and value | 3×3 | Dominance then 2×2 | A2 over A1, B2 over B3; value −6/5, A (0,2/5,3/5), B (7/10,3/10,0) |
+| O14 Ex14.3B Q1b p460-461 | DF4, DF5 | 2 1 5 / 1 −4 4 / 5 2 1 | Optimal strategy for each and value | 3×3 | Dominance then 2×2 | A1 over A2, B2 over B1; value 9/5, A (1/5,0,4/5), B (0,4/5,1/5) |
+| O14 Ex14.3B Q1c p460-461 | DF4, DF5 | 5 2 3 / 1 4 2 | Optimal strategy for each and value | 2×3 | No dominance | Value 8/3, A (2/3,1/3), B (0,1/3,2/3) |
+| O14 Ex14.3B Q1d p460-461 | DF4, DF5 | 3 −1 1 / −2 4 2 | Optimal strategy for each and value | 2×3 | No dominance | Value 1, A (3/5,2/5), B (1/2,1/2,0) |
+| O14 Ex14.3B Q2 p461 | DF3, DF4, DF5 | 1 4 3 2 / −1 3 0 3 / 4 2 5 1 / −2 6 −3 1 | a Show unstable; b both strategies and value | 4×4 | Reduces to 3×2, then n×2 graph | 1 and 3; column IV over II (weak), row I over IV, column I over III; rows I,II,III columns I,IV = 1 2 / −1 3 / 4 1; value 13/7, X (0,3/7,4/7,0), Y (2/7,0,0,5/7) |
+| O14 Ex14.3B Q3 p461 | DF5, DF6 | −1 0 −2 / 1 −2 −1 / 0 −1 1 | Write three simplified inequalities in p1, p2, V; no solving | 3×3 | Formulation only | With p3 = 1−p1−p2: V ≤ p2−p1; V ≤ p1−p2−1; V ≤ 1−3p1−2p2. Actual optimum is (1/2,0,1/2), value −1/2 (defect O14-D7) |
+| O14 Ex14.3B Q4 p461 (marked Full A Level) | DF5 | 2 5 6 / 5 2 1 | a Graph, show A mixes equally; b value; c why B may use all three; d three equations in q1,q2,q3; e, f express in q and bound | 2×3, three concurrent lines | Infinitely many optimal strategies for B | Value 7/2; q2 = 5/2 − 4q, q3 = 3q − 3/2, 1/2 ≤ q ≤ 5/8, 0 ≤ q2 ≤ 1/2, 0 ≤ q3 ≤ 3/8 |
+
+Totals: worked examples 7 (14.2 three, 14.3 four); exercise rows 14.2A 13, 14.2B 8, 14.3A 12, 14.3B 7.
