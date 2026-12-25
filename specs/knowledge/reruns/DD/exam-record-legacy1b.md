@@ -184,3 +184,170 @@ Q p36; S p66-67; R p122. Topic (J): DD3, DD4; A level.
 - **Answer.** Optimal (no negative in the objective row). P = 24, x = 8, y = z = 0, slacks 0 and 5; not asked.
 - **Scheme (S p67).** B1ft: yes, optimal. E1: no negatives in the top row.
 - **Report (R p122).** "Practically everyone" seemed familiar with Simplex and "most" scored high marks; "A few weaker candidates" did not know how to pick a pivot in a given column; stating the pivot value is advised.
+
+## L-35 (16 marks) Palms and conifers: formulate, graph, two profit structures
+
+Q p37-38; S p68-69; R p122. Topic (J): DD1, DD2; AS.
+
+**Given.** x palms, y conifers. 10 to 80 palms, 5 to 40 conifers, at most 100 trees. Water 20 and 60 litres a day, 3000 available. Profit £2 and £1. Printed grid with x 0 to 100 and y 0 to 50, turned sideways on the page (Q p37), on the page before the question text.
+
+### (a) 5 marks
+- **Ask.** Formulate.
+- **Answer.** Maximise P = 2x + y subject to 10 ≤ x ≤ 80, 5 ≤ y ≤ 40, x + y ≤ 100, x + 3y ≤ 150.
+- **Scheme (S p68).** B1: the x bounds (one lost for strict signs or other letters). B1: the y bounds. B1: x + y ≤ 100 with 20x + 60y ≤ 3000 (equivalents accepted). B1: maximise 2x + y, may appear in (b) or (c).
+- **Printed defect (S p68).** Four B1 awards are listed but the part total is 5.
+- **Report (R p122).** This part was well answered.
+
+### (b) 7 marks
+- **Ask.** Diagram with feasible region and the direction of the objective line.
+- **Steps.** x = 10, x = 80, y = 5, y = 40, x + y = 100, x + 3y = 150. Region vertices (10, 5), (10, 40), (30, 40), (75, 25), (80, 20), (80, 5). Objective line 2x + y = k.
+- **Scheme (S p68).** B1: the four lines parallel to the axes. M1 A1: the line of negative gradient through (0, 50). M1 A1: the line of negative gradient through (100, 0). B1: feasible region, within 1 square. B1: objective line.
+- **Printed note.** The scheme's small figure is drawn roughly (the marked point near (80, 20) sits below 20).
+- **Report (R p122).** The two sloping lines were "too difficult for many"; do not rely on axis intercepts, since the scale may not allow it; "Many" drew no objective line.
+
+### (c) 2 marks
+- **Ask.** Maximum profit.
+- **Answer.** £180 at (80, 20).
+- **Scheme (S p69).** M1: an extreme point of their region. A1: £180.
+- **Report (R p122, (c) and (d)).** Extreme points were still considered but "many failed" to find the right vertices.
+
+### (d) 2 marks
+- **Ask.** New profits £1 per palm and £4 per conifer: maximum and numbers.
+- **Answer.** £190 with 30 palms, 40 conifers.
+- **Scheme (S p69).** M1: P = x + 4y, maximum at (30, 40). A1: £190 using (30, 40), within a square.
+
+## L-36 (14 marks) Initial tableau given: constraints and two iterations
+
+Q p38-39; S p69-71; R p122. Topic (J): DD3, DD4; A level.
+
+**Given.** Maximise P = 4x + 9y. Tableau columns P, x, y, r, s, t, value: (1, −4, −9, 0, 0, 0 | 0); (0, 3, 7, 1, 0, 0 | 33); (0, 1, 2, 0, 1, 0 | 10); (0, 2, 7, 0, 0, 1 | 26).
+
+### (a) 2 marks
+- **Ask.** The three inequalities.
+- **Answer.** 3x + 7y ≤ 33, x + 2y ≤ 10, 2x + 7y ≤ 26.
+- **Scheme (S p69).** M1: one correct, or all with "<". A1: all correct.
+
+### (b)(i) 2 marks
+- **Ask.** With the first pivot in the x column, explain why it is 1.
+- **Scheme (S p69).** E1: compare 33/3, 10/1, 26/2. E1: smallest positive value gives pivot 1.
+
+### (b)(ii) 7 marks
+- **Ask.** Two iterations.
+- **Steps.** Pivot 1 (second constraint row): (1, 0, −1, 0, 4, 0 | 40); (0, 0, 1, 1, −3, 0 | 3); (0, 1, 2, 0, 1, 0 | 10); (0, 0, 3, 0, −2, 1 | 6). y ratios 3, 5, 2; pivot 3: (1, 0, 0, 0, 10/3, 1/3 | 42); (0, 0, 0, 1, −7/3, −1/3 | 1); (0, 1, 0, 0, 7/3, −2/3 | 6); (0, 0, 1, 0, −2/3, 1/3 | 2).
+- **Scheme (S p70).** M1: row operations. A1: one row other than the pivot row. A1: all correct. M1: next pivot, the 3 in the y column. m1: row operations. A1: one row other than the pivot row. A1: all correct, multiples of rows condoned. At most 6 if a y pivot was used first.
+
+### (b)(iii) 3 marks
+- **Ask.** How optimality is known; final P, x, y.
+- **Answer.** No negative in the objective row; P = 42, x = 6, y = 2 (r = 1, s = t = 0, not asked).
+- **Scheme (S p71).** E1: no negative in the top row. B1ft: P = 42 (follow-through only if the three method marks were scored and an optimum reached). B1ft: x = 6, y = 2.
+- **Report (R p122, whole question).** "A small number" seemed unprepared for Simplex; "most" scored high marks apart from "a few" numerical slips; stating the pivot value at each stage is advised.
+
+## L-37 (16 marks) Pizzas: formulate, graph, two profit structures, count of optima
+
+Q p39-41; S p71-73; R p123. Topic (J): DD1, DD2; AS.
+
+**Given.** x large, y medium. At least 40 of each; at least 120 and at most 400 in total; 4 and 2 minutes each, four workers for five hours a day; profit £3 and £1. Grid x 0 to 450, y 0 to 650, turned sideways, unequal scales.
+
+### (a) 1 mark
+- **Ask.** Show 2x + y ≤ 600.
+- **Steps.** 4x + 2y ≤ 4 × 5 × 60 = 1200.
+- **Scheme (S p71).** B1: 4x + 2y ≤ 5 × 4 × 60; "=" condoned.
+
+### (b) 3 marks
+- **Answer.** Maximise P = 3x + y; x ≥ 40, y ≥ 40, 120 ≤ x + y ≤ 400, 2x + y ≤ 600.
+- **Scheme (S p71).** B1: both lower bounds. B1: both total bounds. B1: P = 3x + y.
+
+### (c) 5 marks
+- **Steps.** Region vertices (40, 80), (40, 360), (200, 200), (280, 40), (80, 40).
+- **Scheme (S p72).** B1: x ≥ 40, y ≥ 40. B1: 120 ≤ x + y ≤ 400. B1: the time line. B1: correct region. B1: correct objective line.
+- **Printed defects (S p72).** The time constraint is printed "2x + y ≤ 60" for 600. The scheme's figure shows no line x + y = 120, and its x + y = 400 line meets the y axis above 400. A correct region must be cut by x + y ≥ 120.
+
+### (d) question says 2 marks; scheme awards 3
+- **Ask.** Maximum daily profit.
+- **Answer.** £880 at (280, 40).
+- **Scheme (S p72).** M1: extreme points. A1: x = 280, y = 40. B1: £880. Special case: (280, 20) scores 1 of 3.
+- **Printed defect.** The question shows (2) for (d) and (3) for (e)(i) (Q p40); the scheme gives 3 and 2 (S p72-73). Both total 16.
+
+### (e)(i) question says 3 marks; scheme awards 2
+- **Ask.** New maximum when each pizza earns £2.
+- **Answer.** £800, attained all along x + y = 400 from (40, 360) to (200, 200).
+- **Scheme (S p73).** M1: maximum along (200, 200) to (40, 360). A1: £800.
+
+### (e)(ii) 2 marks
+- **Ask.** How many different combinations give the new maximum.
+- **Answer.** 161 (x = 40 to 200, whole numbers).
+- **Scheme (S p73).** B1 beside the heading "number of combinations". B1: 161, shown as 200 − 40 + 1.
+- **Report (R p123).** "All candidates" scored something; (a), (b) well answered; "Many" could not handle the different axis scales and "a large number" had no correct objective line; "very few" got (e) right; the popular wrong answer to (e)(ii) was 160.
+
+## L-38 (13 marks) Chocolate boxes: show one constraint, formulate, graph
+
+Q p41-42; S p73-74; R p123. Topic (J): DD1, DD2; AS.
+
+**Given.** x executive, y luxury boxes each hour. At least 15 of each and 35 in total; dark 20 and 10 per box, milky 12 and 18; 600 of each available; profit £1.50 and £1.
+
+### (a) 1 mark
+- **Ask.** Show 2x + 3y ≤ 100. **Steps.** 12x + 18y ≤ 600, divide by 6.
+- **Scheme (S p73).** B1.
+
+### (b) 4 marks
+- **Answer.** Maximise P = 1.5x + y; x ≥ 15, y ≥ 15, x + y ≥ 35, 2x + y ≤ 60, 2x + 3y ≤ 100.
+- **Scheme (S p73).** B1: the two lower bounds. B1: x + y ≥ 35. B1: 20x + 10y ≤ 600 or equivalent. B1: 1.5x + y.
+
+### (c) 6 marks
+- **Steps.** Region vertices (15, 20), (15, 23⅓), (20, 20), (22.5, 15), (20, 15).
+- **Scheme (S p74).** B1: x = 15 and y = 15. B1 each for the other three lines. B1: feasible region. B1: objective line. (The raised 3 in "x ³ 15" on S p74 is a printing fault for ≥.)
+
+### (d) 2 marks
+- **Ask.** Maximum hourly profit.
+- **Answer.** £50 at (20, 20).
+- **Scheme (S p74).** M1: one of their extreme points considered. A1: P = 50; the point is not asked for.
+- **Report (R p123).** "Only the best" argued (a) convincingly; (b) and (c) well answered; "a significant number" drew no objective line.
+
+## L-39 (12 marks) Initial tableau given: constraints, two iterations, slack values
+
+Q p43; S p74-76; R p123. Topic (J): DD3, DD4; A level.
+
+**Given.** Maximise P = 3x + 2y. Tableau columns p, x, y, r, s, t, value: (1, −3, −2, 0, 0, 0 | 0); (0, 4, 5, 1, 0, 0 | 36); (0, 2, 1, 0, 1, 0 | 12); (0, 5, 2, 0, 0, 1 | 35).
+
+### (a) 2 marks
+- **Answer.** 4x + 5y ≤ 36, 2x + y ≤ 12, 5x + 2y ≤ 35.
+- **Scheme (S p74).** M1: labelled "SCA at LHS and RHS" (not expanded). A1: all correct with correct inequality signs. (Each ≤ prints as "£".)
+
+### (b)(i) 7 marks
+- **Ask.** Two iterations, first pivot from x, and a comment on optimality.
+- **Steps.** x ratios 9, 6, 7; pivot 2 (second constraint row): (1, 0, −1/2, 0, 3/2, 0 | 18); (0, 0, 3, 1, −2, 0 | 12); (0, 1, 1/2, 0, 1/2, 0 | 6); (0, 0, −1/2, 0, −5/2, 1 | 5). y ratios 4, 12; pivot 3: (1, 0, 0, **1/6**, 7/6, 0 | 20); (0, 0, 1, 1/3, −2/3, 0 | 4); (0, 1, 0, −1/6, 5/6, 0 | 4); (0, 0, 0, 1/6, −17/6, 1 | 7).
+- **Scheme (S p75-76).** M1: pivot identified, perhaps row halved. m1: row operations. A1: first tableau. M1: next pivot, the 3 in y. m1: row operations. A1: second tableau. B1: optimal as no negatives in the top row.
+- **Printed defect, checked at zoom (S p76).** The scheme's final top row prints −1/6 under r. The correct entry is +1/6; as printed it contradicts the scheme's own "no negative numbers in top row".
+
+### (b)(ii) 2 marks
+- **Answer.** P = 20, x = 4, y = 4.
+- **Scheme (S p76).** B1ft: P = 20. B1ft: follow-through only if no negatives in their top row (x = 4, y = 4 are printed under (iii)).
+
+### (b)(iii) 1 mark
+- **Answer.** r = 0, s = 0, t = 7.
+- **Scheme (S p76).** B1ft.
+- **Report (R p123).** (a): inequalities were "often" given as equations with slacks; "Quite a few" used <, > or ≥. (b): well understood apart from "a few" slips; those using fractions and row operations did best; this tableau form is said to be likely in future; values in (ii) and (iii) got full credit provided no negatives remained in the top row.
+
+## L-40 (14 marks) Sunbeds: justify constraints, graph, redundant constraint, points objective
+
+Q p43-44; S p77-79; R p123. Topic (J): DD1, DD2; AS.
+
+**Given.** x wooden, y plastic. At least 30 wooden and 60 plastic, at most 200; costs £40 and £12 with £3600; areas 2 and 3 m², at least 300 m²; at least 50% more plastic than wooden.
+
+### (a) 4 marks
+- **Ask.** Give a reason for each of x ≥ 30, y ≥ 60, x + y ≤ 200, 2x + 3y ≥ 300, 10x + 3y ≤ 900, 2y ≥ 3x.
+- **Scheme (S p77).** B1: the two minimums and the total together. B1: area. B1: 40x + 12y ≤ 3600 reduced to 10x + 3y ≤ 900. B1: y at least 150% of x, marked "(strict)".
+
+### (b) 6 marks
+- **Steps.** Region vertices (30, 80), (30, 170), (300/7, 1100/7), (1800/29, 2700/29), (600/13, 900/13).
+- **Scheme (S p78).** B1: x = 30, y = 60. B1 for each of the four other lines. B1: region.
+
+### (c) 1 mark
+- **Answer.** y ≥ 60 (the region already lies above it).
+- **Scheme (S p78).** B1.
+
+### (d) 3 marks
+- **Ask.** Points 4 per wooden, 5 per plastic: maximum and numbers.
+- **Answer.** 970 with 30 wooden, 170 plastic.
+- **Scheme (S p79).** M1: extreme point(s) considered. A1: x = 30, y = 170. B1: 970.
+- **Report (R p123).** "only the best" argued (a) convincingly; (b) reasonably well; "Many" failed to draw the ratio line (the report prints it as y = 2/3x; the line is y = 3x/2, a printed defect) and this caused errors in (c); "Many" had no correct objective line; (d) was usually well answered by those who persevered.
