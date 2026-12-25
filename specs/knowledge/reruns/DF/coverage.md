@@ -1,6 +1,6 @@
 # DF Game theory: coverage
 
-Status: built and audited twice by agents; exam chains still to come. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -55,10 +55,25 @@ None of the four extracts prints answers to its exercises, so exercise results i
 - Result: no blocker; discrepancies all applied (correction-register.md).
 - The fixer re-opened only the pages the findings rest on.
 
+## Exam chains
+
+- chains.md holds 19 current chains (129 marks; 1 to 15 AS, 16 to 19 A level only) and the 27 legacy entries as legacy-only styles (323 marks). styles.md gathers the parts that recur.
+
+## Chain check
+
+- One fresh agent. Every page of `C.pdf`, `Cm.pdf`, `L1.pdf` and `L1m.pdf`; chains.md, styles.md and catalogues section 6 read in full; the specification clauses from the text layer only.
+- Result: no blocker; 13 discrepancies, all applied (correction-register.md).
+- Not checked: the textbooks, the other files and the reader page. In catalogues 6.3 the last demand row was read but not recounted.
+
+## Changed-lines check
+
+- One fresh agent, on the lines changed by the round 2 fixes; only the pages those lines rest on were re-opened.
+- Result: no blocker; 1 discrepancy, applied.
+
 ## Not checked
 
-- **The changes made after round 2 have not been rechecked.** No chain check.
-- chains.md and styles.md do not exist yet.
+- **The fixes made after the chain check and the changed-lines check have not been rechecked.**
+- The fixer re-opened only the pages those findings rest on.
 - The synthesis agent did not re-solve all 46 exam entries or 164 textbook rows; it relied on the records' scripted solutions and checked the rows its rules rest on.
 - Page locators in roadmap.md and catalogues.md were not re-opened one by one.
 - Clause codes, levels, families, question styles and demand tags are judgements.

@@ -1,6 +1,6 @@
 # DF Game theory: exam chains
 
-Status: audited twice by agents, exam chains written and not yet checked, not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 
@@ -103,10 +103,11 @@ AS chains: 1 to 15 (15 questions, 95 marks). A level only chains: 16 to 19 (4 qu
 
 **This chain's own requirements**
 - C-13(a): the typical solution has both values equal to 4, then says a stable solution exists.
+- There is no examiner report for C-13 in our copy.
 
 **Other current forms.** Chain 5 and chain 6 also turn on a stable solution.
 
-**Legacy variations.** L-14(a) is the closest: show a stable solution (3 marks), then play-safe strategies and the value (2 marks). It is the first half of a longer question. L-5(a) asks the same three things, with the value for the column player.
+**Legacy variations.** L-14(a) is the closest: show a stable solution (3 marks), then play-safe strategies and the value (2 marks). It is the first half of a longer question. L-5(a) asks the same three things, with the value for the column player. L-1(a) shows a stable solution and states both play-safe strategies in one 4-mark part.
 
 ## 5. Show a stable solution, play-safe, then the fewest games
 
@@ -124,7 +125,7 @@ AS chains: 1 to 15 (15 questions, 95 marks). A level only chains: 16 to 19 (4 qu
 
 **Other current forms.** Chain 4 asks for the value in place of (c).
 
-**Legacy variations.** L-7(a), L-8(a) and L-10(a) each show a stable solution and state the play-safe strategies in one 4-mark part, as the first half of a longer question. None asks about a number of games.
+**Legacy variations.** L-7(a), L-8(a) and L-10(a) each show a stable solution and state the play-safe strategies in one 4-mark part, as the first half of a longer question. L-1(a) does the same in one 4-mark part. None asks about a number of games.
 
 ## 6. Explain why the value is 2, then play-safe
 
@@ -194,7 +195,7 @@ AS chains: 1 to 15 (15 questions, 95 marks). A level only chains: 16 to 19 (4 qu
 
 **Other current forms.** Chain 19 part (d) also exploits an opponent's fixed choice.
 
-**Legacy variations.** None.
+**Legacy variations.** None as a whole question. L-12(b) and (c), L-17(b) and (c) and L-18(a) and (b) are close to parts (a) and (b): no stable solution (3 marks) and why one row is never played (1 mark).
 
 ## 10. No stable solution with k, then reduce to 2 × 2
 
@@ -229,7 +230,7 @@ AS chains: 1 to 15 (15 questions, 95 marks). A level only chains: 16 to 19 (4 qu
 
 **Other current forms.** Chains 12 and 16 ask for the same work with a named dominated strategy first or a different final ask.
 
-**Legacy variations.** None asks this in one part with no lead-in.
+**Legacy variations.** None asks this in one part, with no lead-in, on a matrix with a dominated row. L-9(a)(i) and L-13(a)(i) are the nearest: each opens with the row player's optimal mixed strategy and no lead-in (7 marks), on a 2 × 3 with nothing to remove.
 
 ## 12. Never play, then the expected number of plays
 
@@ -257,7 +258,7 @@ AS chains: 1 to 15 (15 questions, 95 marks). A level only chains: 16 to 19 (4 qu
 |---|---|---:|---|---|
 | (a) | Rows P (3, −1, 1), Q (−2, 0, 1), R (4, −1, −1); columns X, Y, Z. Find the play-safe strategies for each player | 3 | M1: all three row minima, or all the column maxima (three, or two). A1: max(row minima) = −1 and min(column maxima) = 0. A1 (correct answer only): a correct statement for each player: the row player plays R (or P), the column player Y | C-18(a) |
 | (b) | Same matrix. State, with a reason, the strategy that the column player should never play | 1 | E1: names Z and justifies it by dominance (Y dominates Z) | C-18(b) |
-| (c)(i) | Same matrix; the column player never plays Z. Determine an optimal mixed strategy for the row player | 5 | B1: R dominates P (may be implied). M1: introduces and defines a probability variable. A1: both expected gains. A1F: states that with no stable solution the optimum is where the two gains are equal, and solves their equation. E1: the strategy in context, Q with probability 5/7 and R with 2/7 | C-18(c)(i) |
+| (c)(i) | Same matrix; the column player never plays Z. Determine an optimal mixed strategy for the row player | 5 | B1: R dominates P (may be implied). M1: introduces and defines a probability variable. A1: both expected gains. A1F: states that with no stable solution (the question does not say so; it follows from (a), where −1 ≠ 0) the optimum is where the two gains are equal, and solves their equation. E1: the strategy in context, Q with probability 5/7 and R with 2/7 | C-18(c)(i) |
 | (c)(ii) | Same matrix; the row player plays Q with probability 5/7 and R with 2/7. Find the value of the game for the row player | 1 | B1F: puts their p into one of their gain expressions; −2/7 | C-18(c)(ii) |
 | (c)(iii) | Same matrix and value −2/7. State an assumption that must be made for −2/7 to be the maximum expected pay-off the row player can achieve | 1 | E1: recognises that the row player can do better than the value if the column player does not play an optimal mixed strategy | C-18(c)(iii) |
 
@@ -303,6 +304,7 @@ AS chains: 1 to 15 (15 questions, 95 marks). A level only chains: 16 to 19 (4 qu
 **This chain's own requirements**
 - C-15(b): the column player's gains are 1 − 3p, p − 1 and 5p − 2, with p the probability of B1. The value to the column player is −1/2, so the sign is changed at the end.
 - C-15(a)(ii): the report says some gave no dominance language or had it back to front.
+- C-15(a)(ii): the report says that once the column player's dominance has been used, A2 is dominated by A3 and A4 as well as A1.
 - C-15(b): the report says some gave no graph or sketch to justify the pair they equated and were at risk of no method credit.
 
 **Other current forms.** None.
@@ -360,12 +362,14 @@ The problem as used: the row player has K1, K2, K3, played with probabilities p1
 | (a) | Rows J1 (2, 7, 6), J2 (5, 5, 1), J3 (4, 3, 8), J4 (1, 6, 4); columns S1, S2, S3. Explain why the row player should never play J4 | 1 | B1: J4 is dominated by J1, or equivalent | C-5(a) |
 | (b)(i) | p1, p2, p3 are the probabilities of J1, J2, J3 and v the value for the row player. Maximise P = v subject to 2p1 + 5p2 + 4p3 ≥ v, 7p1 + 5p2 + 3p3 ≥ v, 6p1 + p2 + 8p3 ≥ v, p1 + p2 + p3 ≤ 1, p1, p2, p3 ≥ 0. Complete the initial Simplex tableau in a grid headed P, v, p1, p2, p3, four blank headings and value | 2 | M1: four slack variables in the headings and at least two correct rows. A1: all rows correct | C-5(b)(i) |
 | (b)(ii) | Same problem and initial tableau. Hence perform one iteration of the Simplex algorithm on a second grid | 2 | M1: at least one non-pivot row correctly changed. A1: all rows correct | C-5(b)(ii) |
-| (c) | Same problem (p1 + p2 + p3 = 1 at the optimum). The final tableau has, for p1 and p2, the rows (1, 0, value 1/12) and (0, 1, value 1/2). Find the probability of J3 when the row player is maximising winnings | 1 | B1: 5/12 | C-5(c) |
+| (c) | Same problem. The final tableau has, for p1 and p2, the rows (1, 0, value 1/12) and (0, 1, value 1/2). Find the probability of J3 when the row player is maximising winnings | 1 | B1: 5/12 | C-5(c) |
 
 **This chain's own requirements**
+- C-5: every entry is positive, so no constant is needed before the Simplex method (J).
 - C-5(b)(ii): v enters and the three constraint rows tie with ratio 0. The scheme prints only the pivot on the first of them.
 - C-5(b)(ii): the report says the most common mistake was pivoting on the row for p1 + p2 + p3 ≤ 1.
 - C-5(b)(i): the report says most mistakes were sign errors, often on the slacks.
+- C-5(c): the student has to use p1 + p2 + p3 = 1 at the optimum; the question does not say it (J). The report says a common wrong answer was that J3 has probability zero.
 
 **Other current forms.** Chain 19 parts (b) and (c).
 
@@ -387,6 +391,7 @@ The page labels the two tableau parts (a)(i) and (a)(ii) after part (a), with no
 | (d) | Same matrix. The column player now plays R2 every time and the row player knows it. Explain how the answer to (c)(i) should change and find the row player's maximum expected pay-off | 2 | E1: the row player should play A2 every time. E1: the maximum expected pay-off is 3 | C-12(d) |
 
 **This chain's own requirements**
+- C-12: every entry is positive, so no constant is needed before the Simplex method (J).
 - C-12(a): the typical solution prints p1, p2, p3 ≥ 1. It should be ≥ 0.
 - C-12(b)(ii): v enters and the three constraint rows tie with ratio 0. The scheme prints only the pivot on the first of them.
 - There is no examiner report for C-12 in our copy.
@@ -404,10 +409,12 @@ These are places where current questions mark much the same ask differently and 
 | No. | Chains | Where they differ | Suggested choice |
 |---:|---|---|---|
 | 1 | 3, 9, 10, 14: first mark of a "no stable solution" part | C-1 and C-14 give the M1 for "four or more" of the row minima and column maxima. C-4 asks for the four row minima or the four column maxima. C-9 asks for all the row minima or all the column maxima | Ask for all of both. It meets all four |
-| 2 | 4, 5: showing a stable solution by dominance | C-13 gives the A1 for reaching a 2 × 2 matrix. C-6 gives it only for a 1 × 1 matrix (C-17 also needs 1 × 1, or all the remaining minima and maxima) | Reduce to 1 × 1 (C-6, C-17) |
+| 2 | 4, 5: showing a stable solution by dominance | C-13 gives the A1 for reaching a 2 × 2 matrix. C-6 gives it only for a 1 × 1 matrix (C-17 also needs 1 × 1, or all the remaining minima and maxima) | Reduce to 1 × 1 when dominance allows it (C-6, C-17); otherwise use row minima and column maxima. Not every stable game reduces that far |
 | 3 | 8, 13: a tie between play-safe strategies | C-11 needs both tied strategies for the mark. C-18's typical solution writes "R (or P)", which suggests one is enough | Name both (C-11) |
-| 4 | 11, 12, 15, 16: the graph mark | C-8 and C-19 give it for one gain plotted correctly, C-2 for two, C-15 for all three (one slip allowed) | Draw all the lines. It meets all four |
+| 4 | 11, 12, 14, 15, 16: the graph mark | C-8 and C-19 give it for one gain plotted correctly, C-2 for two, C-15 for all three (one slip allowed). C-14 gives it for two gains plotted, or for an equation from any two gains | Draw all the lines. It meets all five |
 | 5 | 18, 19: tableau and iteration | C-5 gives 2 marks for the tableau and 2 for the iteration, C-12 gives 3 and 3. C-12's tableau comes from the student's own problem, which may explain the first but not the second | Keep the split of the chain you build from. If one is needed, C-12 has the finer steps |
+| 6 | 8, 13: finding both play-safe strategies in a 3 × 3 with a tie | C-18(a) gives 3 marks, with one M1 for the row minima or the column maxima. C-11(a) gives 4, with an M1 for each | Show both the row minima and the column maxima (C-11) |
+| 7 | 10, 13: equating two expected gains | C-18(c)(i) wants a statement that the optimum is where they are equal because there is no stable solution. C-1(b) gives its M1 for equating and solving | Write the statement (C-18) |
 
 ---
 
@@ -463,7 +470,7 @@ No current question in our collection asks these whole questions in the same way
   - (a) [2] Explain "zero-sum game". E2,1: for each pair of strategies the two players' gains add to 0 (one mark for the general idea).
   - (b) [2] The column player's play-safe strategy, with a reason. E1: the column maxima −2, 3, −1 and their minimum −2, all seen. B1: C1.
   - (c)(i) [2] Show the matrix reduces to 2 × 3. M1: deletes R2 (may be implied). A1: because R3 dominates R2.
-  - (c)(ii) [7] The row player's optimal mixed strategy. M1: two expected gains. A1: all three, p − 3, 3 − 9p, 3p − 4, with p the probability of R1. M1: plots three gains for 0 ≤ p ≤ 1. A1: accurate. M1: the highest point of the region, or the correct pair solved. A1: p = 3/5. E1: R1 3/5, R3 2/5.
+  - (c)(ii) [7] The row player's optimal mixed strategy. M1: two expected gains. A1: all three, p − 3, 3 − 9p, 3p − 4, with p the probability of R1. M1: plots three gains for 0 ≤ p ≤ 1. A1: accurate. M1 (dependent): the highest point of the region, or the correct pair solved. A1: p = 3/5. E1: R1 3/5, R3 2/5.
 - **L-11** (11). Rows R1 (−4, 5, 4), R2 (2, −3, −1), R3 (−5, 4, 3); columns C1, C2, C3.
   - (a) [1] Explain "zero-sum game". E1: the two gains add to 0 for each outcome.
   - (b) [2] The column player's play-safe strategy, with a reason. E1: the column maxima 2, 5, 4 and their minimum 2, all correct. B1: C1.
@@ -480,7 +487,7 @@ No current question in our collection asks these whole questions in the same way
   - (b) [3] Show there is no stable solution. M1: row minima and column maxima. A1: all values, or the greatest minimum and least maximum picked out. E1: 1 ≠ −1.
   - (c) [1] Why the row player never plays R1. E1: R3 dominates it.
   - (d)(i) [7] The row player's optimal mixed strategy. M1: one expected gain. A1: all three, 3p − 2, 8p − 3, 4 − 5p, with p the probability of R2. M1: plots them for 0 ≤ p ≤ 1. A1: correct (mirror image condoned). M1: the highest point, using any two lines. A1: p = 3/4. E1F: R2 3/4, R3 1/4.
-  - (d)(ii) [1] The value. B1: 1/4.
+  - (d)(ii) [1] The value. B1 (CSO): 1/4.
 
 **One game: play-safe or stability, dominance, then a mixed strategy**
 
@@ -518,7 +525,7 @@ No current question in our collection asks these whole questions in the same way
 - **L-25** (11). Rows I (5, 1, 3), II (2, 5, 4), III (4, −1, 2); columns I, II, III.
   - (a) [2] Show there is no stable solution. A1: max(row minima) = 2 ≠ 4 = min(column maxima). The scheme prints only this one code.
   - (b) [1] Why the row player never plays III. E1: row I is greater in every column.
-  - (c)(i) [7] The row player's optimal mixed strategy, in exact fractions. M1: p for I and 1 − p for II. A1: the three gains 3p + 2, 5 − 4p, 4 − p. M1, A1, A1: solving the three pairs, p = 3/7, 1/2, 1/3. B1F: chooses the middle value, p = 3/7. B1F: I 3/7, II 4/7.
+  - (c)(i) [7] The row player's optimal mixed strategy, in exact fractions. M1: p for I and 1 − p for II. A1: the three gains 3p + 2, 5 − 4p, 4 − p. M1, A1, A1: a graph, or solving the three pairs (p = 3/7, 1/2, 1/3). B1F: chooses the middle value, p = 3/7. B1F: I 3/7, II 4/7.
   - (c)(ii) [1] The value. B1: 23/7.
 
 **Dominance, then a mixed strategy, with no stability part**
@@ -551,12 +558,15 @@ No current question in our collection asks these whole questions in the same way
 - **L-9** (13). Rows R1 (7, 3, −5), R2 (−2, −1, 4); columns C1, C2, C3.
   - (a)(i) [7] The row player's optimal mixed strategy. M1: one expected gain. A1: all three, 9p − 2, 4p − 1, 4 − 9p, with p the probability of R1. M1: two lines drawn. A1: all correct for 0 ≤ p ≤ 1. M1: the highest point of the region. A1: p = 5/13. E1: R1 5/13, R2 8/13.
   - (a)(ii) [1] Show the value is 7/13. B1: the calculation must be seen.
-  - (b) [5] The column player's optimal mixed strategy. M1: any correct expected value. A1: either equation simplified. M1 (dependent), A1 (CSO): q = 9/13, p = 0. E1: C1 0, C2 9/13, C3 4/13.
+  - (b) [5] Given the value 7/13, the column player's optimal mixed strategy. M1: any correct expected value. A1: either equation simplified. M1 (dependent), A1 (CSO): q = 9/13, p = 0. E1: C1 0, C2 9/13, C3 4/13.
 - **L-13** (13). Rows R1 (−3, 2, 3), R2 (2, −1, −4); columns C1, C2, C3.
   - (a)(i) [7] The row player's optimal mixed strategy. M1: one expected gain. A1: all three, 2 − 5p, 3p − 1, 7p − 4, with p the probability of R1. M1: two lines drawn. A1: values at p = 0 and p = 1 clear. M1: the highest point. A1: p = 1/2 (a special case gives B1 if only read from the graph). E1F: the strategy, R1 half the time.
   - (a)(ii) [1] Show the value is −1/2. B1 (CSO): p = 1/2 in correct expressions.
   - (b)(i) [1] The column player uses C1 with probability p and C2 with q; the probability of C3. B1: 1 − p − q.
-  - (b)(ii) [4] The column player's optimal mixed strategy. M1: the left side of either equation. A1: either equation simplified. A1 (CSO): p = 7/12, q = 0. E1: C1 7/12, C3 5/12.
+  - (b)(ii) [4] Given the value −1/2, the column player's optimal mixed strategy. M1: the left side of either equation. A1: either equation simplified. A1 (CSO): p = 7/12, q = 0. E1: C1 7/12, C3 5/12.
+
+**No stable solution and a dominated row, then the column player's strategy from a given value**
+
 - **L-22** (10). Rows I (1, 3, 6), II (6, 1, 1), III (7, 4, 2); columns I, II, III.
   - (a) [3] Show there is no stable solution. M1: the row minima. A1: the column maxima, with greatest minimum 2 and least maximum 4. E1: 2 ≠ 4.
   - (b) [2] Why the row player never uses II, and the reduced matrix. B1: III beats II. B1: rows (1, 3, 6) and (7, 4, 2).
@@ -567,7 +577,7 @@ No current question in our collection asks these whole questions in the same way
 - **L-23** (18). Rows I (4, 2, 6), II (2, 10, 1), III (3, 1, 5); columns I, II, III. The row player's probabilities are p1, p2 once III is removed, v is the value, p1 + p2 ≤ 1 and p1, p2 ≥ 0.
   - (a) [1] Why the row player never uses III. E1: I dominates III.
   - (b) [3] Three inequalities in the form v ≤ ap1 + bp2. B1 each: v ≤ 4p1 + 2p2, v ≤ 2p1 + 10p2, v ≤ 6p1 + p2.
-  - (c)(i) [4] One Simplex iteration from a printed initial tableau with columns P, v, p1, p2, r, s, t, u, value and rows (1, −1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 1, 1, 0, 0, 0, 1), (0, 1, −4, −2, 0, 1, 0, 0, 0), (0, 1, −2, −10, 0, 0, 1, 0, 0), (0, 1, −6, −1, 0, 0, 0, 1, 0). M1: row reduction. A1: only one non-zero entry left in the v column. A1: top row. A1: all correct.
+  - (c)(i) [4] One Simplex iteration from a printed initial tableau with columns P, v, p1, p2, r, s, t, u, value and rows (1, −1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 1, 1, 0, 0, 0, 1), (0, 1, −4, −2, 0, 1, 0, 0, 0), (0, 1, −2, −10, 0, 0, 1, 0, 0), (0, 1, −6, −1, 0, 0, 0, 1, 0). M1: row reduction. A1: only one non-zero entry left in the v column. A1: top row. A1: all correct. The three constraint rows tie at ratio 0 and this scheme pivots on the second of them (the t row), where C-5 and C-12 print a pivot on the first. The top-row and all-correct marks are starred "or equivalent", and the report says whole-number working was not penalised. This is the only printed sign here that another tied pivot may be accepted (J).
   - (c)(ii) [1] Why the tableau is not yet optimal. E1: there are negative values in the top row.
   - (c)(iii) [3] After two more iterations the rows are (5, 0, 0, 0, 18, 4, 1, 0, 18), (0, 0, 0, 10, 2, 1, −1, 0, 2), (0, 0, 10, 0, 8, −1, 1, 0, 8), (0, 5, 0, 0, 18, 4, 1, 0, 18), (0, 0, 0, 0, 14, −13, 3, 10, 14). Show the value is 18/5 and find the row player's strategy. B1: 18/5. B1: p1 = 4/5. B1: p2 = 1/5.
-  - (d) [6] By considering mixed strategies, the column player's optimal strategy. M1: probabilities p, q, 1 − p − q. M1: equations set to 18/5. A1: the pair simplified. B1: q = 1/5. B1: p = 4/5. Only five codes are printed.
+  - (d) [6] Given the value 18/5, and by considering mixed strategies, the column player's optimal strategy. M1: probabilities p, q, 1 − p − q. M1: equations set to 18/5. A1: the pair simplified. B1: q = 1/5. B1: p = 4/5. Only five codes are printed.

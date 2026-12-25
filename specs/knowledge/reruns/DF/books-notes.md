@@ -1,6 +1,6 @@
 # DF textbook notes
 
-Status: built and audited twice by agents; exam chains still to come. Not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.
 
 Books: C6 (Cambridge ch.6, cited by PDF page 1-29), H6 (Hodder ch.6, printed pp90-105), O14 (Oxford 14.2-14.3, printed pp444-461) and O30 (Oxford 30.2, printed pp921-931). The worked examples and exercise questions are in cases.md, with defect codes matching those below. Wording here is our own. (J) marks a judgement.
 
@@ -40,7 +40,7 @@ Specification (spec and AS pages): DF1 pay-off matrices; DF2 play-safe strategie
 | Objective | Maximise the new variable m, or m minus the constant | P = v − k | P = v, subtract the constant at the end |
 | Variable names | m; slacks s, t, u, v, w (so v is a slack here) | v; slacks s1, s2, s3 | v; slacks s, t, u, or s1 to s4 |
 | Probability sum | Sum ≤ 1, with the reason (pp17-18) | Sum ≤ 1, with a justification | Sum ≤ 1, with the reason (O30 p923); or substitute for the last probability (p924) |
-| Order of the first steps | Not compared here | Check dominance first (p98) | Dominance before the stability test (O14 pp450, 458; O30 p926). Removing a weakly dominated strategy first can lose a play-safe strategy or saddle point (O14 14.2B Q1b) |
+| Order of the first steps | Stability test first (pp3-10), then dominance (from p11) | Stability test first; dominance comes in when there is no stable solution (p94) | Strategy boxes put dominance before the stability test (O14 pp450, 458; O30 p926). Removing a weakly dominated strategy first can lose a play-safe strategy or saddle point (O14 14.2B Q1b) |
 | Tableau | Columns M, m, p's, slacks and an unnamed right-hand column; a package is the usual route | Full iterations with a "Value" column | Full iterations with a "Value" column and row operations |
 
 Practical warnings for a combined account (J): state which dominance test is being used; do not use v for a slack; say whether the value quoted is before or after the constant is removed.

@@ -1,6 +1,6 @@
 # DF textbook cases
 
-Status: built and audited twice by agents; exam chains still to come. Not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.
 
 Sources: C6 (Cambridge ch.6, PDF pages 1-29), H6 (Hodder ch.6), O14 (Oxford 14.2-14.3), O30 (Oxford 30.2). Page numbers for C6 are PDF pages; for the others see the section heading. Every row is one worked example, activity or exercise question; no rows are merged. Textbook questions carry no marks. "Found" is this pass's own solution (by hand and by script with exact fractions); for worked examples it says whether the printed working agrees. Defect codes are listed in books-notes.md. Matrices are written row by row, rows separated by " / ", entries are the row player's pay-off unless a pair is shown. Clause numbers are a judgement (J). "A level" marks DF6 (not in the AS specification).
 

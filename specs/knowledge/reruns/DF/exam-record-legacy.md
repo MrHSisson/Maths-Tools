@@ -1,6 +1,6 @@
 # DF Game theory: legacy exam record
 
-Status: built and audited twice by agents; exam chains still to come. Not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.
 
 Sources: `L1.pdf` (legacy exam questions, 18 pages) and `L1m.pdf` (65 pages: p1 blank, p2-57 mark schemes, p58-65 examiner reports). Page numbers below are PDF page numbers: `Q p` = `L1.pdf`, `S p` = `L1m.pdf` scheme, `R p` = `L1m.pdf` report.
 

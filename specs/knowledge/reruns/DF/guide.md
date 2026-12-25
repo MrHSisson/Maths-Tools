@@ -1,6 +1,6 @@
 # DF Game theory for zero-sum games: entry page
 
-Status: **built and audited twice by agents; exam chains written and not yet checked. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices, play-safe strategies, stable solutions, dominance, optimal mixed strategies including graphs). A level adds DF6 (higher order games as linear programmes).
 
@@ -8,8 +8,8 @@ AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices,
 |---|---|
 | [roadmap.md](roadmap.md) | The readable layer: scope, the ideas in the order students meet them, choosing a method, how it is examined, how students go wrong |
 | [catalogues.md](catalogues.md) | The lookup layer: where each book starts, scope, vocabulary, facts with where printed, textbook question styles, exam chains over all 46 entries, representations, errors, printed defects |
-| [chains.md](chains.md) | Exam chains with the parts, order and guide marks of real questions; not yet checked |
-| [styles.md](styles.md) | Parts that recur across the chains, as a loose judgement layer; not yet checked |
+| [chains.md](chains.md) | Exam chains with the parts, order and guide marks of real questions, and marking differences to settle |
+| [styles.md](styles.md) | Parts that recur across the chains, as a loose judgement layer |
 | [cases.md](cases.md) | 164 textbook rows from worked examples and exercises |
 | [books-notes.md](books-notes.md) | Book by book: sequence, definitions, where books differ, warnings, defects |
 | [exam-record-current.md](exam-record-current.md) | 19 current entries, 129 marks, and the specification clauses |
@@ -32,7 +32,7 @@ AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices,
 
 ## Before relying on it
 
-- One agent built each evidence file and one the combined files. Two rounds of agent audits have been run. The first found one blocker (reading a part of a final Simplex tableau), now fixed; the second found none, only smaller faults, now applied. The changes made after the second round have not been rechecked, chains.md and styles.md have not been checked at all, and no person has approved any of it.
+- One agent built each evidence file and one the combined files. Two rounds of agent audits have been run. The first found one blocker (reading a part of a final Simplex tableau), now fixed; the second found none, only smaller faults, now applied. A check of the exam chains and styles and a check of the lines changed after round 2 then found no blocker; their smaller findings are applied. Those last fixes have not been rechecked, and no person has approved any of it.
 - The books define dominance differently. The exam schemes accept a strategy that ties in places and is beaten elsewhere ([catalogues.md 4.2](catalogues.md)).
 - Several printed statements in the textbooks are wrong, including one conclusion naming the wrong strategies and a claim that dominance always reduces a stable game. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - Legacy entries show other styles only. They never change the order, wording or marks of current questions.

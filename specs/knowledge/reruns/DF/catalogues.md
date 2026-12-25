@@ -1,8 +1,8 @@
 # DF Game theory: catalogues
 
-Status: built and audited twice by agents; exam chains still to come. Not independently approved. No tool, generator or lesson is designed here.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved. No tool, generator or lesson is designed here.
 
-The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains will be in chains.md, which is not written yet.
+The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark exam chains are in [chains.md](chains.md), and parts that recur across them are in [styles.md](styles.md).
 
 **Reading the citations.** `C6` = Cambridge chapter 6 (PDF page numbers). `H6` = Hodder chapter 6 (printed pages). `O14` = Oxford sections 14.2-14.3 and `O30` = Oxford section 30.2 (printed pages). `spec` = A level specification (printed pages). `C-n` = entry in [exam-record-current.md](exam-record-current.md), `L-n` = entry in [exam-record-legacy.md](exam-record-legacy.md). Textbook rows are in [cases.md](cases.md). (J) marks a judgement or working of our own. "Script" means checked by computer on small cases.
 
@@ -384,7 +384,7 @@ Current (7): C-5(b) and C-12(b) scheme tableaux head the probability columns P1,
 | Point | Difference | What this folder does (J) |
 |---|---|---|
 | Dominance | strict and weak (C6), informal (H6), one definition with ties (O14) | weak form with lines not identical, as the schemes accept |
-| Order of the first steps | books check dominance first (O14 pp450, 458; O30 p926; H6 p98) | stability test first (J): removing a weakly dominated line can lose a play-safe strategy |
+| Order of the first steps | Oxford strategy boxes check dominance first (O14 pp450, 458; O30 p926); C6 and H6 (p94) test stability first | stability test first (J): removing a weakly dominated line can lose a play-safe strategy |
 | Constant before Simplex | non-negative (C6, O30), strictly positive (H6) | not needed for any exam matrix |
 | Direction of the constraint | v ≤ expected (books, L-23), expected ≥ v (current pack) | same statement |
 | "Saddle point" | second name for stable solution (books); asked as positions (legacy) | keep both |
@@ -392,7 +392,7 @@ Current (7): C-5(b) and C-12(b) scheme tableaux head the probability columns P1,
 
 ## 10. Limits
 
-- One agent built each evidence file; the combined files were written by one agent. Two rounds of agent audits have been run and their findings applied; the second found no blocker. The changes made after the second round have not been rechecked.
+- One agent built each evidence file; the combined files were written by one agent. Two rounds of agent audits, a chain check and a changed-lines check have been run and their findings applied. The first round found one blocker; no later check found one. The fixes made after the last two checks have not been rechecked.
 - The current pack prints no series, year or level and has no report for C-11 to C-14, C-18 and C-19.
 - No formula booklet, sample assessment material or specification appendix was read.
 - None of the four textbook extracts prints exercise answers; the exercise answers in cases.md are this folder's own.

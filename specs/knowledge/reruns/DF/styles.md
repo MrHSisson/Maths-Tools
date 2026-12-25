@@ -1,6 +1,6 @@
 # DF Game theory: question styles
 
-Status: audited twice by agents, exam chains written and not yet checked, not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.
 
 This is a loose layer on top of the chains, for finding related questions. It is a judgement, not a rule, and it changes nothing in the chains. The first table groups whole chains that look alike. The sections after it gather single parts that keep coming back, with each part's own marks in square brackets. Marks differ from question to question, so take them from the chain you are building from.
 
@@ -102,7 +102,7 @@ Current-specification parts set the style. Legacy parts are listed separately an
 
 **Shared:** A value read from the stable cell, or p put into one expected gain.
 
-**Differences:** It may be for the column player, which changes the sign. "Show" needs the calculation.
+**Differences:** It may be for the column player, which changes the sign. For a given value to be shown, L-9(a)(ii) wants to see the calculation and L-13(a)(ii) wants p and both expressions correct.
 
 | Where | Parts |
 |---|---|
@@ -110,6 +110,7 @@ Current-specification parts set the style. Legacy parts are listed separately an
 | Current, an interval for the value | C-14(a)(ii) [1] |
 | Legacy, state or find | L-3(d)(iii) [1], L-5(a)(iii) [1], L-5(b)(iv) [1], L-6(c)(ii) [1], L-8(b)(ii) [1], L-12(d)(ii) [1], L-14(b)(ii) [1], L-15(c)(iv) [1], L-16(c)(iii) [1], L-17(d)(ii) [1], L-24(c) [1], L-25(c)(ii) [1] |
 | Legacy, show a given value | L-9(a)(ii) [1], L-13(a)(ii) [1], L-19(b)(ii) [1] |
+| Legacy, joined to another ask | L-2(b) [7], L-7(b)(i) [7], L-14(a)(ii) [2], L-20(b) [9], L-23(c)(iii) [3], L-27(b) [9] |
 
 ### The other player's strategy from the value
 
@@ -135,7 +136,7 @@ Current-specification parts set the style. Legacy parts are listed separately an
 | Where | Parts |
 |---|---|
 | Current | C-1(a) [3], C-3(a) [6] |
-| Legacy | L-6(a)(ii) [3], L-10(b)(ii) [4], L-21(b) [8] |
+| Legacy | L-6(a)(i) [1], L-6(a)(ii) [3], L-10(b)(ii) [4], L-21(b) [8] |
 
 ### What if the opponent does not play their best
 

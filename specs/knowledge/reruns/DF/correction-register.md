@@ -1,6 +1,6 @@
 # DF Game theory: correction register
 
-Status: built and audited twice by agents; exam chains still to come. Not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the two exam records). This register is for faults found **in this folder**.
 
@@ -104,3 +104,31 @@ Three fresh auditors, same three parts (reports agent-audit/round2-*.md). No blo
 | 9 | O30's second formulation missing from roadmap and catalogues | **Added** |
 | 10 | H6 p102 omission | **Added** as H6-D6 |
 | 11 | Locators and small wording | **Fixed**, including the O14 p460 label |
+
+## Chain check (round-chains)
+
+One fresh auditor. No blocker, 13 discrepancies. Each was checked against its source page before it was applied (D3 by working the counterexample). None was rejected. These changes have not been rechecked.
+
+| No. | What was wrong | Handling |
+|---|---|---|
+| D1 | Chain 18(c) listed a step the student has to supply as a given | **Moved** to the chain's requirements |
+| D2 | Chains 18 and 19 did not say that every entry is positive | **Added** |
+| D3 | "Reduce to 1 × 1" suggested with no condition | **Fixed** in To settle 2 |
+| D4 | Two marking differences missing (finding both play-safe strategies with a tie; equating two gains) | **Added** as To settle 6 and 7 |
+| D5 | Chain 14's graph mark missing from To settle 4 | **Added** |
+| D6 | Chain 13(c)(i) did not say where "no stable solution" comes from | **Added** |
+| D7 | Chain 11 did not name the nearest legacy parts | **Added** L-9(a)(i) and L-13(a)(i) |
+| D8 | L-22 under a heading that does not fit it | **Given** its own heading |
+| D9 | Given values not stated in L-9(b), L-13(b)(ii), L-23(d) | **Added** |
+| D10 | L-25(c)(i) left out the graph route | **Fixed** |
+| D11 | The tied pivot in L-23(c)(i) not recorded | **Added** |
+| D12 | "Show needs the calculation" read as a general rule; a list of parts incomplete | **Fixed** in styles.md |
+| D13 | Small omissions (legacy variations, C-13 has no report, C-15(a)(ii), a dependent mark, a CSO mark, L-6(a)(i)) | **Added** |
+
+## Changed-lines check (round-changed)
+
+One fresh auditor, on the lines changed by the round 2 fixes. No blocker, 1 discrepancy. Checked against the pages and applied. This change has not been rechecked.
+
+| No. | What was wrong | Handling |
+|---|---|---|
+| D1 | "The books remove dominated strategies first": only the Oxford strategy boxes do; C6 and H6 test stability first. This supersedes round 2 textbook item 8 | **Fixed** in roadmap 3, catalogues 9.4 and books-notes |

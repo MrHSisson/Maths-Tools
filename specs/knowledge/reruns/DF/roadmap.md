@@ -1,8 +1,8 @@
 # DF Game theory for zero-sum games: roadmap
 
-Status: built and audited twice by agents; exam chains written and not yet checked. Not independently approved. No tool, generator or lesson is designed here.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. The fixes made after the last two checks are not yet rechecked. Not independently approved. No tool, generator or lesson is designed here.
 
-This is the readable account of the topic. The lookup layer is [catalogues.md](catalogues.md). Mark-by-mark exam chains are in [chains.md](chains.md), and parts that recur across them are in [styles.md](styles.md). Neither has been checked yet.
+This is the readable account of the topic. The lookup layer is [catalogues.md](catalogues.md). Mark-by-mark exam chains are in [chains.md](chains.md), and parts that recur across them are in [styles.md](styles.md).
 
 **Reading the citations.** `spec p30` = A level specification, printed page. `C6` = Cambridge chapter 6 (PDF page), `H6` = Hodder chapter 6 (printed page), `O14` and `O30` = Oxford sections 14.2-14.3 and 30.2 (printed pages). `C-n` = entry in [exam-record-current.md](exam-record-current.md), `L-n` = entry in [exam-record-legacy.md](exam-record-legacy.md). Textbook rows are in [cases.md](cases.md). (J) marks a judgement or working of our own; "script" means checked by computer on small cases.
 
@@ -147,7 +147,7 @@ One book also shows a second form (O30 Example 2, pp924-925): write p3 as 1 − 
 | Then the other player's mix | Value equations on the strategies that meet at the optimum |
 | Neither player has two | Linear programming, then Simplex (A level) |
 
-**Order of the first two rows (J).** The books remove dominated strategies before testing stability (O14 pp450, 458; O30 p926; H6 p98). This page tests stability first, because a weakly dominated strategy can itself be play-safe or part of a saddle point, and is lost if removed first (O14 14.2B Q1b in cases.md).
+**Order of the first two rows (J).** The Oxford strategy boxes remove dominated strategies before testing stability (O14 pp450, 458; O30 p926). C6 and H6 (p94) test stability first. This page tests stability first, because a weakly dominated strategy can itself be play-safe or part of a saddle point, and is lost if removed first (O14 14.2B Q1b in cases.md).
 
 A question may fix the route: "reduce the game first" (C-1(b)), a printed linear programme (C-5), a statement that no strategy can be removed by dominance (C-4), or a request for Simplex although one player has only two strategies left (L-23). C-12's question says only that there is no stable solution; its scheme notes that there is no dominance.
 
