@@ -86,7 +86,7 @@ If the best vertex is not a pair of integers, look at integer points near it, **
 
 ### 2.7 Slack variables (A level from here on)
 
-A **slack variable** is the non-negative amount that turns a ≤ constraint into an equation: x + 2y + s = 14, s ≥ 0 (C4 KP4.4 p15; H3 p48; O30 p906). It is the unused amount: s = 0 means that constraint is used up at that point; s > 0 means that much is spare (H3 p48; O30 p914). If a constraint was divided down before the slack was added, the slack is in the divided units (O30 p915).
+A **slack variable** is the non-negative amount that turns a ≤ constraint into an equation: x + 2y + s = 14, s ≥ 0 (C4 KP4.4 p15; H3 p48; O30 p906). It is the unused amount: s = 0 means that constraint is used up at that point; s > 0 means that much is spare (H3 p48; O30 p915 for a slack above 0). If a constraint was divided down before the slack was added, the slack is in the divided units (O30 p915).
 
 ### 2.8 The initial tableau
 
@@ -98,7 +98,7 @@ Write the objective as P − (its terms) = 0 and put that row first. Then one ro
 | 0 | 1 | 2 | 1 | 0 | 14 |
 | 0 | 1 | 1 | 0 | 1 | 9 |
 
-C4, H3 and O30 all set it out this way (O14 has no Simplex), so the objective-row entries are the coefficients with their signs changed: **negative** where a variable adds to P, positive where it takes away, 0 where it is absent (C4 p15; H3 pp48-49, 51; O30 p909). An objective with a constant term starts with that constant in the value column, not 0 (C4 p15; Ex4C Q9, MP4 Q8). Sources also print the objective row last with the P column near the right (L-41, L-53, L-58, M-3); the signs are the same. Schemes sometimes keep whole numbers by multiplying rows, so the P column holds 2, 3 and so on (L-41, L-45, M-3); then every value is read after dividing by the entry in that variable's column.
+C4, H3 and O30 all set it out this way (O14 has no Simplex), so the objective-row entries are the coefficients with their signs changed: **negative** where a variable adds to P, positive where it takes away, 0 where it is absent (C4 p15; H3 pp48-49, 51; O30 pp907-908). An objective with a constant term starts with that constant in the value column, not 0 (C4 p15; Ex4C Q9, MP4 Q8). Sources also print the objective row last with the P column near the right (L-41, L-53, L-58, M-3); the signs are the same. Schemes sometimes keep whole numbers by multiplying rows, so the P column holds 2, 3 and so on (L-41, L-45, M-3); then every value is read after dividing by the entry in that variable's column.
 
 **The reverse: from a printed initial tableau back to the problem.** Each constraint row, read without its slack column, is one inequality (≤ the value); the objective row with its signs changed back gives P. Exam entries that open this way: L-13(a), L-22(a), L-25(a), L-30(a), L-36(a), L-39(a), L-56(a) and M-26(a) ask for the inequalities (M-26 for the objective too); M-17(a) asks for the objective. The report on L-30 names a wrong sign and slacks left in (R p121). In the books: H3 Ex3.2 Q5(i), Ex3.3 Q7(i); O30 Ex30.1A Q2, Q4 and Ex30.1B Q5.
 
@@ -141,11 +141,11 @@ A negative number appearing in the value column of a constraint row means a wron
 - A **basic variable** has a column of 0s with a single 1 (C4 KP4.6 p17; H3 p53); it takes the value in the row holding the 1 (after dividing by that entry where a scheme has kept whole numbers). Every other variable is **non-basic** and equals 0. There is **one basic variable for each constraint row**: if two unit columns have their 1 in the same row, only one of those variables is basic and the other is 0; never give both the row's value. In C4 Ex4C Q7 a decision variable and a slack share a row in the initial tableau (take the slack: the point is the origin). In Ex4C Q9 they still share it at the end, and any split of the value between the two is optimal (a line of optima). Never read a variable's value from the objective row (C4 KP4.7).
 - State **every** variable asked for, including the zeros, and the slacks if asked.
 
-Each tableau corresponds to a vertex of the region (H3 p49; O30 p906-907). In the example the three tableaux are the points (0, 0), (0, 7) and (4, 5). M-21 and M-38 examine this link.
+Each tableau with no negative value in a constraint row corresponds to a vertex of the region (H3 p49; O30 pp906-907); before a preliminary pivot the point is outside it (O30 p917). In the example the three tableaux are the points (0, 0), (0, 7) and (4, 5). M-21 and M-38 examine this link.
 
 ### 2.11 Cases the basic routine does not cover
 
-- **Unbounded.** A negative objective entry whose column has no positive entry: P can be increased for ever. C4 and O30 give no tableau test, and H3's stopping rule is wrong here (H3-D2; its WE3.7 prints an optimum for an unbounded problem, H3-D1). Examined in L-19.
+- **Unbounded.** A negative objective entry whose column has no positive entry: P can be increased for ever. C4 and O30 give no tableau test, and H3's stopping rule is wrong here (H3-D2; its WE3.7 prints an optimum for an unbounded problem, H3-D1). Examined in L-19; O30 Ex30.1B Q12c is a textbook case, and Q12b one with no feasible point.
 - **Several optima.** At an optimal tableau, a non-basic variable with objective entry 0 whose ratio test gives a positive minimum can be brought in: a different optimal solution with the same P (script). If every non-basic entry is positive, the optimum is unique (script). No book gives this test. L-13, L-18, M-13 and M-15 have second optima that their schemes do not mention (added to the records).
 - **Degenerate pivot.** A minimum ratio of 0 changes the tableau but not the values or P. In such a case a negative objective entry can remain although the values are already optimal (an allowed route in L-41, J). The game tableaux (C-5, C-11, L-51) start with three zero ratios.
 - **Minimising.** Maximise Q = −P and give P = −Q at the end (C4 KP4.9 p20; O30 p915). The only exam entry is C-8. This still needs the origin to be feasible.

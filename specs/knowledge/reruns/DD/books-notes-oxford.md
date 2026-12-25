@@ -23,13 +23,14 @@ Neither file prints answers to any exercise, review or assessment question.
 | O14-D2 | WE1 p433, final "Subject to" list | 4x+3y 15000, with no inequality sign | 4x+3y ≤ 15000 (as printed correctly on p432 and p434) |
 | O30-D1 | p909, second iteration | "θ-value ... for t = 250/(1/2)" | That row's basic variable is now y (t left the basis in the first iteration); the value 500 is right |
 | O30-D2 | p908 | A negative number in the objective row means that variable must be increased to reach the optimum | It only means increasing it raises P from the present vertex. The variable can end at zero: in the book's own WE1, z starts with −1 and is 0 at the optimum (J) |
+| O30-D5 | p908 | With objective entries −6 and −8 it is clear that increasing y has a greater effect on P than increasing x | Only per unit. Here entering y gives P = 2000 (y = 250) and entering x gives P = 2250 (x = 375): the most negative entry need not give the biggest gain in one iteration |
 | O30-D3 | p907 | The non-zero variables of a row of the vertex table form the basis | A basic variable can be zero (degenerate case): this happens in Ex30.1B Q1a and Q1c (J) |
 
 ## Where the two Oxford files differ, or need joining up
 
-- O14 solves by graph; O30 returns to the graph only for one introductory example (p906-907), where it ties each vertex to a pair of zero variables.
+- O14 solves by graph; O30 returns to the graph for its introductory example (pp906-907), where it ties each vertex to a pair of zero variables, and in Ex30.1B Q12b and Q12c, which may be explained by a sketch graph.
 - O14 Ex14.1A Q4 (75 ha, graphical, the land limit never binds, optimum about (38.3, 33.0)) has the same crop data as O30 WE2 (65 ha, Simplex, land binds, optimum (22.5, 42.5)). Keep the two apart.
-- p431 says chapter 30 leads on to "the simplex method"; the name used inside O30 is "simplex algorithm", with "simplex method" in exercise wording.
+- p431 says chapter 30 leads on to "the simplex method"; the name used inside O30 is mainly "simplex algorithm", with "simplex method" in exercise wording and in places in the text (pp906, 917).
 
 ## O14
 
@@ -64,7 +65,7 @@ Neither file prints answers to any exercise, review or assessment question.
 - O14-D1, O14-D2 above.
 - O14-D3, p436: "As long it crosses" (a word missing).
 - O14-D4, p464: "When it published" (a word missing).
-- O14-N1, Exploration p464: the task never tells the solver that shop numbers are whole, and its suggested set-up then returns about 2.02, 6.65 and 3.33 shops. The whole-number optimum is (2, 7, 3).
+- O14-N1, Exploration p464: the task never tells the solver that shop numbers are whole, and its suggested set-up then returns about 2.02, 6.65 and 3.33 shops (it ends by asking for the three cells to be interpreted appropriately, which is the only hint). The whole-number optimum is (2, 7, 3).
 - O14-N2, p462 summary (also p906 in O30): "the optimal solution corresponds to a vertex" is too short. p436 allows a whole edge, and WE4's whole-number optimum (15, 14) is not a vertex.
 
 No mathematical error was found in any printed working or graph of WE1-WE5 apart from D1 and D2.
@@ -122,7 +123,7 @@ No mathematical error was found in any printed working or graph of WE1-WE5 apart
 
 ### Printed defects
 
-- O30-D1, D2, D3 above.
+- O30-D1, D2, D3, D5 above.
 - O30-D4, p907 and p910: punctuation slips ("x = 300, y = 100 P = 2600"; a stray comma and full stop at the end of the θ formulae).
 - All printed tableaux of the introductory example and WE1-WE4 were recomputed and agree.
 
@@ -137,7 +138,7 @@ No mathematical error was found in any printed working or graph of WE1-WE5 apart
 
 ### Outside or at the edge of the specification (J)
 
-- The preliminary pivot for an infeasible origin (p917, WE4, Ex30.1B Q9, Q10, Q12): the book itself places the general methods outside the syllabus.
+- The preliminary pivot for an infeasible origin (p917, WE4, Ex30.1B Q9, Q10, Q11, Q12): the book itself places the general methods outside the syllabus.
 - Shifting variables to move the origin (Ex30.1B Q2); equality constraints (Ex30.1B Q11); diagnosing infeasible and unbounded working (Ex30.1B Q12).
 
 ### Limits to note

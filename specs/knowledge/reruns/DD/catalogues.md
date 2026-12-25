@@ -36,11 +36,11 @@ An entry can count under several clauses. DF6 (A level, game as a linear program
 
 | Item | Where it appears | Standing (J) |
 |---|---|---|
-| Integer solutions | All four books' graphical work; 10 exam entries | Not named; inside DD2 through context |
+| Integer solutions | C4, H3 and O14 graphical work; O30 Ex30.1B Q5, Q8 after Simplex; 10 exam entries | Not named; inside DD2 through context |
 | Parameter or range for a coefficient | C4 WE4.7b, Ex4A Q8, Ex4B Q6, MP4 Q7, MP4 Q12; C-10, M-4, M-10, M-18, M-19, M-35 | Inside DD2 |
-| Unbounded Simplex problem | L-19; C4 Ex4C Q5; H3 WE3.7 | Inside DD4 |
+| Unbounded Simplex problem | L-19; C4 Ex4C Q5; H3 WE3.7; O30 Ex30.1B Q12c | Inside DD4 |
 | Minimisation by Simplex | C-8; C4 WE4.17; O30 p915 | Named in DD3 |
-| ≥ constraints in Simplex with infeasible origin | O30 p917, WE4, Ex30.1B Q9, Q10, Q12 | Not named; no exam entry needs it; O30 calls general methods outside its syllabus |
+| ≥ constraints in Simplex with infeasible origin | O30 p917, WE4, Ex30.1B Q9, Q10, Q11, Q12 | Not named; no exam entry needs it; O30 calls general methods outside its syllabus |
 | Two-stage, big-M, artificial variables | Named only, H3 p51 | Not named; no exam entry |
 | Equality constraints, shifted origin, diagnosing infeasibility | O30 Ex30.1B Q2, Q11, Q12; H3 Ex3.1 Q8 (a fixed total), Q10(iii) (no feasible point) | Not named; no exam entry |
 | Spreadsheet solver | O14 p464 | Outside |
@@ -267,7 +267,7 @@ Examiner reports (each record entry quotes its report) and book warnings.
 
 ### Books
 
-Full tables: [books-notes.md](books-notes.md) (C4-D1 to D15, H3-D1 to D6) and [books-notes-oxford.md](books-notes-oxford.md) (O14-D1 to D4, N1, N2; O30-D1 to D4). The ones that change mathematics: H3-D1 and H3-D2 (an unbounded problem given an optimum, and the stopping rule behind it); C4-D1, D2 (wrong constraint and cost); C4-D11, D12 (tableaux with a sign error; a next pivot asked for an unbounded problem).
+Full tables: [books-notes.md](books-notes.md) (C4-D1 to D15, H3-D1 to D6) and [books-notes-oxford.md](books-notes-oxford.md) (O14-D1 to D4, N1, N2; O30-D1 to D5). The ones that change mathematics: H3-D1 and H3-D2 (an unbounded problem given an optimum, and the stopping rule behind it); C4-D1, D2 (wrong constraint and cost); C4-D11, D12 (tableaux with a sign error; a next pivot asked for an unbounded problem).
 
 ### Exam packs
 
