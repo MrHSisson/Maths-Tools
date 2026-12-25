@@ -274,7 +274,7 @@ Some rows of S8 turn out to be stable (for example O14 14.2B Q1b, Q1d, Q1f); the
 | Unknown letter in the matrix or probabilities | 3 | 3 |
 | Linear programming | 4 | 1 |
 | Saddle points by name | 0 | 3 |
-| Explain or interpret in words beyond dominance and stability | 6 (C-6, C-9, C-10, C-12, C-14, C-18) | 6 (L-3, L-4, L-11, L-12, L-17, L-23) |
+| Explain or interpret in words beyond dominance and stability | 6 (C-6, C-9, C-10, C-12, C-18 and, loosely, C-14(a)(ii)) | 6 (L-3, L-4, L-11, L-12, L-17, L-23) |
 
 ## 7. Diagrams and representations
 
