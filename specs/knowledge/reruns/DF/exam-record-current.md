@@ -1,6 +1,6 @@
 # DF Game theory: current exam record and specification
 
-Status: built by one agent, not audited.
+Status: built and audited once by agents; not finished. Not independently approved.
 
 Sources: `spec.pdf` (A level Further Mathematics 7367, version 1.1, 19 October 2017, printed pages 30-31), `AS.pdf` (AS 7366, version 1.2, 11 January 2018, printed page 23), `C.pdf` (questions, 16 pages), `Cm.pdf` (mark schemes and examiner reports, 24 pages). Page numbers below are PDF page numbers: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report.
 
@@ -480,9 +480,9 @@ Facts about these pages only; marking detail is per entry above and nothing here
 
 - **Stable solution or not, shown from row minima and column maxima:** C-1(a), C-3(a), C-4(a), C-6(a), C-9(b), C-13(a), C-14(a)(i), C-17(a). Except in C-3 (an unknown entry), the last of the three marks is for the argument and conclusion.
 - **Dominance offered by the scheme as a route to a stable solution:** C-6(a), C-13(a), C-17(a).
-- **Play-safe ties:** C-11 (two for the column player, both required for the mark), C-18 (two for the row player), C-14 (X and Y both have column maximum 3; not asked).
+- **Play-safe ties:** C-11 (two for the column player, both required for the mark), C-18 (two for the row player), C-14 (X and Y both have column maximum 3; not asked). Also not asked: C-2(a) (column player, X and Z), C-7 (row player J2 and J4; column player H2 and H3), C-8 (row player, K1 and K3), C-15 (column player, B1 and B2).
 - **Mixed strategies.** 2 × 2 by equating: C-1(b), C-18(c). Three opposing strategies with a graph in the scheme: C-2(a)(ii), C-8(b), C-14(c), C-15(b), C-19. In all five the optimum is a single crossing of one rising and one falling line (J).
-- **Linear programming.** Inequalities only: C-2(b). Full formulation: C-12(a). Tableau and one iteration: C-5(b), C-12(b). Read the final tableau: C-5(c), C-12(c). Explain conditions and rebuild the matrix: C-10. In every formulation here each inequality is one column written as ≥ v, the sum is written ≤ 1, and no constant is added to make entries positive (all entries in C-5, C-10, C-12 and C-2(b) are already positive).
+- **Linear programming.** Inequalities only: C-2(b). Full formulation: C-12(a). Tableau and one iteration: C-5(b), C-12(b). Read the final tableau: C-5(c), C-12(c); both print only part of it (C-5(c): p1 and p2 columns, so p3 comes from the sum being 1; C-12(c): the three probabilities and no v). Explain conditions and rebuild the matrix: C-10. In every formulation here each inequality is one column written as ≥ v, the sum is written ≤ 1, and no constant is added to make entries positive (all entries in C-5, C-10, C-12 and C-2(b) are already positive).
 - **Ties in the algorithm.** C-5(b)(ii) and C-12(b)(ii) have a three-way ratio tie at 0; each scheme prints only the pivot on the first constraint and is silent on the others.
 - **One-mark choose entries:** C-7, C-16.
 - **Right answer with no working.** No scheme states a rule. Where "PI" is printed it is on the particular mark listed in that entry (C-1(b), C-2(a)(ii), C-8(b), C-15(b), C-18(c)(i), C-19).

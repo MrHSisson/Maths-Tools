@@ -1,6 +1,6 @@
 # DF Game theory for zero-sum games: roadmap
 
-Status: self-checked, audit pending, not independently approved. No tool, generator or lesson is designed here.
+Status: built and audited once by agents; not finished (second audit and exam chains to come). Not independently approved. No tool, generator or lesson is designed here.
 
 This is the readable account of the topic. The lookup layer is [catalogues.md](catalogues.md). Mark-by-mark exam chains will be in chains.md, which is not written yet.
 
@@ -50,7 +50,7 @@ A play-safe strategy makes the worst outcome as good as possible (C6 p5).
 
 To **prove** that there is or is not a stable solution (DF3), give all the row minima and column maxima, name the two quantities being compared, say whether they are equal, and state the conclusion. Writing only "1 ≠ −1" was not enough in C-4(a).
 
-To find an **unknown entry** that gives (or prevents) a stable solution, write each affected minimum and maximum case by case in terms of the unknown, then compare (C-3; L-6(a); C6 Mixed practice Q14 in cases.md).
+With an **unknown entry**, write each affected minimum and maximum case by case in terms of the unknown, then compare. C-3 finds the value of the entry that gives a stable solution; L-6(a) (given x < 2) and C6 Mixed practice Q14 in cases.md show that there is none.
 
 ### 2.4 Dominance (DF4)
 
@@ -70,7 +70,7 @@ The sources do not agree on the words:
 - Give the reason: name the dominating strategy and compare entry by entry. Say "A dominates B" or "B is dominated by A" the right way round (reports on C-8(a), C-15(a)(ii)).
 - Removing one strategy can create new dominance, so look again (C-18: R dominates P only after column Z has gone).
 - Dominance never changes the value (script). Removing a **strictly** dominated strategy never loses an optimal strategy. Removing a **weakly** dominated one can: another optimal strategy, or another saddle point, may use it (script; the H6 Exercise 6.2 Q1 row in cases.md is an example).
-- Dominance can sometimes reduce a game to one entry, which is then a saddle point (C-13 and C-17 offer this route). It does **not** always: rows 0 4 1 / 4 0 1 / 1 1 1 have a saddle point and no dominance at all (script). O14 p448 says otherwise and is wrong.
+- Dominance can sometimes reduce a game to one entry, which is then a saddle point (the schemes for C-6(a) and C-17(a) offer a reduction to 1 × 1; C-13(a)'s scheme offers 2 × 2, although that game does reduce to one entry). It does **not** always: rows 0 4 1 / 4 0 1 / 1 1 1 have a saddle point and no dominance at all (script). O14 p448 says otherwise and is wrong.
 
 ### 2.5 Mixed strategies: why and what (DF5)
 
@@ -94,7 +94,7 @@ Points that change the answer:
 - **Ends.** In a game with a stable solution the highest point can be at p = 0 or p = 1, which just means "always play that strategy" (C6 p13). In a game without one, where one player has only two strategies, that player's optimal p is strictly between 0 and 1 (J, script).
 - **Three or more lines through the top point** is possible. Then the opponent has more than one optimal strategy (the O14 14.3B Q4 row in cases.md).
 
-**When the player with two strategies is the column player** (an n × 2 game), the row player's probabilities cannot be written with one variable. Solve for the column player first: either use the column player's own matrix (the negated transpose) and maximise the lower boundary, or keep the row player's pay-offs, let the column probability be p, and find the **lowest point of the upper boundary** (H6 pp99-100; O14 pp459-460; C-15(b) accepts either, see the record).
+**When the player with two strategies is the column player** (an n × 2 game), the row player's probabilities cannot be written with one variable. Solve for the column player first: either use the column player's own matrix (the negated transpose) and maximise the lower boundary, or keep the row player's pay-offs, let the column probability be p, and find the **lowest point of the upper boundary** (shown on O14 p456 for a 2 × 2). For n × 2 games the books work from the column player's own side: H6 p98 swaps the players' roles; O14 pp459-460 negate and maximise. C-15(b)'s scheme is worded only in the column player's gains: the upper-boundary route gives the same value (J), but the scheme does not mention it.
 
 ### 2.7 The other player's optimal strategy (DF5)
 
@@ -108,18 +108,18 @@ Be clear whose value is quoted: the column player's is the negative of the row p
 
 ### 2.8 Games with an unknown in them
 
-Exam forms: an unknown entry with a stable solution (C-3, L-6(a)); an unknown that does not affect the answer within a given range (C-1); a mixed strategy whose value or probability is given, to find an unknown entry (L-10(b), L-21(b)); probabilities written as sin² θ and cos² θ (C-14).
+Exam forms: an unknown entry with a stable solution (C-3); an unknown that does not affect the answer within a given range (C-1; L-6, given x < 2, which asks to show there is no stable solution); a mixed strategy whose value or probability is given, to find an unknown entry (L-10(b), L-21(b)); probabilities written as sin² θ and cos² θ (C-14).
 
 ### 2.9 Higher order games as linear programming problems (DF6, A level)
 
-When neither player can be reduced to two strategies, let the row player use probabilities p1, p2, p3 and let v be the pay-off they are sure of. The exam's form (C-2(b), C-5, C-10, C-12; L-23 has the same inequalities):
+Linear programming is needed when neither player can be reduced to two strategies. A question can also set it when one player has only two left: in L-23 the row player has two after one row is removed (a 2 × 3). With three rows, let the row player use probabilities p1, p2, p3 and let v be the pay-off they are sure of. The current exam's form (C-2(b), C-5, C-10, C-12; C-10 writes just "maximise v"):
 
 - maximise P = v;
 - one inequality for **each column**: the column's entries times p1, p2, p3 is at least v;
 - p1 + p2 + p3 ≤ 1;
 - p1, p2, p3 ≥ 0.
 
-Writing the rows of the matrix as inequalities (the transpose) is the error reported for C-2(b) and C-10(b). The sum is written ≤ 1, not = 1, so that it takes a slack variable; it holds with equality at the optimum (H6 p102; O30 p923). The books also write v ≤ (expected pay-off), which is the same statement.
+L-23 asks for the same kind of inequality written v ≤ (expected pay-off), with two probabilities p1, p2. Using the transpose of the matrix is the error reported for C-2(b) (building the inequalities) and C-10(b) (rebuilding the matrix from them). The sum is written ≤ 1, not = 1, so that it takes a slack variable; it holds with equality at the optimum (H6 p102; O30 p923). The books also write v ≤ (expected pay-off), which is the same statement as (expected pay-off) ≥ v.
 
 **Adding a constant.** Simplex needs v ≥ 0, so the books first add a constant to every entry: C6 p17 and O30 p922 make every entry non-negative; H6 p101 makes every entry strictly positive. The value of the new game is the old value plus the constant, and the optimal strategies do not change (script), so subtract the constant at the end. **Every matrix in the exam entries that use linear programming already has all entries positive, so no constant is added there** (C-2(b), C-5, C-10, C-12, L-23).
 
@@ -127,8 +127,12 @@ Writing the rows of the matrix as inequalities (the transpose) is the error repo
 
 - Rearranged rows: P − v = 0; v − (column expression) + slack = 0 for each column; p1 + p2 + p3 + slack = 1 (C-5(b), C-12(b)).
 - At the first step only v is negative in the objective row, so v enters. Every column row then has ratio 0, a tie; the probability row has 0 under v and cannot be the pivot row. Any of the tied rows is a valid pivot (script). Each scheme for C-5 and C-12 prints the pivot on the first of them; L-23's scheme uses the second.
-- The process ends when the objective row has no negative entry. Read p1, p2, p3 and v from the basic columns; a non-basic variable is zero (C-5(c), C-12(c), L-23(c)).
-- If a constant was added, subtract it now (O30 p926).
+- The process ends when the objective row has no negative entry (O30 p926).
+- **Reading a full final tableau:** a basic variable (its column is zero except in one row) is that row's value divided by the entry in its column; a non-basic variable is zero. The entry is 1 only if the pivot rows were scaled. L-23(c)(iii) keeps whole numbers: 5P = 18 and 5v = 18 give v = 18/5; 10p1 = 8 and 10p2 = 2 give p1 = 4/5, p2 = 1/5. L-23 is the only exam entry that prints a full final tableau.
+- **The current questions print only part of the final tableau, so something has to be worked out:**
+  - C-5(c) shows only the p1 and p2 columns. Find p3 from p1 + p2 + p3 = 1: 1 − 1/12 − 1/2 = 5/12. It is not zero; the report names zero as a common wrong answer (R p23).
+  - C-12(c) shows the three probabilities and no v. Put them into a column of the matrix: 3 × 0.25 + 2 × 0.70 + 6 × 0.05 = 2.45. In general v is the smallest of the column expressions (a constraint that holds with equality); in C-12 all three give 2.45.
+- If a constant was added, subtract it at the end (O30 p922, and margin notes on pp924, 928, 930). With H6's objective P = v − constant, P is already the value of the original game (H6 pp102-103).
 
 ## 3. Choosing a method (J)
 
@@ -141,7 +145,7 @@ Writing the rows of the matrix as inequalities (the transpose) is the error repo
 | Then the other player's mix | Value equations on the strategies that meet at the optimum |
 | Neither player has two | Linear programming, then Simplex (A level) |
 
-A question may fix the route: "reduce the game first" (C-1(b)), a printed linear programme (C-5), or a matrix already known to have no dominated strategy (C-4, C-12).
+A question may fix the route: "reduce the game first" (C-1(b)), a printed linear programme (C-5), a statement that no strategy can be removed by dominance (C-4), or a request for Simplex although one player has only two strategies left (L-23). C-12's question says only that there is no stable solution; its scheme notes that there is no dominance.
 
 ## 4. How it is examined
 
@@ -158,10 +162,10 @@ Two packs were read: the current pack (19 entries, 129 marks; no series, year or
 
 - **Level.** By what the parts ask (J): current 15 entries (95 marks) need only AS work, 4 (34 marks: C-2, C-5, C-10, C-12) need DF6 in at least one part; legacy 26 (305 marks) AS, 1 (L-23, 18 marks) A level.
 - **Stable or not** is shown from row minima and column maxima in eight current entries and 17 legacy entries (catalogues section 6).
-- **Mixed strategy with three or more opposing lines** appears in five current entries (C-2, C-8, C-14, C-15, C-19; each scheme has a graph mark) and 17 legacy entries.
+- **Mixed strategy with three or more opposing lines** appears in five current entries (C-2, C-8, C-14, C-15, C-19; each scheme has a graph mark) and 17 legacy entries. One legacy scheme, L-25(c)(i), also credits solving all three crossings and choosing one, with no graph (S p55; its report calls both routes successful). This is a legacy style only; the current report on C-8(b) says solving every pair often led to a wrong answer.
 - **Linear programming** appears as: writing inequalities (C-2(b), L-23(b)), a full formulation (C-12(a)), tableau and iteration (C-5, C-12, L-23), reading a final tableau (C-5, C-12, L-23), and explaining conditions and rebuilding the matrix (C-10).
-- **Explanations** carry marks of their own: why a strategy is never used, why there is or is not a stable solution, what "zero-sum" means (legacy L-4, L-11, L-12, L-17), an assumption behind a value (C-18(c)(iii)), how many games are needed (C-6(c)), what to do if the opponent stops playing optimally (C-9(c), C-12(d)).
-- **Contexts** are used to dress the matrix (for example marbles in C-6, car sales in L-16, squash shots in L-24); answers are then wanted in those words.
+- **Explanations** carry marks of their own: why a strategy is never used, why there is or is not a stable solution, what "zero-sum" means (legacy L-4, L-11, L-12, L-17), an assumption behind a value (C-18(c)(iii)), how many games are needed (C-6(c)), what to do if the opponent stops playing optimally (C-9(c), C-12(d)), and the other player's matrix (L-3(d)(i), 2 marks).
+- **Contexts** are used to dress the matrix (for example marbles in C-6, a choice of car against road conditions in a computer game in L-16, squash shots in L-24); answers are then wanted in those words.
 
 ## 5. How students go wrong
 
@@ -169,14 +173,21 @@ From the examiners' reports (current reports exist for C-1 to C-10 and C-15 to C
 
 | Error | Where reported |
 |---|---|
-| Stable-solution argument stops at two numbers, without naming them or saying they are equal or unequal | C-1, C-3, C-4, C-6, C-9, C-17; legacy many, e.g. L-1, L-3, L-22 |
+| Stable-solution argument incomplete: numbers not named, or not said to be equal or unequal, or no conclusion | C-1, C-4, C-6, C-9, C-17; legacy many, e.g. L-1, L-3, L-22 |
+| No argument for why only one value of the unknown gives a stable solution | C-3 |
 | Row maxima and column minima taken instead of row minima and column maxima | C-17 |
 | "Dominates" and "is dominated by" reversed, or no reason given | C-8, C-9, C-15; L-2, L-4, L-5 |
-| Poor or unscaled graph leading to the wrong pair of lines | C-2, C-8; L-2, L-4, L-6, L-7, L-8, L-18, L-24 |
+| Poor or unscaled graph (marks lost, or the wrong pair of lines) | C-2, C-8; L-2, L-3, L-4, L-6, L-7, L-8, L-15, L-18 |
+| Lines drawn correctly, wrong solution read from them | L-24 |
+| No graph or sketch to justify which two expected pay-offs are equated | C-15(b) |
+| Dominated strategy not removed first, leading to mistakes | C-2(a) |
+| Value of the game not stated | L-2, L-20 |
+| Value for the column player given with the row player's sign, or as 0 | L-5(a)(iii) |
 | Solving every pair of equations instead of reading the graph | C-8 |
 | Probability not defined, or final strategy not stated | L-7, L-9, L-11 to L-14, L-17, L-18 |
-| Column player's inequalities or matrix written as a transpose | C-2(b), C-10(b) |
+| Inequalities or pay-off matrix written as the transpose | C-2(b), C-10(b) |
 | Sign errors in slack rows; pivoting on the probability row | C-5 |
+| A probability missing from the part tableau taken to be zero | C-5(c) |
 
 ## 6. AS against A level
 
@@ -188,4 +199,4 @@ AS stops at DF5: all the matrix work, stable solutions, dominance and mixed stra
 - **Probability and expectation:** mixed strategies use expected values; long-run counts appear in context (C-8(b): the number of times a strategy is expected in 20 games).
 - **Straight-line graphs:** the graphical method is lines on 0 ≤ p ≤ 1 and a boundary.
 - **Trigonometric identities:** C-14 uses sin² θ + cos² θ = 1.
-- **Not in the specification:** games that are not zero-sum (C6 p3 discussion), simulating a mixed strategy with random numbers, three-dimensional graphical methods, and the use of a Simplex computer package.
+- **Not in the specification:** games that are not zero-sum (C6 pp3-4, p6, pp8-9), simulating a mixed strategy with random numbers, and the use of a Simplex computer package.

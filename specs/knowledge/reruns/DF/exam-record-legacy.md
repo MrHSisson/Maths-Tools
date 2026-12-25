@@ -1,6 +1,6 @@
 # DF Game theory: legacy exam record
 
-Status: built by one agent, not audited.
+Status: built and audited once by agents; not finished. Not independently approved.
 
 Sources: `L1.pdf` (legacy exam questions, 18 pages) and `L1m.pdf` (65 pages: p1 blank, p2-57 mark schemes, p58-65 examiner reports). Page numbers below are PDF page numbers: `Q p` = `L1.pdf`, `S p` = `L1m.pdf` scheme, `R p` = `L1m.pdf` report.
 
@@ -213,7 +213,7 @@ All 27 entries are DF. None belongs mainly to another Decision topic; L-23 also 
 - **Steps.** R1 with p, R2 with 1 − p. Gains: C1 3 − p; C2 9p − 3; C3 5p − 1. Highest point of the lower boundary: C1 meets C3 at p = 2/3. R1 2/3, R2 1/3.
 - **Traps.** C1 meets C2 at p = 3/5, above the boundary; C2 meets C3 at p = 1/2, a lower corner.
 - **Scheme (S p12-13).** M1: two expressions. A1: all. M1: two of their lines drawn on 0 ≤ p ≤ 1 with both vertical axes on the same scale (the paper's horizontal lines may be used). A1: all three correct with numbers on at least one vertical axis. M1: highest point of the region. A1: p = 2/3. E1 (ft): the strategy.
-- **Report (R p60, which calls this part (b)(i)).** "most candidates" succeeded; "Some lost marks" for graphs without a clear scale.
+- **Report (R p60, which calls this part (b)(i)).** "most candidates" succeeded; "Some lost marks" for graphs that were not accurate. The booklet's ruled lines are acceptable, with a clear scale on at least one vertical line.
 
 ### (c)(ii) 1 mark
 - **Answer.** 7/3. **Scheme (S p13).** B1.
@@ -234,7 +234,7 @@ All 27 entries are DF. None belongs mainly to another Decision topic; L-23 also 
 - **Steps.** R1 with p. Gains: C1 1 + 2p; C2 7p − 2; C3 4 − 5p. Highest point of the lower boundary: C2 meets C3 at p = 1/2. Each row half the time; value 7 × 1/2 − 2 = 3/2.
 - **Traps.** C1 meets C2 at p = 3/5 and C1 meets C3 at p = 3/7, both above the boundary.
 - **Scheme (S p14-15).** M1: two expressions. A1: three. M1: two lines correct. A1: all correct on 0 ≤ p ≤ 1 with end values clear. M1: highest point or the correct equation. A1 (CSO): p = 1/2 with the strategy. B1 (AG): value, working must be seen.
-- **Report (R p60).** "Very few" said what p stands for; "Some" lost marks for graphs; full marks needed a statement of how often each row is played.
+- **Report (R p60).** "Very few" said what p stands for; "Some" lost marks for graphs (the booklet's ruled lines are acceptable, with a clear scale on a vertical line); full marks needed a statement of how often each row is played.
 
 ### (b)(ii) 4 marks
 - **Ask.** The column player uses C1 with p and C2 with q: find p, q and the optimal strategy.
@@ -744,7 +744,7 @@ Facts about these pages only. Nothing here is a marking rule, and the legacy pac
 - **Shape of the optimum:** in every three-line game here the optimum is the crossing of one rising and one falling line, never a point where all three meet (J).
 - **Right answer with no working.** No scheme states a general rule. PI is printed in L-1(a) and L-4(c)(i); L-13(a)(i) gives a special case of B1 for p read from the graph.
 
-## Printed defects (all found)
+## Printed defects
 
 | Entry | Where | Defect |
 |---|---|---|
@@ -752,12 +752,17 @@ Facts about these pages only. Nothing here is a marking rule, and the legacy pac
 | L-12(b) | R p62 | Report comment describes showing a stable solution; the question asks to show there is none |
 | L-12(d)(i) | S p28 | C3 gain ends "−1 + 4"; should be −1 + 4p |
 | L-15(a)(ii) | S p35 | "2 ≠ 1"; should be 2 ≠ −1 |
+| L-15(c)(i) | S p36 | A division sign where a colon is meant after C2 and C3 |
 | L-16(a) | S p37 | Letter C missing before subscript 3 |
 | L-16(b) | S p38 | A mark code printed "Al" for A1; "l" also stands for 1 in (c)(i) |
+| L-16(c)(i) | S p38 | "Expected game" for expected gain |
 | L-16(c)(ii) | S p39 | Three codes for a 2-mark part |
+| L-17 | R p63 | "/?" printed where p is meant |
 | L-19(a) | S p44 | "Or" printed with a zero |
 | L-19(c) | S p45 | Two routes interleaved; codes beside them total 6 for a 4-mark part |
+| L-20(b) | S p46 | A stray "1" in the comment about p and 1 − p |
 | L-20(b) | S p47 | "Value of games 1 = 2 1/3" |
+| L-21(a)(i) | S p47 | A comma missing in the list of row minima |
 | L-21(b) | Q p14 | "playa" |
 | L-22(c) | S p50 | Second equation has no equals sign |
 | L-23(c)(i) | S p51 | Tableau heads the first column p, not P |

@@ -1,6 +1,6 @@
 # DF textbook cases
 
-Status: built by one agent, not audited.
+Status: built and audited once by agents; not finished. Not independently approved.
 
 Sources: C6 (Cambridge ch.6, PDF pages 1-29), H6 (Hodder ch.6), O14 (Oxford 14.2-14.3), O30 (Oxford 30.2). Page numbers for C6 are PDF pages; for the others see the section heading. Every row is one worked example, activity or exercise question; no rows are merged. Textbook questions carry no marks. "Found" is this pass's own solution (by hand and by script with exact fractions); for worked examples it says whether the printed working agrees. Defect codes are listed in books-notes.md. Matrices are written row by row, rows separated by " / ", entries are the row player's pay-off unless a pair is shown. Clause numbers are a judgement (J). "A level" marks DF6 (not in the AS specification).
 
@@ -104,7 +104,7 @@ Page numbers are the printed ones (90-105); PDF page 1 is printed page 90. Rows 
 | H6 Ex6.2 Q1 p94 | DF4 | 3×4: 2 1 3 3 / 0 0 −1 0 / 1 1 0 0 | Options i player 1 and ii player 2 should never choose | Weak dominance needed for part of it | Iterated reduction to 1×1 | A over B (strict) and C (weak); then column B alone. Never: player 1 B, C; player 2 A, C, D; value 1. (1/3, 0, 2/3) is also optimal for player 1 although C is weakly dominated |
 | H6 Ex6.2 Q2 p94 | DF4 | Matrices of Ex6.1 Q4 | Dominated strategies and reduced matrix | - | Some do not reduce | (i) to 1×1 (B,B); (ii) to 1×1 (A,C); (iii) and (iv) no dominance |
 | H6 Ex6.2 Q3 p95 | DF3, DF4 | 3×5: 1 0 −1 2 3 / 1 2 0 1 2 / 2 1 −1 4 3 | i Stable solution without reducing, value; ii reduce fully | - | Order of the two methods fixed | (B,C), value 0; reduces to 1×1 |
-| H6 Ex6.2 Q4 p95 | DF4, DF3 | 5×4: 2 −1 0 4 / 0 6 2 2 / 4 0 1 1 / 1 −3 −1 2 / −2 3 1 −3 | Reduce fully and show no stable solution | - | Largest reduction | Remove rows D, E and column D (weak): 3×3 2 −1 0 / 0 6 2 / 4 0 1; maximin 0, minimax 2 (value 8/5, rows B 3/5, C 2/5) |
+| H6 Ex6.2 Q4 p95 | DF4, DF3 | 5×4: 2 −1 0 4 / 0 6 2 2 / 4 0 1 1 / 1 −3 −1 2 / −2 3 1 −3 | Reduce fully and show no stable solution | - | Largest reduction | Remove rows D, E, then column D (weak, by C), then row A (by C): 2×3, rows B, C: 0 6 2 / 4 0 1; maximin 0, minimax 2 (value 8/5, rows B 3/5, C 2/5) |
 | H6 Ex6.2 Q5 p95 | DF4 | 2×3: 2 x 1 / 1 4 0 | For which x can it be reduced | Unknown entry | Trivial as printed | Column C dominates column A for every x, so always (defect H6-D4); C also dominates B when x ≥ 1 |
 
 ### Section 4: optimal mixed strategies
@@ -164,7 +164,7 @@ Page numbers are the printed ones (444-461; PDF page + 443). The book prints no 
 | O14 Ex14.2A Q3d p449 | DF4, DF3 | −6 −2 1 / 3 −1 −2 / −4 3 1 | Reduce by dominance; strategies and value if stable | 3×3 | Weak row dominance | A3 over A1, then B3 over B2: rows A2,A3 columns B1,B3 = 3 −2 / −4 1; unstable |
 | O14 Ex14.2A Q3e p449 | DF4, DF3 | −2 2 −3 −1 / −1 2 1 −1 / −2 −3 −4 −3 | Reduce by dominance; strategies and value if stable | 3×4 | Reduces to one row; two saddle points | A2 over A1 (weak) and A3; B1 and B4 over B2 and B3; stable, value −1, A2 with B1 or B4 |
 | O14 Ex14.2A Q3f p449 | DF4, DF3 | 3 4 2 / −1 2 1 / 1 2 4 / 2 1 −3 | Reduce by dominance; strategies and value if stable | 4×3 | Two rows removed | A1 over A2 and A4, then B1 over B2: rows A1,A3 columns B1,B3 = 3 2 / 1 4; unstable |
-| O14 14.2 E3 p450 | DF4, DF3 | 0 −3 5 −9 / 5 −8 −2 10 / 3 10 6 9 / 4 11 −3 2 | Reduce, play-safe, stable or not | 4×4 | Six-step strategy applied | Agrees: A3 over A1, then B3 over B4; A A3, B B1; 3 and 5, unstable (mixed value 18/5, not asked) |
+| O14 14.2 E3 p450 | DF4, DF3 | 0 −3 5 −9 / 5 −8 −2 10 / 3 10 6 9 / 4 11 −3 2 | Reduce, play-safe, stable or not | 4×4 | Five-step strategy applied | Agrees: A3 over A1, then B3 over B4; A A3, B B1; 3 and 5, unstable (mixed value 18/5, not asked) |
 | O14 Ex14.2B Q1a p451 | DF2-DF4 | −4 6 8 / −2 −8 10 / −5 0 3 | Analyse the game | 3×3 | Unstable | A1 over A3, B1 over B3: −4 6 / −2 −8; play-safe A1, B1; maximin −4, minimax −2. Beyond the section: value −11/4, A (3/8,5/8,0), B (7/8,1/8,0) |
 | O14 Ex14.2B Q1b p451 | DF2-DF4 | 5 −2 6 / 3 −4 −1 / −2 −2 3 / 1 −5 −2 | Analyse the game | 4×3 | Two saddle points in one column | Value −2, stable; A A1 or A3, B B2 |
 | O14 Ex14.2B Q1c p451 | DF2-DF4 | 4 0 1 −2 / 3 1 −3 −1 / −1 4 3 0 / −2 2 1 −1 | Analyse the game | 4×4 | Unstable; reduces only to 3×3 | A3 over A4, B4 over B2; play-safe A3, B4; −1 and 0. Beyond the section: value −1/5, A (0,1/5,4/5,0), B (1/5,0,0,4/5); a 3×3 needs linear programming (A level) |

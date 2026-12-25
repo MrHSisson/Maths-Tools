@@ -1,6 +1,6 @@
 # DF textbook notes
 
-Status: built by one agent, not audited.
+Status: built and audited once by agents; not finished. Not independently approved.
 
 Books: C6 (Cambridge ch.6, cited by PDF page 1-29), H6 (Hodder ch.6, printed pp90-105), O14 (Oxford 14.2-14.3, printed pp444-461) and O30 (Oxford 30.2, printed pp921-931). The worked examples and exercise questions are in cases.md, with defect codes matching those below. Wording here is our own. (J) marks a judgement.
 
@@ -34,9 +34,9 @@ Specification (spec and AS pages): DF1 pay-off matrices; DF2 play-safe strategie
 | Stable solution | Row maximin = column minimax | Stable solution, saddle point, equilibrium; an "if and only if" test | Saddle point as a second name; first defined as neither player gaining by leaving play-safe (p446) |
 | Dominance | Two terms: dominates (strictly better in every entry) and weakly dominates (at least as good, lines not identical). The checklist (pp23-24) gives only the strict one | One informal idea, "better or equal", so effectively weak | One definition that includes ties (p447); no strict or weak names |
 | Value | To the row player; the column player's is the negative | Player 1's expected pay-off | To the row player (p446). O14 Example 4 uses capital V for the value to B (= −v), but 14.3B Q3 uses V for the value of the game |
-| Mixed strategy variables | p and 1 − p; p1, p2, ... for LP | p; player 2 uses q, or q, r, 1 − q − r | p, q, v; p1, p2, p3 for LP |
-| Solving for the column player | Negate and repeat | Negate for player 2's expectations | Negate and maximise −v (p456, p459), or set expectations equal to the known value |
-| Constant added before Simplex | Makes entries non-negative | Makes entries strictly positive (it adds 3 and 2 where less would do) | Non-negative (O30 p922) |
+| Mixed strategy variables | p and 1 − p; x for the column player's probability (pp16-17); p1, p2, ... for LP | p; player 2 uses q, or q, r, 1 − q − r | p, q, v; p1, p2, p3 for LP |
+| Solving for the column player | Uses the known value (pp15-16) or equates the column player's two expressions (pp16-17); mentions reformulating with that player on rows (p15) | Negate for player 2's expectations | Negate and maximise −v (p456, p459), or set expectations equal to the known value |
+| Constant added before Simplex | Makes entries non-negative | Makes entries strictly positive (it adds 3 and 2 in its examples, the smallest whole numbers that do so) | Non-negative (O30 p922) |
 | Objective | Maximise the new variable m, or m minus the constant | P = v − k | P = v, subtract the constant at the end |
 | Variable names | m; slacks s, t, u, v, w (so v is a slack here) | v; slacks s1, s2, s3 | v; slacks s, t, u, or s1 to s4 |
 | Probability sum | Sum ≤ 1 | Sum ≤ 1, with a justification | Sum ≤ 1 (O30 p923); or substitute for the last probability (p924) |
@@ -64,6 +64,7 @@ Practical warnings for a combined account (J): state which dominance test is bei
 - Do not apply the zero-sum reasoning to games that are not zero-sum.
 - The value to the column player is the negative of the value to the row player.
 - A play-safe answer is a strategy, not a pay-off.
+- A line can lie wholly above the lower boundary without its column being dominated (p15).
 
 ### Printed defects
 - C6-D1 (p11, WE6.7c): the third reason given for not discarding a column is reversed for the column player; the conclusion stands.
@@ -94,7 +95,7 @@ Practical warnings for a combined account (J): state which dominance test is bei
 - From Section 2 on only player 1's matrix is written.
 - Value of the game: player 1's pay-off under the solution.
 - A player with a dominated strategy will never use it.
-- Mixed-strategy answers should end by stating the probabilities.
+- Mixed-strategy answers should end by stating the probabilities, and say that a dominated strategy is never used (p99 margin notes).
 - An n×2 game cannot give player 1's probabilities with one variable; solve from the other side first.
 
 ### Printed defects
@@ -109,17 +110,17 @@ Practical warnings for a combined account (J): state which dominance test is bei
 - Removing a weakly dominated strategy can remove other optimal strategies: in Ex6.2 Q1 a weakly dominated row still appears in an optimal mixture (1/3, 0, 2/3). The book does not mention this.
 
 ### Outside the specification (J)
-- A margin note on saddle points in three dimensions, and the matching-pennies opening, are background.
+- A margin note explaining the name saddle point from surfaces in 3D geometry, and the matching-pennies opening, are background.
 
 ## O14 (Oxford 14.2-14.3)
 
 ### Sequence
-1. 14.2 (pp444-451): card game; zero-sum; A's and B's matrices; play-safe; unstable and stable solutions; value; saddle point; dominance; a six-step strategy. Examples 1-3, Exercises 14.2A (13 rows in cases.md) and 14.2B.
-2. 14.3 (pp452-461): why safe play fails; expectation; v ≤ each expectation and maximise; graph; the column player; 2×n and n×2 games. Examples 1-4, Exercises 14.3A and 14.3B.
+1. 14.2 (pp444-451): card game; zero-sum; A's and B's matrices; play-safe; unstable and stable solutions; value; saddle point; dominance; a five-step strategy (p450). Examples 1-3, Exercises 14.2A (13 rows in cases.md) and 14.2B.
+2. 14.3 (pp452-461): why safe play fails; expectation; v ≤ each expectation and maximise; graph; the column player; a six-step strategy (p458); 2×n and n×2 games. Examples 1-4, Exercises 14.3A and 14.3B.
 No answers are printed; an answer sheet is referred to.
 
 ### Definitions and notation
-- Zero-sum: total gain on each play is zero.
+- Zero-sum: the gains made by the two players on each play add to zero.
 - Stable solution: neither player gains by leaving play-safe; test is maximum of row minima = minimum of column maxima.
 - Value: pay-off to the row player when both use their best strategy.
 - Dominance: row i dominates row j if every entry of row i is at least that of row j; column i dominates column j if every entry is at most that of column j.
@@ -158,7 +159,7 @@ Recap of zero-sum games, play-safe, stable solutions and expectation (pp921-922)
 - O30-D1 (p921): an unstable game's play-safe outcome is called its value.
 - O30-D2 (p924, Example 1): "never play A2" is false. The final tableau has a zero in the objective row under p2, which is not in the basis: the sign of other optimal solutions, not remarked on.
 - O30-D3 (p924, Example 2): the constraint p1 + p2 ≤ 1 is missing. The answer is unaffected here.
-- O30-D4 (p928, Example 3): wrong strategies named in the conclusion. There is also a second optimal strategy, (1/2, 1/2, 0).
+- O30-D4 (p928, Example 3): the conclusion names A2 where A1 is meant. There is also a second optimal strategy, (1/2, 1/2, 0).
 - O30-D5 (p930, Example 4): in rows R16 and R17 the s2 entry prints −1/4 and should be 1/4; the next tableau is correct.
 - Notation (minor): row labels such as "R6/4" and "R24/2" are set so that they can read as R times a fraction (pp925, 930).
 
@@ -171,6 +172,6 @@ Recap of zero-sum games, play-safe, stable solutions and expectation (pp921-922)
 - 30.2B Q4 treats the weather as an opponent. The matrix and mixed strategy are in scope; judging the assumptions is extension discussion.
 
 ## What no book covers well (J)
-- Saying when an optimal strategy is not unique, and how the graph or the final tableau shows it.
+- Saying when an optimal strategy is not unique, and how the graph or the final tableau shows it: no book teaches this in its text, although O14 14.3B Q4 (p461) sets it as an exercise.
 - That removing weakly dominated strategies keeps the value but may lose optimal strategies.
 - Checking a proposed mixed strategy against every strategy of the opponent, including the ones removed.
