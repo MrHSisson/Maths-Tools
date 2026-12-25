@@ -1,6 +1,6 @@
 # DD Linear programming: coverage
 
-Status: built and audited once by agents; not finished (second audit and exam chains to come). Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: built and audited twice by agents; second-round fixes not yet rechecked; exam chains still to come. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 

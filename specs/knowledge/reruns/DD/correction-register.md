@@ -1,6 +1,6 @@
 # DD Linear programming: correction register
 
-Status: built and audited once by agents; first-round fixes applied and not rechecked; not finished (second audit and exam chains to come). Not independently approved.
+Status: built and audited twice by agents; second-round fixes not yet rechecked; exam chains still to come. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), [books-notes-oxford.md](books-notes-oxford.md) and the exam records). This register is for faults found **in this folder**.
 
@@ -33,3 +33,20 @@ Reports are in [agent-audit/](agent-audit/). Six auditors; repeated findings are
 | round1-legacy2 | D1-D10 | All applied: M-28's printed tableau entry checked (`L2.pdf` p29, `L2m.pdf` p48) and the record corrected; tableau and "show that" lists completed; DD4 count; M-24 removed from the several-optima sentence; method table; S7 chain; report errors from the M records; second-objective and parameter tags; two printed defects added to M-12 and M-16 |
 | round1-books-a | D1-D20 | All applied (D1-D3 with blocker B3): H3 page locators checked against the pages; objective-row signs and constant term; lower-bound substitution; unknown constraint coefficient and redundancy; library lists; T8 sentence; two case rows; two book-note slips; two printed defects added (C4-D15, H3-D6) |
 | round1-books-b | D1-D11 | All applied (D7 with books-a D13): preliminary-pivot and unbounded lists; sketch-graph parts; printed overstatement on p908 added as O30-D5 (checked on the page); locators; tableau and vertex wording; hint on p464; "simplex method" wording |
+
+## Round 2 audit: blockers
+
+Six fresh-context auditors (round2-current, round2-legacy1a, round2-legacy1b, round2-legacy2, round2-books-a, round2-books-b). Repeated findings are merged. The fixer checked each against its source page before changing anything.
+
+| ID | Raised by | Fault | Checked against | Handling |
+|---|---|---|---|---|
+| C1 | current B1; books-a B1 | "the optimum stays while the objective gradient lies between the two edge gradients" was false at side vertices and vertical edges | `L2.pdf` p20, `L2m.pdf` p35, `C.pdf` p11, C4 PDF pp10, 13, 27; script on random regions (bounded and unbounded) | **Fixed**: compare with both neighbouring vertices, and the edges running off; roadmap 2.6, 3; catalogues 4, 6 |
+| C2 | legacy1a B1 | L-19: the roadmap gave as the answer the wording the report called insufficient | `L1m.pdf` pp38, 118 | **Fixed**: roadmap 4, 5; catalogues 8 |
+| C3 | books-b B1 | the parallel-edge rule had lost "and is reached last" | O14 pp436, 443; C4 PDF p9 | **Fixed**: catalogues 4, 9; Oxford notes (new defect O14-D5) |
+| C4 | books-b B2; legacy2 B3 | "equality constraints: no exam entry" was false | `L2.pdf` pp6, 20, 31, 33; O14 pp439, 443, 466 | **Fixed**: catalogues 2.2 row split; Oxford notes |
+| C5 | legacy2 B1 | S7 chain put M-38's slacks at the new tableau, not the final solution | `L2.pdf` p36, `L2m.pdf` p61 | **Fixed**: catalogues 6 |
+| C6 | legacy2 B2 | M-20 chain stopped before part (c) | `L2.pdf` p21, `L2m.pdf` p36 | **Fixed**: catalogues 6 |
+| C7 | legacy2 B4 | M-25(d) given without the condition that makes the answer unique | `L2m.pdf` p44; integer search for every requirement | **Fixed**: record note, roadmap 2.6, catalogues 9 (J) |
+| C8 | books-a B2 | reading a tableau backwards dropped the constant in P | C4 PDF p27 | **Fixed**: roadmap 2.8; catalogues 4 |
+| C9 | legacy1b B1 | F2 chain fitted none of four region-given entries | `L1.pdf` pp35, 51, 57, 58; `L2.pdf` p16; `C.pdf` p7 | **Fixed**: four forms in catalogues 6 |
+| C10 | legacy1b B2 | graphical minimisation had no family or feature row | question pages of all 16 entries; search of all records for minimum asks | **Fixed**: catalogues 6 (two feature rows, chains F3-F5); roadmap 2.11 |

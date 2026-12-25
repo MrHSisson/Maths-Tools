@@ -1,6 +1,6 @@
 # DD textbook notes (Oxford)
 
-Status: built by one agent and audited once by another; fixes applied and not rechecked. Not independently approved.
+Status: built by one agent and audited twice by others; second-round fixes not yet rechecked. Not independently approved.
 
 ## Books
 
@@ -21,6 +21,7 @@ Neither file prints answers to any exercise, review or assessment question.
 |---|---|---|---|
 | O14-D1 | WE1 p433 | "There is 1000 kg of oat mix" before the second stock constraint | It is the fruit mix (oat mix is 3000 kg). The inequality itself is right |
 | O14-D2 | WE1 p433, final "Subject to" list | 4x+3y 15000, with no inequality sign | 4x+3y ≤ 15000 (as printed correctly on p432 and p434) |
+| O14-D5 | p436, last summary point | If the objective line is parallel to a boundary of the feasible region, all points on that boundary give the optimal value | Only if that boundary is where the sliding line last touches the region. In Ex14.1B Q4 (maximise x) the edge x = 0 is parallel to the objective line and is the worst |
 | O30-D1 | p909, second iteration | "θ-value ... for t = 250/(1/2)" | That row's basic variable is now y (t left the basis in the first iteration); the value 500 is right |
 | O30-D2 | p908 | A negative number in the objective row means that variable must be increased to reach the optimum | It only means increasing it raises P from the present vertex. The variable can end at zero: in the book's own WE1, z starts with −1 and is 0 at the optimum (J) |
 | O30-D5 | p908 | With objective entries −6 and −8 it is clear that increasing y has a greater effect on P than increasing x | Only per unit. Here entering y gives P = 2000 (y = 250) and entering x gives P = 2250 (x = 375): the most negative entry need not give the biggest gain in one iteration |
@@ -56,7 +57,7 @@ Neither file prints answers to any exercise, review or assessment question.
 ### Warnings the book gives
 
 - If it is not obvious which vertex, find the coordinates of the likely ones and compare values (p436, p437).
-- An objective line parallel to a boundary makes every point of that boundary optimal (p436). No example works this case graphically.
+- A boundary parallel to the objective line is wholly optimal **only if it is the last one the line reaches** (p436 leaves this condition out, O14-D5). No example works this case graphically.
 - Whole-number problems: the LP vertex may not be usable; try nearby lattice points and check each against every constraint, since the graph may not show it (p441).
 - Three variables can sometimes be cut to two using an extra relation (p439).
 
@@ -139,7 +140,7 @@ No mathematical error was found in any printed working or graph of WE1-WE5 apart
 ### Outside or at the edge of the specification (J)
 
 - The preliminary pivot for an infeasible origin (p917, WE4, Ex30.1B Q9, Q10, Q11, Q12): the book itself places the general methods outside the syllabus.
-- Shifting variables to move the origin (Ex30.1B Q2); equality constraints (Ex30.1B Q11); diagnosing infeasible and unbounded working (Ex30.1B Q12).
+- Shifting variables to move the origin (Ex30.1B Q2); equality constraints inside Simplex (Ex30.1B Q11; removing a variable by an equality before drawing a graph is ordinary DD1-DD2 work and is examined); diagnosing infeasible and unbounded working (Ex30.1B Q12).
 
 ### Limits to note
 

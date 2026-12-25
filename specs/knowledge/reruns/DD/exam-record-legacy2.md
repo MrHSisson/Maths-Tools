@@ -717,6 +717,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 - **Ask.** More red bricks are needed and the minimum is now 55 boxes: how many of each.
 - **Steps.** The red line moves out to meet 2x + y = 90 where x + y = 55: (35, 20). That corresponds to 7500 red bricks.
 - **Scheme (S p44).** M1: any sensible method. A1 A1: 35 Xtra, 20 Ybuild.
+- **Note (J; script).** (35, 20) is the only answer if the boxes may be fractional, or if the new red line is taken to pass exactly through the new vertex (7500 red bricks). With whole boxes the minimum is also 55 for any red requirement from 7201 to 7400 bricks, and then other plans work too: (36, 19), and up to 7300 also (37, 18). The question does not say how many more bricks are needed.
 
 ## M-26 (14 marks) Read a tableau, two iterations
 

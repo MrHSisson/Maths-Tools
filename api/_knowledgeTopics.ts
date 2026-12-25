@@ -43,7 +43,7 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["DD", {
     title: "Linear Programming", handoff: "decision/DD-linear-programming",
-    status: "Built and audited once by agents; not finished (second audit and exam chains to come). Not independently approved.",
+    status: "Built and audited twice by agents; second-round fixes not yet rechecked; exam chains still to come. Not independently approved.",
     sections: [...start, ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1a", "Exam questions: legacy 1a"],
       ["exam-record-legacy1b", "Exam questions: legacy 1b"], ["exam-record-legacy2", "Exam questions: legacy 2"], ["cases", "Textbook questions"],
       ["cases-oxford", "Textbook questions: Oxford"], ["books-notes", "Textbook notes"], ["books-notes-oxford", "Textbook notes: Oxford"], ...end],
