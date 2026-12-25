@@ -1,0 +1,245 @@
+# DD Linear programming: legacy exam record, set 2 (M-1 to M-39)
+
+Status: built by one agent, not audited.
+
+Sources: `L2.pdf` (questions, 37 pages) and `L2m.pdf` (mark schemes and examiner reports, 66 pages). Page numbers below are PDF page numbers: `Q p` = `L2.pdf`, `S p` = `L2m.pdf` scheme, `R p` = `L2m.pdf` report. Every page of both files was viewed as an image. `L2m.pdf` p1 is blank apart from the footer, p2-63 are schemes, p64-66 are reports.
+
+Every entry was solved from the question pages before any scheme page was opened, by exact-fraction scripts (vertex enumeration, integer search, and Simplex following the stated or most negative pivot column). Judgements are marked (J). Questions are described, not copied. In tableaux and working, ∗ marks a pivot and × is multiplication.
+
+**Series, year and level:** neither file prints a series, year, paper code or level beside any question. No entry can be dated from the pack. The reports refer to "A level" or "Advanced level" candidates (R p64-65, at M-6 and M-8) and to "previous specifications" (R p65, M-25).
+
+**Scheme conventions:** `L2m.pdf` prints no general marking guidance and no key to its codes. Codes met: M1, m1, A1, A2, B1, B2, E1, e1, G2, A1F, B1F, B1ft, A1ft, cao, sc. No assessment-objective codes. "Scheme silent" means the page says nothing on that point. Where no statement about a bare answer is recorded, the scheme gives none.
+
+## Index of entries
+
+39 entries, 543 marks (totals as printed on the question pages; each scheme total agrees). All 39 are linear programming; none belongs mainly to spanning trees, route inspection, travelling salesman or shortest path. Level (J): "AS" means no part needs DD3 or DD4 (Simplex, slack variables, tableaux); "A" means at least one does.
+
+| ID | Marks | Q p | S p | R p | What is examined | Level (J) |
+|---|---:|---|---|---|---|---|
+| M-1 | 13 | 1-2 | 2-4 | 64 | three-variable formulation with percentages; fix one variable and solve graphically | AS |
+| M-2 | 15 | 3 | 4-6 | 64 | formulate; graph; minimum and maximum income | AS |
+| M-3 | 11 | 3 | 6-8 | 64 | initial tableau; full Simplex, three variables | A |
+| M-4 | 18 | 4 | 9-11 | 64 | show inequalities; graph; all minimising integer points; range of a price | AS |
+| M-5 | 17 | 4-5 | 11-13 | 64 | five inequalities; graph; objective line; new objective with integer optimum | AS |
+| M-6 | 15 | 5 | 13-15 | 64 | show inequalities; graph; objective line; integer optimum | AS |
+| M-7 | 17 | 6 | 15-16 | 64 | three variables reduced to two by an equality; graph; changed resource | AS |
+| M-8 | 19 | 7-8 | 17-18 | 65 | inequalities; graph; objective line; new objective | AS |
+| M-9 | 14 | 8 | 19-20 | 65 | show inequalities; graph; maximise | AS |
+| M-10 | 15 | 8-9 | 20-22 | none | explain inequalities; graph; maximise; price that moves the optimum | AS |
+| M-11 | 12 | 10 | 22-23 | none | read a tableau; one iteration; slack | A |
+| M-12 | 15 | 10-11 | 23-25 | none | show inequalities; graph; two objectives, one with integer search | AS |
+| M-13 | 17 | 12 | 25-26 | none | formulate; tableau; two iterations; interpret | A |
+| M-14 | 16 | 13-15 | 27-28 | 65 | minimisation by graph; "3 for 2" offer | AS |
+| M-15 | 16 | 15-16 | 28-29 | none | formulate; tableau; two iterations; interpret | A |
+| M-16 | 15 | 16-17 | 29-31 | 65 | identify lines; vertex; solve; added percentage constraint | AS |
+| M-17 | 15 | 17 | 31-32 | 65 | read initial tableau; two iterations; slack | A |
+| M-18 | 15 | 18-19 | 32-33 | none | minimisation by graph; price giving two optimal vertices | AS |
+| M-19 | 18 | 20 | 34-35 | 65 | transport model in two variables; minimise; whole-number price threshold | AS |
+| M-20 | 8 | 21 | 36 | none | three-variable inequalities solved by algebra | AS |
+| M-21 | 13 | 21-22 | 37-38 | none | one iteration; match tableaux to vertices; fewer iterations | A |
+| M-22 | 18 | 22-23 | 38-40 | 65 | three variables; fix one; graph; free it again | AS |
+| M-23 | 10 | 23-24 | 40-41 | 65 | one iteration; optimality; slack | A |
+| M-24 | 16 | 24-25 | 41-42 | none | graph; two objectives, one with integer search | AS |
+| M-25 | 14 | 26-28 | 43-44 | 65 | minimisation by graph; changed requirement found backwards | AS |
+| M-26 | 14 | 28 | 44-45 | none | read inequalities from a tableau; two iterations | A |
+| M-27 | 15 | 28-29 | 45-47 | 66 | inequalities; graph; minimum and maximum; all possible costs | AS |
+| M-28 | 14 | 29-30 | 47-48 | 66 | formulate; read slacks; one iteration; solution | A |
+| M-29 | 15 | 30-31 | 48-49 | none | graph; maximise a different quantity; equality condition | AS |
+| M-30 | 9 | 32 | 50 | none | Simplex written as equations | A |
+| M-31 | 12 | 32-33 | 50-51 | none | formulate with an equality; eliminate a variable; comment | AS |
+| M-32 | 19 | 33 | 51-53 | 66 | formulate; graph; two objectives, one with integer search | AS |
+| M-33 | 10 | 34 | 53-54 | none | recipes: formulate; graph; change a resource | AS |
+| M-34 | 9 | 34 | 54-55 | none | slacks; one iteration; interpret | A |
+| M-35 | 16 | 35 | 55-57 | 66 | formulate; graph; maximise; how far a percentage can rise | AS |
+| M-36 | 12 | 35-36 | 57-58 | 66 | two iterations; interpret slacks at each stage | A |
+| M-37 | 10 | 36 | 58-60 | 66 | two iterations | A |
+| M-38 | 11 | 36 | 60-61 | 66 | graph; one iteration; link to the graph | A |
+| M-39 | 12 | 36-37 | 62-63 | 66 | formulate; graph; meaning of slacks; practicality | A |
+
+By level (J): AS 25 entries, A 14 entries. Reports exist for 24 entries; there is **no report** for M-10, M-11, M-12, M-13, M-15, M-18, M-20, M-21, M-24, M-26, M-29, M-30, M-31, M-33 or M-34.
+
+## Where this record disagrees with the schemes (summary)
+
+| ID | Point | Page |
+|---|---|---|
+| M-4(d) | Scheme gives S from £55 000 to £60 000; if the company really maximises profit only £55 000 works. | S p11 |
+| M-5(d) | Scheme's integer points give £232.50 and £231; the true maximum is £233.50 at (7, 54). | S p13 |
+| M-6(b) | Scheme's graph draws 3x + 3y = 40 as x + y = 15. | S p14 |
+| M-14(a) | Scheme prints the screws inequality with 60 for 6000 and calls the hooks line "nails". | S p27 |
+| M-31(a) | Scheme omits the lounge constraint z ≥ 150, so x + y ≤ 350 is missing. | S p50-51 |
+| M-38(b) | Scheme's alternative objective equation has 8/7 where 6/7 is correct. | S p61 |
+| M-9(a) | Scheme prints 5x + y ≤ 75 for 5x + 3y ≤ 75. | S p19 |
+
+---
+
+## M-1 (13 marks) Restocking three types of car
+
+**Given.** x hatchbacks, y sports cars, z estates. Hatchbacks more than sports cars and estates together; sports cars at most 15% of all cars; at least as many sports cars as estates; estates fewer than 60% of hatchbacks. Costs £8000, £12 000, £14 000. Minimise total cost C (Q p1).
+
+### (a) 7 marks
+- **Ask.** Formulate, with all coefficients integers.
+- **Answer.** Minimise C = 8000x + 12000y + 14000z subject to x > y + z; 3x + 3z ≥ 17y; y ≥ z; 5z < 3x; x, y, z ≥ 0 integers.
+- **Scheme (S p2).** B1: x > y + z. M1: y ≤ 15/100 (x + y + z). A1: 17y ≤ 3x + 3z (integer multiples allowed). B1: y ≥ z. M1: z < 3x/5. A1: 5z < 3x. B1: C = 8x + 12y + 14z. No mark is shown for "minimise", non-negativity or integers.
+- **Printed defect (S p2).** C is given as 8x + 12y + 14z, which is in thousands of pounds, although the question defines the cost as £C.
+
+### (b) 6 marks
+- **Given.** Six sports cars are bought; a blank grid is printed (Q p2).
+- **Ask.** Minimum total cost, by a graphical method.
+- **Carries forward.** The inequalities of (a) with y = 6.
+- **Steps.** x > z + 6; x + z ≥ 34; z ≤ 6; 5z < 3x. Axes x and z. C = 8000x + 14000z + 72 000. Corners of the region: (34, 0), (28, 6), and unbounded to the right. Cost at (34, 0) is £344 000; at (28, 6) it is £380 000. Answer 34 hatchbacks, 6 sports, 0 estates.
+- **Scheme (S p3).** M1: substitutes y = 6 (x + z ≥ 34). A1F: at least two of z ≤ 6, 3x > 5z. G2: "one for each line" (the printed sketch has only x + z = 34 and z = 6; x > z + 6 is listed without a line). M1: considers extreme points (x = 34, z = 0). A1: £344 000, c.a.o.
+- **Accepted alternative (S p4).** Algebraic route with no graph: z ≤ 6, x > 6 + z, 102 − 3z ≤ 3x, so x ≥ 28; examine the points from (28, 6) to (34, 0); marks B1, M1, A1, B1, M1, A1.
+- **Printed defects (S p4).** The alternative prints "x > 10" and "Minimum at (38 × 8) + (6 × 12)"; the minimum is 34 × 8 + 6 × 12 = 344 (thousands).
+- **Report (R p64).** "The majority" formed three-variable inequalities; "many" lacked percentage knowledge; weak simplification to integer coefficients. "Many" substituted y = 6, "very few" solutions were complete.
+
+## M-2 (15 marks) Toy trains and prams
+
+**Given.** x trains, y prams. Wheels 8 and 8 (7200 available); stickers 2 and 3 (2200); at least 300 of each and at least 800 toys; prices £20 and £25. Total income £T, both minimum and maximum wanted (Q p3).
+
+### (a) 5 marks
+- **Answer.** 8x + 8y ≤ 7200, 2x + 3y ≤ 2200, x ≥ 300, y ≥ 300, x + y ≥ 800, T = 20x + 25y.
+- **Scheme (S p4).** The same list; 1 off for any extra, 1 off for strict inequalities. Three B1 codes are printed.
+- **Printed defect (S p4).** Three B1 codes and a total reading "B15" for a 5-mark part.
+
+### (b) 6 marks
+- **Ask.** Diagram with feasible region and direction of objective line.
+- **Steps.** Lines x + y = 900, 2x + 3y = 2200, x = 300, y = 300, x + y = 800. Pentagon with corners (500, 300), (600, 300), (500, 400), (300, 533⅓), (300, 500). Objective line gradient −4/5.
+- **Scheme (S p5).** B1 each: x + y = 900; 2x + 3y = 2200; x = 300 and y = 300; x + y = 800; pentagonal region; objective line.
+
+### (c) 4 marks
+- **Steps.** T at corners: (500, 300) 17 500; (300, 500) 18 500; (300, 533⅓) 19 333⅓; (500, 400) 20 000; (600, 300) 19 500. Minimum £17 500, maximum £20 000.
+- **Scheme (S p6).** M1: minimum at A (500, 300). M1: £17 500. M1: maximum at B (500, 400). A1: £20 000; c.a.o; method allowed even with a wrong graph. The scheme calls the maximum "I".
+- **Report (R p64).** Graphs were pleasing; "some" did not identify the region, "a significant number" drew no objective line. Testing every vertex was accepted if minimum and maximum were clearly indicated.
+
+## M-3 (11 marks) Three-variable Simplex
+
+**Given.** Maximise P = 3x + 5y + 4z subject to 3x + 2y + z ≤ 24, 2x + y + 2z ≤ 20, x, y, z ≥ 0 (Q p3).
+
+### (a) 2 marks
+- **Answer.**
+
+| P | x | y | z | s | t | value |
+|---|---|---|---|---|---|---|
+| 1 | −3 | −5 | −4 | 0 | 0 | 0 |
+| 0 | 3 | 2∗ | 1 | 1 | 0 | 24 |
+| 0 | 2 | 1 | 2 | 0 | 1 | 20 |
+
+- **Scheme (S p6-7).** B1 B1. The first layout printed has columns x, y, z, r, s, P with the objective row last; the alternative layout is as above.
+- **Printed defect (S p7).** The alternative layout shows codes B1 and B2 against a 2-mark total.
+
+### (b) 9 marks
+- **Steps.** y column (−5): ratios 24/2 = 12, 20/1 = 20; pivot 2. Then rows (1, 9/2, 0, −3/2, 5/2, 0 | 60), (0, 3/2, 1, 1/2, 1/2, 0 | 12), (0, 1/2, 0, 3/2, −1/2, 1 | 8). z column: ratios 24, 16/3; pivot 3/2. Then (1, 5, 0, 0, 2, 1 | 68), (0, 4/3, 1, 0, 2/3, −1/3 | 28/3), (0, 1/3, 0, 1, −1/3, 2/3 | 16/3). P = 68, x = 0, y = 28/3, z = 16/3. No ties.
+- **Scheme (S p6-8).** M1: chooses pivot. m1 A1: makes zeros (or equivalent, c.a.o). M1: second pivot (z). m1 A1: makes zeros. M1: all positive, so optimal. A1F: P = 68 and x = 0, only if all positive. A1F: y = 28/3 and z = 16/3, both as fractions.
+- **Accepted alternatives.** Integer row operations (2R2 − R1 and so on) giving a final tableau with P coefficient 2 and value 136, so P = 136/2 (S p6-7); or the unit-pivot layout (S p8).
+- **Report (R p64).** "The majority" got the method marks but "many" made fraction slips. Integer working with fractional final answers is not penalised. "Some" chose the wrong pivot column first and then stopped with negatives still in the objective row.
+
+## M-4 (18 marks) Houses and bungalows
+
+**Given.** x houses, y bungalows. 12 to 16 dwellings, at least 4 of each. Plots 450 m² and 600 m²; floor areas 200 m² and 150 m². Land £50 per m², total at most £450 000; building £100 per m² of floor, total at most £300 000 (Q p4).
+
+### (a) 5 marks
+- **Ask.** Show 12 ≤ x + y ≤ 16, x ≥ 4, y ≥ 4, 3x + 4y ≤ 60, 4x + 3y ≤ 60.
+- **Steps.** Land 22 500x + 30 000y ≤ 450 000; building 20 000x + 15 000y ≤ 300 000.
+- **Scheme (S p9).** B1: x + y ≤ 16 and ≥ 12. B1: x ≥ 4, y ≥ 4. M1: method for land or build. A1: 3x + 4y ≤ 60. A1: 4x + 3y ≤ 60.
+- **Report (R p64).** Explanations "very imprecise", especially strict or non-strict.
+
+### (b) 5 marks
+- **Steps.** Corners of the region: (4, 8), (4, 12), (12, 4), (8, 4). Both money constraints only touch it, at (4, 12) and (12, 4) (J).
+- **Scheme (S p10).** B1 each: x + y = 12 and 16; x = 4 and y = 4; 3x + 4y = 60; 4x + 3y = 60; region.
+- **Printed defect (S p10).** The legend reads "12 = x + y = 16" (inequality signs lost). The sketch also shows a line x = 12, which is not a given constraint.
+
+### (c) 2 marks
+- **Ask.** £10 000 profit per dwelling: the minimum sure profit and all pairs giving it.
+- **Answer.** £120 000 at (4, 8), (5, 7), (6, 6), (7, 5), (8, 4).
+- **Scheme (S p11).** B1: the five points. B1: £120 000.
+- **Report (R p64).** All pairs were required, not some.
+
+### (d) 6 marks
+- **Ask.** Both types sell at £S; the company maximises profit and gets £190 000. Largest and smallest S.
+- **Steps (this record).** Cost per house £42 500, per bungalow £45 000. Profit x(S − 42 500) + y(S − 45 000). For any S in this range the maximum over the region is at (12, 4) and equals 16S − 690 000, which rises with S, so it equals 190 000 only when S = 55 000.
+- **Scheme (S p11).** M1: 190 000 = x(S − 42 500). A1: + y(S − 45 000). B1: uses (4, 8) and (12, 4). B1: S = 60 000 from (4, 8). A1: S = 55 000 from (12, 4). A1 (no text beside it).
+- **Disagreement.** 60 000 and 55 000 are the extreme values of S for which **some** feasible point gives £190 000. At S = 60 000 the company could make £270 000 at (12, 4), so it would not be maximising. The wording "maximises" makes S unique (J). Treat the scheme's answer as what was credited.
+- **Report (R p64).** "very demanding"; some perfect algebraic solutions.
+
+## M-5 (17 marks) Cardigans and jumpers
+
+**Given.** x cardigans, y jumpers per machinist per week. At least 5 and 20. Wool 3 and 3.5 ounces (210 available); buttons 6 and 2 (180); machine time 30 and 40 minutes, at least 20 hours (Q p4).
+
+### (a) 4 marks
+- **Answer.** x ≥ 5, y ≥ 20, 3x + 3.5y ≤ 210, 6x + 2y ≤ 180, 30x + 40y ≥ 1200. (That is five or more inequalities counting x ≥ 5 and y ≥ 20 separately; the question asks for five.)
+- **Scheme (S p11).** B1: x ≥ 5 and y ≥ 20, both. B1: wool. B1: buttons, or equivalent. B1: time.
+
+### (b) 5 marks
+- **Steps.** Corners: (5, 26¼), (5, 55 5/7), (14, 48), (23⅓, 20), (13⅓, 20).
+- **Scheme (S p12).** B1F scale. B1F: x = 5 and y = 20 lines. B2F: the other three lines (1 off each error). B1F: region correct and labelled.
+
+### (c)(i) 2 marks
+- **Answer.** Objective line P = 3x + 2.5y, for example 6x + 5y = 150.
+- **Scheme (S p12).** M1: an objective line. A1: a correct one (parallel to 6x + 5y = 150).
+
+### (c)(ii) 2 marks
+- **Answer.** x = 14, y = 48, £162. **Scheme (S p12).** M1: (14, 48). A1: £162.
+
+### (d) 4 marks
+- **Ask.** Pay becomes £2.50 and £4.00; find the new maximum pay.
+- **Steps (this record).** The continuous optimum is (5, 390/7 = 55.71), not integer. A search of all integer points in the region gives the maximum 233.50 at (7, 54) only. Check: wool 210, buttons 150, time 2370 minutes.
+- **Scheme (S p13).** M1: line parallel to 5x + 8y = 120. M1: maximum at (5, 55.7), impossible. A1: (5, 55) gives £232.50; impossibility must be mentioned for full marks. A1: (6, 54) gives £231.
+- **Disagreement (printed scheme error).** The scheme misses (7, 54), which is feasible and pays £233.50, more than both points it lists.
+- **Report (R p64).** "only the better candidates" saw integers were needed; "many" kept 55.7 jumpers. Candidates should show points around the optimum before discarding any outside the region.
+
+## M-6 (15 marks) Standard and luxury doors
+
+**Given.** Machine A 90 minutes for each door, 20 hours a week; machine B 60 and 120 minutes, 25 hours. Profit £10 and £12 (Q p5).
+
+### (a) 3 marks
+- **Answer.** x, y ≥ 0; 90x + 90y ≤ 1200 gives 3x + 3y ≤ 40; 60x + 120y ≤ 1500 gives x + 2y ≤ 25.
+- **Scheme (S p13).** B1: x, y ≥ 0 ("must be at least 0, real life"). B1: machine A. B1: machine B.
+- **Report (R p64).** "a number" called x, y ≥ 0 trivial without relating them to the real situation.
+
+### (b)(i) 5 marks
+- **Steps.** Corners (0, 0), (0, 12½), (1⅔, 11⅔), (13⅓, 0).
+- **Scheme (S p14).** B1: suitable scale. B2: two lines. B1: region. B1: excluding negatives.
+- **Printed defect (S p14).** The sketch draws the machine A line from (0, 15) to (15, 0), which is x + y = 15; it should cross both axes at 13⅓. The point marked P is therefore also misplaced.
+
+### (b)(ii) 3 marks
+- **Answer.** Objective line 10x + 12y = constant; V = (1⅔, 11⅔).
+- **Scheme (S p14).** M1 A1: objective line. B1: vertex.
+
+### (b)(iii) 1 mark
+- **Answer.** The vertex is not integer. **Scheme (S p14).** E1: coordinates of P (1⅔, 11⅔) must be integers.
+
+### (b)(iv) 3 marks
+- **Steps.** Integer search: (1, 12) gives £154, the unique maximum.
+- **Scheme (S p15).** A1: considering points such as (1, 11) £142, (1, 12) £154. A1 cao: x = 1, y = 12, £154, with (2, 11) £152 and (2, 12) outside. Only two codes are printed for the 3 marks.
+- **Report (R p64).** Suitable scale needed, and the feasible region should be clearly indicated; (b)(iv) was challenging, with answers outside the region.
+
+## M-7 (17 marks) Screws, nuts and bolts
+
+**Given.** x screws, y nuts, z bolts. Making: 6, 4, 2 minutes, 4 hours a day. Cleaning: 30, 40, 60 seconds, 55 minutes a day (Q p6).
+
+### (a) 3 marks
+- **Answer.** 3x + 2y + z ≤ 120; 3x + 4y + 6z ≤ 330.
+- **Scheme (S p15).** M1: 6x + 4y + 2z ≤ 240. A1: simplified. A1: cleaning, 3x + 4y + 6z ≤ 330.
+
+### (b)(i) 2 marks
+- **Ask.** With bolts equal to nuts, show x + y ≤ 40 and 3x + 10y ≤ 330.
+- **Scheme (S p15).** M1: y = z giving 3x + 3y ≤ 120. A1: both results.
+
+### (b)(ii) 4 marks
+- **Steps.** Corners (0, 0), (0, 33), (10, 30), (40, 0).
+- **Scheme (S p16).** B1 scale, B1 lines, B1 shading, B1 region marked.
+
+### (b)(iii) 3 marks
+- **Answer.** Total T = x + 2y (not x + y); objective line, optimal vertex (10, 30).
+- **Scheme (S p16).** "Object line shown, T shown". No mark codes are printed beside this part.
+- **Report (R p64).** "only the better candidates" used x + 2y; objective lines were often unlabelled.
+
+### (b)(iv) 1 mark
+- **Answer.** T = 70. **Scheme (S p16).** B1: x = 10, y = 30; then T = 70.
+
+### (b)(v) 4 marks
+- **Given.** Cleaning time 48 minutes.
+- **Steps.** 3x + 10y ≤ 288; vertex (16, 24), integer; T = 64.
+- **Scheme (S p16).** B1: 3x + 10y ≤ 288. M1 A1: intersection (16, 24). B1: 64.
+- **Printed defect (S p16).** This part is labelled (c).
+- **Report (R p64).** "a good discriminating request".
