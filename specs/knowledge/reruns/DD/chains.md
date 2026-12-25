@@ -350,7 +350,16 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 ## To settle
 
-To be filled after the legacy lines.
+Places where current questions, or their schemes, differ. No series or year is printed, so each needs a choice.
+
+| No. | Chains | Where they differ | Suggested choice |
+|---|---|---|---|
+| 1 | 1, 2, 3 | Chain 3's report says leaving out whole numbers lost the last formulation mark; C-14's scheme accepts that omission; the C-4 and C-6 typical answers state them but the schemes do not say whether they are needed | State whole numbers in every formulation |
+| 2 | 1, 2, 6, 7, 8 | C-4, C-6 and C-14 need both variables defined as "number of"; C-12, C-13 and C-17 need only one | Define both as "number of" |
+| 3 | 7, 8 | Two 8-mark full graphical solutions share the marks differently: C-13 has method marks for the time or cost inequality and the minimum limits; C-17 has a mark each for cost, time and the three wholesaler limits, with no method marks | Keep the split of the chain you build from |
+| 4 | 1, 2, 4 | Non-negativity: C-9's scheme allows x ≥ 0 to be included; the C-14 report lists missing non-negativity as a loss; C-1 does not print it at all | Print x ≥ 0 and y ≥ 0 in the question, and expect it in formulations |
+| 5 | 14, 16, 17 | Simplex marks: a tableau and iteration are worth 2 and 2 in chains 14 and 16 and 3 and 3 in chain 17, where the tableau comes from the student's own formulation | Keep the split of the chain you build from |
+| 6 | 13, 14, 15 | Why a tableau is optimal: C-8 wants "no negative values in the objective row" ("positive" refused); C-18 wants no further iteration needed, with the reason | Write "no negative values in the objective row, so no further iteration is needed" |
 
 ---
 
@@ -547,3 +556,49 @@ No legacy question below has the same whole set of asks and set-up as a current 
   - (a) [2] Add slacks s and t. (b)(i) [3] One iteration increasing y. (ii) [5] A second to finish.
 - **M-38** (11). Maximise P = x + 2y subject to 3x + 17y ≤ 170, 7x + 8y ≤ 175 (x, y ≥ 0 not printed).
   - (a) [5] Solve graphically. (b) [5] One Simplex iteration from x = y = 0, and name the matching point on the graph. (c) [1] Slack values in the final solution.
+
+### Simplex from a printed tableau
+
+Rows are written in column order, with the value after the upright bar.
+
+- **L-7** (13). After one iteration, columns P, x, y, z, s, t, u: (1, −2, 11, 0, 3, 0, 0 ∣ 6), (0, 2, 3, 1, 1, 0, 0 ∣ 2), (0, 6, −30, 0, −6, 1, 0 ∣ 3), (0, −1, −9, 0, −3, 0, 1 ∣ 4).
+  - (a)(i) [3] Pivot column and pivot, with reason. (ii) [4] Next iteration. (b)(i) [1] Why the maximum is reached. (ii) [1] How many of the three original inequalities have slack. (c)(i) [2] P, x, y, z. (ii) [2] The objective was kx − 2y + 3z: find k.
+- **L-11** (15). Maximise P = 3x + 2y + z. Columns P, x, y, z, s, t, u: (1, −3, −2, −1, 0, 0, 0 ∣ 0), (0, −1, 1, 1, 1, 0, 0 ∣ 4), (0, 2, 1, 4, 0, 1, 0 ∣ 10), (0, 4, 2, 3, 0, 0, 1 ∣ 21).
+  - (a)(i) [2] Identify and justify the x pivot. (ii) [5] One iteration, and why not optimal. (b)(i) [4] A further one. (ii) [4] Interpret and give the original inequality with slack.
+- **L-13** (15). Maximise P = 2x + 6y + kz. Columns P, x, y, z, s, t, u: (1, −2, −6, −k, 0, 0, 0 ∣ 0), (0, 5, 3, 10, 1, 0, 0 ∣ 15), (0, 7, 6, 4, 0, 1, 0 ∣ 28), (0, 4, 3, 6, 0, 0, 1 ∣ 12).
+  - (a) [2] Three inequalities. (b)(i) [4] One iteration with a y pivot. (ii) [2] Not yet optimal: possible k. (c) k = 20: (i) [4] a further iteration; (ii) [3] interpret with slack values.
+- **L-16** (14). Maximise P = 2x + 4y + 3z. Columns P, x, y, z, s, t, u: (1, −2, −4, −3, 0, 0, 0 ∣ 0), (0, 2, 2, 1, 1, 0, 0 ∣ 14), (0, −1, 1, 2, 0, 1, 0 ∣ 6), (0, 4, 4, 3, 0, 0, 1 ∣ 29).
+  - (a)(i) [1] Name for s, t, u. (ii) [1] An equation in x, y, z, s. (b)(i) [4] One iteration with a y pivot. (ii) [1] Why not optimal. (c)(i) [4] A further one. (ii) [3] Interpret: P, x, y, z.
+- **L-22** (14). Maximise P = 4x + y + kz. Columns P, x, y, z, s, t: (1, −4, −1, −k, 0, 0 ∣ 0), (0, 1, 2, 3, 1, 0 ∣ 7), (0, 2, 1, 4, 0, 1 ∣ 10).
+  - (a) [1] Two inequalities. (b)(i) [4] Identify the x pivot and iterate. (ii) [2] Not yet optimal: possible k. (c) k = 10: (i) [4] a further iteration; (ii) [3] interpret.
+- **L-25** (14). Maximise P = 2x + 3y + 5z. Columns P, x, y, z, s, t, u: (1, −2, −3, −5, 0, 0, 0 ∣ 0), (0, 1, 0, 1, 1, 0, 0 ∣ 9), (0, 2, 1, 4, 0, 1, 0 ∣ 40), (0, 4, 2, 3, 0, 0, 1 ∣ 33).
+  - (a) [2] Three inequalities. (b)(i) [4] One iteration with a z pivot. (ii) [1] Why not optimal. (c)(i) [4] A further one. (ii) [3] Interpret with slack values.
+- **L-27** (11). Three variables, after several iterations, columns P, x, y, z, s, t, u, v: (1, 0, −12, 0, 5, −3, 0, 0 ∣ 37), (0, 1, −8, 0, 1, 2, 0, 0 ∣ 16), (0, 0, 4, 0, 0, 3, 0, 1 ∣ 20), (0, 0, 2, 0, −3, 2, 1, 0 ∣ 14), (0, 0, 1, 1, 2, 5, 0, 0 ∣ 8).
+  - (a)(i) [2] Which y value to pivot on, and why. (ii) [4] Next iteration. (b) [1] Why this solves the problem. (c) [2] Maximum P and x, y, z. (d) [2] Slack values, and how many inequalities have slack.
+- **L-30** (14). Maximise P = 3x + 5y. Columns P, x, y, s, t, u: (1, −3, −5, 0, 0, 0 ∣ 0), (0, 1, 2, 1, 0, 0 ∣ 36), (0, 1, 1, 0, 1, 0 ∣ 20), (0, 4, 1, 0, 0, 1 ∣ 39).
+  - (a) [2] Three inequalities. (b)(i) [4] One iteration with a y pivot. (ii) [1] Why not optimal. (c)(i) [4] A further one. (ii) [3] Interpret with slack values.
+- **L-36** (14). Maximise P = 4x + 9y. Columns P, x, y, r, s, t: (1, −4, −9, 0, 0, 0 ∣ 0), (0, 3, 7, 1, 0, 0 ∣ 33), (0, 1, 2, 0, 1, 0 ∣ 10), (0, 2, 7, 0, 0, 1 ∣ 26).
+  - (a) [2] Three inequalities. (b)(i) [2] Why the first x pivot is 1. (ii) [7] Two iterations. (iii) [3] How optimality is known; P, x, y.
+- **L-39** (12). Maximise P = 3x + 2y. Columns P, x, y, r, s, t: (1, −3, −2, 0, 0, 0 ∣ 0), (0, 4, 5, 1, 0, 0 ∣ 36), (0, 2, 1, 0, 1, 0 ∣ 12), (0, 5, 2, 0, 0, 1 ∣ 35).
+  - (a) [2] Three inequalities. (b)(i) [7] Two iterations from an x pivot, with a comment on optimality. (ii) [2] P, x, y. (iii) [1] r, s, t.
+- **L-45** (12). (a) A tableau, columns P, x, y, z, r, s: (5, 0, 0, 8, 1, 9 ∣ 12), (0, 5, 0, −2, 1, −1 ∣ 2), (0, 0, 15, 12, −1, 6 ∣ 3). Its r and s entries are wrong on the page; they should be (3, 6), (3, −4), (−3, 9). (b) Maximise P = 3x + 6y + 2z subject to 3x + 4y + 2z ≤ 2, x + 3y + 2z ≤ 1, all ≥ 0.
+  - (a)(i) [1] Why the tableau is optimal. (ii) [2] x, y, z, P. (b) [9] Solve by Simplex.
+- **L-56** (11). Part of a tableau with no objective row, columns x, y, r, s, t: (4, 3, 1, 0, 0 ∣ 33), (−1, 1, 0, 1, 0 ∣ 4), (2, 5, 0, 0, 1 ∣ 27).
+  - (a) [2] Three inequalities. (b) Maximise P = 2x + 2y: (i) [7] solve from an x pivot; (ii) [2] P, x, y.
+- **M-11** (12). Three variables, after several iterations, columns P, x, y, z, s, t, u, v: (1, −2, 0, 0, 2, 0, 0, 1 ∣ 60), (0, −2, 0, 1, 1, 0, 0, −1 ∣ 15), (0, 1, 0, 0, 2, 1, 0, 2 ∣ 25), (0, 2, 0, 0, −1, 0, 1, 1 ∣ 40), (0, 1, 1, 0, 0, 0, 0, 4 ∣ 30).
+  - (a) [1] Name for s, t, u, v. (b) [1] How many inequalities besides non-negativity. (c) [5] One more iteration. (d) [3] Why it solves the problem; maximum and values. (e) [2] Slack values, and how many inequalities have slack.
+- **M-17** (15). Initial tableau, columns P, x, y, z, s, t, u: (1, −3, −2, −2, 0, 0, 0 ∣ 0), (0, 1, 1, 1, 1, 0, 0 ∣ 80), (0, 2, 2, 1, 0, 1, 0 ∣ 150), (0, 2, 3, 3, 0, 0, 1 ∣ 180).
+  - (a) [1] P in x, y, z. (b)(i) [5] One iteration increasing x. (ii) [1] Why not optimal. (c) [4] A second iteration. (d) [2] Maximum and values. (e) [2] An original inequality with slack at the optimum.
+- **M-21** (13). Columns P, x, y, s, t, u. Initial T0: (1, −1, −2, 0, 0, 0 ∣ 0), (0, −1, 1, 1, 0, 0 ∣ 5), (0, 1, 1, 0, 1, 0 ∣ 15), (0, 1, −3, 0, 0, 1 ∣ 3). After one iteration T1: (1, 0, −5, 0, 0, 1 ∣ 3), (0, 0, −2, 1, 0, 1 ∣ 8), (0, 0, 4, 0, 1, −1 ∣ 12), (0, 1, −3, 0, 0, 1 ∣ 3). Later T3: (1, 0, 0, 1/2, 3/2, 0 ∣ 25), (0, 0, 0, 2, 1, 1 ∣ 28), (0, 0, 1, 1/2, 1/2, 0 ∣ 10), (0, 1, 0, −1/2, 1/2, 0 ∣ 5). A sketch of the region has vertices O, A, B, C, D.
+  - (a)(i) [5] One iteration to T2. (ii) [1] Why P is not yet at its maximum. (b)(i) [2] From T3, maximum P, x, y. (ii) [3] Which vertex each of T0 to T3 stands for. (iii) [2] How fewer than three iterations could have solved it.
+- **M-23** (10). Columns P, x, y, z, s, t, u, v: (1, 0, 0, −4, 2, 1, 0, 0 ∣ 43), (0, 1, 0, −4, 1, −1, 0, 0 ∣ 17), (0, 0, 1, 2, 0, 2, 0, 0 ∣ 26), (0, 0, 0, 4, −1, 1, 1, 0 ∣ 36), (0, 0, 0, 1, 1, 2, 1, 1 ∣ 10). The printed u column has 1 in two rows, so the tableau cannot occur as printed.
+  - (a) [5] One further iteration. (b) [3] Why it solves the problem; maximum and values. (c) [2] How many inequalities besides non-negativity, and how many still had slack.
+- **M-26** (14). Columns P, x, y, s, t, u: (1, −2, −3, 0, 0, 0 ∣ 0), (0, 1, 2, 1, 0, 0 ∣ 20), (0, 1, 1, 0, 1, 0 ∣ 11), (0, 4, 1, 0, 0, 1 ∣ 23).
+  - (a) [3] Three inequalities and the objective. (b) [6] One iteration increasing y; the point it stands for; why not optimal. (c) [5] A second iteration, interpreted, with slack values.
+- **M-28** (14). Items X, Y, Z (x, y, z) need hours at three stages: 1, 1, 0; 12, 2, 3; 4, 1, 2, with 100, 40, 30 a week; profit £10, £40, £40.
+  - (a) [3] Three inequalities. (b) [1] The objective. (c) At one stage, columns P, x, y, z, s, t, u: (1, 0, −20, −30, 0, 1, 0 ∣ 400), (0, 0, 10, 3, 1, −1, 0 ∣ 60), (0, 1, 2, 1, 0, 1, 0 ∣ 40), (0, 0, 3, 2, 0, 0, 1 ∣ 30) (the 1 under t in the first row should be 10): (i) [2] slack values; (ii) [1] why not optimal; (iii) [4] one iteration with a z pivot; (iv) [3] the complete solution.
+
+### Game solved by Simplex (mainly DF)
+
+- **L-51** (18). Pay-offs for the row player, rows I, II, III: (4, 2, 6), (2, 10, 1), (3, 1, 5).
+  - (a) [1] Why never play III. (b) [3] With p1, p2 for I and II and value v, three inequalities of the form v ≤ ap1 + bp2. (c)(i) [4] One iteration of a printed tableau. (ii) [1] Why not optimal. (iii) [3] After two more iterations, show the value is 18/5 and give the row player's strategy. (d) [6] Given the value, find the column player's optimal mixed strategy.
