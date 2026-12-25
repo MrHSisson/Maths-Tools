@@ -359,3 +359,152 @@ Report coverage: reports exist for C-1 to C-9 and C-14 to C-16 (R p22-24). There
 - **Ask.** An assumption made in (a)(ii).
 - **Scheme (S p13).** B1 (3.5b): a plausible assumption showing a limitation (demand, capacity, resources), for example that every box made is sold.
 - **Report.** None for any part.
+
+## C-13 (11 marks) Full graphical solution on a blank grid
+
+**Given.** Brake kit: 5 hours, cost £500, profit £2000. Clutch kit: 3 hours, cost £200, profit £1000. Each month 2500 hours and £200 000 for costs; at least 100 of each kit (Q p16). A blank squared grid: no axes or scales (Q p17).
+
+### (a) 8 marks
+- **Ask.** Use a graphical method to find how many of each kit maximise monthly profit, showing how.
+- **Steps.** x brake, y clutch. 5x + 3y ≤ 2500; 500x + 200y ≤ 200 000 (5x + 2y ≤ 2000); x ≥ 100; y ≥ 100. Maximise P = 2000x + 1000y (the cost is only a limit; the profit column is not reduced by it). Vertices (100, 100), (360, 100), (200, 500), (100, 666⅔): P = 300 000, 820 000, 900 000, 866 667. So 200 brake and 500 clutch kits (profit £900 000).
+- **Scheme (S p14).** B1 (3.3): two variables, at least one defined as "number of". M1 (3.4): an inequality for time or cost (equalities condoned). A1 (1.1b): both correct. M1 (3.1b): two inequalities for the minimum of 100 (PI by graph). A1 (1.1b): lines x = 100 and y = 100 plotted. B1 (1.1b): lines 5x + 3y = 2500 and 5x + 2y = 2000 plotted. B1 (2.2a): their feasible region, labelled or shaded. R1 (3.2a): states an objective function or draws an objective line and gives the solution clearly in context (CAO; missing "each month" condoned).
+- **Working expected.** Variables, inequalities, scaled axes, four lines, marked region, objective function or line, answer in words. The printed graph (S p15) runs x to 500 and y to 1000.
+- **Bare answer (J).** 200 and 500 alone would earn little or nothing: the marks sit on the model and the graph.
+
+### (b) 1 mark
+- **Ask.** Why the company may not be able to make these numbers.
+- **Scheme (S p15).** E1 (3.5b): a plausible reason in context, for example fewer than 2500 hours because workers are ill.
+
+### (c) 2 marks
+- **Ask.** For one month the minimum of 100 of each is dropped: does the answer change?
+- **Answer.** No. At (200, 500) both are well above 100, so neither minimum is active; the new corner points (0, 833⅓) and (400, 0) give less (833 333 and 800 000).
+- **Scheme (S p15).** M1 (2.4): neither minimum is active at the solution. A1 (2.2a): removing them has no effect on the maximum profit.
+- **Report.** None for any part.
+
+## C-14 (4 marks) Formulate: two kinds of cake
+
+**Given.** Apple cake: 3 eggs, 100 g flour. Banana cake: 2 eggs, 150 g flour. 36 eggs, 1500 g flour; make as many cakes as possible (Q p18).
+
+- **Ask.** Formulate, defining variables.
+- **Answer.** x = number of apple cakes, y = number of banana cakes. Maximise P = x + y subject to 3x + 2y ≤ 36, 100x + 150y ≤ 1500, x, y ≥ 0, integers.
+- **Scheme (S p16).** B1 (AO3.1b): both as **number of** cakes. M1 (AO1.1a): one correct non-trivial constraint (strict condoned). A1 (AO1.1b): both. A1 (AO2.5): complete, maximising x + y, all constraints fully correct; a missing integer condition is condoned.
+- **Report (R p23).** "Many students" scored well; losses were no objective or no "maximise", or no non-negativity; a missing integer condition was condoned, though students should be encouraged to state it; "a significant number" scored zero by using variables for eggs and flour.
+- **Note (script, not asked).** Integer maximum 13, at (10, 3) or (9, 4).
+
+## C-15 (4 marks) An optimal tableau containing k
+
+**Given.** A tableau stated to be optimal, columns P, x, y, z, r, s, value (Q p18):
+
+| P | x | y | z | r | s | value |
+|---|---|---|---|---|---|---|
+| 1 | k² + k − 6 | 0 | 0 | k − 1 | 1 | 20 |
+| 0 | 0 | 0 | 1 | 1.5 | 0 | 6 |
+| 0 | 0 | 1 | 0 | 0 | 0.5 | 86 |
+
+### (a) 3 marks
+- **Ask.** The range of values of k.
+- **Steps.** Optimal means no negative entry in the objective row: k² + k − 6 ≥ 0 gives k ≤ −3 or k ≥ 2; k − 1 ≥ 0 gives k ≥ 1. Together k ≥ 2.
+- **Scheme (S p16).** M1 (AO3.1a): at least one correct inequality from the objective row (strict condoned). A1 (AO1.1b): both critical values of the quadratic (equals signs allowed). A1 (AO2.2a): both conditions together, k ≥ 2; strict not condoned.
+- **Report (R p24).** "most students" used non-negativity and solved the quadratic; "a significant number" stopped there without using k ≥ 1; some used equals, reversed or strict signs.
+
+### (b) 1 mark
+- **Ask.** The value of s at the optimum. **Answer.** s = 0 (non-basic).
+- **Scheme (S p16).** B1 (AO1.1b).
+- **Report (R p24).** "the majority" correct; a common wrong answer was 20.
+
+## C-16 (14 marks) Feasible region, then degrees of a graph (DD part (a); DA parts (b)-(c))
+
+**Given.** 1 ≤ x ≤ 6, 1 ≤ y ≤ 6, y ≥ x, x + y ≤ 11. Figure 1 (grid 0-20) already shows x = 1, x = 6, y = 1, y = 6 and x + y = 11 (Q p18-19).
+
+### (a)(i) 2 marks
+- **Ask.** Complete Figure 1 to show the feasible region.
+- **Steps.** Draw y = x. Region vertices (1, 1), (1, 6), (5, 6), (5.5, 5.5).
+- **Scheme (S p17).** M1 (AO1.1a): draws y = x. A1 (AO1.1b): correct region labelled or shaded.
+- **Report (R p24).** "The majority" scored 2; errors were the wrong region or no line y = x.
+
+### (a)(ii) 2 marks
+- **Ask.** Maximum of 5x + 4y.
+- **Steps.** (5, 6) gives 49; (5.5, 5.5) gives 49.5. Maximum 49.5 (no integer condition at this stage).
+- **Scheme (S p17).** M1 (AO1.1a): value at (5, 6) or (5.5, 5.5). A1 (AO1.1b): 49.5.
+- **Report (R p24).** "Less than half" scored 2; mostly the wrong vertex; the best answers drew an objective line.
+
+### (b) 5 marks
+- **Given.** A simple connected graph with seven vertices of degrees 1, 2, 3, v, w, x, y (Q p19).
+- **(i) 1 mark, why x ≥ 1 and y ≥ 1.** Connected, so no vertex has degree 0. Scheme (S p17): B1 (AO1.2), must say "connected". Report: "Nearly three quarters".
+- **(ii) 1 mark, why x ≤ 6 and y ≤ 6.** Simple, so a vertex joins each of the other six at most once. Scheme (S p17): B1 (AO1.2), must say "simple". Report: "less than half".
+- **(iii) 2 marks, why x + y ≤ 11.** If x = y = 6, two vertices each join all the others, so every other vertex has degree at least 2, but one has degree 1. So one of x, y is at most 5. Scheme (S p17): E1 (AO2.4) x and y cannot both be 6; R1 (AO2.1) completes the argument. Report: "Only 6%" scored both.
+- **(iv) 1 mark, one more constraint.** x and y are integers. Scheme (S p17): B1 (AO3.5b). Report: "10%" scored it; errors were adding two inequalities or repeating one.
+
+### (c)(i) 3 marks
+- **Given.** G also has eight edges; the inequalities of (a)(i) apply; v + w = 4.
+- **Ask.** All feasible values of x and y.
+- **Steps.** Degree sum 16, so x + y = 16 − 6 − 4 = 6. With y ≥ x and integers: (1, 5), (2, 4), (3, 3). A search over all 8-edge graphs confirms each occurs (script).
+- **Scheme (S p18).** M1 (AO2.2a): degree sum = 2 × 8 used to find x + y. M1 (AO2.2b): two correct pairs. A1 (AO1.1b): all three and no others (pairs as coordinates condoned).
+- **Report (R p24).** "Only a third" scored any marks; most did not use the degree sum.
+
+### (c)(ii) 2 marks
+- **Given.** G is also semi-Eulerian. Figure 2 has seven unjoined points (Q p20).
+- **Steps.** Exactly two odd degrees. 1 and 3 are odd, so v, w, x, y are even: v = w = 2 and (x, y) = (2, 4). Degrees 1, 2, 2, 2, 2, 3, 4.
+- **Valid alternatives.** There are 11 different graphs (up to relabelling) with these properties (script); any one is correct. The scheme's drawing: the degree-4 vertex joins four others, which form two triangles with it in the drawing (one of them through the degree-3 vertex), and the degree-3 vertex carries a two-edge tail ending at the degree-1 vertex.
+- **Scheme (S p18).** M1 (AO3.1): a connected graph with exactly 8 edges, or the degrees 1, 2, 2, 2, 2, 3, 4 listed or labelled. A1 (AO3.2a): a correct graph with those degrees; several answers, check by counting degrees.
+- **Report (R p24).** "More than half" scored at least one; losses were mostly too few or too many edges.
+
+## C-17 (8 marks) Full graphical solution from a context
+
+**Given.** Pine table: 6 hours, £30 materials, £40 profit. Oak table: 10 hours, £70, £75. Each month 360 hours and £2100; at least 10 oak and at least as many pine as oak. A blank grid is on the next page (Q p20-21).
+
+- **Ask.** By a graphical method, how many of each to make for greatest profit, showing how (one part, 8 marks).
+- **Steps.** x pine, y oak. 6x + 10y ≤ 360; 30x + 70y ≤ 2100; y ≥ 10; x ≥ y. Maximise 40x + 75y. Vertices (10, 10), (43⅓, 10), (35, 15), (21, 21): 1150, 2483⅓, 2525, 2415. So 35 pine and 15 oak, £2525 (integers).
+- **Scheme (S p19).** B1 (AO3.3): two variables, at least one as "number of". B1 (AO3.1b): cost inequality (PI). B1 (AO1.1b): labour inequality (PI). B1 (AO1.1b): the three wholesaler-group inequalities y ≤ x, y ≥ 10, x ≥ 0 (PI). B1 (AO1.1b): both lines plotted, 6x + 10y = 360 through (0, 36) and (60, 0) and 30x + 70y = 2100 through (0, 30) and (70, 0). B1 (AO1.1b): their y = x and y = 10 plotted accurately. B1 (AO2.2a): their region identified and labelled. A1 CAO (AO3.2a): optimal vertex used and the answer stated in context (objective line gradient −8/15; 35 pine, 15 oak; profit £2525 in brackets).
+- **Note on the scheme figure (S p20).** A sketch marked "Not to scale", with the lines labelled, an objective line, and F marking the region.
+- **Report.** None.
+
+## C-18 (11 marks) Three variables: formulate and solve by Simplex
+
+**Given.** Monitor: 3 hours, £40 components, £80 profit. Hard drive: 2 hours, £20, £35. Keyboard: 1 hour, £5, £15. 360 hours and £2500 a month. x, y, z of each (Q p22).
+
+### (a) 3 marks
+- **Answer.** 3x + 2y + z ≤ 360; 40x + 20y + 5z ≤ 2500 (8x + 4y + z ≤ 500); x ≥ 0; y ≥ 0; z ≥ 0.
+- **Scheme (S p20).** B1 (AO3.1b): one non-trivial inequality. B1 (AO3.1b): the second. B1 (AO1.2): all three trivial ones.
+
+### (b)(i) 6 marks
+- **Ask.** How many of each to repair and sell. **The question names no method.**
+- **Steps.** Maximise P = 80x + 35y + 15z.
+
+| P | x | y | z | s | t | value |
+|---|---|---|---|---|---|---|
+| 1 | −80 | −35 | −15 | 0 | 0 | 0 |
+| 0 | 3 | 2 | 1 | 1 | 0 | 360 |
+| 0 | 40 | 20 | 5 | 0 | 1 | 2500 |
+
+Column x; ratios 120 and 62.5; pivot 40:
+
+| P | x | y | z | s | t | value |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 5 | −5 | 0 | 2 | 5000 |
+| 0 | 0 | 1/2 | 5/8 | 1 | −3/40 | 345/2 |
+| 0 | 1 | 1/2 | 1/8 | 0 | 1/40 | 125/2 |
+
+Column z; ratios 276 and 500; pivot 5/8:
+
+| P | x | y | z | s | t | value |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 9 | 0 | 8 | 7/5 | 6380 |
+| 0 | 0 | 4/5 | 1 | 8/5 | −3/25 | 276 |
+| 0 | 1 | 2/5 | 0 | −1/5 | 1/25 | 28 |
+
+So 28 monitors, 0 hard drives, 276 keyboards; profit £6380 (integers, so no rounding).
+- **Valid alternatives (script).** Starting with column y or column z (not the most negative) reaches the same final objective row in two or three iterations (orders: y, x, z; y, z, x; z, x; z, y, x). Dividing the cost row by 5 first gives the same solution with t-column entries five times larger. A vertex calculation also gives (28, 0, 276).
+- **Scheme (S p21).** M1 (AO3.1a): their inequalities as a tableau with two slack variables. A1 (AO1.1b): a correct pivot from their tableau. M1 (AO1.1a): their two non-pivot rows updated correctly. A1F (AO1.1b): the correct pivot in their new tableau. M1 (AO1.1a): their two non-pivot rows again. E1 (AO3.2a): their final tableau read correctly in context, provided the objective row is non-negative. The printed tableaux are the ones above, in decimals, with slacks s and t.
+- **Bare answer (J).** Five of the six marks are for tableau work, so the numbers alone would get at most the last mark, and that one asks for a final tableau.
+
+### (b)(ii) 1 mark
+- **Answer.** No entry in the objective row is negative.
+- **Scheme (S p21).** R1 (AO2.4): no further Simplex steps needed, because the objective row is non-negative.
+
+### (b)(iii) 1 mark
+- **Ask.** The shop receives none of one type: suggest a change to the problem.
+- **Answer.** Add a minimum for hard drives, for example y ≥ 10.
+- **Scheme (S p21).** E1 (AO3.4): a new inequality forcing at least some hard drives.
+- **Check (script, not asked).** With y ≥ 10 the optimum is (24, 10, 268), profit £6290.
+- **Report.** None for any part.
