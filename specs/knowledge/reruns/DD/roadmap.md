@@ -56,7 +56,7 @@ Legacy reports list failure to simplify the inequalities to whole-number coeffic
 
 ### 2.3 Drawing the region (DD2)
 
-Draw each boundary line (replace the inequality by an equation), then decide which side is allowed. C4, H3 and O14 shade the **unwanted** side and leave the **feasible region** clear (C4 KP4.2 p3; H3 p44; O14 p434-435); C4 WE4.7 shades the region itself and says so (p9). O14 draws a dotted boundary for < or > and a solid one for ≤ or ≥ (p435). Exam reports name faint or unclear shading (L-1), an unlabelled region (M-6, M-8, M-9), lines not drawn (M-19, M-35) and difficulty with lines such as y = x or y = 2x, especially when the two axes have different scales (L-8, L-23, L-28).
+Draw each boundary line (replace the inequality by an equation), then decide which side is allowed. C4, H3 and O14 shade the **unwanted** side and leave the **feasible region** clear (C4 KP4.2 p3; H3 p44; O14 p434-435); C4 WE4.7 shades the region itself and says so (p9). O14 draws a dotted boundary for < or > and a solid one for ≤ or ≥ (p435). Exam reports name faint or unclear shading (L-1), an unlabelled region (M-6, M-8, M-9), lines not drawn (M-19, M-35) difficulty with lines such as y = x or y = 2x (L-8, L-23, L-28), and different or misread axis scales (L-8, L-12, L-37, L-44). Reports also warn against relying on axis intercepts, which the grid may not allow (L-35), and ask for practice with lines that do not cross the axes (L-31).
 
 ### 2.4 Finding the best point
 
@@ -71,11 +71,11 @@ Own example. Maximise P = 2x + 3y with x + 2y ≤ 14, x + y ≤ 9, x, y ≥ 0. V
 
 ### 2.5 When the answer must be whole numbers
 
-If the best vertex is not a pair of integers, look at integer points near it, **checking each against every constraint** (H3 p45; O14 p441), or list the best y for each integer x (C4 p10-12). Rounding the vertex is not safe, and the best integer point can be far from the vertex when the objective line is nearly parallel to an edge (C4 p11). H3 says the neighbouring-points check does not guarantee optimality. Ten exam entries need a search for an integer point beyond the continuous optimum (catalogues.md §6). Some questions have several optimal integer points and ask for all of them or for how many (L-21, L-26, L-37, L-44, L-50, M-4, M-24). Where integers are not required, do not round: L-1's report says students assumed them (R p113).
+If the best vertex is not a pair of integers, look at integer points near it, **checking each against every constraint** (H3 p45; O14 p441), or list the best y for each integer x (C4 p10-12). Rounding the vertex is not safe, and the best integer point can be far from the vertex when the objective line is nearly parallel to an edge (C4 p11). H3 says the neighbouring-points check does not guarantee optimality. Ten exam entries need a search for an integer point beyond the continuous optimum (catalogues.md §6). Some questions have several optimal points and ask for all of them, for two, or for how many (L-21, L-37, L-42, L-50, M-4); others accept any one (L-26, L-44). Where integers are not required, do not round: L-1's report says students assumed them (R p113).
 
 ### 2.6 Changing the problem
 
-- **A second objective** on the same region, such as profit after income or a new price (13 entries).
+- **A second objective** on the same region, such as profit after income or a new price, or two or three objectives on one region (16 entries).
 - **An extra or changed constraint**: redraw that line, find the new vertices, test again (L-46, M-16 and others).
 - **More or less of a resource or budget**: move that line, or run Simplex again with the new value, and say what changes, which may be nothing (M-7(b)(v), M-33(c); H3 Ex3.1 Q7(iii)-(iv), Ex3.3 Q8(iv)). A change can leave no feasible point at all (H3 Ex3.1 Q10(iii)).
 - **A price or requirement worked backwards** from the graph: the selling price that gives a stated maximum profit (M-4(d)), the smallest new price that moves the best plan (M-10(c)(ii)), the price that makes two plans equal (M-18(c)(ii)), the plan when the minimum total has risen to a stated number (M-25(d)), how far a percentage in a constraint can rise before the income changes (M-35(d)), a multi-buy offer (M-14(d)).
@@ -136,7 +136,7 @@ A negative number appearing in the value column of a constraint row means a wron
 
 ### 2.10 When to stop, and reading the answer
 
-- **Optimal** when the objective row has **no negative entry** (C4 KP4.8 p18; O30 p908). Say "non-negative" or "no negative values" and name the objective row (C-8(c)(i) asks for no more, Cm p7). Legacy reports also wanted the maximum declared (L-3, L-5, L-9 and others). "All positive" is wrong because zeros are allowed (reports C-8, L-7, L-9).
+- **Optimal** when the objective row has **no negative entry** (C4 KP4.8 p18; O30 p908). Say "non-negative" or "no negative values" and name the objective row (C-8(c)(i) asks for no more, Cm p7). Legacy reports also wanted the maximum declared (L-3, L-5, L-9 and others). "All positive" is wrong because zeros are allowed (reports C-8, L-7, L-9): keep "non-negative" as the model wording, though the schemes of L-45, L-56 and L-58 print "all positive" or "all +ve" as accepted.
 - A **basic variable** has a column of 0s with a single 1 (C4 KP4.6 p17; H3 p53); it takes the value in the row holding the 1 (after dividing by that entry where a scheme has kept whole numbers). Every other variable is **non-basic** and equals 0. There is **one basic variable for each constraint row**: if two unit columns have their 1 in the same row, only one of those variables is basic and the other is 0; never give both the row's value. In C4 Ex4C Q7 a decision variable and a slack share a row in the initial tableau (take the slack: the point is the origin). In Ex4C Q9 they still share it at the end, and any split of the value between the two is optimal (a line of optima). Never read a variable's value from the objective row (C4 KP4.7).
 - State **every** variable asked for, including the zeros, and the slacks if asked.
 
@@ -149,7 +149,7 @@ Each tableau corresponds to a vertex of the region (H3 p49; O30 p906-907). In th
 - **Degenerate pivot.** A minimum ratio of 0 changes the tableau but not the values or P. In such a case a negative objective entry can remain although the values are already optimal (an allowed route in L-41, J). The game tableaux (C-5, C-11, L-51) start with three zero ratios.
 - **Minimising.** Maximise Q = −P and give P = −Q at the end (C4 KP4.9 p20; O30 p915). The only exam entry is C-8. This still needs the origin to be feasible.
 - **≥ constraints.** Multiply by −1. If the result is ≤ a non-negative number (the original right-hand side was zero or negative), carry on (C4 WE4.11; O30 p915). A constraint such as x + y ≥ 5 gives ≤ −5, the origin is not feasible, and the standard method does not apply: H3 p51 names two-stage and big-M without teaching them; O30 p917 shows a preliminary pivot that it says works only sometimes and calls the proper methods outside its syllabus. **No Simplex question in the 117 exam entries needs more than the standard method** (the v constraints of the game questions have 0 on the right after rearranging).
-- **An unknown coefficient k.** "Not yet optimal" means some objective entry is negative; "optimal" means all are non-negative; solve the inequalities together. In L-9, L-13, L-18 and L-22 k is carried through an iteration. C-15 has no iteration: a tableau stated to be optimal gives sign conditions on k (one quadratic, one linear), and a non-basic slack is then read as 0.
+- **An unknown coefficient k.** "Not yet optimal" means some objective entry is negative; "optimal" means all are non-negative; solve the inequalities together. In L-9, L-13, L-18 and L-22 k is carried through an iteration. C-15 has no iteration: a tableau stated to be optimal gives sign conditions on k (one quadratic, one linear), and a non-basic slack is then read as 0. A different task is to recover an unknown objective coefficient at the end, by putting the final values of the variables into P (L-7(c)(ii); the tableau itself is numerical).
 - **Equations instead of a tableau.** M-30 and M-34 work in equations, writing P = constant + terms in the non-basic variables; the M-37 and M-38 schemes give equations as an alternative, and M-36's accepts non-tabular working. In that form a **positive** coefficient shows that P can still increase, the opposite look from the tableau row.
 
 ### 2.12 Judging and changing the model
@@ -197,9 +197,9 @@ One main family per entry (J; counted by script; IDs in [catalogues.md](catalogu
 | Range of the objective as a coefficient varies | 1 | 5 | 1 |
 | Three variables reduced, no graph | 1 | 8 | 0 |
 | Simplex: tableau or equations, iterate, interpret | 28 | 347 | 1 |
-| Simplex: finish or continue a printed tableau | 3 | 33 | 0 |
+| Simplex: finish or continue a printed tableau | 4 | 46 | 0 |
 | Read an optimal tableau | 1 | 1 | 1 |
-| Simplex with an unknown k | 6 | 75 | 1 |
+| Simplex with an unknown k | 5 | 62 | 1 |
 | Unbounded problem | 1 | 15 | 0 |
 | Minimisation by Simplex | 1 | 8 | 1 |
 | Simplex linked to the graph | 2 | 24 | 0 |
@@ -213,7 +213,7 @@ The current pack's Simplex questions are C-2, C-5, C-8, C-11, C-15 and C-18 (44 
 
 **Pivot column other than the most negative.** C-8's report says the other column also earned both marks (R p23). L-36's question names x for the first pivot and its scheme caps the marks if y is used first (S p70). M-37 names y and its scheme takes one mark off for starting with x (S p59). No pack states a general rule.
 
-**Answers without working.** Some schemes say what a bare answer earns for a particular part (L-10, L-17, L-21, L-37, L-50, M-14, M-35; C-1, C-3(b)(i), C-8(c)(ii) and C-9(c)(ii) allow a method mark to be implied by correct values). No scheme pack prints general marking guidance, so nothing more can be said.
+**Answers without working.** Some schemes say what a bare answer earns for a particular part (L-10, L-17, L-21, M-14, M-35; C-1, C-3(b)(i), C-8(c)(ii) and C-9(c)(ii) allow a method mark to be implied by correct values; L-37 and L-50 print only a special case for one particular wrong answer). No scheme pack prints general marking guidance, so nothing more can be said.
 
 ## 5. How students go wrong
 
@@ -222,11 +222,11 @@ From the examiner reports in the records (each record entry quotes its own).
 | Stage | Error | Examples |
 |---|---|---|
 | Variables | Defined vaguely, or as the wrong quantity (eggs for boxes, flour for cakes); letters A, B used | C-4, C-6, C-14, L-57 |
-| Formulating | Objective or "maximise" left out; integers not stated; percentages of the total; ratio inequality reversed; strict signs; equations instead of inequalities | C-9, C-14, L-12, M-39, L-49, L-48, L-39, L-3, L-5 |
+| Formulating | Objective or "maximise" left out; integers not stated; percentages of the total; ratio inequality reversed; strict signs; equations instead of inequalities | C-9, C-14, L-12, M-39, L-49, L-48, L-39, L-22, L-25, L-30 |
 | Drawing | Lines such as y = x, y = 2x; unequal scales; missing line; wrong region chosen; region not labelled; shading against an objective line | L-8, L-28, L-10, L-12, M-35, C-1, C-16, M-8, L-4 |
 | Optimising | No objective line or wrong gradient; wrong vertex; income used for profit; not all quantities stated; no context or unit | L-31, L-35, C-16, L-17, L-20, L-4, M-16 |
-| Integers | Fractional answer kept; assumed when not needed; point outside the region | M-5, L-57, L-1, M-6 |
-| Initial tableau | Slacks missing or no tableau shown; sign errors | L-29, L-41, L-43, L-47, C-5, L-30 |
+| Integers | Fractional answer kept; assumed when not needed; point outside the region; integer points not looked for; points on an optimal edge miscounted | M-5, L-57, L-1, M-6, L-26, L-37, L-50 |
+| Initial tableau | Slacks missing or no tableau shown; sign errors | L-29, L-41, L-43, L-47, C-5, L-3, L-5, L-9, L-18 |
 | Pivot | Not justified or not stated; wrong column or row; negative entry chosen; pivoting on a row whose entry is 0 | L-3, L-5, L-29, L-13, M-23, C-5 |
 | Stopping and reading | "Positive" for "non-negative"; objective row not named; maximum not declared; zero variables or slacks left out; stopping with negatives left | C-8, L-16, L-9, L-30, M-28, M-3, L-58 |
 | Arithmetic | Fraction slips in row operations | M-3, L-58, L-51 |

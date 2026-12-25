@@ -858,6 +858,7 @@ Q p27-28; S p50-51; R p120. Topic DD3, DD4 (J).
 | 0 | 1 | 2∗ | 0 | −3 | 0 | 1 | 6 |
 
 - **Scheme (S p50).** M1: pivot 1 (may be implied). A1: one non-pivot row. A1: another. A1: all.
+- **Report (R p120), on (a).** Some brought in the slacks, wrote equations, or used < instead of ≤.
 - **Report (R p120).** Some pivoted in the x column despite the instruction.
 
 ### (b)(ii) 1 mark
@@ -879,7 +880,7 @@ Q p27-28; S p50-51; R p120. Topic DD3, DD4 (J).
 ### (c)(ii) 3 marks
 - **Answer.** Optimal: P = 54, x = 0, y = 3, z = 9; s = 0, t = 1, u = 0.
 - **Scheme (S p51).** E1ft: optimum now reached (follow through if their top row still has negatives). B1ft: P, x, y, z. B1: s, t, u, all correct with a correct final tableau.
-- **Report (R p120).** "most candidates" did not say the maximum had been reached.
+- **Report (R p120).** "most candidates" did not say the maximum had been reached; others gave the slack values but not x, y and z.
 
 ## L-26 (15 marks) Locks: minimise cost, two integer optima
 

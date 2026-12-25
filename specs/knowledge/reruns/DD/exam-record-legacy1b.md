@@ -46,12 +46,12 @@ Every entry was solved from the question pages before its scheme pages were open
 | L-50 | 16 | 52-53 | 95-97 | 124 | formulate; graph; count of integer optima | DD1, DD2 | AS |
 | L-51 | 18 | 54-55 | 97-99 | 124 | zero-sum game as a linear programme | DF with DD3, DD4 | A |
 | L-52 | 14 | 55-56 | 99-101 | 125 | formulate; graph; maximum with a spending condition | DD1, DD2 | AS |
-| L-53 | 9 | 57 | 101-102 | 125 | tableau and full Simplex | DD3 | A |
+| L-53 | 9 | 57 | 101-102 | 125 | tableau and full Simplex | DD3, DD4 | A |
 | L-54 | 9 | 57 | 103 | 125 | given region: inequalities, maximum, minimum | DD1, DD2 | AS |
 | L-55 | 11 | 58 | 104-105 | 125 | given region: maximum, minimum, inequalities | DD1, DD2 | AS |
 | L-56 | 11 | 59 | 105-106 | 125 | constraints from a partial tableau; two iterations | DD3, DD4 | A |
 | L-57 | 17 | 59-60 | 107-109 | 125 | formulate; graph; minimum and integer maximum | DD1, DD2 | AS |
-| L-58 | 11 | 60 | 109-110 | 125 | tableau and full Simplex, exact fractions | DD3 | A |
+| L-58 | 11 | 60 | 109-110 | 125 | tableau and full Simplex, exact fractions | DD3, DD4 | A |
 | L-59 | 9 | 61-62 | 111 | 125 | graph given inequalities; maximum | DD2 | AS |
 | L-60 | 6 | 62 | 112 | 125 | formulate with a percentage condition | DD1 | AS |
 
@@ -150,7 +150,7 @@ Q p32-33; S p60-61; R p121. Topic (J): DD3, DD4; A level.
 - **Ask.** Interpret the final tableau and give the slack values.
 - **Answer.** Optimal: P = 92 at x = 4, y = 16; s = 0, t = 0, u = 7.
 - **Scheme (S p61).** E1: optimum reached (or "not", consistent with a wrong tableau of theirs). B1ft: the values P, x, y, s, t, u, follow-through on 3 values. B1: CSO, the final tableau must be correct.
-- **Report (R p121, printed there as "part (c)(iii)", which does not exist).** "most candidates" failed to say P had reached its maximum; "others" omitted slack values; "very few" got full marks.
+- **Report (R p121, printed there as "part (c)(iii)", which does not exist).** "most candidates" failed to say P had reached its maximum; "others" omitted slack values; "very few" got full marks. Those who used unusual tableau layouts usually did worst, with more arithmetic errors.
 
 ## L-31 (16 marks) Party packs: show the constraints, graph, minimum and maximum income
 
@@ -565,7 +565,7 @@ Q p50-51; S p89-92; R p124. Topic (J): DD3, DD4; A level.
 - **Steps.** y first: ratios 11/3, 21/4, pivot 3. Then x: ratios 11, 19/5, pivot 5/3. P = 129/5 (25.8), x = 19/5, y = 12/5, z = 0, slacks 0.
 - **Scheme (S p90; alternative S p92).** M1: row reduction. M1: pivot. A1. The same three for the second iteration. B1: P = 129/5. B1: z = 0, x = 19/5, y = 12/5.
 - **Alternative routes (J, script).** x first, then y: two pivots. z first: three pivots (z, y, x), same answer.
-- **Report (R p124).** "A surprising number" lost the two tableau marks by not displaying one; the largest negative is advised; a slack with a negative value signalled an error when z was pivoted first.
+- **Report (R p124).** "A surprising number" lost the two tableau marks by not displaying one; the largest negative is advised; a negative coefficient for a slack variable (an objective-row entry) was the sign to check, which happened when z was pivoted first.
 
 ## L-48 (10 marks) Given feasible region: six inequalities and a maximum
 
@@ -683,7 +683,7 @@ Q p55-56; S p99-101; R p125. Topic (J): DD1, DD2; AS.
 
 ## L-53 (9 marks) Two-variable Simplex
 
-Q p57; S p101-102; R p125. Topic (J): DD3; A level.
+Q p57; S p101-102; R p125. Topic (J): DD3, DD4; A level.
 
 **Given.** Maximise P = 8x + 7y subject to 2x + y ≤ 32, x + y ≤ 20. (x, y ≥ 0 is not written.)
 
@@ -780,7 +780,7 @@ Q p59-60; S p107-109; R p125. Topic (J): DD1, DD2; AS.
 
 ## L-58 (11 marks) Three variables: Simplex to exact fractions
 
-Q p60; S p109-110; R p125. Topic (J): DD3; A level.
+Q p60; S p109-110; R p125. Topic (J): DD3, DD4; A level.
 
 **Given.** Maximise P = 4x + 5y + 3z subject to 8x + 5y + 2z ≤ 3, 4x + 6y + 9z ≤ 2, x, y, z ≥ 0.
 
