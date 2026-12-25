@@ -73,9 +73,10 @@ A level: C-2, C-5, C-8, C-11, C-15, C-18; L-3, L-5, L-7, L-9, L-11, L-13, L-16, 
 | Right-hand column | Constants | "value", "RHS", unnamed |
 | Pivot column, pivot row, pivot | The entry chosen for an iteration and its column and row | |
 | Ratio test | Value ÷ positive pivot-column entry | "θ-value" (O30), "quotient" (reports) |
-| Basic, non-basic variable | Column with a single 1 and 0s; the rest (value 0) | "basis" (O30) |
+| Basic, non-basic variable | Column with a single 1 and 0s, one basic variable for each constraint row; the rest (value 0) | "basis" (O30) |
 | Iteration | One pivot operation on the whole tableau | |
 | Redundant constraint | One that does not change the region | C4 Ex4A, L-40 |
+| Limitation, assumption | What the model leaves out, or takes for granted | asked in context (C-3, C-9, C-12, C-13) |
 
 ## 4. Facts and formulas, with where printed
 
@@ -92,11 +93,14 @@ A level: C-2, C-5, C-8, C-11, C-15, C-18; L-3, L-5, L-7, L-9, L-11, L-13, L-16, 
 | Objective row from P − (objective) = 0 | C4 p15; H3 pp48-49; O30 p909 | some schemes put the row last (L-41, L-53, L-58, M-3) |
 | Pivot column: a negative objective entry, usually the most negative | C4 p16; H3 p49; O30 p910 | column tie: C4 takes the earlier; H3, O30 silent |
 | Pivot row: smallest ratio over positive entries | C4 p16; H3 pp49, 52; O30 pp908-910 | row tie: either |
-| Basic variables | C4 KP4.6 p17; H3 pp50, 53; O30 p907 | H3 p50 and p53 define it differently |
+| Basic variables | C4 KP4.6 p17; H3 pp50, 53; O30 p907 | H3 p50 and p53 define it differently. One per constraint row: if two unit columns share a row only one is basic (C4 Ex4C Q7, Q9) |
 | Reading values | C4 KP4.7 pp17-18; H3 pp50, 53 | |
 | Optimal when no negative entry in the objective row | C4 KP4.8 p18; O30 p908; H3 p53 | H3's version fails for unbounded cases (H3-D2) |
 | Minimise P by maximising −P | C4 KP4.9 p20; O30 p915; H3 p52 (WE3.7) | needs a feasible origin |
 | ≥ with zero or negative constant: multiply by −1 | C4 pp15-16; O30 p915 | otherwise not standard (O30 p917, H3 p51) |
+| A percentage "of the total" is of the total the wording names | used in C4 pp5-7, O14 pp441-442 | may cover only some variables, or weight them by what each one contains (roadmap §2.2) |
+| Initial tableau read backwards: constraint rows give the inequalities, the objective row with signs changed gives P | asked in H3 pp54, 56; O30 pp913, 918-919 | exam: L-13, L-22, L-25, L-30, L-36, L-39, L-56, M-26, M-17 |
+| Rise in price (or fall in cost) needed for an unmade product: its objective-row entry at the final tableau (J) | asked in H3 pp54, 56, not stated | strictly more than the entry; equal gives a tie; textbook only |
 
 No formulae booklet is among the sources, so whether one prints any of these was not checked.
 
@@ -122,6 +126,8 @@ Facts that no book states, with our check (J): a zero objective entry under a no
 | T12 Spot the error; software | 1 | 0 | 1 | 0 | 2 |
 | **All** | **72** | **31** | **26** | **33** | **162** |
 
+Each row has one primary style, so a style can also occur inside rows counted elsewhere: for example H3 has no T5 row but asks sensitivity questions inside Ex3.1 Q7, Ex3.2 Q5(iii), Ex3.3 Q7(iii) and Q8(iv).
+
 Reading a given tableau (T8) is practised in C4 only; Oxford goes from tableau back to the problem in a few exercise questions without a worked example.
 
 ## 6. Exam chain families
@@ -133,14 +139,14 @@ Each of the 117 entries has one main family (J), counted by script. Marks are wh
 | F1 Formulate only | variables → objective → inequalities (→ simplify) | 10 | 69 |
 | F2 Given region or objective line | identify lines or vertex → optimise → (write the inequalities) | 6 | 58 |
 | F3 Inequalities given | draw and shade → optimise (often a second objective) | 7 | 69 |
-| F4 Two-variable context | formulate or justify → draw → objective line or vertices → optimum → follow-up | 36 | 514 |
+| F4 Two-variable context | formulate or justify → draw → objective line or vertices → optimum → follow-up (new objective or condition, a value worked backwards, or a limitation or assumption) | 36 | 514 |
 | F5 Three variables to two | formulate → use the linking fact → draw → optimum → all three numbers | 11 | 180 |
 | F6 Parameter range | edge gradients or vertex values → range | 1 | 5 |
 | F7 Three variables reduced, no graph | formulate → show the reduced form | 1 | 8 |
-| S1 Simplex | (formulate) → tableau or equations → iterate → optimal? → values and slacks | 28 | 347 |
-| S2 Finish or continue a tableau | complete → iterate → interpret | 3 | 33 |
+| S1 Simplex | (formulate, or write the inequalities back from a printed tableau) → tableau or equations → iterate → optimal? → values, slacks, which inequality still has slack | 28 | 347 |
+| S2 Finish or continue a tableau | complete → iterate → interpret, including slacks | 3 | 33 |
 | S3 Read a tableau | basic and non-basic → value | 1 | 1 |
-| S4 Unknown k | iterate with k → sign conditions → substitute → finish | 6 | 75 |
+| S4 Unknown k | (write the inequalities from the tableau) → iterate with k → sign conditions → substitute → finish | 6 | 75 |
 | S5 Unbounded | tableau → why no pivot → iterate → conclude → changed objective | 1 | 15 |
 | S6 Minimisation | state the change of objective → tableau → iterate → minimum | 1 | 8 |
 | S7 Simplex with graph | match tableaux to vertices | 2 | 24 |
@@ -178,6 +184,10 @@ Entries by family:
 | Parameter (11) | C-10, C-15, L-7, L-9, L-13, L-18, L-22, M-4, M-10, M-18, M-19 |
 | Tableau printed in the question (19) | C-2, C-15, L-7, L-11, L-13, L-16, L-22, L-25, L-27, L-30, L-36, L-39, L-45, L-56, M-11, M-17, M-21, M-23, M-26 |
 | Explain the pivot (7) | L-3, L-7, L-11, L-19, L-27, L-29, L-36 |
+| Inequalities or objective read back from a printed initial tableau (9) | L-13, L-22, L-25, L-30, L-36, L-39, L-56, M-17, M-26 |
+| Which or how many original inequalities have slack (4) | L-7, L-11, L-27, M-17 |
+| Limitation, assumption or practicality of the model (8) | C-3, C-9, C-12, C-13, M-13, M-15, M-31, M-39 |
+| Price, resource or requirement changed or worked backwards (9) | M-4, M-7, M-10, M-14, M-18, M-25, M-33, M-35, C-9 |
 | Explain optimality or why not (29) | C-8, C-15, C-18, L-3, L-5, L-7, L-9, L-11, L-13, L-16, L-18, L-22, L-25, L-27, L-29, L-30, L-34, L-36, L-39, L-43, L-45, L-51, M-11, M-17, M-21, M-23, M-26, M-28, M-30 |
 
 Method of the Simplex entries: 43 of the 46 A level entries iterate (not C-2, C-15, M-39).
@@ -228,6 +238,7 @@ Examiner reports (each record entry quotes its report) and book warnings.
 | Stopped with negatives left | L-53, L-56, L-58, M-3 | |
 | Not saying the algorithm maximises, when minimising | C-8 | |
 | Arithmetic and fraction slips | L-9, L-36, L-51, L-58, M-3 | C4 p17, O30 p909 (use fractions) |
+| No plausible reason or suitable limitation of the model | C-3, C-9 | |
 
 ## 9. Printed defects and source conflicts
 

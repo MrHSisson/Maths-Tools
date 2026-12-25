@@ -1,6 +1,6 @@
 # DD Linear programming: correction register
 
-Status: self-checked, audit pending, not independently approved. No audit round has been run.
+Status: built and audited once by agents; first-round fixes being applied. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), [books-notes-oxford.md](books-notes-oxford.md) and the exam records). This register is for faults found **in this folder**.
 
@@ -9,3 +9,16 @@ Defects printed **in the sources** are listed elsewhere ([catalogues.md section 
 | ID | Where | What | Handling |
 |---|---|---|---|
 | S-1 | exam records, L-13(c)(ii), L-18(c), M-13(e), M-15(e) | Each problem has a second optimal solution that neither the scheme nor the record mentioned (for M-13 and M-15, nine whole-number plans each) | **Added** to the four entries as "Also optimal"; checked by vertex enumeration and against the question pages |
+
+## Round 1 audit: blockers
+
+Reports are in [agent-audit/](agent-audit/). Six auditors; repeated findings are merged.
+
+| ID | Raised by | Fault | Checked against | Handling |
+|---|---|---|---|---|
+| B1 | current B1; legacy1b D3 | roadmap 2.4 said both graphical methods must end with the variables and the objective | `Cm.pdf` pp17, 19; records C-3, C-7, C-13, L-32, L-55 | **Fixed**: give what the question asks |
+| B2 | current B2; legacy2 B1 | the limitation, assumption and refinement question type was missing | `Cm.pdf` pp3, 7, 13, 15, 21, 23; records M-13, M-15, M-31, M-39 | **Fixed**: roadmap 2.12, 4, 5; catalogues 3, 6, 8 |
+| B3 | legacy1a B1; legacy1b B1; books-a D1 | percentage rule "of the sum of all the variables" was false | `L1.pdf` pp2, 51, 62; records L-2, L-15, L-24, L-49, L-60, M-1, M-16; C4 case rows | **Fixed**: roadmap 2.2 |
+| B4 | legacy1a B2 | writing inequalities back from a printed tableau, and related slack asks, were missing | `L2.pdf` pp28, 29; records | **Fixed**: roadmap 2.8, 4; catalogues 4, 6. **Rejected in part**: M-28(a) formulates from a table of hours (`L2.pdf` p29), it does not read a tableau; M-17(a) asks for the objective only |
+| B5 | books-a B1 | tableau reading rule had no exception for two unit columns in one row | C4 PDF p23; case rows Ex4C Q7, Q9 | **Fixed**: roadmap 2.10; catalogues 3, 4 |
+| B6 | books-a B2 | price, cost and resource change follow-ups were missing | H3 pp47, 48, 54, 56; records M-4, M-5, M-7, M-10, M-14, M-18, M-25, M-33, M-35; `L2.pdf` p34 | **Fixed**: roadmap 2.6; catalogues 4, 5, 6. The auditor had not looked at the exam records: graphical versions are examined, the reading from a final tableau is textbook only |
