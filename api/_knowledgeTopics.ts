@@ -10,7 +10,7 @@ export const readerTopics = new Map<string, Topic>([
   ["MA", {
     title: "Dimensional Analysis", handoff: "mechanics/MA-dimensional-analysis",
     status: "Audited by Sonnet and Opus agents; serious findings fixed. Not independently approved.",
-    sections: [...start, ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record", "Exam questions"], ["cases", "Textbook questions"], ...end],
+    sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record", "Exam questions"], ["cases", "Textbook questions"], ...end],
   }],
   ["MB", {
     title: "Momentum and Collisions", handoff: "mechanics/MB-momentum-and-collisions",
