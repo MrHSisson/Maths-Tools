@@ -10,7 +10,7 @@ import { addFlag, framedPath, PREVIEW_SIZES, scaleOf, sizeOf, type Fit, type Pre
 const tools = CATEGORIES.flatMap(category => category.tools);
 const toolAt = (path: string) => tools.find(t => t.path.toLowerCase() === path.split(/[?#]/)[0].replace(/\/$/, "").toLowerCase());
 
-const button = "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 shadow-card active:bg-slate-100";
+const button = "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 shadow-card active:bg-slate-100";
 
 function useLandscape() {
   const [landscape, setLandscape] = useState(() => window.innerWidth > window.innerHeight);
@@ -78,26 +78,29 @@ export default function PreviewPage() {
       </div>
     </div>
 
-    <nav aria-label="Preview controls" className={`shrink-0 gap-1.5 p-1.5 ${landscape ? "grid grid-cols-2 content-start overflow-y-auto" : "flex flex-wrap justify-center"}`} style={{ backgroundColor: PAGE_BG }}>
-      <button type="button" className={`${button} !border-indigo-700 !bg-indigo-700 !text-white ${landscape ? "col-span-2 !w-full" : ""}`} aria-label="Flag a problem" onClick={() => setFlagging(path)}><Flag size={18} /></button>
-      <Picker label="Screen size" icon={<Monitor size={18} />} value={size.id} onPick={id => { setSize(sizeOf(id)); setZoom(1); }}>
-        {PREVIEW_SIZES.map(s => <option key={s.id} value={s.id}>{s.label} ({s.width} × {s.height})</option>)}
-      </Picker>
-      <Picker label="Open a tool" icon={<Search size={18} />} value={tool?.path ?? ""} onPick={go}>
-        <option value="" disabled>Open a tool…</option>
-        {CATEGORIES.map(category => <optgroup key={category.name} label={category.name}>
-          {category.tools.filter(t => t.enabled !== false || devMode).map(t => <option key={t.id} value={t.path}>{t.name}</option>)}
-        </optgroup>)}
-      </Picker>
-      <button type="button" className={button} aria-label={fit === "screen" ? "Fill the width" : "Show the whole screen"} onClick={() => { setFit(fit === "screen" ? "width" : "screen"); setZoom(1); }}>
-        {fit === "screen" ? <MoveHorizontal size={18} /> : <Maximize2 size={18} />}
-      </button>
-      <button type="button" className={button} aria-label="Zoom in" onClick={() => setZoom(z => Math.min(4, z * 1.25))}><ZoomIn size={18} /></button>
-      <button type="button" className={button} aria-label="Zoom out" onClick={() => setZoom(z => Math.max(1, z / 1.25))}><ZoomOut size={18} /></button>
-      <button type="button" className={button} aria-label="Site home" onClick={() => go("/")}><Home size={18} /></button>
-      <button type="button" className={button} aria-label="Back" onClick={() => frame.current?.contentWindow?.history.back()}><ArrowLeft size={18} /></button>
-      <button type="button" className={button} aria-label="Reload" onClick={() => frame.current?.contentWindow?.location.reload()}><RotateCw size={18} /></button>
-      <button type="button" className={button} aria-label="Leave the preview" onClick={() => { window.location.href = path; }}><LogOut size={18} /></button>
+    {/* one narrow strip: Flag stays put, everything else scrolls */}
+    <nav aria-label="Preview controls" className={`flex shrink-0 gap-1 p-1 ${landscape ? "w-12 flex-col" : "h-12 flex-row"}`} style={{ backgroundColor: PAGE_BG }}>
+      <button type="button" className={`${button} !border-indigo-700 !bg-indigo-700 !text-white`} aria-label="Flag a problem" onClick={() => setFlagging(path)}><Flag size={18} /></button>
+      <div data-preview-scroll className={`flex min-h-0 min-w-0 flex-1 gap-1 overscroll-contain [scrollbar-width:none] ${landscape ? "flex-col overflow-y-auto" : "flex-row overflow-x-auto"}`}>
+        <button type="button" className={button} aria-label="Site home" onClick={() => go("/")}><Home size={18} /></button>
+        <button type="button" className={button} aria-label="Back" onClick={() => frame.current?.contentWindow?.history.back()}><ArrowLeft size={18} /></button>
+        <Picker label="Open a tool" icon={<Search size={18} />} value={tool?.path ?? ""} onPick={go}>
+          <option value="" disabled>Open a tool…</option>
+          {CATEGORIES.map(category => <optgroup key={category.name} label={category.name}>
+            {category.tools.filter(t => t.enabled !== false || devMode).map(t => <option key={t.id} value={t.path}>{t.name}</option>)}
+          </optgroup>)}
+        </Picker>
+        <Picker label="Screen size" icon={<Monitor size={18} />} value={size.id} onPick={id => { setSize(sizeOf(id)); setZoom(1); }}>
+          {PREVIEW_SIZES.map(s => <option key={s.id} value={s.id}>{s.label} ({s.width} × {s.height})</option>)}
+        </Picker>
+        <button type="button" className={button} aria-label={fit === "screen" ? "Fill the width" : "Show the whole screen"} onClick={() => { setFit(fit === "screen" ? "width" : "screen"); setZoom(1); }}>
+          {fit === "screen" ? <MoveHorizontal size={18} /> : <Maximize2 size={18} />}
+        </button>
+        <button type="button" className={button} aria-label="Zoom in" onClick={() => setZoom(z => Math.min(4, z * 1.25))}><ZoomIn size={18} /></button>
+        <button type="button" className={button} aria-label="Zoom out" onClick={() => setZoom(z => Math.max(1, z / 1.25))}><ZoomOut size={18} /></button>
+        <button type="button" className={button} aria-label="Reload" onClick={() => frame.current?.contentWindow?.location.reload()}><RotateCw size={18} /></button>
+        <button type="button" className={button} aria-label="Leave the preview" onClick={() => { window.location.href = path; }}><LogOut size={18} /></button>
+      </div>
     </nav>
 
     {flagging !== undefined && <FlagSheet path={flagging} size={size} onClose={() => setFlagging(undefined)} />}
