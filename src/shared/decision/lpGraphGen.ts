@@ -147,7 +147,8 @@ export function words(ls: readonly GLine[], ctx: Context, n: [{ plural: string; 
     }
     if (st === "vbound" || st === "hbound") {
       const it = st === "vbound" ? n[0] : n[1];
-      return l.op === "≤" ? `At most ${l.c} ${it.plural} can be ${did}.` : l.op === ">" ? `More than ${l.c} ${it.plural} must be ${did}.` : l.op === "<" ? `Fewer than ${l.c} ${it.plural} can be ${did}.` : `At least ${l.c} ${it.plural} must be ${did}.`;
+      const noun = l.c === 1 ? it.singular : it.plural;
+      return l.op === "≤" ? `At most ${l.c} ${noun} can be ${did}.` : l.op === ">" ? `More than ${l.c} ${noun} must be ${did}.` : l.op === "<" ? `Fewer than ${l.c} ${noun} can be ${did}.` : `At least ${l.c} ${noun} must be ${did}.`;
     }
     // a relation: a·x + b·y (op) 0 with one of a, b equal to 1 and the other −m
     const m = Math.abs(l.a === 1 || l.a === -1 ? l.b : l.a);

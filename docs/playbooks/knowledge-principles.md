@@ -15,7 +15,7 @@ Keep printed evidence, mathematical deductions and teaching decisions distinguis
 3. Move ideas out of evidence and finish at the requested layer.
 
 ## References
-- `specs/knowledge/workflow.md`
+- `specs/knowledge/decision/RUNBOOK.md`
 - `specs/knowledge/methodology.md`
 
 ## For agents

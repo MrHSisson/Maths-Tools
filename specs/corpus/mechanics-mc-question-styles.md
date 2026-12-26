@@ -1,6 +1,6 @@
 # Corpus: Further Mechanics MC — running list of question styles
 
-Layer 2 · Cambridge task shapes. Keep stable IDs. The [exercise lookup](../knowledge/mechanics/MC-work-energy-and-power/exercises.md) alone assigns numbered questions to styles. Direct citations here identify worked examples and proofs. Course tags are provisional classifications. Check the [course boundaries](../knowledge/mechanics/MC-work-energy-and-power/specification.md) before relying on them.
+Layer 2 · Cambridge task shapes. Keep stable IDs. The exercise lookup alone assigns numbered questions to styles. Direct citations here identify worked examples and proofs. Course tags are provisional classifications. Check the course boundaries before relying on them.
 
 **Sources.** `CUP1` = Cambridge A Level Further Maths for AQA, Mechanics Student Book Year 1/AS: Ch 1 Section 1 (worked examples WE1.x, Exercise 1A) and Ch 5 Section 3 (WE5.12 to 5.15, Exercise 5C) Ch 1 Section 2 (WE1.6 to 1.10, Exercise 1B) Ch 1 Section 3 (WE1.11 to 1.13, Exercise 1C) and Ch 1 Section 4 (WE1.14 to 1.19, Exercise 1D; MC7 AS) and Ch 5 Section 1 (WE5.1 to 5.3, Exercise 5A; MC5) and Ch 5 Section 2 (WE5.4 to 5.11, Proof 1, Work It Out 5.1, Exercise 5B; MC4 and MC6), Mixed Practice 1 (AS chapter, MP1), Ch 5 Section 4 (A2 problem solving: WE5.16 to 5.20, Exercise 5D) and Mixed Practice 5 (A2, MP5). MP1 and MP5 include AQA past-paper questions 2008 to 2015, so they are already part chains.
 

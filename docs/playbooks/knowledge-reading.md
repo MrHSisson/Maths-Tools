@@ -15,7 +15,7 @@ Let a teacher inspect the same evidence and challenge individual claims.
 3. Future work — record a teacher challenge against the claim ID. Reopen the affected check and refresh both views from one correction.
 
 ## References
-- `specs/knowledge/workflow.md`
+- `specs/knowledge/decision/RUNBOOK.md`
 - `specs/knowledge/methodology.md`
 
 ## For agents

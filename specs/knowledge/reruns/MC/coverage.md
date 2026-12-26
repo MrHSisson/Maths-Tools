@@ -1,6 +1,6 @@
 # MC coverage reconciliation (self-checked)
 
-Read in this rerun against the originals. Counts compare the printed exercise with the 267 rows of the historical lookup ([exercises.md](../../mechanics/MC-work-energy-and-power/exercises.md), read-only history).
+Read in this rerun against the originals. Counts compare the printed exercise with the 267 rows of the historical lookup (exercises.md, read-only history).
 
 ## Textbook exercises, both directions
 

@@ -302,9 +302,7 @@ function PlaybookBody({ book }: { book: PlaybookDoc }) {
 
 const referenceNames: Record<string, string> = {
   "specs/README.md": "Four layers and tracking",
-  "specs/knowledge/coverage.md": "Extraction coverage",
   "specs/sources.md": "Source inventory",
-  "specs/knowledge/mechanics/MC-work-energy-and-power/review.md": "MC independent review brief",
   "CLAUDE.md": "Project rules",
 };
 

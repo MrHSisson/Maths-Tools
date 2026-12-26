@@ -15,7 +15,7 @@ Keep verified claims traceable when a source, mapping or interpretation changes.
 3. Repeat each affected direction with a second reader. Record the new scope and revision before restoring reviewed status.
 
 ## References
-- `specs/knowledge/workflow.md`
+- `specs/knowledge/decision/RUNBOOK.md`
 - `specs/knowledge/methodology.md`
 
 ## For agents

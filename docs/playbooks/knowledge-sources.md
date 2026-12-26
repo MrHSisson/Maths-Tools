@@ -15,7 +15,7 @@ Make the same complete sources readable to both agents.
 3. Compare renders page by page. Verify uploaded names, sizes, access and the first and last pages before archiving a master.
 
 ## References
-- `specs/knowledge/workflow.md`
+- `specs/knowledge/decision/RUNBOOK.md`
 - `specs/knowledge/methodology.md`
 
 ## For agents

@@ -18,9 +18,7 @@ Keep practice, exam questions and revision materials faithful to the AQA specifi
 ## References
 - `docs/playbooks/knowledge-base.md`
 - `specs/README.md`
-- `specs/knowledge/coverage.md`
 - `specs/sources.md`
-- `specs/knowledge/mechanics/MC-work-energy-and-power/review.md`
 - `docs/playbooks/building-a-tool.md`
 
 ## For agents

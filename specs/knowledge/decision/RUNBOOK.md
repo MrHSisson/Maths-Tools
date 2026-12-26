@@ -59,7 +59,7 @@ Roadmap and catalogues say how a topic is examined, but send all marking questio
 ## 4. Before the first topic
 
 1. **Get the sources.** Each `specs/knowledge/decision/<T>/README.md` links its private Drive index. Download to the scratchpad, never into Git. A new container has none of them.
-2. **Verify** with `node specs/knowledge/handoff.mjs <T> --verify --sources DIR` and `decision_extract_check.py <T> DIR`.
+2. **Verify** with `node specs/knowledge/verify-sources.mjs <topic folder> DIR` and `decision_extract_check.py <T> DIR`.
 3. **Open one page of each kind** (textbook, question, scheme, report) to prove real access, and note page offsets.
 4. **Record each paper's series, year and level** where printed. Mechanics could not use "most recent" because its papers were undated.
 5. **List gaps** (missing pages, missing reports; DG has no legacy set).
@@ -169,7 +169,7 @@ End with exactly what you checked and did not. Commit nothing.
 Apply the findings in agent-audit/<reports>. Check each against the source before applying; if
 you reject one, record why. Apply every fix everywhere the same claim appears. When a blocker is
 found, check the whole family it belongs to. Update correction-register.md. Run
-node specs/knowledge/check.mjs and git diff --check.
+git diff --check.
 ```
 Step 6 also publishes: add the topic to api/_knowledgeTopics.ts with an honest status line, run `npx vitest run knowledgeReader`, and check the tab at 1366x768 and 390x800.
 

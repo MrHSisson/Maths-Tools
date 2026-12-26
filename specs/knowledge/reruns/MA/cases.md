@@ -1,6 +1,6 @@
 # MA case tables: every example, exercise question and exam part
 
-Topic: dimensional analysis (AQA 7366 / 7367, section 3.3.1). This is the evidence table the [roadmap](roadmap.md) and [catalogues](catalogues.md) are written from. It was built from the page images before the rules were written (the order in [brief.md](../brief.md), "Overview first").
+Topic: dimensional analysis (AQA 7366 / 7367, section 3.3.1). This is the evidence table the [roadmap](roadmap.md) and [catalogues](catalogues.md) are written from. It was built from the page images before the rules were written (the order in brief.md, "Overview first").
 
 **Status.** Built by Claude on 22 Dec 2026. Self-checked, then audited by fresh-context agents (Sonnet and Opus rounds). It is not an independent approval.
 

@@ -15,7 +15,7 @@ Keep the smallest record that preserves a meaningful mathematical difference.
 3. Check every item forward and claim backward. Give deductions their assumptions and a check. Send the finished record to Claude.
 
 ## References
-- `specs/knowledge/workflow.md`
+- `specs/knowledge/decision/RUNBOOK.md`
 - `specs/knowledge/methodology.md`
 - `specs/knowledge/conventions.md`
 
