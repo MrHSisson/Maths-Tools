@@ -609,6 +609,16 @@
    ]
   },
   {
+   "title": "Bigger screen preview",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "For checking the site's laptop and tablet layouts from a phone (logged in: the landing menu, or `/preview`). The page is shown at the chosen screen size and shrunk to fit, and Flag saves a note as a Fix on that tool's card in the Project dashboard."
+    }
+   ]
+  },
+  {
    "title": "Controls — what a teacher can change",
    "level": 2,
    "blocks": [
@@ -2927,7 +2937,7 @@
    "stage": "established",
    "status": "",
    "measure": "",
-   "updated": "2026-12-18",
+   "updated": "2026-12-26",
    "sections": [
     {
      "title": "Intention",
@@ -2948,6 +2958,12 @@
        "items": [
         "Use the phone and laptop layouts. Portrait tablets scale the phone layout and landscape tablets scale the laptop layout.",
         "Use the shared layout switch and keep controls easy to tap."
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Away from a big screen, `/preview` (the landing menu, when logged in) shows the site at laptop or tablet size on a phone; its Flag button saves a Fix on the tool's card. It is for layout and clicking through: it has no mouse or hover, so it does not replace a real screen before class use."
        ]
       }
      ]

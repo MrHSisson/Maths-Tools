@@ -1,6 +1,6 @@
 # Viewports
 - **Stage:** established
-- **Updated:** 2026-12-18
+- **Updated:** 2026-12-26
 
 ## Intention
 Keep pages readable and usable on phones, tablets and laptops.
@@ -8,6 +8,8 @@ Keep pages readable and usable on phones, tablets and laptops.
 ## Decisions and rules
 - Use the phone and laptop layouts. Portrait tablets scale the phone layout and landscape tablets scale the laptop layout.
 - Use the shared layout switch and keep controls easy to tap.
+
+- Away from a big screen, `/preview` (the landing menu, when logged in) shows the site at laptop or tablet size on a phone; its Flag button saves a Fix on the tool's card. It is for layout and clicking through: it has no mouse or hover, so it does not replace a real screen before class use.
 
 ## Workflow
 1. Check phone and laptop layouts.

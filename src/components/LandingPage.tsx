@@ -4,10 +4,10 @@ import { DesignSwitch } from "../shared/components/DesignSwitch";
 import { TeachingHeader } from "./TeachingNav";
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Calculator, ChevronDown, ChevronRight, Columns, Info, KeyRound, LogOut, Menu, Search, X } from 'lucide-react';
+import { Monitor, Calculator, ChevronDown, ChevronRight, Columns, Info, KeyRound, LogOut, Menu, Search, X } from 'lucide-react';
 import { CATEGORIES } from '../registry';
 import { useDevMode, lockDevMode, unlockDevMode } from '../devMode';
-import { setSwapSides, useSwapSides, useLayoutMode } from '../shared/layoutMode';
+import { PREVIEW_FRAME, setSwapSides, useSwapSides, useLayoutMode } from '../shared/layoutMode';
 
 // Top-level tabs, in display order. Categories declare their subject in the
 // registry (default "GCSE Maths"); the landing page groups them into bands. Classroom is a tab of its own.
@@ -325,6 +325,11 @@ export default function LandingPage(): JSX.Element {
                   <div className="border-t border-slate-200 pt-3">
                     {devMode ? (
                       <div className="flex flex-col gap-2">
+                        {window.name !== PREVIEW_FRAME && (
+                          <a href="/preview" className="flex w-full items-center gap-2 rounded-lg px-1 py-1 text-sm font-semibold text-slate-800 hover:text-blue-900">
+                            <Monitor size={16} className="text-slate-500" /> Bigger screen preview
+                          </a>
+                        )}
                         <button type="button" onClick={() => { void lockDevMode(); }} className="flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">
                           <LogOut size={16} /> Log out of admin
                         </button>

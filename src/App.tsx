@@ -31,6 +31,7 @@ const Representations = lazy(() => import("./representations/Gallery"));
 const WorksheetStudio = lazy(() => import("./worksheets/Studio"));
 const DeckPage = lazy(() => import('./decks/DeckPage'));
 const DecksPage = lazy(() => import('./components/DecksPage'));
+const PreviewPage = lazy(() => import('./preview/PreviewPage'));
 
 function LoadingFallback() {
   return (
@@ -90,6 +91,9 @@ function CriticalPathRedirect() {
 function App() {
   const devMode = useDevMode();
   useTabletViewport();   // a touch tablet is laid out as the mobile view (upright) or the desktop view (sideways), scaled to the screen
+  // the phone preview is only a frame round the site: no dashboard or ink of its own (the framed page has them)
+  const { pathname } = useLocation();
+  if (pathname === '/preview') return <ToolErrorBoundary><Suspense fallback={<LoadingFallback />}><PreviewPage /></Suspense></ToolErrorBoundary>;
   return (
     <ToolErrorBoundary>
       <ProjectWorkspace enabled={devMode}>
