@@ -26,7 +26,7 @@ export const readerTopics = new Map<string, Topic>([
   ["MD", {
     title: "Circular Motion", handoff: "mechanics/MD-circular-motion",
     status: "Audited by Sonnet and Opus agents; serious findings fixed. Not independently approved.",
-    sections: [...start, ["condensed", "Condensed families"], ["styles", "Question styles"], ["chains", "Exam chains"], ["counts", "Counted evidence"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
+    sections: [...start, ["styles", "Question styles"], ["chains", "Exam chains"], ["counts", "Counted evidence"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
   ["ME", {
@@ -38,7 +38,7 @@ export const readerTopics = new Map<string, Topic>([
   ["DA", {
     title: "Graphs", handoff: "decision/DA-graphs",
     status: "Built and audited by agents; the last check found no blocker. Not independently approved.",
-    sections: [...start, ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
+    sections: [...start, ["condensed", "Condensed families"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
   ["DD", {
@@ -51,12 +51,12 @@ export const readerTopics = new Map<string, Topic>([
   ["DF", {
     title: "Game Theory", handoff: "decision/DF-game-theory",
     status: "Built and checked by agents; the last checks found no blocker. Not independently approved.",
-    sections: [...start, ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
+    sections: [...start, ["condensed", "Condensed families"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
   ["DG", {
     title: "Binary Operations", handoff: "decision/DG-binary-operations",
     status: "Built and audited by agents; the last check found no blocker. Four small wording fixes since are not rechecked. Not independently approved.",
-    sections: [...start, ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
+    sections: [...start, ["condensed", "Condensed families"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
 ]);
