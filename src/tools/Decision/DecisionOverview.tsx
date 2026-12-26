@@ -1,4 +1,6 @@
 import NetworksGlance from "../../shared/revision/NetworksGlance";
+import GlancePage from "../../shared/revision/GlancePage";
+import { glances } from "../../shared/revision/glances";
 import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/components/SpecLanding";
 import { useMemo } from "react";
 import { ALL_TOOLS, STUDIO_PAGE } from "../../registry";
@@ -32,7 +34,7 @@ const reasonLinks = (studio: boolean, ref: string): SpecLink[] => (studio ? FLOW
 
 const buildChapters = (studio: boolean): SpecChapter[] => DECISION_CHAPTERS.map(({ toolIds, ...c }) => ({
   ...c,
-  glance: studio && c.id === "DB" ? <NetworksGlance /> : undefined,
+  glance: !studio ? undefined : c.id === "DB" ? <NetworksGlance /> : glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,
   statements: c.statements.map(s => ({ ...s, links: [...oneEach((DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio))), ...reasonLinks(studio, s.ref)] })),
   groups: (DECISION_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map(g => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.filter(r => !(studio && r.tool === "network-flows" && r.sub === "reason")).flatMap(linkOf(studio)) })).filter(g => g.links.length > 0),
   exam: DECISION_EXAM[c.id] ? (l => l[0] ? { text: DECISION_EXAM[c.id].text, link: l[0], links: [...l, ...(DECISION_EXAM[c.id].more ?? []).flatMap(linkOf(studio))] } : undefined)(linkOf(studio)(DECISION_EXAM[c.id].ref)) : undefined,

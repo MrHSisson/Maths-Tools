@@ -3,7 +3,8 @@ import { ALL_TOOLS, STUDIO_PAGE } from "../../registry";
 import { useMemo } from "react";
 import { useRestyle } from "../../shared/useRestyle";
 import { useDevMode } from "../../devMode";
-import DimensionalGlance from "../../shared/revision/DimensionalGlance";
+import GlancePage from "../../shared/revision/GlancePage";
+import { glances } from "../../shared/revision/glances";
 import { CHAPTERS, GENERAL_RESOURCES, CHECK_NOTES, MECHANICS_TOOLS, MECHANICS_PAIRINGS, MECHANICS_PLANNED, MECHANICS_GROUPS, MECHANICS_EXAM, MECHANICS_EXAM_PLAN, type MechSubRef } from "./mechanicsSpec";
 
 // Further Mechanics: the landing page for the AQA 7367 mechanics option (MA–ME). The look and behaviour are the shared
@@ -28,7 +29,7 @@ const REVISION = ["further-maths-flashcards"].flatMap((id) => {
 
 const buildChapters = (studio: boolean, dev: boolean): SpecChapter[] => CHAPTERS.map((c) => ({
   ...c,
-  glance: dev && c.id === "MA" ? <DimensionalGlance /> : undefined,   // a draft: Developing-tools mode until Harry has passed it
+  glance: dev && glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,   // a draft: Developing-tools mode until Harry has passed it
   statements: c.statements.map((s) => ({
     ...s,
     links: [
