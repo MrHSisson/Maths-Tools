@@ -68,3 +68,10 @@ From reading the routing; not tried on screen.
 - Times Tables, Negative Operations, Multiplication Methods, Functional Skills: maths is copied between `src/classic/` and `src/tools/Generators/`.
 
 Proposed: each tool file holds its maths link and shell settings; one component picks Classic or Studio; `/studio-*` addresses redirect and their 32 files go; remove the unreached shell; split the four generators into one maths file and two layouts.
+
+## Small fixes made before merging
+
+- Deleted the leftover `MixedStrategies.about.ts` (its option names no longer exist). Mixed Strategies has no About text of its own.
+- A test now fails on any source file that nothing imports (`organisation.test.ts`).
+- Kept: the two dated reviews (they still hold recommendations nobody has confirmed done) and the old dashboard redirect (old bookmarks still use it).
+- Left for the reassessment: the shells, the four copied generators, folder layout, large files, built briefs, gathering Computer Science.

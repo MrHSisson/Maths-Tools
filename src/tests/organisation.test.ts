@@ -217,3 +217,26 @@ describe("organisation — archive", () => {
     expect(ALL_TOOLS.some(t => t.path === "/cpu-architecture")).toBe(false);
   });
 });
+
+// A source file that nothing imports is dead: delete it, or wire it in.
+describe("no unused source files", () => {
+  const all = import.meta.glob<string>(["/src/**/*.{ts,tsx,js,mjs}", "/api/**/*.ts", "/scripts/**/*.mjs", "!**/*.d.ts"], { query: "?raw", import: "default", eager: true });
+  const resolve = (from: string, spec: string) => {
+    const base = spec.startsWith("/") ? spec : new URL(spec, "file://" + from).pathname;
+    const path = base.split("?")[0];
+    return [path, path + ".ts", path + ".tsx", path + ".mjs", path + ".js", path + "/index.ts", path + "/index.tsx", path.replace(/\.js$/, ".ts")].find((c) => c in all);
+  };
+
+  it("every file is reached from the app, the API, a script or a test", () => {
+    const seen = new Set(Object.keys(all).filter((p) => p === "/src/main.tsx" || p.startsWith("/api/") || p.startsWith("/scripts/") || p.startsWith("/src/tests/") || p.includes(".test.")));
+    const todo = [...seen];
+    while (todo.length) {
+      const from = todo.pop()!;
+      for (const m of all[from].matchAll(/["'`]((?:\.{1,2}\/|\/src\/)[^"'`\n]*)["'`]/g)) {
+        const to = resolve(from, m[1]);
+        if (to && !seen.has(to)) { seen.add(to); todo.push(to); }
+      }
+    }
+    expect(Object.keys(all).filter((p) => !seen.has(p))).toEqual([]);
+  });
+});
