@@ -44,7 +44,7 @@ export const readerTopics = new Map<string, Topic>([
   ["DD", {
     title: "Linear Programming", handoff: "decision/DD-linear-programming",
     status: "Built and checked by agents; the last checks found no blocker. Not independently approved.",
-    sections: [...start, ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1a", "Exam questions: legacy 1a"],
+    sections: [...start, ["condensed", "Condensed families"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1a", "Exam questions: legacy 1a"],
       ["exam-record-legacy1b", "Exam questions: legacy 1b"], ["exam-record-legacy2", "Exam questions: legacy 2"], ["cases", "Textbook questions"],
       ["cases-oxford", "Textbook questions: Oxford"], ["books-notes", "Textbook notes"], ["books-notes-oxford", "Textbook notes: Oxford"], ...end],
   }],
