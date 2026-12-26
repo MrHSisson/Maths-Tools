@@ -7,7 +7,7 @@ import { type GLine, type Pt, countsOk, regionVertices, toNum } from "./lpGraph"
 import { graphWindow } from "./lpGraphView";
 import { CONTEXTS, type Context, letDef, pick, ri, shuffled } from "./lpGen";
 import type { Var } from "./lp";
-import { type GxData, type GxProof, type GxQuestion, type GxStart, plainPt, showOf, sloped, styleOf, texLine, usable, usesResources, words } from "./lpGraphGen";
+import { type GxData, type GxProof, type GxQuestion, type GxStart, plainPt, showOf, sloped, styleOf, usable, usesResources, words, texList } from "./lpGraphGen";
 import { generateSolve } from "./lpGraphSolveGen";
 import { generateChange } from "./lpGraphChangeGen";
 import { constraintText } from "./lpGraphView";
@@ -87,7 +87,7 @@ export function generateReason(level: number, o: ReasonOptions): GxQuestion {
   const nouns = ctx ? ([items[0], items[1]] as GxData["nouns"]) : undefined;
   const sentences = ctx && nouns ? words(lines, ctx, nouns) : undefined;
   const start: GxStart = startPick === "diagram" ? "diagram" : wantSituation ? "situation" : "inequalities";
-  const list = [...lines.map((l) => `$${texLine(l)}$`), "$x \\ge 0$", "$y \\ge 0$"];
+  const list = texList(lines);
   let prompt: string;
   if (start === "situation" && ctx && nouns && sentences) {
     const vars: Var[] = [{ sym: "x", noun: nouns[0].plural, integer: true }, { sym: "y", noun: nouns[1].plural, integer: true }];

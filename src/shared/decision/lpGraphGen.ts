@@ -147,7 +147,8 @@ export function words(ls: readonly GLine[], ctx: Context, n: [{ plural: string; 
     }
     if (st === "vbound" || st === "hbound") {
       const it = st === "vbound" ? n[0] : n[1];
-      return l.op === "≤" ? `At most ${l.c} ${it.plural} can be ${did}.` : l.op === ">" ? `More than ${l.c} ${it.plural} must be ${did}.` : l.op === "<" ? `Fewer than ${l.c} ${it.plural} can be ${did}.` : `At least ${l.c} ${it.plural} must be ${did}.`;
+      const noun = l.c === 1 ? it.singular : it.plural;
+      return l.op === "≤" ? `At most ${l.c} ${noun} can be ${did}.` : l.op === ">" ? `More than ${l.c} ${noun} must be ${did}.` : l.op === "<" ? `Fewer than ${l.c} ${noun} can be ${did}.` : `At least ${l.c} ${noun} must be ${did}.`;
     }
     // a relation: a·x + b·y (op) 0 with one of a, b equal to 1 and the other −m
     const m = Math.abs(l.a === 1 || l.a === -1 ? l.b : l.a);
@@ -167,6 +168,11 @@ export const term = (k: number, v: string, first: boolean): string => {
 const TEXOP: Record<string, string> = { "≤": "\\le", "≥": "\\ge", "<": "<", ">": ">", "=": "=" };
 /** a constraint as TeX: 5x+6y \le 50 */
 export const texLine = (l: GLine): string => `${term(l.a, "x", true)}${term(l.b, "y", l.a === 0)}${TEXOP[l.op]}${l.c}`;
+/** the constraints as a question lists them: x ≥ 0 and y ≥ 0 are left out where a line already bounds that variable from below */
+export const texList = (lines: readonly GLine[]): string[] => {
+  const bounded = (xs: boolean) => lines.some((l) => (xs ? l.a > 0 && l.b === 0 : l.b > 0 && l.a === 0) && (l.op === "≥" || l.op === ">") && l.c >= 0);
+  return [...lines.map((l) => `$${texLine(l)}$`), ...(bounded(true) ? [] : ["$x \\ge 0$"]), ...(bounded(false) ? [] : ["$y \\ge 0$"])];
+};
 /** the line itself as TeX: 5x+6y=50 */
 export const texEq = (l: GLine): string => `${term(l.a, "x", true)}${term(l.b, "y", l.a === 0)}=${l.c}`;
 export const plainPt = (v: Pt): string => `(${v[0][1] === 1 ? v[0][0] : +(v[0][0] / v[0][1]).toFixed(4)}, ${v[1][1] === 1 ? v[1][0] : +(v[1][0] / v[1][1]).toFixed(4)})`;
@@ -199,7 +205,7 @@ export function generateRegion(level: number, o: GxOptions): GxQuestion {
     const vars: Var[] = [{ sym: "x", noun: nouns[0].plural, integer: true }, { sym: "y", noun: nouns[1].plural, integer: true }];
     prompt = `${ctx.intro([nouns[0].plural, nouns[1].plural])} ${letDef(vars, ctx.did)} ${sentences.join(" ")} Write down the constraints. ${ending}`;
   } else {
-    const all = [...lines.map((l) => `$${texLine(l)}$`), "$x \\ge 0$", "$y \\ge 0$"];
+    const all = texList(lines);
     prompt = `Draw the feasible region for ${all.slice(0, -1).join(", ")} and ${all[all.length - 1]}.${enclosed ? " Label the region $R$." : ""}`;
   }
   // drawn last, so a display-only change of Shading replays the same question

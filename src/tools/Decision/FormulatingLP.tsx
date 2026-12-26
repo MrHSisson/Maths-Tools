@@ -129,16 +129,6 @@ const OPTIONS: ShellOption[] = [
     displayOnly: true, tab: "display", defaultFor: () => "hide",
     choices: [{ value: "show", label: "Shown" }, { value: "hide", label: "Hidden" }],
   },
-  {
-    key: "lpSlips", label: "Common Slips", info: "Whether the working ends with the common slip: the mistake a student often makes on this kind of constraint, and why it is wrong. It changes only what is shown.",
-    displayOnly: true, tab: "display", defaultFor: () => "hide",
-    choices: [{ value: "show", label: "Shown" }, { value: "hide", label: "Hidden" }],
-  },
-  {
-    key: "lpChecks", label: "Number Check", info: "Whether the working tries a number to check the constraint (a point that fits the words, or the case of making only one kind). It changes only what is shown.",
-    displayOnly: true, tab: "display", defaultFor: () => "hide",
-    choices: [{ value: "show", label: "Shown" }, { value: "hide", label: "Hidden" }],
-  },
 ];
 
 /** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioFormulating.tsx) */

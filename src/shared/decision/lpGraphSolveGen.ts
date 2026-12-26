@@ -7,7 +7,7 @@ import { type Objective, type Pt, bestAmongSurrounding, bestCorners, bestWhole, 
 import { graphWindow } from "./lpGraphView";
 import { CONTEXTS, type Context, letDef, pick, ri, shuffled } from "./lpGen";
 import type { Var } from "./lp";
-import { FALLBACK, type GxData, type GxOptions, type GxQuestion, type GxStart, draw, plainPt, showOf, styleOf, term, texLine, usable, usesResources, words } from "./lpGraphGen";
+import { FALLBACK, type GxData, type GxOptions, type GxQuestion, type GxStart, draw, plainPt, showOf, styleOf, term, usable, usesResources, words, texList } from "./lpGraphGen";
 import type { GLine } from "./lpGraph";
 
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
@@ -133,7 +133,7 @@ export function generateSolve(level: number, o: GxSolveOptions, integer?: { imet
     : undefined;
   const wholeBest = whole ? bestWhole(lines, obj)! : undefined;
   const wholeNear = whole ? nearestWhole(lines, chosen.best) : undefined;
-  const subject = [...lines.map((l) => `$${texLine(l)}$`), "$x \\ge 0$", "$y \\ge 0$"];
+  const subject = texList(lines);
   const start: GxStart = startPick === "diagram" ? "diagram" : situation ? "situation" : "inequalities";
   let prompt: string;
   if (start === "situation" && ctx && nouns && sentences) {

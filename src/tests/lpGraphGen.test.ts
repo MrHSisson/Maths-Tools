@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import katex from "katex";
 import { computeFeasibleRegion } from "../shared/grapher/mathEngine";
-import { generateRegion, usable, texLine, type GxData } from "../shared/decision/lpGraphGen";
+import { generateRegion, usable, texList, texLine, type GxData } from "../shared/decision/lpGraphGen";
 import { solveRegion } from "../shared/decision/lpGraphSolve";
 import { countsOk, isEnclosed, toNum } from "../shared/decision/lpGraph";
 import type { DecisionProblem } from "../shared/decision/types";
@@ -67,7 +67,7 @@ describe("the question", () => {
     for (const level of [1, 2, 3]) for (const q of draws(level, "bare")) {
       expect(q.data.start).toBe("inequalities");
       for (const l of q.data.lines) expect(q.prompt).toContain(`$${texLine(l)}$`);
-      expect(q.prompt).toContain("$x \\ge 0$");
+      for (const t of texList(q.data.lines)) expect(q.prompt).toContain(t);   // with x, y ≥ 0 unless a line already bounds them
       expect(q.prompt.includes("$R$")).toBe(q.data.enclosed);
     }
   });

@@ -14,7 +14,7 @@ import { generateProblem } from "./lpProblem";
 import { solveLp } from "./lpSolve";
 import { generateSolve } from "./lpGraphSolveGen";
 import { objTex } from "./lpGraphSolveGen";
-import { texLine } from "./lpGraphGen";
+import { texLine, texList } from "./lpGraphGen";
 import type { GxData } from "./lpGraphGen";
 import { solveOptimise, solveRegion } from "./lpGraphSolve";
 import { fmtFr } from "./lpGraphView";
@@ -113,7 +113,9 @@ function genGraph(level: number): DecisionProblem {
     const d = { ...d0, lines, obj: d0.obj, best: d0.best, value: d0.value };
     const maxim = d.obj.sense === "max";
     // one constraint per line (the views split the intro on newlines; a line that is only maths is indented)
-    const intro = [`${maxim ? "Maximise" : "Minimise"} ${tex(objTex(d.obj))}`, "subject to", ...d.lines.map((l) => tex(texLine(l))), tex("x \\ge 0,\\ y \\ge 0")].join("\n");
+    const zero = texList(d.lines).slice(d.lines.length).map((t) => t.slice(1, -1));
+    const zeroBounds = zero.length ? [tex(zero.join(",\\ "))] : [];
+    const intro = [`${maxim ? "Maximise" : "Minimise"} ${tex(objTex(d.obj))}`, "subject to", ...d.lines.map((l) => tex(texLine(l))), ...zeroBounds].join("\n");
     const letter = maxim ? "P" : "C";
     const regionData: GxData = { ...d, kind: "region", obj: undefined, objSentence: undefined, best: undefined, value: undefined, ks: undefined, methods: undefined, show: "full" };
     const base = { prompt: "", answer: { text: "" } } as DecisionProblem;

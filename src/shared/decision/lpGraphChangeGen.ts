@@ -5,7 +5,7 @@ import type { Fr } from "./dim";
 import { frTex } from "./dimTex";
 import { type GLine, type Objective, type Pt, bestCorners, countsOk, inRegion, notParallelToAnEdge, ptEq, regionVertices, toNum } from "./lpGraph";
 import { graphWindow } from "./lpGraphView";
-import { type GxData, type GxQuestion, type GxStart, plainPt, showOf, sloped, styleOf, texLine, usable } from "./lpGraphGen";
+import { type GxData, type GxQuestion, type GxStart, plainPt, showOf, sloped, styleOf, texLine, usable, texList } from "./lpGraphGen";
 import { generateSolve, objTex } from "./lpGraphSolveGen";
 import { pick, ri } from "./lpGen";
 
@@ -82,7 +82,7 @@ export function generateChange(o: ChangeOptions): GxQuestion {
   }
   const { before, change, after } = found;
   const start: GxStart = startPick === "diagram" ? "diagram" : "inequalities";
-  const list = [...before.lines.map((l) => `$${texLine(l)}$`), "$x \\ge 0$", "$y \\ge 0$"];
+  const list = texList(before.lines);
   const said = `The optimum is at $${ptTex(before.best)}$, where $P=${frTex(before.value)}$.`;
   const intro = start === "diagram"
     ? `The graph shows the feasible region for a problem that maximises $${objTex(before.obj)}$. ${said}`
