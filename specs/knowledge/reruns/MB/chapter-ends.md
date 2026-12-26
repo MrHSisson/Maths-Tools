@@ -15,7 +15,7 @@ Pages: Cambridge ch.3 PDF pp1, 32–37; ch.6 pp1, 14–18. Hodder ch.6 printed p
 
 All three: momentum = mass × velocity and is a vector; impulse = force × time, or the integral of force for a variable force, = change in momentum (N s); total momentum is unchanged when there is no external force; e = speed of separation ÷ speed of approach, from 0 (coalesce or no bounce) to 1 (no kinetic energy lost). Oblique impact with a smooth surface: the parallel component is unchanged, the perpendicular one is reversed and multiplied by e. Hodder also sums up oblique impact between two spheres (along and across the line of centres).
 
-## Cambridge Mixed practice 3 (17 questions)
+## Cambridge Mixed practice 3 (14 questions)
 
 | Q | Shape of the question, in order | Family |
 |---|---|---|
@@ -29,11 +29,8 @@ All three: momentum = mass × velocity and is a vector; impulse = force × time,
 | 11 | Three spheres with unknown mass; show a later collision; impulse (AQA 2010) | Direct collisions |
 | 12 | Impulse; collision; distances to a wall; where they meet again (AQA 2014) | Direct collisions |
 | 13, 14 | Range of e for another collision | Direct collisions |
-| 15 | Coalesce with vectors; kinetic energy lost | Join or separate, vectors |
-| 16 | Bounce from a height: impulse on the ball | Direct collisions and rebounds |
-| 17 | Thrown down, returns to height: find e | Direct collisions and rebounds |
 
-One-markers 2, direct collisions and rebounds 11, vectors 4.
+One-markers 2, direct collisions and rebounds 9, vectors 3.
 
 ## Cambridge Mixed practice 6 (9 questions)
 
