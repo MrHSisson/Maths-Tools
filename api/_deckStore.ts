@@ -104,15 +104,3 @@ export async function putPublished(db: Db, deck: { id: string; title: string; su
 }
 
 export const removePublished = (db: Db, id: string) => db.query(`DELETE FROM maths.published_decks WHERE id = $1`, [id]);
-
-// ── One-off import from the old Blob store (api/migrate-decks.ts) ──
-
-/** Imports a deck only if the database has no copy of it, or an older one: re-running the import never overwrites a newer edit. Returns whether it wrote. */
-export async function importDeck(db: Db, w: DeckWrite): Promise<boolean> {
-  const rows = await db.query(
-    `INSERT INTO maths.decks (id, title, summary, slides, updated_at, updated_by, data) VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb)
-     ON CONFLICT (id) DO UPDATE SET title=EXCLUDED.title, summary=EXCLUDED.summary, slides=EXCLUDED.slides, updated_at=EXCLUDED.updated_at, updated_by=EXCLUDED.updated_by, data=EXCLUDED.data, version=maths.decks.version+1
-     WHERE maths.decks.updated_at < EXCLUDED.updated_at RETURNING version`,
-    [w.id, w.title.slice(0, 200), w.summary.slice(0, 500), w.slides, w.updatedAt, w.updatedBy, w.body]);
-  return rows.length > 0;
-}

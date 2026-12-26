@@ -1,6 +1,6 @@
 # Further Maths · four layers
 
-Layer 1 contains originals (1a) and faithful private extraction (1b). Follow the [shared handoff workflow](knowledge/workflow.md) before starting Layer 2.
+Layer 1 contains originals (1a) and faithful private extraction (1b). Built topics live in [knowledge/reruns](knowledge/reruns/README.md); new work follows [the runbook](knowledge/decision/RUNBOOK.md).
 
 | Layer | Question | Record |
 |---|---|---|
@@ -18,11 +18,11 @@ Open A-Level Further Maths → Chapters at a glance. Select a chapter to see the
 Start the Handoff with the topic, layer, source range and stopping point. At close, link the changed record, list unresolved evidence and name the next check. Update only the relevant records.
 
 1. **Inventory.** Check Drive against [sources](sources.md). In [the inventory](further-maths-progress.json), count textbook PDFs and complete question/mark scheme file pairs by era. Record missing or unusable material as a gap. The date covers the full inventory. A listing establishes presence only.
-2. **Extraction and review.** Record locators, scope and exceptions in the topic folder. Update [coverage](knowledge/coverage.md) in the same change. Use `pending` when ready for independent checking. The reviewer checks against originals and records reviewer, date, scope, findings and exclusions in the topic review. Use `changes` for corrections and `reviewed` only for signed scope. Reopen affected evidence when sources or claims change. Stop here on extraction tasks.
+2. **Records.** A built topic keeps its record in `knowledge/reruns/<code>/`, with what was read, what was not and what was corrected. Stop here on extraction tasks.
 3. **Implications and ideas.** If worth saving, label the proposal and link its evidence under `ideas/`. Add its path to the inventory’s `ideas` field. A blank entry is fine.
 4. **Actual designs.** When Harry commissions a design, link its brief in `briefs`. Paths are relative to `specs/`. Keep approval and implementation status in the brief. Never infer either from a link.
 
-Run `node specs/knowledge/check.mjs` and `npm test -- src/tests/furtherMathsProgress.test.ts`. These check structure and links. Only an independent source check can establish fidelity.
+Run `npm test -- src/tests/furtherMathsProgress.test.ts`. It checks structure and links. Only an independent source check can establish fidelity.
 
 ## Design briefs
 

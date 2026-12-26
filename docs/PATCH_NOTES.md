@@ -59,7 +59,8 @@ Notes: planner Build Log block, "DG Binary operations knowledge base".
 - At a Glance drafts for momentum, work and energy, circular motion, centres of mass, graphs, linear programming, game theory and binary operations, on one shared layout with Dimensional analysis. Developing-tools mode only.
 - Dimensional analysis condensed families added; momentum chapter-ends mixed practice corrected to 14 questions.
 - Blank exam pages by family and chain for momentum, work and energy, circular motion, centres of mass, graphs, linear programming, game theory and binary operations: each chapter's Exam Questions tab and a page with a slot per chain, no questions built. Developing-tools mode only.
-- Linear programming: Formulating listed Common Slips and Number Check twice; graphical questions said "At least 1 wraps" and listed x ≥ 0 beside a lower bound on x. Fixed. Other gaps are written up in specs/ideas/dd-tool-audit.md.
+- Linear programming: Formulating listed Common Slips and Number Check twice; graphical questions said "At least 1 wraps". Fixed. Other gaps are written up in specs/ideas/dd-tool-audit.md.
+- Clean-up: removed the one-off deck migration endpoint and the first knowledge base workflow (handoff scripts, approval gates and the records the rebuilt topics replaced). DB, DC and DE drafts are kept. The reader and the dashboard's Extraction dot now read the rebuilt records.
 
 ## 2026-12-24 — Dashboard fixes, exam tab mock-up
 

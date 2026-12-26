@@ -1,4 +1,4 @@
-"""Run after handoff.mjs TOPIC --verify --sources DIR. Requires PyMuPDF 1.26.6."""
+"""Run after verify-sources.mjs <topic folder> DIR. Requires PyMuPDF 1.26.6."""
 import re
 import sys
 from pathlib import Path

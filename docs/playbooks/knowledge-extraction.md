@@ -15,7 +15,7 @@ Preserve what was printed before interpreting it.
 3. Hand the frozen source index to Claude. Resolve discrepancies and repeat the affected checks until Layer 1b has an explicit GO.
 
 ## References
-- `specs/knowledge/workflow.md`
+- `specs/knowledge/decision/RUNBOOK.md`
 - `specs/knowledge/methodology.md`
 
 ## For agents

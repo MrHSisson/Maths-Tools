@@ -1,4 +1,4 @@
-"""Check the private Mechanics page copies. Run after handoff.mjs TOPIC --verify --sources DIR."""
+"""Check the private Mechanics page copies. Run after verify-sources.mjs <topic folder> DIR."""
 import base64
 import html
 import re

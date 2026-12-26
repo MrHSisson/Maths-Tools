@@ -1,11 +1,9 @@
-# Layer 2 · Pure abstraction
+# Knowledge Base
 
-Resume a topic with the [handoff workflow](workflow.md). Independent approval of the exact Layer 1b inputs is required before starting Layer 2.
+- `reruns/<code>/`: the current record for each topic (MA to ME, DA, DD, DF, DG). The private reader shows these; `sources.json` links the private sources and `manifest.json` fingerprints the page copies.
+- `decision/`: [handover](decision/HANDOVER.md), [runbook](decision/RUNBOOK.md) and agent briefs for new work. DB, DC and DE are not built yet; their folders hold the first notes.
+- [Method for private source extraction](methodology.md#private-source-extraction), [conventions](conventions.md) and [audit depth](audit-depth.md).
 
-Use [coverage](coverage.md) to find a topic. Read its evidence limits before relying on a claim. The [MC pilot](mechanics/MC-work-energy-and-power/README.md) has a [scoped independent sign-off](mechanics/MC-work-energy-and-power/review.md).
+Keep originals in the [private library](../sources.md). Record source IDs and locators, never copied questions, scans or OCR. Check downloaded copies with `node specs/knowledge/verify-sources.mjs <topic folder> <download folder>`.
 
-Keep the smallest record that preserves a meaningful difference in scope, mathematics, task, marking or documented examiner feedback. A repeated example usually needs only another locator. Preserve printed order for retrieval. Any discussion of teaching sequence or resource design belongs in a separate conversation.
-
-Follow the [method](methodology.md) and [conventions](conventions.md). Use only the relevant [templates](templates/topic/). Keep originals in the [private library](../sources.md). Record source IDs and locators, never copied questions, scans or OCR.
-
-Run `node specs/knowledge/check.mjs` for link, inventory and mark-count consistency. The script cannot establish whether a source supports a statement.
+The first gated workflow (topic handoffs, approval gates and the older records) was retired on 26 December 2026; Git history holds it.

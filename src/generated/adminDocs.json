@@ -1178,9 +1178,7 @@
        "items": [
         "`docs/playbooks/knowledge-base.md`",
         "`specs/README.md`",
-        "`specs/knowledge/coverage.md`",
         "`specs/sources.md`",
-        "`specs/knowledge/mechanics/MC-work-energy-and-power/review.md`",
         "`docs/playbooks/building-a-tool.md`"
        ]
       }
@@ -1984,7 +1982,7 @@
       {
        "t": "ul",
        "items": [
-        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/decision/RUNBOOK.md`",
         "`specs/knowledge/methodology.md`",
         "`specs/knowledge/conventions.md`"
        ]
@@ -2009,7 +2007,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-20",
+   "updated": "2026-12-26",
    "sections": [
     {
      "title": "Intention",
@@ -2041,9 +2039,9 @@
       {
        "t": "ul",
        "items": [
-        "Open Parts for the eight shared procedures. For the pilot, open the Further Maths chapter grid and select MC.",
-        "Prepare sources and extract them. Wait for an independent extraction decision before authoring the abstraction.",
-        "Review the abstraction separately. Resolve findings and record both verdicts before requesting Harry’s approval."
+        "Read the handover, then the runbook, and agree the size of the run.",
+        "Build the topic's record, audit it twice and publish it to the reader.",
+        "Ask Harry before merging."
        ]
       }
      ]
@@ -2055,10 +2053,10 @@
       {
        "t": "ul",
        "items": [
-        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/decision/HANDOVER.md`",
+        "`specs/knowledge/decision/RUNBOOK.md`",
         "`specs/knowledge/methodology.md`",
-        "`docs/playbooks/a-level-further-maths.md`",
-        "`specs/knowledge/coverage.md`"
+        "`docs/playbooks/a-level-further-maths.md`"
        ]
       }
      ]
@@ -2069,7 +2067,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Start with the topic handoff. No merge, new topic or design follows automatically from a GO."
+       "s": "No merge, new topic or design follows automatically from a finished topic."
       }
      ]
     }
@@ -2127,7 +2125,7 @@
       {
        "t": "ul",
        "items": [
-        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/decision/RUNBOOK.md`",
         "`specs/knowledge/methodology.md`"
        ]
       }
@@ -2151,7 +2149,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-20",
+   "updated": "2026-12-26",
    "sections": [
     {
      "title": "Intention",
@@ -2170,8 +2168,7 @@
       {
        "t": "ul",
        "items": [
-        "The topic handoff identifies the next actor, scope, source revision, evidence, outstanding findings and stopping point. The review log preserves earlier decisions.",
-        "Use the same identifiers through review, correction and recheck. Retain a reason when declining a proposed correction."
+        "The topic's record states what was read, what was not and what was corrected. Retain a reason when declining a proposed correction."
        ]
       }
      ]
@@ -2183,9 +2180,8 @@
       {
        "t": "ul",
        "items": [
-        "Run the handoff command from the repository root. Confirm the topic and revision before starting.",
-        "Send the generated brief with the private source index. Claude returns a read-only report. Codex records it against the reviewed commit.",
-        "Update the topic record and progress together. Run the checks and generate the next brief after committing."
+        "Read the handover and the topic's guide, coverage and correction register.",
+        "Update the record and progress together."
        ]
       }
      ]
@@ -2197,10 +2193,8 @@
       {
        "t": "ul",
        "items": [
-        "`specs/knowledge/workflow.md`",
-        "`specs/knowledge/methodology.md`",
-        "`specs/knowledge/templates/topic/`",
-        "`specs/knowledge/handoff.mjs`"
+        "`specs/knowledge/decision/HANDOVER.md`",
+        "`specs/knowledge/methodology.md`"
        ]
       }
      ]
@@ -2211,7 +2205,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Run node specs/knowledge/handoff.mjs MC for the pilot. Use the templates in the workflow guide. Do not mark a handoff sent or approved on the basis of generating it."
+       "s": "Say what was checked and what was not."
       }
      ]
     }
@@ -2269,7 +2263,7 @@
       {
        "t": "ul",
        "items": [
-        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/decision/RUNBOOK.md`",
         "`specs/knowledge/methodology.md`"
        ]
       }
@@ -2339,7 +2333,7 @@
       {
        "t": "ul",
        "items": [
-        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/decision/RUNBOOK.md`",
         "`specs/knowledge/methodology.md`"
        ]
       }
@@ -2409,7 +2403,7 @@
       {
        "t": "ul",
        "items": [
-        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/decision/RUNBOOK.md`",
         "`specs/knowledge/methodology.md`"
        ]
       }
@@ -2479,7 +2473,7 @@
       {
        "t": "ul",
        "items": [
-        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/decision/RUNBOOK.md`",
         "`specs/knowledge/methodology.md`"
        ]
       }
@@ -2549,7 +2543,7 @@
       {
        "t": "ul",
        "items": [
-        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/decision/RUNBOOK.md`",
         "`specs/knowledge/methodology.md`"
        ]
       }

@@ -1,6 +1,6 @@
 # MD correction register
 
-Self-checked, audited by Sonnet agents (full, §F) and Opus agents (all supplied pages, in two rounds: §G focused, §H the remainder); not independently approved. Earlier findings are those in the old [review](../../mechanics/MD-circular-motion/review.md) and in the MD bullet of [brief.md](../brief.md). The old files were not edited.
+Self-checked, audited by Sonnet agents (full, §F) and Opus agents (all supplied pages, in two rounds: §G focused, §H the remainder); not independently approved. Earlier findings are those in the old review and in the MD bullet of brief.md. The old files were not edited.
 
 ## A. Earlier findings F-MD-1 to F-MD-15
 

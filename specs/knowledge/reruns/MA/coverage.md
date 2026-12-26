@@ -1,6 +1,6 @@
 # MA coverage reconciliation (self-checked)
 
-Everything below was read as an image or from a clean text layer in this rerun, and every page was viewed again as an image for the overview-first rebuild on 22 Dec 2026. K-tags: K1 to K6 as listed below; they are a navigation index of my own. Historical records ([draft.md](../../mechanics/MA-dimensional-analysis/draft.md), [exam-lookup.md](../../mechanics/MA-dimensional-analysis/exam-lookup.md), [review.md](../../mechanics/MA-dimensional-analysis/review.md)) were used as read-only leads.
+Everything below was read as an image or from a clean text layer in this rerun, and every page was viewed again as an image for the overview-first rebuild on 22 Dec 2026. K-tags: K1 to K6 as listed below; they are a navigation index of my own. Historical records (draft.md, exam-lookup.md, review.md) were used as read-only leads.
 
 ## Source pages, both directions
 

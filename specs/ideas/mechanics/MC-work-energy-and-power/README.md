@@ -1,12 +1,12 @@
 # MC · Project implications and ideas
 
-**Layer 3.** These are possibilities for discussion. None of the proposals below has been accepted by virtue of appearing here. The [extraction](../../../knowledge/mechanics/MC-work-energy-and-power/README.md) records evidence and its limits separately.
+**Layer 3.** These are possibilities for discussion. None of the proposals below has been accepted by virtue of appearing here. The extraction records evidence and its limits separately.
 
 | Basis | Possible implication | Open question |
 |---|---|---|
-| [C-5 and C-40](../../../knowledge/mechanics/MC-work-energy-and-power/assessment.md) involve reading a graph. | A pupil could integrate a formula correctly yet choose the wrong interval on a graph. | Should graph reading have its own practice mode? |
-| [C-3](../../../knowledge/mechanics/MC-work-energy-and-power/assessment.md) uses a shared energy result in two models. | A multipart generator could reuse an earlier answer across independent branches. | How should follow-through work when that answer is physically impossible? |
-| [Reported responses](../../../knowledge/mechanics/MC-work-energy-and-power/reports.md) include a whole-triangle answer. | Shading the requested interval could reveal the pupil’s reasoning. The cause is a hypothesis. | Would a diagram prompt help distinguish reading errors from arithmetic errors? |
+| C-5 and C-40 involve reading a graph. | A pupil could integrate a formula correctly yet choose the wrong interval on a graph. | Should graph reading have its own practice mode? |
+| C-3 uses a shared energy result in two models. | A multipart generator could reuse an earlier answer across independent branches. | How should follow-through work when that answer is physically impossible? |
+| Reported responses include a whole-triangle answer. | Shading the requested interval could reveal the pupil’s reasoning. The cause is a hypothesis. | Would a diagram prompt help distinguish reading errors from arithmetic errors? |
 
 ## Material retained from the pilot
 

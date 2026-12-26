@@ -69,7 +69,7 @@ No general marking rules, no counted marking tables, no percentage confidence, n
 ## 6. Running a topic
 
 1. **Agree the run and its size with the owner.** One topic per session.
-2. Download the sources from the private Drive index in the topic's `handoff.json` `sources` field into temporary storage outside Git; check PDF hashes against `manifest.json`; open one page of each kind; record paper series, year and level if printed (DA's packs print none).
+2. Download the sources from the private Drive index in the topic's `sources.json` into temporary storage outside Git; check PDF hashes against `manifest.json`; open one page of each kind; record paper series, year and level if printed (DA's packs print none).
 3. Three builders in parallel (current, legacy, textbooks).
 4. Check their files and counts yourself, then one synthesis writer.
 5. Audit round 1: three fresh auditors. Fix. Publish.

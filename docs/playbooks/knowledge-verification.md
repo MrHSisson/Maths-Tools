@@ -15,7 +15,7 @@ Show what was checked, by whom, against which revision and with what limits.
 3. Return exact ranges, exclusions and findings. Codex corrects with evidence. Claude rechecks changes and related cases before sign-off.
 
 ## References
-- `specs/knowledge/workflow.md`
+- `specs/knowledge/decision/RUNBOOK.md`
 - `specs/knowledge/methodology.md`
 
 ## For agents
