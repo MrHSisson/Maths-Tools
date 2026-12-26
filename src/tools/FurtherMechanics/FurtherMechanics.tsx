@@ -2,6 +2,8 @@ import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/compo
 import { ALL_TOOLS, STUDIO_PAGE } from "../../registry";
 import { useMemo } from "react";
 import { useRestyle } from "../../shared/useRestyle";
+import { useDevMode } from "../../devMode";
+import DimensionalGlance from "../../shared/revision/DimensionalGlance";
 import { CHAPTERS, GENERAL_RESOURCES, CHECK_NOTES, MECHANICS_TOOLS, MECHANICS_PAIRINGS, MECHANICS_PLANNED, MECHANICS_GROUPS, MECHANICS_EXAM, MECHANICS_EXAM_PLAN, type MechSubRef } from "./mechanicsSpec";
 
 // Further Mechanics: the landing page for the AQA 7367 mechanics option (MA–ME). The look and behaviour are the shared
@@ -24,8 +26,9 @@ const REVISION = ["further-maths-flashcards"].flatMap((id) => {
   return t ? [{ name: t.name, path: t.path, live: t.enabled !== false, revision: true }] : [];
 });
 
-const buildChapters = (studio: boolean): SpecChapter[] => CHAPTERS.map((c) => ({
+const buildChapters = (studio: boolean, dev: boolean): SpecChapter[] => CHAPTERS.map((c) => ({
   ...c,
+  glance: dev && c.id === "MA" ? <DimensionalGlance /> : undefined,   // a draft: Developing-tools mode until Harry has passed it
   statements: c.statements.map((s) => ({
     ...s,
     links: [
@@ -48,7 +51,8 @@ const buildChapters = (studio: boolean): SpecChapter[] => CHAPTERS.map((c) => ({
 
 export default function FurtherMechanics() {
   const studio = useRestyle();   // New design: links open the Studio pages
-  const chapters = useMemo(() => buildChapters(studio), [studio]);
+  const dev = useDevMode();
+  const chapters = useMemo(() => buildChapters(studio, dev), [studio, dev]);
   return (
     <SpecLanding
       public
