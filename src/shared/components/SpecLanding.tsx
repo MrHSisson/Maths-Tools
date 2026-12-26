@@ -436,7 +436,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
 
                 {current === "exam" && examNew && <ExamPlanTab plan={chapter.examPlan!} />}
 
-                {current === "exam" && !examNew && examShown && chapter.exam && (() => {
+                {current === "exam" && (!examNew || chapter.examPlan?.keepExam) && examShown && chapter.exam && (() => {
                   const rows = (chapter.exam.links ?? [chapter.exam.link]).filter(l => planning || l.live);
                   return (
                     <section className={`${card} overflow-hidden`}>

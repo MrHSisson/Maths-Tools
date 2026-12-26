@@ -5,6 +5,9 @@ import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/compo
 import { useMemo } from "react";
 import { ALL_TOOLS, STUDIO_PAGE } from "../../registry";
 import { useRestyle } from "../../shared/useRestyle";
+import { useDevMode } from "../../devMode";
+import { canvasPlan } from "../../shared/examCanvas/plan";
+import type { ExamPlan } from "../../shared/components/ExamPlanTab";
 import { FLOW_SCOPES, FLOW_MERGED } from "./flowScopes";
 import { DECISION_CHAPTERS, DECISION_GENERAL_RESOURCES, DECISION_OUT_OF_SPEC, DECISION_CHECK_NOTES, DECISION_PAIRINGS, DECISION_GROUPS, DECISION_EXAM, type SubToolRef } from "./decisionSpec";
 
@@ -32,9 +35,18 @@ const oneEach = (l: SpecLink[]): SpecLink[] => l.filter((x, i) => l.findIndex((y
 /** on the Studio, Explain and justify is a "Reason about it" topic on each flows page, listed under the statement it belongs to */
 const reasonLinks = (studio: boolean, ref: string): SpecLink[] => (studio ? FLOW_SCOPES.flatMap((sc) => (sc.reason?.ref === ref ? [{ label: sc.reason.label, href: `${sc.path}?tool=${sc.reason.key}`, live: false, as: sc.course, studio: true }] : [])) : []);
 
-const buildChapters = (studio: boolean): SpecChapter[] => DECISION_CHAPTERS.map(({ toolIds, ...c }) => ({
+// the blank exam pages by family and chain (Developing-tools mode); DD keeps its existing exam tool beside them
+const EXAM_PLANS: Record<string, ExamPlan> = {
+  DA: canvasPlan("DA", "/graphs-exam", true),
+  DD: canvasPlan("DD", "/lp-exam-families", true),
+  DF: canvasPlan("DF", "/game-theory-exam", true),
+  DG: canvasPlan("DG", "/binary-operations-exam", true),
+};
+
+const buildChapters = (studio: boolean, dev: boolean): SpecChapter[] => DECISION_CHAPTERS.map(({ toolIds, ...c }) => ({
   ...c,
-  glance: !studio ? undefined : c.id === "DB" ? <NetworksGlance /> : glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,
+  glance: studio && c.id === "DB" ? <NetworksGlance /> : dev && glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,   // the others are drafts: Developing-tools mode
+  examPlan: EXAM_PLANS[c.id],
   statements: c.statements.map(s => ({ ...s, links: [...oneEach((DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio))), ...reasonLinks(studio, s.ref)] })),
   groups: (DECISION_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map(g => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.filter(r => !(studio && r.tool === "network-flows" && r.sub === "reason")).flatMap(linkOf(studio)) })).filter(g => g.links.length > 0),
   exam: DECISION_EXAM[c.id] ? (l => l[0] ? { text: DECISION_EXAM[c.id].text, link: l[0], links: [...l, ...(DECISION_EXAM[c.id].more ?? []).flatMap(linkOf(studio))] } : undefined)(linkOf(studio)(DECISION_EXAM[c.id].ref)) : undefined,
@@ -47,7 +59,8 @@ const buildChapters = (studio: boolean): SpecChapter[] => DECISION_CHAPTERS.map(
 
 export default function DecisionOverview() {
   const studio = useRestyle();   // New design: links open the Studio pages
-  const chapters = useMemo(() => buildChapters(studio), [studio]);
+  const dev = useDevMode();
+  const chapters = useMemo(() => buildChapters(studio, dev), [studio, dev]);
   return (
     <SpecLanding
       public

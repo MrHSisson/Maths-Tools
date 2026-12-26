@@ -1,3 +1,4 @@
+import { canvasPlan } from "../../shared/examCanvas/plan";
 // AQA Further Mathematics Mechanics (MA–ME): the specification as data, for the Further Mechanics space.
 // Source of truth for the wording: specs/exam/spec/aqa-mechanics.md (AQA 7367 v1.1 and AS 7366 v1.2).
 // This file adds the AS/A2 split, the link back to the legacy AQA M1–M5 papers, and the resources found for each chapter.
@@ -205,4 +206,8 @@ export const MECHANICS_EXAM_PLAN: Record<string, ExamPlan> = {
     path: "/dimensional-analysis-exam",
     categories: EXAM_CATEGORIES.map((c) => ({ key: c.key, name: c.label, text: CATEGORY_TEXT[c.key], types: c.types.map(([key, name]) => ({ key, name })) })),
   },
+  MB: canvasPlan("MB", "/momentum-exam"),
+  MC: canvasPlan("MC", "/work-energy-exam"),
+  MD: canvasPlan("MD", "/circular-motion-exam"),
+  ME: canvasPlan("ME", "/centres-of-mass-exam"),
 };

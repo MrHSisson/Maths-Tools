@@ -20,3 +20,4 @@ Agent: Claude Code
 Notes: planner Build Log block, "DG Binary operations knowledge base".
 - At a Glance drafts for momentum, work and energy, circular motion, centres of mass, graphs, linear programming, game theory and binary operations, on one shared layout with Dimensional analysis. Developing-tools mode only.
 - Dimensional analysis condensed families added; momentum chapter-ends mixed practice corrected to 14 questions.
+- Blank exam pages by family and chain for momentum, work and energy, circular motion, centres of mass, graphs, linear programming, game theory and binary operations: each chapter's Exam Questions tab and a page with a slot per chain, no questions built. Developing-tools mode only.

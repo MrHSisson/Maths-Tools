@@ -1,7 +1,7 @@
 import { ChevronRight, Shuffle } from "lucide-react";
 
 /** A chapter's exam questions by kind: each card is a group of question types, and every one opens in the exam tool. */
-export interface ExamPlan { path: string; categories: { key: string; name: string; text: string; types: { key: string; name: string }[] }[] }
+export interface ExamPlan { path: string; /** show the chapter's existing exam card under the tab too */ keepExam?: boolean; categories: { key: string; name: string; text: string; types: { key: string; name: string }[] }[] }
 
 const card = "rounded-2xl border border-slate-300 bg-white shadow-card";
 
