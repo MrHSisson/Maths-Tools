@@ -1,6 +1,6 @@
 # DD textbook cases (Oxford)
 
-Status: built by one agent and audited twice by others; second-round fixes checked once. Not independently approved.
+Status: built by one agent; audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
 
 Sources: O14 (Oxford chapter 14: section 14.1 and the linear programming items in the review, Exploration and Assessment) and O30 (Oxford 30.1, Simplex algorithm). Page numbers are printed pages (PDF page = printed page − 430 for O14, − 904 for O30). One row per worked example, activity and exercise question; no rows are merged. Textbook questions carry no marks, except that the chapter Assessment prints bracketed marks, quoted here. "Found" is this pass's own solution (vertex enumeration, integer search and tableaux by script with exact fractions); for worked examples it says whether the printed working agrees. Neither PDF prints answers to the exercises. Defect codes are listed in books-notes-oxford.md. Clause numbers are judgement (J). DD1 and DD2 are in the AS specification; DD3 and DD4 are A level only. The game theory in O14 belongs to DF and is not listed here (pages in books-notes-oxford.md).
 

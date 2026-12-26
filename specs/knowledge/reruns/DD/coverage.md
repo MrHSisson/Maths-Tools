@@ -1,6 +1,6 @@
 # DD Linear programming: coverage
 
-Status: built and audited twice by agents; second-round fixes checked once and that check's findings applied, not yet rechecked; exam chains written, their check not yet applied. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: built and audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -86,6 +86,18 @@ One fresh-context agent, [agent-audit/round-changed.md](agent-audit/round-change
 
 - The synthesis agent did not view the other source pages and did not re-solve the 117 exam entries or 162 textbook rows; it relied on the records.
 - Page locators in roadmap.md and catalogues.md were not re-opened one by one.
-- chains.md and styles.md are written; the findings of their check are not yet applied.
-- The fixes made after the changed-lines check (below) have not been checked by anyone else.
+- The fixes made after the changed-lines check and after the chain check are being rechecked.
 - No formulae booklet was among the sources.
+
+## Chain check
+
+Three fresh-context agents, each with its own report in agent-audit/.
+
+| Report | Source pages viewed as images, as each report states | Files checked |
+|---|---|---|
+| round-chains-current | `C.pdf` and `Cm.pdf` all; `L1.pdf` pp7, 29-30; `L2.pdf` pp10, 23-24 | the 17 current chains, "To settle", styles, catalogues section 6 |
+| round-chains-legacy1 | `L1.pdf` all; `L1m.pdf` pp72-73, 86-87, 103 | the L-1 to L-60 lines and references |
+| round-chains-legacy2 | `L2.pdf` all; `L2m.pdf` pp44-45 | the M-1 to M-39 lines and references |
+
+- Not checked by them: legacy scheme awards and report remarks beyond those pages (the legacy lines give no awards); the AS or A level judgements against the specification pages.
+- The fixer checked the findings on their source pages before applying them; see [correction-register.md](correction-register.md).

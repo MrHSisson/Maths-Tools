@@ -1,6 +1,6 @@
 # DD Linear programming: current exam record and specification
 
-Status: built by one agent and audited twice by others; second-round fixes checked once. Not independently approved.
+Status: built by one agent; audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
 
 Sources: `spec.pdf` (A level Further Mathematics 7367, version 1.1, 19 October 2017, printed page 29), `AS.pdf` (AS page, printed page 22; no code or version is visible on it), `C.pdf` (questions, 22 pages), `Cm.pdf` (mark schemes and examiner reports, 24 pages). Page numbers below are PDF page numbers unless marked as printed: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report. All pages of all four files were viewed as images. `Cm.pdf` p1 is blank apart from the footer, p2-21 are schemes, p22-24 are reports.
 

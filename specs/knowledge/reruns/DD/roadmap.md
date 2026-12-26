@@ -1,6 +1,6 @@
 # DD Linear programming (including the Simplex algorithm): roadmap
 
-Status: built and audited twice by agents; second-round fixes checked once and that check's findings applied, not yet rechecked; exam chains written, their check not yet applied. Not independently approved. No tool, generator or lesson is designed here.
+Status: built and audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved. No tool, generator or lesson is designed here.
 
 This is the readable account of the topic. The lookup layer is [catalogues.md](catalogues.md). Exam chains with parts, order and guide marks are in [chains.md](chains.md), and parts that recur across them in [styles.md](styles.md); neither is checked yet.
 

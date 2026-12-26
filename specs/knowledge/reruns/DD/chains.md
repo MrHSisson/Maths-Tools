@@ -1,6 +1,6 @@
 # DD Linear programming: exam chains
 
-Status: written by one agent from the question and mark scheme pages, not yet checked. Not independently approved.
+Status: written by one agent from the question and mark scheme pages; audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 
@@ -12,6 +12,7 @@ A chain is a set of asks that a real exam question put in a set order. Use these
 - **AS or A level only is a judgement (J)**, from what each part asks against the specification: DD1 (formulate) and DD2 (graphical solution) are AS and A level; DD3 (Simplex) and DD4 (reading a tableau) are A level only. "AS" means every part can be done with DD1 and DD2, plus any other AS content the row names.
 - One chain (2) rests on two questions with the same asks. Every other chain rests on one question. C-4 is kept apart from chain 2 because its limits and objective are different, and C-13 and C-17 are kept apart because their parts differ.
 - Some parts belong mainly to another Decision topic: C-16(b) and (c) are graph theory (DA), and C-5 and C-11 are games solved by Simplex (DF).
+- A row of a current chain builds on the chain's set-up and on the rows above it. Read them together to set the question.
 - A tableau is written row by row in the order of its column headings, with the right-hand value after the upright bar. The headings are given in each row.
 - Under "Legacy-only styles" each line gives the givens, the parts and their marks. It does not give the mark-by-mark awards; those are in the exam records.
 
@@ -56,7 +57,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 **Other current forms.** Chain 2 formulates with two supply limits.
 
-**Legacy variations.** Formulation-only legacy questions are listed under "Legacy-only styles" (L-2, L-15, L-24, L-33, L-49, L-60, M-20, M-31).
+**Legacy variations.** Legacy formulation questions with no graph or Simplex are listed under "Legacy-only styles" (L-2, L-15, L-24, L-33, L-49, L-60, M-20, M-31).
 
 ## 2. Formulate to make as many items as possible
 
@@ -68,7 +69,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 | whole | An apple cake needs 3 eggs and 100 g of flour. A banana cake needs 2 eggs and 150 g of flour. There are 36 eggs and 1500 g of flour. As many cakes as possible are wanted. Formulate this, defining the variables | 4 | B1: variables defined as **numbers of** cakes. M1: one correct non-trivial constraint (strict signs accepted). A1: both (strict signs accepted). A1: says maximise x + y, with every constraint right (missing "whole numbers" accepted) | C-14 |
 
 **This chain's own requirements**
-- C-6: 10x + 4y ≤ 253 and 2x + 8y ≤ 151, with x, y ≥ 0 and whole numbers. Over half gained 3 or more; some used variables for eggs instead of boxes.
+- C-6: 10x + 4y ≤ 253 and 2x + 8y ≤ 151, with x, y ≥ 0 and whole numbers. Over half gained 3 or more; the report gives variables for eggs instead of boxes as the most common reason for lost marks.
 - C-14: 3x + 2y ≤ 36 and 100x + 150y ≤ 1500. Common losses were no objective or no "maximise", and no non-negativity. A significant number scored zero by using variables for eggs and flour.
 
 **Other current forms.** Chain 1 formulates with a total and a ratio; chain 3(b)(i) formulates from a table.
@@ -88,7 +89,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 | (c)(ii) | Using the graph, find the largest possible total area | 3 | M1: picks out a vertex (may be implied). A1: the right vertex, (100, 50). A1: area 7.6 m² (accept answers that round to it) from correct working; units may be left out | C-9 |
 
 **This chain's own requirements**
-- C-9: the constraints are 15x + 10y ≤ 1500 (pence), y ≥ 50 and y ≤ x, with whole numbers. The report says most who lost the last mark of (b)(i) left out whole numbers.
+- C-9: the constraints are 15x + 10y ≤ 1500 (pence), y ≥ 50 and y ≤ x, with whole numbers. The report says most students left out whole numbers and did not gain the last mark of (b)(i).
 - C-9: the scheme's typical answer to (a) says each term is the area "for each" plant. That wording is wrong: x/16 is the area of all x cloves.
 
 **Other current forms.** Chains 1 and 2 are formulation only. Chain 6 also starts from a drawn line.
@@ -150,13 +151,13 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 ## 7. Full graphical solution, then a reason and a dropped limit
 
-**Level (J).** AS. **Set-up.** A brake kit takes 5 hours, costs £500 to make and gives £2000 profit. A clutch kit takes 3 hours, costs £200 and gives £1000 profit. Each month there are 2500 hours and £200 000, and at least 100 of each kit must be made to meet demand. A blank grid is given. This chain rests on one question.
+**Level (J).** AS. **Set-up.** A brake kit takes 5 hours, costs £500 to make and gives £2000 profit. A clutch kit takes 3 hours, costs £200 and gives £1000 profit. Each month there are 2500 hours and £200 000, and at least 100 of each kit must be made to meet demand. A blank grid with no axes or scales is given. This chain rests on one question.
 
 | Part | What is asked, and what is given | Marks | What each mark is for | Source |
 |---|---|---:|---|---|
 | (a) | Use a graphical method to find how many of each kit to make each month for the greatest profit; show the method clearly | 8 | B1: two variables, at least one defined as a **number of** kits. M1: an inequality for time or for cost (equations accepted). A1: both right. M1: both minimum inequalities, each at least 100 (may be implied by the graph). A1: plots x = 100 and y = 100. B1: plots 5x + 3y = 2500 and 5x + 2y = 2000. B1: their feasible region labelled or shaded. R1: states the objective or draws an objective line, and gives the answer in context (only the correct answer; "each month" may be left out) | C-13 |
 | (b) | Give a reason why the company may not be able to make these numbers | 1 | E1: a sensible reason in context | C-13 |
-| (c) | In one month the need to make at least 100 of each is removed. Explain the effect on the answer to (a) | 2 | M1: neither minimum limit is active at the answer. A1: so there is no effect | C-13 |
+| (c) | In one month the need to make at least 100 of each is removed. Explain whether or not this affects the answer to (a) | 2 | M1: neither minimum limit is active at the answer. A1: so there is no effect on the maximum profit | C-13 |
 
 **This chain's own requirements**
 - C-13: with x brake kits and y clutch kits the answer is 200 brake and 500 clutch kits.
@@ -167,7 +168,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 ## 8. Full graphical solution in one part
 
-**Level (J).** AS. **Set-up.** A pine table takes 6 hours and £30 of materials and gives £40 profit. An oak table takes 10 hours and £70 of materials and gives £75 profit. Each month there are 360 hours and £2100. All tables go to a wholesaler who needs at least 10 oak tables a month and at least as many pine as oak. A blank grid is given. This chain rests on one question.
+**Level (J).** AS. **Set-up.** A pine table takes 6 hours and £30 of materials and gives £40 profit. An oak table takes 10 hours and £70 of materials and gives £75 profit. Each month there are 360 hours and £2100. All tables go to a wholesaler who needs at least 10 oak tables a month and at least as many pine as oak. A blank grid with no axes or scales is given. This chain rests on one question.
 
 | Part | What is asked, and what is given | Marks | What each mark is for | Source |
 |---|---|---:|---|---|
@@ -188,9 +189,9 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 |---|---|---:|---|---|
 | (a)(i) | Complete the graph to show the feasible region | 2 | M1: draws y = x. A1: the region | C-16 |
 | (a)(ii) | Find the greatest value of 5x + 4y | 2 | M1: works out the value at (5, 6) or (5.5, 5.5). A1: 49.5 | C-16 |
-| (b)(i) | A simple connected graph G has seven vertices of degrees 1, 2, 3, v, w, x and y. Explain why x ≥ 1 and y ≥ 1 | 1 | B1: G is connected | C-16 |
-| (b)(ii) | Explain why x ≤ 6 and y ≤ 6 | 1 | B1: G is simple | C-16 |
-| (b)(iii) | Explain why x + y ≤ 11 | 2 | E1: x and y cannot both be 6. R1: a complete argument | C-16 |
+| (b)(i) | A simple connected graph G has seven vertices of degrees 1, 2, 3, v, w, x and y. Explain why x ≥ 1 and y ≥ 1 | 1 | B1: G is connected, so no vertex has degree 0; the answer must use the word "connected" | C-16 |
+| (b)(ii) | Explain why x ≤ 6 and y ≤ 6 | 1 | B1: G is simple, so a vertex joins each of the other six at most once; the answer must use the word "simple" | C-16 |
+| (b)(iii) | Explain why x + y ≤ 11 | 2 | E1: x and y cannot both be 6. R1: a complete argument: if both were 6, no vertex could have degree 1, so one of them is at most 5 | C-16 |
 | (b)(iv) | State another constraint that applies to x and y here | 1 | B1: they are whole numbers | C-16 |
 | (c)(i) | G also has eight edges, and the inequalities of (a)(i) apply. Given v + w = 4, find all possible values of x and y | 3 | M1: uses degree sum = 2 × 8 to find x + y. M1: finds two pairs. A1: all of (1, 5), (2, 4) and (3, 3), and no others (writing them as coordinates is accepted) | C-16 |
 | (c)(ii) | G is also semi-Eulerian. On seven printed dots, draw G | 2 | M1: a connected graph with exactly 8 edges, or lists the degrees 1, 2, 2, 2, 2, 3, 4. A1: a correct graph (several are possible) | C-16 |
@@ -220,7 +221,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 ## 11. Range of the objective when one vertex is optimal
 
-**Level (J).** AS. **Set-up.** Maximise P = ax + y, where a is a constant, on a triangle with vertices (1, 6), (5, 11) and (13, 9). P is greatest at (5, 11). This chain rests on one question.
+**Level (J).** AS. **Set-up.** Maximise P = ax + y, where a is a constant, on a triangle with vertices (1, 6), (5, 11) and (13, 9). P is greatest at (5, 11). A graph of the three lines is printed, with the feasible region labelled. This chain rests on one question.
 
 | Part | What is asked, and what is given | Marks | What each mark is for | Source |
 |---|---|---:|---|---|
@@ -278,7 +279,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 | (b)(i) | Complete the initial tableau, columns P, x, y, r, s, value | 2 | M1: translates the problem with at least one correct row. A1: fully correct: (1, −4, −3, 0, 0 ∣ 0), (0, 1, 1, 1, 0 ∣ 520), (0, 2, −3, 0, 1 ∣ 570) | C-8 |
 | (b)(ii) | Hence do one iteration | 2 | M1: at least one correct row other than the pivot row. A1: fully correct: (1, 0, −9, 0, 2 ∣ 1140), (0, 0, 5/2, 1, −1/2 ∣ 235), (0, 1, −3/2, 0, 1/2 ∣ 285) | C-8 |
 | (c)(i) | The student reaches (1, 0, 0, 18/5, 1/5 ∣ 1986), (0, 0, 1, 2/5, −1/5 ∣ 94), (0, 1, 0, 3/5, 1/5 ∣ 426). Explain how the student can tell the optimum has been reached | 1 | B1: there are no negative values in the objective row | C-8 |
-| (c)(ii) | Find the optimal solution of the **original** problem | 2 | M1: the correct optimal P, or x and y (may be implied by Q). A1: Q = −1986 (with x = 426, y = 94) | C-8 |
+| (c)(ii) | Find the optimal solution of the **original** problem | 2 | M1: the correct optimal P, or x and y (may be implied by Q). A1: Q = −1986. The scheme does not ask for x and y (they are 426 and 94) | C-8 |
 
 **This chain's own requirements**
 - C-8: an iteration that pivots in the y column instead also earns both marks in (b)(ii).
@@ -357,9 +358,11 @@ Places where current questions, or their schemes, differ. No series or year is p
 | 1 | 1, 2, 3 | The C-4 and C-9 reports list leaving out whole numbers as a lost mark; C-14's scheme accepts that omission; the C-6 typical answer states them but its scheme does not say whether they are needed | State whole numbers in every formulation |
 | 2 | 1, 2, 6, 7, 8 | C-4, C-6 and C-14 need both variables defined as "number of"; C-12, C-13 and C-17 need only one | Define both as "number of" |
 | 3 | 7, 8 | Two 8-mark full graphical solutions share the marks differently: C-13 has method marks for the time or cost inequality and the minimum limits; C-17 has a mark each for cost, time and the three wholesaler limits, with no method marks | Keep the split of the chain you build from |
-| 4 | 1, 2, 4 | Non-negativity: C-9's scheme allows x ≥ 0 to be included; the C-14 report lists missing non-negativity as a loss; C-1 does not print it at all | Print x ≥ 0 and y ≥ 0 in the question, and expect it in formulations |
+| 4 | 2, 3, 4, 8, 15 | Non-negativity: C-9's scheme only allows x ≥ 0 to be included (y ≥ 50 and y ≤ x already force it); the C-14 report lists missing non-negativity as a loss; C-17 puts x ≥ 0 inside a B1 that may be implied, though y ≥ 10 and y ≤ x force it; C-18(a) gives a separate B1 for all three non-negativity conditions; C-1 does not print it (its three constraints already force x ≥ 5 and y > 0) | In a printed problem, print x ≥ 0 and y ≥ 0. In a formulation, expect them unless the other constraints already force them |
 | 5 | 14, 16, 17 | Simplex marks: a tableau and iteration are worth 2 and 2 in chains 14 and 16 and 3 and 3 in chain 17, where the tableau comes from the student's own formulation | Keep the split of the chain you build from |
 | 6 | 13, 14, 15 | Why a tableau is optimal: C-8 wants "no negative values in the objective row" ("positive" refused); C-18 wants no further iteration needed, with the reason | Write "no negative values in the objective row, so no further iteration is needed" |
+| 7 | 1, 2, 3, 11, 13 | Strict signs: C-4 and C-6 accept them for the first constraint mark only; C-9 and C-14 accept them for the first two constraint marks; C-10 accepts them in the final range of P; C-15 refuses them in the final range of k | Keep the rule of the chain you build from |
+| 8 | 4, 5, 6, 7, 8, 9 | Region mark: C-1 and C-16 need the correct region; C-3, C-12, C-13 and C-17 credit the student's own region | Keep the rule of the chain you build from |
 
 ---
 
@@ -492,7 +495,7 @@ No legacy question below has the same whole set of asks and set-up as a current 
 ### Three quantities, cut to two, then a graph
 
 - **L-4** (16). x gold, y silver and z bronze bouquets: roses 6, 4, 3; carnations 6, 6, 4; dahlias 6, 4, 4; at least 420 roses and 480 carnations, at most 720 dahlias.
-  - (a) [3] Three inequalities. (b) y = z: (i) [2] show 6x + 7y ≥ 420, 3x + 5y ≥ 240, 3x + 4y ≤ 360; (ii) [6] with profits £4, £2.50, £2.50, graph with region and objective direction (grid 0 to 120); (iii) [2] maximum profit and numbers. (c) [3] Profits £2, £6, £6: maximum and numbers.
+  - (a) [3] Three inequalities. (b) y = z: (i) [2] show 6x + 7y ≥ 420, 3x + 5y ≥ 240, 3x + 4y ≤ 360; (ii) [6] with profits £4, £2.50, £2.50, graph with region and objective direction (grid 0 to 120); (iii) [2] maximum profit and numbers. (c) [3] y = z again; profits £2, £6, £6: maximum and numbers.
 - **L-8** (14). x soft, y medium and z firm pillows: at least 100 soft and 200 medium, at least 400 in all; £4, £3, £4 with at most £1800; at least 40% medium.
   - (a) [3] Five inequalities. (b) Twice as many soft as firm: (i) [3] show 3x + 2y ≥ 800, 2x + y ≤ 600, y ≥ x; (ii) [5] draw the region; (iii) [2] greatest total number of pillows; (iv) [1] the number of each.
 - **L-10** (13). x basic, y standard and z luxury hampers: tins 6, 9, 9; packets 9, 6, 9; bottles 6, 12, 18; 600 tins and 600 packets available; at least 480 bottles used.
@@ -581,7 +584,7 @@ Rows are written in column order, with the value after the upright bar.
   - (a) [2] Three inequalities. (b)(i) [2] Why the first x pivot is 1. (ii) [7] Two iterations. (iii) [3] How optimality is known; P, x, y.
 - **L-39** (12). Maximise P = 3x + 2y. Columns P, x, y, r, s, t: (1, −3, −2, 0, 0, 0 ∣ 0), (0, 4, 5, 1, 0, 0 ∣ 36), (0, 2, 1, 0, 1, 0 ∣ 12), (0, 5, 2, 0, 0, 1 ∣ 35).
   - (a) [2] Three inequalities. (b)(i) [7] Two iterations from an x pivot, with a comment on optimality. (ii) [2] P, x, y. (iii) [1] r, s, t.
-- **L-45** (12). (a) A tableau, columns P, x, y, z, r, s: (5, 0, 0, 8, 1, 9 ∣ 12), (0, 5, 0, −2, 1, −1 ∣ 2), (0, 0, 15, 12, −1, 6 ∣ 3). Its r and s entries are wrong on the page; they should be (3, 6), (3, −4), (−3, 9). (b) Maximise P = 3x + 6y + 2z subject to 3x + 4y + 2z ≤ 2, x + 3y + 2z ≤ 1, all ≥ 0.
+- **L-45** (12). (a) A tableau, columns P, x, y, z, r, s: (5, 0, 0, 8, 1, 9 ∣ 12), (0, 5, 0, −2, 1, −1 ∣ 2), (0, 0, 15, 12, −1, 6 ∣ 3). The question does not link it to (b), and on its own it can be answered as printed. Read as the final tableau of (b), which the scheme intends, its r and s entries are wrong: they should be (3, 6), (3, −4), (−3, 9). (b) Maximise P = 3x + 6y + 2z subject to 3x + 4y + 2z ≤ 2, x + 3y + 2z ≤ 1, all ≥ 0.
   - (a)(i) [1] Why the tableau is optimal. (ii) [2] x, y, z, P. (b) [9] Solve by Simplex.
 - **L-56** (11). Part of a tableau with no objective row, columns x, y, r, s, t: (4, 3, 1, 0, 0 ∣ 33), (−1, 1, 0, 1, 0 ∣ 4), (2, 5, 0, 0, 1 ∣ 27).
   - (a) [2] Three inequalities. (b) Maximise P = 2x + 2y: (i) [7] solve from an x pivot; (ii) [2] P, x, y.
@@ -600,5 +603,5 @@ Rows are written in column order, with the value after the upright bar.
 
 ### Game solved by Simplex (mainly DF)
 
-- **L-51** (18). Pay-offs for the row player, rows I, II, III: (4, 2, 6), (2, 10, 1), (3, 1, 5).
+- **L-51** (18). Pay-offs for the row player, rows I, II, III: (4, 2, 6), (2, 10, 1), (3, 1, 5). Printed after (b): p1 + p2 ≤ 1, p1 ≥ 0, p2 ≥ 0, and a tableau with columns P, v, p1, p2, r, s, t, u: (1, −1, 0, 0, 0, 0, 0, 0 ∣ 0), (0, 0, 1, 1, 1, 0, 0, 0 ∣ 1), (0, 1, −4, −2, 0, 1, 0, 0 ∣ 0), (0, 1, −2, −10, 0, 0, 1, 0 ∣ 0), (0, 1, −6, −1, 0, 0, 0, 1 ∣ 0). The tableau for (c)(iii), same columns: (5, 0, 0, 0, 18, 4, 1, 0 ∣ 18), (0, 0, 0, 10, 2, 1, −1, 0 ∣ 2), (0, 0, 10, 0, 8, −1, 1, 0 ∣ 8), (0, 5, 0, 0, 18, 4, 1, 0 ∣ 18), (0, 0, 0, 0, 14, −13, 3, 10 ∣ 14).
   - (a) [1] Why never play III. (b) [3] With p1, p2 for I and II and value v, three inequalities of the form v ≤ ap1 + bp2. (c)(i) [4] One iteration of a printed tableau. (ii) [1] Why not optimal. (iii) [3] After two more iterations, show the value is 18/5 and give the row player's strategy. (d) [6] Given the value, find the column player's optimal mixed strategy.

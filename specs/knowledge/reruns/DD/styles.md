@@ -1,6 +1,6 @@
 # DD Linear programming: question styles
 
-Status: written by one agent from the exam chains, not yet checked. Not independently approved.
+Status: written by one agent from the exam chains; audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
 
 A loose layer over [chains.md](chains.md): parts that come back across chains. These are not rules. The number in square brackets is a guide mark from that question, not exam board backed. A "Legacy" list is a set of examples, not every case.
 
@@ -21,20 +21,20 @@ A loose layer over [chains.md](chains.md): parts that come back across chains. T
 
 ### Formulate from words
 
-**Shared:** variables stand for numbers of items; each limit becomes an inequality; say "maximise" or "minimise" with the objective.
+**Shared:** variables stand for numbers of items; each limit becomes an inequality; a whole formulation says "maximise" or "minimise" with the objective.
 
 **Differences:** C-4, C-6 and C-14 are whole questions; C-18(a) asks for the inequalities only; C-11(a) is a game.
 
 | Where | Parts |
 |---|---|
-| Current | C-4 [4], C-6 [4], C-14 [4], C-9(b)(i) [3], C-18(a) [3], C-11(a) [4] |
+| Current | C-4 [4], C-6 [4], C-14 [4], C-9(b)(i) [3], C-18(a) [3], C-11(a) [4]; also inside C-12(a), C-13(a) and C-17 |
 | Legacy | L-12(a) [4], L-26(a) [5], L-35(a) [5], L-57(a) [5], M-2(a) [5], M-1(a) [7] |
 
 ### Draw the lines and the feasible region
 
 **Shared:** plot each boundary and identify the region.
 
-**Differences:** blank grid (C-1), one line already drawn (C-3, C-12), most lines already drawn (C-16).
+**Differences:** blank grid with axes (C-1), grid with no axes (C-13, C-17), one line already drawn (C-3, C-12), most lines already drawn (C-16).
 
 | Where | Parts |
 |---|---|
@@ -43,7 +43,7 @@ A loose layer over [chains.md](chains.md): parts that come back across chains. T
 
 ### Find the best point on the graph
 
-**Shared:** compare vertices or slide an objective line, then answer in context.
+**Shared:** compare vertices or slide an objective line, then answer in context where there is one.
 
 **Differences:** C-1 has a fraction answer; C-3 wants whole numbers; C-9 and C-16 give a value that is not a profit.
 
@@ -65,7 +65,7 @@ A loose layer over [chains.md](chains.md): parts that come back across chains. T
 
 ### Change the problem
 
-**Shared:** say what a change does to the answer.
+**Shared:** work with a changed problem.
 
 **Differences:** which constraint changed (C-9), a limit removed (C-13), a new limit suggested (C-18), an opponent's habit (C-11). Legacy more often changes the profits.
 
@@ -82,7 +82,7 @@ A loose layer over [chains.md](chains.md): parts that come back across chains. T
 
 | Where | Parts |
 |---|---|
-| Current | C-8(b)(i) [2], C-5(b)(i) [2], C-11 [3]; also inside C-18(b)(i) |
+| Current | C-8(b)(i) [2], C-5(b)(i) [2], C-11 (a)(i) on the page, (b)(i) in the scheme [3]; also inside C-18(b)(i) |
 | Legacy | L-3(a) [2], L-5(a) [2], L-29(a) [3], M-3(a) [2], M-13(b) [2] |
 
 ### One iteration
@@ -93,7 +93,7 @@ A loose layer over [chains.md](chains.md): parts that come back across chains. T
 
 | Where | Parts |
 |---|---|
-| Current | C-8(b)(ii) [2], C-5(b)(ii) [2], C-11 [3]; two iterations inside C-18(b)(i) |
+| Current | C-8(b)(ii) [2], C-5(b)(ii) [2], C-11 (a)(ii) on the page, (b)(ii) in the scheme [3]; two iterations inside C-18(b)(i) |
 | Legacy | L-3(b)(ii) [3], L-5(b) [3], L-25(b)(i) [4], M-17(b)(i) [5], M-23(a) [5] |
 
 ### Say whether a tableau is optimal
@@ -109,21 +109,32 @@ A loose layer over [chains.md](chains.md): parts that come back across chains. T
 
 ### Read the answer from a tableau
 
-**Shared:** basic variables take the value column; the others are zero.
+**Shared:** basic variables take the value column, divided by the entry in their own column where it is not 1; the others are zero.
 
 **Differences:** C-8 changes the answer back to a minimum; C-5 finds a probability from the others; C-15 asks for a slack.
 
 | Where | Parts |
 |---|---|
-| Current | C-2 [1], C-8(c)(ii) [2], C-15(b) [1], C-5(c) [1], C-11(c)(i) [1] and (c)(ii) [1] |
+| Current | C-2 [1], C-8(c)(ii) [2], C-15(b) [1], C-5(c) [1], C-11(c)(i) [1] and (c)(ii) [1]; also inside C-18(b)(i) |
 | Legacy | L-7(c)(i) [2], L-27(c) [2], L-45(a)(ii) [2], M-17(d) [2], M-21(b)(i) [2] |
+
+### Explain or justify part of the model
+
+**Shared:** give the reason that links the situation to an expression, a line or an inequality.
+
+**Differences:** an area expression (C-9), a drawn line (C-12), limits that come from properties of a graph (C-16, a DA part). Legacy mostly says "show that".
+
+| Where | Parts |
+|---|---|
+| Current | C-9(a) [1], C-12(a)(i) [3], C-16(b)(i) to (iii) [1, 1, 2] |
+| Legacy | L-28(a) [1], L-31(a) [4], L-37(a) [1], L-46(a) [3], M-6(a) [3], M-9(a) [3] |
 
 ## Styles seen in legacy questions but in no current question
 
 - Find the inequalities from a drawn region: L-32, L-48, L-54, L-55.
 - Two objectives on one region: L-1, L-6, L-14, L-23.
-- Three quantities cut to two by an extra fact, then a graph: L-4, L-8, L-10, L-44, M-7.
+- Three quantities cut to two by an extra fact, then a graph: L-4, L-8, L-10, L-17, L-20, L-21, L-44, M-1, M-7, M-19, M-22.
 - List or count all the best whole-number answers: L-21(b)(iv), L-37(e)(ii), L-50(c)(ii), M-4(c).
 - An unknown constant inside a Simplex iteration: L-9, L-13, L-18, L-22.
 - A problem with no finite maximum: L-19.
-- Match tableaux to vertices of the region: M-21(b)(ii), M-26(b), M-38(b).
+- Say which point or vertex a tableau stands for: M-21(b)(ii), M-26(b), M-38(b).

@@ -1,6 +1,6 @@
 # DD Linear programming: legacy exam record, set 1, first half
 
-Status: built by one agent and audited twice by others; second-round fixes checked once. Not independently approved.
+Status: built by one agent; audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
 
 Sources: `L1.pdf` (legacy questions, set 1) and `L1m.pdf` (their mark schemes and examiner reports). This file covers every question that starts on `L1.pdf` pages 1-31; the second half is `exam-record-legacy1b.md`. Page numbers are PDF page numbers: `Q p` = `L1.pdf`, `S p` = `L1m.pdf` scheme, `R p` = `L1m.pdf` report. Entry L-n is question n of the pack.
 

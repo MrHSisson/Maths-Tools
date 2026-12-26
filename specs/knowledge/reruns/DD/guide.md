@@ -1,6 +1,6 @@
 # DD Linear programming (including the Simplex algorithm): entry page
 
-Status: **built and audited twice by agents; second-round fixes checked once and that check's findings applied, not yet rechecked; exam chains written, their check not yet applied. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **built and audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DD. AS covers DD1 and DD2 (formulating; solving graphically). A level adds DD3 and DD4 (the Simplex algorithm, slack variables, interpreting tableaux). Games solved as linear programmes (DF6) appear here only from the Simplex side.
 
@@ -8,8 +8,8 @@ AQA Further Maths, Decision, section DD. AS covers DD1 and DD2 (formulating; sol
 |---|---|
 | [roadmap.md](roadmap.md) | The readable layer: scope, the ideas in the order students meet them, choosing a method, how it is examined, how students go wrong |
 | [catalogues.md](catalogues.md) | The lookup layer: where each book starts, scope, vocabulary, facts with where printed, textbook question styles, exam chain families over all 117 entries, representations, errors, printed defects |
-| [chains.md](chains.md) | Exam chains with the parts, order and guide marks of real questions, legacy styles and differences to settle (not yet checked) |
-| [styles.md](styles.md) | Parts that recur across the chains, as a loose layer (not yet checked) |
+| [chains.md](chains.md) | Exam chains with the parts, order and guide marks of real questions, legacy styles and differences to settle |
+| [styles.md](styles.md) | Parts that recur across the chains, as a loose layer |
 | [cases.md](cases.md), [cases-oxford.md](cases-oxford.md) | 162 textbook rows from worked examples and exercises |
 | [books-notes.md](books-notes.md), [books-notes-oxford.md](books-notes-oxford.md) | Book by book: sequence, definitions, where books differ, warnings, defects |
 | [exam-record-current.md](exam-record-current.md) | 18 current entries, 128 marks, and the specification clauses |
@@ -33,7 +33,7 @@ AQA Further Maths, Decision, section DD. AS covers DD1 and DD2 (formulating; sol
 
 ## Before relying on it
 
-- One agent built each evidence file and one the combined files. Two rounds of six auditing agents followed (reports in agent-audit/) and their fixes were applied; the second round's fixes were then checked once on the changed lines, the findings of that check are applied but not rechecked, and no person has approved any of it.
+- One agent built each evidence file and one the combined files. Two rounds of six auditing agents followed (reports in agent-audit/) and their fixes were applied; the second round's fixes were then checked once on the changed lines, the findings of that check are applied. Three agents then checked the exam chains and styles and their fixes are applied; the latest fixes are being rechecked, and no person has approved any of it.
 - All Simplex content is A level only.
 - Several printed textbook statements are wrong, including an optimum given for an unbounded problem and the stopping rule behind it. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - Legacy entries show other styles only. They never change the order, wording or marks of current questions.

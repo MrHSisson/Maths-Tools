@@ -1,6 +1,6 @@
 # DD Linear programming: correction register
 
-Status: built and audited twice by agents; second-round fixes not yet rechecked; exam chains still to come. Not independently approved.
+Status: built and audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), [books-notes-oxford.md](books-notes-oxford.md) and the exam records). This register is for faults found **in this folder**.
 
@@ -80,3 +80,22 @@ Report: [agent-audit/round-changed.md](agent-audit/round-changed.md). The fixer 
 | R-D9 | L-39 report line cited R p122 | `L1m.pdf` p123 | **Fixed**: record |
 | R-D12, D13, D14 | k > 0 is given in C4 WE4.7b; C-7's vertices are named; what the parameter script covered | C4 PDF pp9-10; `C.pdf` p7 | **Fixed**: roadmap 2.6, catalogues 6, coverage |
 | R-F1 | found by the fixer while rechecking every chain row: S1 lacked the pivot explanation (L-3, L-11, L-29, L-36), printed initial tableaux, the M-28 and M-26 forms and slack meanings; S3 lacked its given; S7 (M-21) lacked its printed tableaux and sketch | exam records; `L2.pdf` p22 | **Fixed**: catalogues 6 |
+
+## Exam chain check
+
+Reports: [current](agent-audit/round-chains-current.md), [legacy set 1](agent-audit/round-chains-legacy1.md), [legacy set 2](agent-audit/round-chains-legacy2.md). One blocker, no rejection. The fixer checked the findings against their source pages.
+
+| ID | Fault | Checked against | Handling |
+|---|---|---|---|
+| X-B1 | catalogues section 6, S2 chain opened with completing a part-filled tableau; all four entries print it whole | `L1.pdf` pp7, 29-30; `L2.pdf` pp10, 23-24 | **Already fixed** by the changed-lines fixes (R-B3); the row was checked again and matches the pages. The "complete" and "printed" steps in the other family rows agree with chains.md |
+| X-D1 to D8 | chains 3, 7, 8, 9, 11, 14 and the C-6 note: ask wording, "connected" and "simple", the argument for x + y ≤ 11, what mark A1 needs, two report statements, printed graph, grids without axes | `C.pdf` pp11, 17-22; `Cm.pdf` pp7, 15, 17, 22, 23 | **Fixed**: chains |
+| X-D9, D10 | M-20 and M-31 called formulation-only; rows rely on earlier rows | chains.md legacy lines | **Fixed**: chains (wording; a note that rows build on earlier rows) |
+| X-D11 to D15 | "To settle": row 4 content and chains; rows for strict signs and the region mark | `Cm.pdf` pp2-5, 7, 9, 12, 14, 16, 19-20, 23 | **Fixed**: chains rows 4, 7, 8 |
+| X-D16 to D24 | styles: C-11 part labels, shared lines that fail for a listed example, missing current parts, a missing style, a short legacy list | `C.pdf` pp13, 17, 21 | **Fixed**: styles |
+| X-D25 | F3 row did not say C-16 is 10 of 14 marks graph theory | `C.pdf` pp19-20 | **Fixed**: catalogues 6 |
+| X-D26 to D29 | F4, F5, S1 and S6 rows lacked exceptions, follow-ups or asks | catalogues section 6 | **Already there** after the changed-lines fixes |
+| X-L1 | L-4(c) line lacked y = z | `L1.pdf` p4 | **Fixed**: chains |
+| X-L2 | L-45: did not say why the tableau is called wrong | `L1.pdf` p49; `L1m.pdf` p87; re-solved by script | **Fixed**: chains and catalogues S1 |
+| X-L3 | L-51 line lacked both printed tableaux and the probability conditions | `L1.pdf` pp54-55 | **Fixed**: chains |
+| X-L4, L5 | two shared lines in styles failed for L-45(a)(ii) and L-1(b)(i) | `L1.pdf` pp1, 49 | **Fixed**: styles |
+| X-M1 | M-26(b) listed as matching tableaux to a region; it has none | `L2.pdf` p28; `L2m.pdf` p44 | **Fixed**: styles |
