@@ -51,3 +51,20 @@ Views: Site, Developments, Tasks, Features, Decks, Workbench. Not yet looked at 
 ## Not checked
 
 Unused code inside functions, unused styles and images, npm dependencies, whether each document is accurate, the dashboard on screen.
+
+## Harry's answers and what is done (26 December 2026)
+
+- Done: the deck migration endpoint and the first knowledge base workflow are removed.
+- Design labs: all still used. Keep.
+- Computer Science: keep, well managed and separated from the rest.
+- Briefs: Harry asked what they hold; not yet decided.
+
+## Shells (Harry's intent: one page per tool, two shells, shared maths, per-tool shell settings in one place)
+
+From reading the routing; not tried on screen.
+
+- Decision and Mechanics: maths is shared. There are three shells: `ClassicDecisionShell`, `StudioSkill` (with `ExamStudio`) and the newer UI inside `DecisionShell`, which no normal route seems to reach (confirm first; `StudioSkill` imports three parts from that file).
+- Other question tools: `ToolShellCore` switches looks itself; two phone shells (`NarrowShell`, `NarrowShellStudio`).
+- Times Tables, Negative Operations, Multiplication Methods, Functional Skills: maths is copied between `src/classic/` and `src/tools/Generators/`.
+
+Proposed: each tool file holds its maths link and shell settings; one component picks Classic or Studio; `/studio-*` addresses redirect and their 32 files go; remove the unreached shell; split the four generators into one maths file and two layouts.
