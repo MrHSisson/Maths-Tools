@@ -17,7 +17,7 @@ Not covered by any tool: judging the model (assumption, limitation, why the answ
 
 ## Suggested order of work
 
-1. ~~Fix the three small faults~~ Done, 26 Dec 2026: duplicate options, "1 wraps", redundant bound.
+1. ~~Fix the three small faults~~ Done, 26 Dec 2026: duplicate options and "1 wraps". x ≥ 0 and y ≥ 0 stay listed beside other bounds on purpose: non-negativity is worth remembering (Harry).
 2. **Judging the model** as one shared part that Formulating, Graphical and the exam pages can all use. It recurs most across the chains and is missing everywhere.
 3. **Graphical gaps:** finish a partly drawn graph; explain a printed line; range of the objective; unknown coefficient.
 4. **Exam pages** (`/lp-exam-families`): one-markers first (chains 10, 12), then formulating (1 to 3), graphical (4 to 11), then Simplex (13 to 15). Reuse the generators above.

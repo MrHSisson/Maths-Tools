@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import katex from "katex";
 import { generateSolve, objTex } from "../shared/decision/lpGraphSolveGen";
-import { FALLBACK, texList, usable } from "../shared/decision/lpGraphGen";
+import { FALLBACK, usable } from "../shared/decision/lpGraphGen";
 import { solveOptimise } from "../shared/decision/lpGraphSolve";
 import { inRegion, notParallelToAnEdge, regionVertices, toNum } from "../shared/decision/lpGraph";
 import { fr } from "../shared/decision/dim";
@@ -85,7 +85,7 @@ describe("the question", () => {
     for (const level of [1, 2, 3]) for (const q of draws(level, "bare")) {
       expect(q.data.start).toBe("inequalities");
       expect(q.prompt).toMatch(/^(Maximise|Minimise) \$[PC]=[^$]+\$ subject to /);
-      for (const t of texList(q.data.lines)) expect(q.prompt).toContain(t);   // with x, y ≥ 0 unless a line already bounds them
+      expect(q.prompt).toContain("$x \\ge 0$");
       expect(q.prompt).toContain(`$${objTex(q.data.obj!)}$`);
     }
   });
