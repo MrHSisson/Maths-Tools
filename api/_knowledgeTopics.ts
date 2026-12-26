@@ -21,7 +21,7 @@ export const readerTopics = new Map<string, Topic>([
   ["MC", {
     title: "Work, Energy and Power", handoff: "mechanics/MC-work-energy-and-power",
     status: "Audited by Codex, Sonnet and Opus; findings fixed, apart from checks that need sources we do not have. Not independently approved.",
-    sections: [...start, ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record", "Exam questions"], ["s-register", "Skill register"], ...end],
+    sections: [...start, ["condensed", "Condensed families"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record", "Exam questions"], ["s-register", "Skill register"], ...end],
   }],
   ["MD", {
     title: "Circular Motion", handoff: "mechanics/MD-circular-motion",
