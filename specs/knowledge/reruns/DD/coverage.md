@@ -1,6 +1,6 @@
 # DD Linear programming: coverage
 
-Status: built and audited twice by agents; second-round fixes not yet rechecked; exam chains still to come. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: built and audited twice by agents; second-round fixes checked once and that check's findings applied, not yet rechecked; exam chains written, their check not yet applied. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -72,13 +72,20 @@ Six more fresh-context agents, each with its own report in agent-audit/.
 | round2-books-b | O14 and O30 all (59 rows) | cases-oxford, books-notes-oxford; Oxford statements elsewhere |
 
 - They raised 10 distinct blockers, including one false rule (an objective coefficient as a parameter). All are in [correction-register.md](correction-register.md) with the discrepancies.
-- The replacement parameter rule was tested by script on random regions, bounded and unbounded, with vertical edges and side vertices.
+- The replacement parameter rule was tested by script on random regions, bounded and unbounded, with vertical edges and side vertices. That test covered the neighbour rule; the stated scope of the gradient short cut was tested in round-changed.
 - The fixer opened source pages only where a finding needed checking.
+
+## Check of the lines changed by the round 2 fixes
+
+One fresh-context agent, [agent-audit/round-changed.md](agent-audit/round-changed.md): 6 blockers and 14 discrepancies, all applied. It lists the source pages it viewed and did not view.
+
+- The fixer re-opened the question pages behind B1 to B5 and the chain-row discrepancies (and the C-8 scheme, C4 PDF pp28-29, the L-51 scheme, report pages `L1m.pdf` pp113, 117, 120, 123), and compared every chain row in catalogues section 6 again with the asks in the exam records. It did not re-open every question page of every family.
+- The rule for working back one iteration was tested by script on random problems (36 847 pivots, no failure); the old wording failed in 7009 of 17 977 later iterations.
 
 ## Not checked
 
 - The synthesis agent did not view the other source pages and did not re-solve the 117 exam entries or 162 textbook rows; it relied on the records.
 - Page locators in roadmap.md and catalogues.md were not re-opened one by one.
-- chains.md and styles.md are not written, so there is no mark-by-mark layer yet and no chain check.
-- The fixes made after the second audit round have not been checked by anyone else. A check limited to the changed lines is the next step.
+- chains.md and styles.md are written; the findings of their check are not yet applied.
+- The fixes made after the changed-lines check (below) have not been checked by anyone else.
 - No formulae booklet was among the sources.

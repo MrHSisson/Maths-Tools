@@ -1,6 +1,6 @@
 # DD Linear programming: legacy exam record, set 1, second half (L-29 to L-60)
 
-Status: built by one agent and audited twice by others; second-round fixes not yet rechecked. Not independently approved.
+Status: built by one agent and audited twice by others; second-round fixes checked once. Not independently approved.
 
 Sources: `L1.pdf` (legacy questions, set 1, 62 pages) and `L1m.pdf` (their mark schemes and examiner reports, 125 pages). Page numbers are PDF page numbers: `Q p` = `L1.pdf`, `S p` = `L1m.pdf` scheme pages, `R p` = `L1m.pdf` report pages.
 
@@ -389,7 +389,7 @@ Q p43; S p74-76; R p123. Topic (J): DD3, DD4; A level.
 ### (b)(iii) 1 mark
 - **Answer.** r = 0, s = 0, t = 7.
 - **Scheme (S p76).** B1ft.
-- **Report (R p123).** (a): inequalities were "often" given as equations with slacks; "Quite a few" used <, > or ≥. (b): well understood apart from "a few" slips; those using fractions and row operations did best; this tableau form is said to be likely in future; values in (ii) and (iii) got full credit provided no negatives remained in the top row. Some evidently did not know how the pivot is identified (R p122).
+- **Report (R p123).** (a): inequalities were "often" given as equations with slacks; "Quite a few" used <, > or ≥. (b): well understood apart from "a few" slips; those using fractions and row operations did best; this tableau form is said to be likely in future; values in (ii) and (iii) got full credit provided no negatives remained in the top row. Some evidently did not know how the pivot is identified.
 
 ## L-40 (14 marks) Sunbeds: justify constraints, graph, redundant constraint, points objective
 

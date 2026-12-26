@@ -1,8 +1,8 @@
 # DD Linear programming (including the Simplex algorithm): catalogues
 
-Status: built and audited twice by agents; second-round fixes not yet rechecked; exam chains still to come. Not independently approved. No tool, generator or lesson is designed here.
+Status: built and audited twice by agents; second-round fixes checked once and that check's findings applied, not yet rechecked; exam chains written, their check not yet applied. Not independently approved. No tool, generator or lesson is designed here.
 
-The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark exam chains will be in chains.md, and parts that recur across them in styles.md; neither is written yet.
+The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark exam chains are in [chains.md](chains.md), and parts that recur across them in [styles.md](styles.md).
 
 **Reading the citations.** `C4` = Cambridge chapter 4 (PDF pages). `H3` = Hodder chapter 3 (printed pages). `O14` = Oxford section 14.1 and `O30` = Oxford section 30.1 (printed pages). `spec` = A level specification (printed pages). `C-n` = [exam-record-current.md](exam-record-current.md); `L-n` = [exam-record-legacy1a.md](exam-record-legacy1a.md) and [exam-record-legacy1b.md](exam-record-legacy1b.md); `M-n` = [exam-record-legacy2.md](exam-record-legacy2.md). (J) marks a judgement or working of our own. "Script" means checked by computer.
 
@@ -43,7 +43,7 @@ An entry can count under several clauses. DF6 (A level, game as a linear program
 | Minimisation by Simplex | C-8; C4 WE4.17, Ex4C Q9, MP4 Q14; H3 WE3.7; O30 p915 | Named in DD3 |
 | ≥ constraints in Simplex with infeasible origin | O30 p917, WE4, Ex30.1B Q9, Q10, Q11, Q12 | Not named; no exam entry needs it; O30 calls general methods outside its syllabus |
 | Two-stage, big-M, artificial variables | Named only, H3 p51 | Not named; no exam entry |
-| Equality (a linking equation or a fixed value) used to remove a variable, usually before a graph | L-4, L-8, L-10, L-17, L-20, L-21, L-44, M-1, M-7, M-19, M-22, M-29, M-31; C4 WE4.6; H3 Ex3.1 Q8; O14 WE4, Ex14.1B Q6, Q7, Assessment Q6 | Not named; inside DD1 and DD2 through context. **Examined** |
+| Equality (a linking equation or a fixed value) used to remove a variable, usually before a graph | L-4, L-8, L-10, L-17, L-20, L-21, L-44, M-1, M-7, M-19, M-22, M-29, M-31; C4 WE4.4, WE4.6, MP4 Q11; H3 Ex3.1 Q8; O14 WE4, Ex14.1B Q6, Q7, Assessment Q6 | Not named; inside DD1 and DD2 through context. **Examined** |
 | Equality constraint inside Simplex, shifted origin, diagnosing infeasibility | O30 Ex30.1B Q2, Q11, Q12; C4 Ex4C Q10 (a lower bound on one variable); H3 Ex3.1 Q10(iii) (a graphical case with no feasible point) | Not named; no exam entry |
 | Spreadsheet solver | O14 p464 | Outside |
 
@@ -142,20 +142,20 @@ Each of the 117 entries has one main family (J), counted by script. Marks are wh
 | Family | Typical chain (J) | Entries | Marks |
 |---|---|---:|---:|
 | F1 Formulate only | two forms: variables → objective → inequalities (C-4, C-6, C-14, M-31, which goes on to ask why the problem is not easily graphed, to eliminate a variable and why a staff limit does not fit); or variables given, ask only for a stated number of simplified inequalities, no objective (L-2, L-15, L-24, L-33, L-49, L-60) | 10 | 69 |
-| F2 Given region or objective line | four forms: region drawn → write the inequalities → optimum (L-48, L-54); region drawn → one or more optima → write the inequalities (L-32, L-55); sketch with unlabelled lines → identify them → solve for a vertex → solve the problem → added constraint and new optimum (M-16); region and objective line drawn → choose the vertex (C-7) | 6 | 58 |
-| F3 Inequalities given | draw, or finish, the graph and shade → optimise: maximum, minimum or both (often a second objective or a limitation) | 8 | 75 |
-| F4 Two-variable context | formulate or justify → draw → objective line or vertices → maximum, minimum or both → follow-up (new objective or condition, a value worked backwards, which inequality does not affect the region (L-40(c)), how many combinations give the maximum (L-37(e)(ii), L-50(c)(ii)), a list of possible objective values (M-27(d)), one plan giving a stated value (M-8(d)(i)), or a limitation or assumption) | 35 | 508 |
-| F5 Three variables to two | formulate → use the linking fact → draw → maximum or minimum → the value or the numbers, as asked → (follow-up: M-7(b)(v), M-19(c)(iii), M-22(e)) | 11 | 180 |
-| F6 Parameter range | compare the vertex with its two neighbours (edge gradients also work here, §2.6 of the roadmap) → range of the coefficient → range of the value | 1 | 5 |
+| F2 Given region or objective line | four forms: region drawn → write the inequalities → optimum (L-48, L-54); region drawn → one or more optima → write the inequalities (L-32, L-55); problem printed (objective and constraints) with a sketch whose lines are numbered and vertices lettered → match the lines to their equations → solve two given equations for a vertex → solve the problem (the other vertices are given) → added constraint (show its simplified form) and new optimum (M-16); region, named vertices and objective line drawn → choose the optimal vertex (C-7) | 6 | 58 |
+| F3 Inequalities given | draw, or finish, the graph and shade → optimise: maximum, minimum or both (often a second objective or a limitation). C-16 is mainly graph theory: after the graph it justifies the constraints from properties of a graph, asks for the missing integer condition, lists feasible whole-number pairs and draws a graph | 8 | 75 |
+| F4 Two-variable context | formulate or justify → draw → objective line or vertices → maximum, minimum or both → follow-up (new objective or condition, a value worked backwards, which inequality does not affect the region (L-40(c)), how many combinations give the maximum (L-37(e)(ii), L-50(c)(ii)), a list of possible objective values (M-27(d)), one plan giving a stated value (M-8(d)(i)), or a limitation or assumption). Two current entries differ. C-9: explain the area expression → formulate → state a limitation → a changed graph is printed → say which constraint changed → largest area from that graph (nothing is drawn). C-12: one line is printed on the grid → explain how it relates to the problem, defining variables → finish the graph and find the maximum profit → state an assumption | 35 | 508 |
+| F5 Three variables to two | formulate → use the linking fact → draw → maximum or minimum → the value or the numbers, as asked → (follow-up: a second objective, L-4(c); all the optimal combinations, L-21(b)(iv); a changed time limit, M-7(b)(v); a price worked backwards, M-19(c)(iii); a restriction dropped, M-22(e)) | 11 | 180 |
+| F6 Parameter range | triangular region drawn, with its vertices and the optimal vertex stated → (step, not asked: compare that vertex with its two neighbours, or use the edge gradients, which also work here (roadmap §2.6), to get the range of the coefficient) → range of the value of P | 1 | 5 |
 | F7 Three variables reduced, no graph | formulate → combine into a double inequality → largest value of one variable → the other two at that value | 1 | 8 |
-| S1 Simplex | (formulate, or write the inequalities back from a printed tableau) → tableau or equations → iterate → optimal? → values, slacks, which inequality still has slack (L-45 instead opens by reading a printed optimal tableau, then solves a separate problem) | 28 | 347 |
-| S2 Finish or continue a tableau | complete (where it is printed part-filled; M-11 and M-23 print it whole) → iterate → interpret, including slacks (M-28, which also continues a printed tableau, is counted in S1; J); L-7 then recovers an unknown objective coefficient from the final values | 4 | 46 |
-| S3 Read a tableau | basic and non-basic → value | 1 | 1 |
-| S4 Unknown k | (write the inequalities from the tableau) → iterate with k → sign conditions → substitute → finish; C-15 has no iteration (optimal tableau with k → sign conditions → read a slack); L-9 asks for no range of k: it gives k = 1 (explain why the maximum is reached), then k = 3 (iterate and interpret) | 5 | 62 |
-| S5 Unbounded | tableau → why no pivot → iterate → conclude → changed objective | 1 | 15 |
-| S6 Minimisation | state the change of objective → tableau → iterate → minimum | 1 | 8 |
-| S7 Simplex with graph | M-21: iteration → why not yet optimal → read the maximum from a later tableau → match tableaux to vertices → how to use fewer iterations. M-38: solve graphically → one iteration → say which point the new tableau is → slacks at the **final** solution (from the graph, both 0) | 2 | 24 |
-| S8 Game as a linear programme | (dominance) → payoffs → constraints in v (the programme may be printed) → tableau → iterate → strategy → value; follow-up (a changed strategy, C-11; the other player's strategy by equations, L-51) | 3 | 38 |
+| S1 Simplex | problem given in words, as inequalities or as a printed initial tableau (formulate; or write the inequalities or objective back: L-25, L-30, L-36, L-39, L-56, M-17, M-26) → (name the slacks or write equations) → tableau (completed where part-filled: M-13, M-15) or equations → (explain the pivot: L-3, L-11, L-29, L-36) → iterate (M-26 also asks which point an iteration stands for) → optimal? → values, slacks (and what they mean: M-34, M-36), which inequality still has slack. M-28 formulates, then continues a printed later tableau. Other endings: suggest a change so that a missing product is made (C-18); comment on the plan (M-13, M-15); from printed later equations, say why the problem is solved, give the solution and how many iterations the other first choice would have needed (M-30). L-45 instead opens by reading a printed optimal tableau, then solves a separate problem | 28 | 347 |
+| S2 Finish or continue a tableau | tableau printed whole after one or more iterations → (name the slacks and say how many inequalities: M-11) → (choose and explain the pivot: L-7; L-27 gives the column) → one iteration → why optimal → P and the variables, with what is asked about slack: slack values (L-27, M-11), how many inequalities there were (M-23), how many still have slack (L-7, L-27, M-11, M-23); L-7 then recovers an unknown objective coefficient from the final values. M-28, which also continues a printed tableau, is counted in S1 (J) | 4 | 46 |
+| S3 Read a tableau | final tableau printed → basic and non-basic → tick the optimal P, x and y from four options | 1 | 1 |
+| S4 Unknown k | (write the inequalities back from the printed tableau: L-13, L-22; display the problem in a tableau: L-18; complete a part-filled one: L-9) → iterate with k → sign conditions → substitute → finish; C-15 has no iteration (optimal tableau with k → sign conditions → read a slack); L-9 asks for no range of k: it gives k = 1 (explain why the maximum is reached), then k = 3 (iterate and interpret) | 5 | 62 |
+| S5 Unbounded | problem printed → tableau → why no pivot from one column → identify the pivot and explain → one iteration → state x, y and z → why P has no finite maximum → changed objective: new initial tableau and one iteration → its maximum | 1 | 15 |
+| S6 Minimisation | minimisation printed, with the new objective P and the slack variables supplied → state one further modification (maximise P) → complete the initial tableau → one iteration → the tableau after one further iteration is printed → say how it shows the optimum → optimal solution of the original problem | 1 | 8 |
+| S7 Simplex with graph | M-21: initial and first tableaux printed → one iteration → why not yet optimal → a further tableau printed: read the maximum → sketch of the region printed: match the tableaux to vertices → how to use fewer iterations. M-38: problem printed → solve graphically → one iteration → say which point the new tableau is → slacks at the **final** solution (from the graph, both 0) | 2 | 24 |
+| S8 Game as a linear programme | pay-off matrix printed → (why a strategy is never played: C-5, L-51) → constraints in v (C-5 prints the programme; C-11 asks for the formulation; L-51 for three inequalities) → initial tableau (completed in C-5 and C-11; printed in L-51) → one iteration (L-51: then why it is not optimal) → the final tableau, or part of it, is printed (the candidate does no further iterations) → a probability (C-5), or the strategy and the value (C-11; L-51 shows a stated value) → follow-up (a changed strategy, C-11; the other player's strategy by equations, L-51) | 3 | 38 |
 
 Entries by family:
 
@@ -213,7 +213,7 @@ Method of the Simplex entries: 43 of the 46 A level entries iterate (not C-2, C-
 | Tableau | P first, objective row first (books); objective row last (some schemes); "Equation" or "Row" column; basic-variable column (O30) |
 | Equations in place of a tableau | M-30, M-34; M-38's scheme (equations only) and M-37's (equations first, then a tableau) |
 | Table of all basic solutions beside the graph | O30 p907 |
-| Context data table | ingredients by product (M-13, M-15, M-28); recipe lists (M-29, M-33) |
+| Context data table | resources by product (M-13, M-15, M-28); recipe lists (M-29, M-33) |
 | Blank tableau grid | slack headings left for the candidate (C-5, C-11) or printed (C-8) |
 | Part of a final tableau | some columns only (C-5(c), C-11(c)) |
 | Other graph forms (current pack) | shaded region with no vertex labels (C-9(c)); triangle whose vertices are stated in words (C-10); grid with no axes (C-13, C-17) against scaled blank axes (C-1) |
@@ -235,7 +235,7 @@ Examiner reports (each record entry quotes its report) and book warnings.
 | Inequalities not simplified | L-2, L-10, L-15, L-21, L-24, L-33, L-60, M-1 | |
 | Strict or reversed signs, equations or slacks where inequalities are asked | C-15, L-13, L-22, L-25, L-30, L-39, L-56, M-4 | |
 | Scale too small for the later parts | M-6, M-8 | |
-| Line drawn wrongly or missing; scale misread | C-16, L-8, L-10, L-12, L-20, L-21, L-23, L-28, L-31, L-35, L-37, L-40, L-42, L-44, M-19, M-35 | C4 p4 (gradients) |
+| Line drawn wrongly or missing; scale misread | C-16, L-8, L-10, L-12, L-20, L-21, L-23, L-28, L-31, L-35, L-37, L-40, L-42, L-44, M-19, M-35, L-6, L-14, L-17, L-26 | C4 p4 (gradients) |
 | Wrong region, unclear shading, region not labelled, answer outside the region | M-2, M-6, C-1, C-16, L-1, L-6, L-17, L-21, L-28, L-26, M-8, M-9, M-14, M-25 | |
 | No objective line, unlabelled line, wrong gradient, or drawn through the origin and shaded against | M-7, L-4, L-17, L-20, L-31, L-59, L-35, L-37, L-38, L-40, L-46, M-2 | |
 | Read from the graph without solving | L-14, L-28 | C4 p9 |
@@ -309,7 +309,7 @@ Full tables: [books-notes.md](books-notes.md) (C4-D1 to D15, H3-D1 to D6) and [b
 | M-9, M-14, M-29, M-38 | 5x + y for 5x + 3y; 60 for 6000; 4x for 2x; 8/7 for 6/7 |
 | M-31 | a constraint left out of the scheme |
 | M-23 | printed tableau impossible: the u column holds 1 in two constraint rows; do not reuse it as a model |
-| M-25 | (d) does not fix a single whole-number answer unless the new red line passes through the new vertex; the scheme credits (35, 20) (J) |
+| M-25 | (d) does not say how many more red bricks are needed, so it does not fix a single whole-number answer: requirements of 7201 to 7400 also allow other plans, though 7401 to 7500 give only (35, 20), which the scheme credits (J) |
 | M-35, M-38 | question prints a strict sign where ≤ is meant; omits x, y ≥ 0 |
 
 Smaller misprints and mark-code slips are noted entry by entry in the records.

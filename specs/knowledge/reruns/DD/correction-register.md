@@ -61,3 +61,22 @@ Six fresh-context auditors (round2-current, round2-legacy1a, round2-legacy1b, ro
 | round2-legacy1a | D1-D15 | All applied (D1-D3 with current item 7; D6 with current item 5); the blocker is C2 above. D11: the same overstatement corrected in the L-22 record |
 | round2-legacy1b | D1-D20 | All applied (D5 with current item 5, D6 with legacy1a D7, D9 earlier with C9, D8 with the current-pack round). D7: M-3 added as well, by the same scheme-credit test; blockers are C9 and C10 above |
 | round2-legacy2 | 1-29 | All applied (8 with legacy1a D5; parts of 10, 12-14, 19, 22 and 28 in earlier batches); blockers are C4-C7 above. 2: the claimed "x > 10" defect withdrawn. 6: the Line 1 measurement withdrawn and Line 3 recorded instead. 10: M-22 added as L-19 left the list, so the count stays 13 |
+
+## Check of the lines changed by the round 2 fixes
+
+Report: [agent-audit/round-changed.md](agent-audit/round-changed.md). The fixer checked each blocker on its source pages. None was rejected.
+
+| ID | Fault | Checked against | Handling |
+|---|---|---|---|
+| R-B1 | S8 chain: one iteration only is asked, then a final tableau is printed; L-51 prints the initial tableau too and asks why not optimal | `C.pdf` pp4-6, 12-14; `L1.pdf` pp54-55; `L1m.pdf` pp97-98 | **Fixed**: catalogues 6 |
+| R-B2 | S6 chain (C-8): the supplied P and slacks, the one further modification, the printed final tableau and the optimality ask were missing | `C.pdf` pp7-9; `Cm.pdf` p6 | **Fixed**: catalogues 6 |
+| R-B3 | S2 chain: all four tableaux are printed whole (no "complete" step); pivot and optimality asks were missing | `L1.pdf` pp7, 29-30; `L2.pdf` pp10, 23-24 | **Fixed**: catalogues 6 |
+| R-B4 | F4 chain fitted neither C-9 nor C-12 | `C.pdf` pp9-11, 14-15 | **Fixed**: both named as variants |
+| R-B5 | F2 chain: M-16's lines are numbered, not unlabelled, and the problem is printed | `L2.pdf` pp16-17 | **Fixed**: catalogues 6 |
+| R-B6 | roadmap 2.8: "reciprocal of the entry under the row's own slack" holds only for a first iteration | C4 PDF pp28-29; script | **Fixed**: the variable that has just left the basis |
+| R-D1 to D6 | S1, S4, S5, F5, F6, F3 chain rows lacked givens or asks | the question pages named in the report | **Fixed**: catalogues 6 |
+| R-D7 | M-25(d) "unique only if the new line passes through the new vertex" is false | `L2m.pdf` p44; integer search: 7401 to 7500 red bricks also give only (35, 20) | **Fixed**: roadmap 2.6, catalogues 9 |
+| R-D8, D10, D11 | equality row short of C4 WE4.4 and MP4 Q11; line-error row short of L-6, L-14, L-17, L-26; "ingredients" for three different resources | C4 PDF pp5, 28; `L1m.pdf` pp113, 117, 120 | **Fixed**: catalogues 2.2, 8, 7 |
+| R-D9 | L-39 report line cited R p122 | `L1m.pdf` p123 | **Fixed**: record |
+| R-D12, D13, D14 | k > 0 is given in C4 WE4.7b; C-7's vertices are named; what the parameter script covered | C4 PDF pp9-10; `C.pdf` p7 | **Fixed**: roadmap 2.6, catalogues 6, coverage |
+| R-F1 | found by the fixer while rechecking every chain row: S1 lacked the pivot explanation (L-3, L-11, L-29, L-36), printed initial tableaux, the M-28 and M-26 forms and slack meanings; S3 lacked its given; S7 (M-21) lacked its printed tableaux and sketch | exam records; `L2.pdf` p22 | **Fixed**: catalogues 6 |
