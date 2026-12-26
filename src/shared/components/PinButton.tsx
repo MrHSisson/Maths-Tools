@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Bookmark, Check, ChevronDown, Pencil, Pin, Plus, Printer, Trash2, X } from "lucide-react";
 import type { QuestionKeeperMenu } from "../questionKeeper";
-import { useLayoutMode } from "../layoutMode";
+import { coarsePointer, useLayoutMode } from "../layoutMode";
 import { useRestyle } from "../useRestyle";
 
 /** The saved-questions control (toolbar; phone: the bottom bar). The main half saves / unsaves the question on screen (filled while it is
@@ -17,7 +17,7 @@ export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: Q
   const restyle = useRestyle();
   const [open, setOpen] = useState(false);
   // on a phone or a touch screen the controls are touch targets (40px); the panel opens towards the side that has room, so it never runs off the screen
-  const touch = useLayoutMode().phone || (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);   // a finger on a tablet held sideways too
+  const touch = useLayoutMode().phone || coarsePointer();   // a finger on a tablet held sideways too
   const wrap = useRef<HTMLDivElement>(null);
   const [alignLeft, setAlignLeft] = useState(false);
   useLayoutEffect(() => {

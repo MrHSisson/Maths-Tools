@@ -28,6 +28,12 @@ export function tabletViewportOf(o: { coarse: boolean; shortSide: number; portra
   return o.portrait ? TABLET_VIEWPORT.upright : TABLET_VIEWPORT.sideways;
 }
 
+// ── The phone preview (/preview) frames the site at a bigger screen's size. Inside that frame the site must not read the phone's touch screen as
+// "this is a phone or tablet", or it would not behave like the screen being previewed. The frame is told apart by its window name.
+export const PREVIEW_FRAME = "mt-preview";
+/** a finger-first device (never true inside the phone preview's frame) */
+export const coarsePointer = (): boolean => typeof window !== "undefined" && window.name !== PREVIEW_FRAME && window.matchMedia("(pointer: coarse)").matches;
+
 // ── "View as": the landing-page menu lets a teacher treat this device as a phone or a laptop (to preview, or when a device guesses wrong).
 // Kept per device (localStorage), shared across tabs, and applied by every shell through useLayoutMode(). It changes the layout logic, not the
 // browser's own width, so the CSS that depends on the real width (e.g. Tailwind's lg:) still follows the actual window.
@@ -48,7 +54,7 @@ export function phoneDeviceOf(o: { width: number; coarse: boolean; shortSide: nu
 }
 const readPhone = (): { width: number; coarse: boolean; shortSide: number } => (typeof window === "undefined"
   ? { width: 1366, coarse: false, shortSide: 768 }
-  : { width: window.innerWidth, coarse: window.matchMedia("(pointer: coarse)").matches, shortSide: Math.min(window.screen?.width ?? Infinity, window.screen?.height ?? Infinity) });
+  : { width: window.innerWidth, coarse: coarsePointer(), shortSide: Math.min(window.screen?.width ?? Infinity, window.screen?.height ?? Infinity) });
 export function usePhoneDevice(): boolean {
   const [dev, setDev] = useState(readPhone);
   useEffect(() => {
@@ -67,7 +73,7 @@ export function useTabletViewport(): void {
     const apply = () => {
       const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
       if (!meta) return;
-      const want = tabletViewportOf({ coarse: window.matchMedia("(pointer: coarse)").matches, shortSide: Math.min(window.screen?.width ?? Infinity, window.screen?.height ?? Infinity), portrait: window.matchMedia("(orientation: portrait)").matches, override }) ?? TABLET_VIEWPORT.normal;
+      const want = tabletViewportOf({ coarse: coarsePointer(), shortSide: Math.min(window.screen?.width ?? Infinity, window.screen?.height ?? Infinity), portrait: window.matchMedia("(orientation: portrait)").matches, override }) ?? TABLET_VIEWPORT.normal;
       if (meta.getAttribute("content") !== want) meta.setAttribute("content", want);
     };
     apply();
