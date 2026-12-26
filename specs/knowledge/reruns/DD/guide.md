@@ -1,6 +1,6 @@
 # DD Linear programming (including the Simplex algorithm): entry page
 
-Status: **built and audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DD. AS covers DD1 and DD2 (formulating; solving graphically). A level adds DD3 and DD4 (the Simplex algorithm, slack variables, interpreting tableaux). Games solved as linear programmes (DF6) appear here only from the Simplex side.
 
@@ -33,7 +33,7 @@ AQA Further Maths, Decision, section DD. AS covers DD1 and DD2 (formulating; sol
 
 ## Before relying on it
 
-- One agent built each evidence file and one the combined files. Two rounds of six auditing agents followed (reports in agent-audit/) and their fixes were applied; the second round's fixes were then checked once on the changed lines, the findings of that check are applied. Three agents then checked the exam chains and styles and their fixes are applied; the latest fixes are being rechecked, and no person has approved any of it.
+- One agent built each evidence file and one the combined files. Two rounds of six auditing agents followed (reports in agent-audit/) and their fixes were applied; the second round's fixes were then checked on the changed lines, and the findings of that check applied. Three agents then checked the exam chains and styles. A last check of the changed lines found no blocker; its six small wording points are fixed and not rechecked. No person has approved any of it.
 - All Simplex content is A level only.
 - Several printed textbook statements are wrong, including an optimum given for an unbounded problem and the stopping rule behind it. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - Legacy entries show other styles only. They never change the order, wording or marks of current questions.

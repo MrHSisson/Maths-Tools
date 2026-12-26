@@ -1,6 +1,6 @@
 # DD Linear programming: legacy exam record, set 2 (M-1 to M-39)
 
-Status: built by one agent; audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
+Status: built by one agent; audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Not independently approved.
 
 Sources: `L2.pdf` (questions, 37 pages) and `L2m.pdf` (mark schemes and examiner reports, 66 pages). Page numbers below are PDF page numbers: `Q p` = `L2.pdf`, `S p` = `L2m.pdf` scheme, `R p` = `L2m.pdf` report. Every page of both files was viewed as an image. `L2m.pdf` p1 is blank apart from the footer, p2-63 are schemes, p64-66 are reports.
 

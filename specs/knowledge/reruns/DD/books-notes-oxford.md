@@ -1,6 +1,6 @@
 # DD textbook notes (Oxford)
 
-Status: built by one agent; audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
+Status: built by one agent; audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Not independently approved.
 
 ## Books
 

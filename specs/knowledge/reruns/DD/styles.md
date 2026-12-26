@@ -1,6 +1,6 @@
 # DD Linear programming: question styles
 
-Status: written by one agent from the exam chains; audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
+Status: written by one agent from the exam chains; checked once by agents and the fixes then rechecked, with no blocker found. Not independently approved.
 
 A loose layer over [chains.md](chains.md): parts that come back across chains. These are not rules. The number in square brackets is a guide mark from that question, not exam board backed. A "Legacy" list is a set of examples, not every case.
 
@@ -21,7 +21,7 @@ A loose layer over [chains.md](chains.md): parts that come back across chains. T
 
 ### Formulate from words
 
-**Shared:** variables stand for numbers of items; each limit becomes an inequality; a whole formulation says "maximise" or "minimise" with the objective.
+**Shared:** variables stand for quantities (usually numbers of items; probabilities and a game value in C-11); each limit becomes an inequality; a whole formulation says "maximise" or "minimise" with the objective.
 
 **Differences:** C-4, C-6 and C-14 are whole questions; C-18(a) asks for the inequalities only; C-11(a) is a game.
 

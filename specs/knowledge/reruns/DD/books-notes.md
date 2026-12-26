@@ -1,6 +1,6 @@
 # DD textbook notes
 
-Status: built by one agent; audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
+Status: built by one agent; audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Not independently approved.
 
 Books: C4 (Cambridge ch.4, cited by PDF page 1-29) and H3 (Hodder ch.3, cited by printed page 43-57, which is PDF page 1-15). Oxford (O14, O30) is in books-notes-oxford.md. The worked examples and exercise questions are in cases.md, with defect codes matching those below. Wording here is our own. (J) marks a judgement.
 

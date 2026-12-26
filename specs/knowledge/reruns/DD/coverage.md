@@ -1,6 +1,10 @@
 # DD Linear programming: coverage
 
-Status: built and audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+
+## Last check
+
+The lines changed after the chain checks were checked once more against the pages: no blocker, six harmless wording points. Those six are fixed and have not been rechecked.
 
 ## Specification
 
@@ -86,7 +90,7 @@ One fresh-context agent, [agent-audit/round-changed.md](agent-audit/round-change
 
 - The synthesis agent did not view the other source pages and did not re-solve the 117 exam entries or 162 textbook rows; it relied on the records.
 - Page locators in roadmap.md and catalogues.md were not re-opened one by one.
-- The fixes made after the changed-lines check and after the chain check are being rechecked.
+- The six small wording fixes made after the last check (see Last check) are not rechecked.
 - No formulae booklet was among the sources.
 
 ## Chain check

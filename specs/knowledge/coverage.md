@@ -7,7 +7,7 @@ This tracks consolidation here. Existing tool and source progress lives in [sour
 | [DA](decision/DA-graphs/README.md) | I | I | I | I | I | I | [1b · 214 pages, 90 entries](decision/DA-graphs/review.md) | pending |
 | [DB](decision/DB-networks/README.md) | I | I | I | I | I | I | [1b · 404 pages, 141 entries](decision/DB-networks/review.md) | pending |
 | [DC](decision/DC-network-flows/README.md) | I | I | I | I | I | I | [1b · 234 pages, 53 entries](decision/DC-network-flows/review.md) Current 17 totals differ. | pending |
-| [DD](decision/DD-linear-programming/README.md) | I | I | I | I | I | I | [1b · 434 pages, 117 entries](decision/DD-linear-programming/review.md) | pending |
+| [DD](decision/DD-linear-programming/README.md) | S | M | M | M | M | M | [Guide](reruns/DD/guide.md), [18 current chains and 99 legacy entries](reruns/DD/chains.md), 162 textbook rows. Agent-audited, not independently approved. | pending |
 | [DE](decision/DE-critical-path-analysis/README.md) | I | I | I | I | I | I | [1b · 246 pages, 50 entries](decision/DE-critical-path-analysis/review.md) Check current 6 and 7 by content. | pending |
 | [DF](decision/DF-game-theory/README.md) | S | M | M | M | M | M | [Guide](reruns/DF/guide.md), [19 current chains and 27 legacy entries](reruns/DF/chains.md), 164 textbook rows. Agent-audited, not independently approved. | pending |
 | [DG](decision/DG-binary-operations/README.md) | S | M | M | M | M | — | [Guide](reruns/DG/guide.md), [26 exam chains](reruns/DG/chains.md), 258 textbook rows. Agent-audited, not independently approved. No dedicated legacy pair. | pending |

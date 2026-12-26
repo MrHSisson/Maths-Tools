@@ -1,6 +1,6 @@
 # DD Linear programming: correction register
 
-Status: built and audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
+Status: built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), [books-notes-oxford.md](books-notes-oxford.md) and the exam records). This register is for faults found **in this folder**.
 

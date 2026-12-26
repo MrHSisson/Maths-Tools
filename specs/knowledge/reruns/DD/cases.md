@@ -1,6 +1,6 @@
 # DD textbook cases
 
-Status: built by one agent; audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
+Status: built by one agent; audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Not independently approved.
 
 Sources: C4 (Cambridge ch.4, PDF pages 1-29), H3 (Hodder ch.3). Oxford (O14, O30) is in cases-oxford.md. Page numbers for C4 are PDF pages; for H3 they are printed page numbers (printed pp43-57 = PDF pages 1-15). Every row is one worked example, activity or exercise question, or one lettered part of it where the parts are split (so C4 has 72 rows for 62 items); no rows are merged. Textbook questions carry no marks. "Found" is this pass's own solution (by hand and by script with exact fractions); for worked examples it says whether the printed working agrees. Defect codes are listed in books-notes.md. Matrices and tableaux are written row by row, rows separated by " / "; a tableau is objective row first and right-hand value last. Clause numbers are a judgement (J). DD1 and DD2 are AS and A level; DD3 and DD4 (Simplex) are A level only (specification and AS pages).
 

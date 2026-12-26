@@ -8,9 +8,10 @@ Strand: Maths
 - **For Harry:** 11 marking differences to settle, at the end of `chains.md`.
 - **Also:** `vercel.json` now includes the DG reader files (that pattern is near its 256-character limit). The reader was dropping some asterisks and angle brackets as formatting; fixed in DG's files, other topics not checked. DG row updated in `specs/knowledge/coverage.md`.
 - **DF Game theory knowledge base, finished to the same standard:** in `specs/knowledge/reruns/DF/` and on the Knowledge Base tab: guide, roadmap, catalogues, 19 current exam chains (129 marks), the 27 legacy entries as legacy-only styles (323 marks), question styles, both exam records, 164 textbook rows and book notes. Two audit rounds, a chain check and a changed-lines check; the first round found one blocker, since fixed, and no later check found one. A last check of the fixes found no blocker. Not independently approved. 7 marking differences to settle, at the end of its `chains.md`. DF row updated in `specs/knowledge/coverage.md`.
-- **Not done:** DB, DC, DD, DE; for DG the source HTML copies were not checked (its nine PDFs matched their recorded fingerprints); the DG and DF tabs were not viewed on a live deployment.
+- **DD Linear programming knowledge base, same standard:** in `specs/knowledge/reruns/DD/` and on the Knowledge Base tab: guide, roadmap, catalogues, exam chains for all 18 current entries (128 marks) and the 99 legacy entries (1316 marks), question styles, four exam record files, 162 textbook rows and book notes. Two six-part audit rounds, chain checks and two changed-lines checks; blockers found along the way were fixed, and the last check found none. Six small wording fixes since are not rechecked. Not independently approved. Marking differences to settle are at the end of its `chains.md`. DD row updated in `specs/knowledge/coverage.md`.
+- **Not done:** DB, DC, DE; for DG the source HTML copies were not checked (its nine PDFs matched their recorded fingerprints); the DG, DF and DD tabs were not viewed on a live deployment.
 
-Branch: `claude/busy-babbage-3wsvpp`. Files: `specs/knowledge/reruns/DG/`, `specs/knowledge/reruns/DF/`, `api/_knowledgeTopics.ts`, `vercel.json`, `specs/knowledge/coverage.md`.
+Branch: `claude/busy-babbage-3wsvpp`. Files: `specs/knowledge/reruns/DG/`, `specs/knowledge/reruns/DF/`, `specs/knowledge/reruns/DD/`, `api/_knowledgeTopics.ts`, `vercel.json`, `specs/knowledge/coverage.md`.
 
 Agent: Claude Code
 Notes: planner Build Log block, "DG Binary operations knowledge base".

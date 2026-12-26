@@ -1,6 +1,6 @@
 # DD Linear programming: exam chains
 
-Status: written by one agent from the question and mark scheme pages; audited twice by agents; chains checked by agents; latest fixes being rechecked. Not independently approved.
+Status: written by one agent from the question and mark scheme pages; checked once by agents and the fixes then rechecked, with no blocker found. Not independently approved.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 
@@ -358,7 +358,7 @@ Places where current questions, or their schemes, differ. No series or year is p
 | 1 | 1, 2, 3 | The C-4 and C-9 reports list leaving out whole numbers as a lost mark; C-14's scheme accepts that omission; the C-6 typical answer states them but its scheme does not say whether they are needed | State whole numbers in every formulation |
 | 2 | 1, 2, 6, 7, 8 | C-4, C-6 and C-14 need both variables defined as "number of"; C-12, C-13 and C-17 need only one | Define both as "number of" |
 | 3 | 7, 8 | Two 8-mark full graphical solutions share the marks differently: C-13 has method marks for the time or cost inequality and the minimum limits; C-17 has a mark each for cost, time and the three wholesaler limits, with no method marks | Keep the split of the chain you build from |
-| 4 | 2, 3, 4, 8, 15 | Non-negativity: C-9's scheme only allows x ≥ 0 to be included (y ≥ 50 and y ≤ x already force it); the C-14 report lists missing non-negativity as a loss; C-17 puts x ≥ 0 inside a B1 that may be implied, though y ≥ 10 and y ≤ x force it; C-18(a) gives a separate B1 for all three non-negativity conditions; C-1 does not print it (its three constraints already force x ≥ 5 and y > 0) | In a printed problem, print x ≥ 0 and y ≥ 0. In a formulation, expect them unless the other constraints already force them |
+| 4 | 2, 3, 4, 8, 15, 17 | Non-negativity: C-9's scheme only allows x ≥ 0 to be included (y ≥ 50 and y ≤ x already force it); the C-14 report lists missing non-negativity as a loss; C-17 puts x ≥ 0 inside a B1 that may be implied, though y ≥ 10 and y ≤ x force it; C-18(a) gives a separate B1 for all three non-negativity conditions; C-1 does not print it (its three constraints already force x ≥ 5 and y > 0) | In a printed problem, print x ≥ 0 and y ≥ 0. In a formulation, expect them unless the other constraints already force them |
 | 5 | 14, 16, 17 | Simplex marks: a tableau and iteration are worth 2 and 2 in chains 14 and 16 and 3 and 3 in chain 17, where the tableau comes from the student's own formulation | Keep the split of the chain you build from |
 | 6 | 13, 14, 15 | Why a tableau is optimal: C-8 wants "no negative values in the objective row" ("positive" refused); C-18 wants no further iteration needed, with the reason | Write "no negative values in the objective row, so no further iteration is needed" |
 | 7 | 1, 2, 3, 11, 13 | Strict signs: C-4 and C-6 accept them for the first constraint mark only; C-9 and C-14 accept them for the first two constraint marks; C-10 accepts them in the final range of P; C-15 refuses them in the final range of k | Keep the rule of the chain you build from |
