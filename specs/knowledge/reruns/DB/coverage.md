@@ -1,0 +1,56 @@
+# DB Networks: coverage
+
+Status: self-checked, audit pending, not independently approved.
+
+## Specification
+
+| File | Pages | Read by |
+|---|---|---|
+| spec.pdf (7367) | 1 (printed 28) | current exam record; synthesis |
+| AS.pdf (7366, version 1.2) | 2 (printed 21-22) | current exam record; synthesis |
+
+DB1-DB5 all covered; wording identical on both.
+
+## Exam packs
+
+Page counts and page reading are as each record states them.
+
+| Pack | Question pages | Scheme and report pages | Read as images | Entries | Marks | Entries with an examiner report |
+|---|---:|---:|---|---:|---:|---|
+| Current (C, Cm) | 22 | 24 | all | 23 | 133 | 14: C-1 to C-10, C-18 to C-21 |
+| Legacy 1 (L1, L1m) | 60 | 96 | all | 60 | 608 | 60 |
+| Legacy 2 (L2, L2m) | 50 | 68 | all | 58 | 564 | 48: all except L2-37, 38, 39, 41, 45, 47, 49, 53, 54, 56 |
+
+Records: [current](exam-record-current.md), [legacy 1](exam-record-legacy1.md), [legacy 2](exam-record-legacy2.md). 141 entries in all, each in one family in [catalogues.md](catalogues.md) section 6. 137 are DB entries.
+
+- L1-22 cannot be solved or checked: its diagram is missing from the pack.
+- No page of any pack prints a series, year or level, so nothing is dated or split AS/A level.
+
+## Textbooks
+
+| Book | File pages | Read as images | Case rows |
+|---|---|---|---:|
+| Cambridge chapter | C2.pdf p1-28 | all | 55 |
+| Hodder chapter | H2a.pdf, H2b.pdf (printed 22-42) | all | 48 |
+| Oxford sections 12.3-12.6 | O12.pdf p1-32 (printed 360-391) | all | 112 |
+
+No book supplied answers. Oxford sections 12.1 and 12.2 and any chapter review pages were not supplied.
+
+Case files: [cases.md](cases.md) (Cambridge and Hodder), [cases-oxford.md](cases-oxford.md). Notes: [books-notes.md](books-notes.md), [books-notes-oxford.md](books-notes-oxford.md).
+
+## Checks at synthesis
+
+- All seven evidence files and audit-criteria.md were read in full.
+- Entry counts and marks recounted by script from the three records (23/133, 60/608, 58/564); every entry placed in exactly one family by script; demand rows checked for duplicates and unknown ids.
+- Case-file rows counted by script.
+- Rules derived in this folder tested by script on random small networks: closed, fixed-end, fixed-start and free-end route inspection against exhaustive search (including 0, 2, 4 and 6 odd nodes); the deletion lower bound on shortest-distance, incomplete and non-shortest complete networks; twice the spanning tree; the four network-change rules; L1-25's simple-graph maximum.
+- Pages viewed again by the synthesis: both specification files; all of C.pdf; Cm.pdf p8 and p22-24; all of C2.pdf; all of the Hodder chapter; Oxford printed pp360-361, 368-369, 372-377, 380-387.
+- Word counts in catalogues section 3 are from PDF text layers and are approximate.
+
+## Not read or not done
+
+- The synthesis did not reopen L1.pdf, L1m.pdf, L2.pdf or L2m.pdf, the other Cm.pdf pages, or Oxford pp362-367, 370-371, 378-379, 388-391. Statements about those rest on the records and case files, each made by one reader.
+- Transcribed weights and table entries have had no second reader.
+- The HTML and text exports and inventories listed in manifest.json were not among the supplied sources and were not used.
+- chains.md and styles.md are not written.
+- No audit of these files has been made yet.
