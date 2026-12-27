@@ -35,7 +35,7 @@ AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commu
 ## Before relying on it
 
 - One agent built the exam record, one the textbook rows and notes, and one the combined files. Agents then audited them in two rounds and found no blocker. A further agent wrote the chains and styles, and a fresh one checked them and found no blocker. A last agent checked the lines changed by the round 2 and chain fixes and found no blocker. Its four small fixes were not rechecked. A later Codex audit then found three blockers and five discrepancies ([correction-register.md](correction-register.md)); those fixes are not yet rechecked. No person has approved any of it.
-- Several printed statements in the textbooks are wrong, including a definition of period, three false tasks or answers and a test for non-isomorphism stated too strongly. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
+- Several printed statements in the textbooks are wrong, including a definition of period, a false task, a false answer, an ambiguous task and a test for non-isomorphism stated too strongly. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - The books disagree on two things that change answers: whether closure is part of "binary operation", and which of two composed transformations a table does first.
 - The current exam pack prints no series, year or level, and has no examiner report for nine entries.
 - Clause, level and family labels are judgements.

@@ -300,7 +300,7 @@ Rows: C7 0, C8 7, H7 9, O15 0, O31 8 (total 24).
 | C8 Ex8B Q7 p13 | DG11, DG8, DG12 | 3 under ×7 | a table; b verify group; c isomorphic to C6 | - | - | order 3,2,6,4,5,1; 3 generates |
 | C8 Ex8B Q8 p13 | DG11, DG8 | 1 under x\*y = (x+2y) mod 6 | a table generated; b not a group | "Generated" by a non-associative operation (C8-D6) | Powers taken from the left | {1,3,5}: rows 315, 531, 153; no identity, not associative |
 | C8 MP3 p15 | DG11 | 5 under x\*y = (x+3y) mod 6 | Table generated | Operation on Z6 not a group | - | {2,5}, identity 2 |
-| C8 MP9 p16 | DG11, DG9 | Order 15, a of period 3, b not a power of a | a elements; b powers of ab; c proper non-trivial subgroups | Under-specified (C8-D7) | - | with b of period 5: a^i b^j; (ab)^n = a^n b^n; {1,a,a^2}, {1,b,..,b^4} |
+| C8 MP9 p16 | DG11, DG9 | Order 15, a of period 3, b not a power of a | a elements; b powers of ab; c proper non-trivial subgroups | Period of b not given (C8-D7) | - | a^i b^j (i < 3, j < 5) for period 5 or 15; (ab)^n = a^n b^n, reduced using the period of b; {1,a,a^2}, and {1,b,..,b^4} if b has period 5 or {1,b^3,b^6,b^9,b^12} if 15 |
 | H7 Discussion p112 | DG9 | - | Are cyclic groups always abelian | - | - | yes, powers commute |
 | H7 Activity 7.1 p112 | DG9, DG4 | {1,2,4,8} ×15 | Show cyclic by table | - | - | generator 2 (or 8) |
 | H7 E7.7 p113 | DG11 | {1,i,-1,-i} | Generators | - | - | i, -i; printed table has one wrong entry (H7-D2) |
@@ -348,7 +348,7 @@ Rows: C7 0, C8 3, H7 9, O15 0, O31 17 (total 29).
 |---|---|---|---|---|---|---|
 | C8 WE8.11 p11-12 | DG12 | {1,2} ×3 vs WE8.2; two order-4 subgroups; rotations vs Z4 | a, b not isomorphic; c isomorphic | - | Three arguments: order, self-inverses or subgroup count, mapping generator to generator | Agrees: O-0, P-1, Q-2, R-3 (P-3, R-1 also works) |
 | C8 Ex8B Q3 p13 | DG10, DG12 | Group of Q2 | Use Lagrange to show isomorphic to C3 | - | Prime order | order 3, so cyclic |
-| C8 Ex8B Q5 p13 | DG11, DG12 | <3> under ×10 | a construct; b show isomorphic to a group of Q4 | - | - | a {1,3,7,9}, cyclic of order 4; **b is false** against Q4's group (C8-D5) |
+| C8 Ex8B Q5 p13 | DG11, DG12 | <3> under ×10 | a construct; b show isomorphic to a group of Q4 | - | - | a {1,3,7,9}, cyclic of order 4; b cannot match the rectangle's Klein group, only a cyclic group as mentioned in Q4(b) (J; ambiguous, C8-D5) |
 | H7 E7.10 p119 | DG12 | (Z4,+) and {1,i,-1,-i} | Show isomorphic | - | Printed reason is only "one-to-one correspondence" (H7-D3) | isomorphic: 0-1, 1-i, 2-(-1), 3-(-i) |
 | H7 Ex7.6 Q1 p119 | DG12 | Abelian, non-abelian | Cannot be isomorphic | - | Proof | - |
 | H7 Ex7.6 Q2 p119 | DG12, DG9 | R+ under ×, R under + | Isomorphic | Infinite groups (beyond DG12) | log map | - |

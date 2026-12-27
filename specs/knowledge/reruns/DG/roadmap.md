@@ -137,7 +137,7 @@ H7 (pp.112, 121) and O31 (pp.942, 955) print "smallest **non-negative** n". That
 
 - A **subgroup** of G is a subset that is itself a group under the same operation (H7 p116; O31 p946).
 - **Test**: contains the identity; closed; contains the inverse of each of its elements (C8 p4; O31 p946 adds "non-empty"). Associativity comes with G.
-- **Trivial** subgroup: {e}. **Non-trivial**: any other, including G itself. **Proper**: any subgroup except G, so **{e} is proper**. All three group chapters agree (C8 p5; H7 p116, which warns that some books differ; O31 p946), and so do the schemes (C-8(c), C-26(b)). "Proper non-trivial" excludes both ends (C-1, C-16(d)).
+- **Trivial** subgroup: {e}. **Non-trivial**: any other, including G itself. **Proper**: any subgroup except G, so **{e} is proper** when G has more than one element. All three group chapters agree (C8 p5; H7 p116, which warns that some books differ; O31 p946), and so do the schemes (C-8(c), C-26(b)). "Proper non-trivial" excludes both ends (C-1, C-16(d)).
 - **To find them** (these steps are for a finite group; an infinite group can have endlessly many subgroups, such as the multiples of each whole number in (ℤ, +), so there use the test on a given set, as in O31 E1 pp.946-947) (J):
   1. use Lagrange to list the possible orders (section 2.11);
   2. in a finite group, take the powers of each element: each set ⟨g⟩ is a subgroup (H7 E7.9; C-8(c)(ii), C-16(d)). In an infinite group the inverses (negative powers) are needed too; H7 p117 says positive powers are enough there, which is wrong (H7-D7);
