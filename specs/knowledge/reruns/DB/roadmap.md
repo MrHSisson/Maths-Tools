@@ -68,8 +68,8 @@ The problem: the shortest route that covers every arc at least once, returning t
 | Fixed ends s and t | the rule above | L1-11(b), L1-17(b), L1-34(b), L1-44(b) |
 | Ends free, two odd nodes | repeat nothing | |
 | Ends free, four odd nodes | repeat only the cheapest path between two odd nodes; start and finish at the other two | C-8(b), C-11(b), L1-11(c), L1-17(c), L1-34(c), L1-44(c) |
-| Ends free, six or more odd nodes | pair all but two, choosing the cheapest such set | none found |
-| Start fixed, finish chosen | try every allowed finish. An even node can be best if the start is even | |
+| Ends free, six or more odd nodes | pair all but two, choosing the cheapest such set | no exam entry (H 2.2.6, O 12.5B 6b) |
+| Start fixed, finish chosen | try every allowed finish. An even node can be best if the start is even | L2-42(b)(ii); H 2.2.3 |
 
 - **Number of visits to a node:** half its degree after the repeats are added, for a closed route (C p13, O p377). For an open route the two ends each need one more half (J). Whether the start and finish count as one visit or two depends on the wording (L1-59 counts both).
 - **Writing the route:** asked in 14 legacy entries and no current entry; many routes are valid (L1-45). C p12 advises not writing it unless asked.
@@ -84,7 +84,7 @@ The problem: the shortest route that covers every arc at least once, returning t
 | Cambridge | a least weight **Hamiltonian cycle** (each node exactly once) (C p17) | a closed route through every node that **may revisit** (C p19) |
 | Hodder | the shortest closed route visiting every node **at least once** (H p33); "classical" = exactly once, "practical" = at least once | another name for a Hamiltonian cycle (H p33) |
 | Oxford | visit every node and return in least distance (O p380); classical = Hamiltonian cycle, practical = revisits allowed | a Hamiltonian cycle (O p380) |
-| Current papers | usually "visit each place at least once" or a round of deliveries, with a table of shortest distances or a network | |
+| Current papers | a tour that visits each place at least once (C-1), or a round of visits or deliveries (C-9, C-13, C-17, C-19, C-23), from a table or a network | the whole round, revisits allowed where the question says "at least once" (C-1) |
 
 **Classical and practical.** To solve a practical problem, first make the complete network of **shortest distances**, solve the classical problem on it, then turn the answer back into a real route (H p33, O p380; L1-9, L1-18, L1-31, L1-60). Cambridge does not teach the conversion.
 
