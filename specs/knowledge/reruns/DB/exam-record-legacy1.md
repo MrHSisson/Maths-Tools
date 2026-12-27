@@ -173,3 +173,141 @@ Givens: miles. AB 6, BD 7, AD 4, AC 16, CD 18, DE 19, EF 20, FI 17, FG 21, EG 10
 
 Report: "almost always very well answered"; in (b) weaker students "often" confused edge and vertex.
 Own check: agrees. No ties; unique tree.
+
+### L1-11: route inspection, then open routes
+DB3. 8 marks. Q p12; S pp15-16; R p88.
+
+Givens: 3×3 street layout with diagonals and two outer arcs, metres. AB 90, BC 80, AD 120, AE 60, BE 200, CE 70, CF 120, AG 300 (arc), CI 300 (arc), DG 120, DE 200, EF 200, FI 120, EG 50, EH 200, EI 50, GH 60, HI 90. Total 2430 stated.
+
+**(a) 5 marks.** Round trip from B. Odd vertices B, D, F, H: BD 210 (BAD) + FH 210 (FIH) = 420; BF 200 (BCF) + DH 180 (DGH) = 380; BH 260 (BAEGH or BCEGH) + DF 340 (DGEIF) = 600. Length 2810.
+Scheme: M1 three sets of pairs; A2,1 totals; m1 2430 + their smallest; A1 CSO.
+**(b) 1 mark.** From H, finishing at B: H and B stay odd, repeat DF only: 2430 + 340 = 2770. B1F (2430 + their DF).
+**(c)(i) 1 mark.** Any start and finish: repeat the cheapest single pair DH: 2610. B1F (2430 + their minimum; needs the M1).
+**(c)(ii) 1 mark.** Start at B or F (finish at the other). B1, "B, F only".
+
+Report: (a) "well-answered" (drilled), arithmetic "sometimes" weak; for the changed situations "many failed completely"; semi-Eulerian cases need study.
+Own check: agrees.
+
+### L1-12: table of six shops, both bounds and the lower-bound diagram
+DB4. 11 marks. Q p13; S pp16-18; R p89.
+
+Givens: minutes, symmetric. AB 16, AC 10, AD 25, AE 26, AF 40, BC 20, BD 19, BE 18, BF 50, CD 14, CE 22, CF 31, DE 11, DF 32, EF 42. Round trip from A.
+
+**(a) 1 mark.** Time of ACFDEBA: 118. B1.
+**(b) 4 marks.** Nearest neighbour from A: A C D E B F A = 10 + 14 + 11 + 18 + 50 + 40 = 143. M1 tour from A visiting at least 4 vertices; m1 all; A1 correct order; B1 143.
+**(c) 4 marks.** Delete A: tree on B-F: BE 18, ED 11, DC 14, CF 31 = 74; add AC 10 and AB 16. Bound 100.
+Scheme: M1 spanning tree + 2 different edges from A (tree as edges, not lengths; two lengths from A or their sum 26 condoned; no diagram needed); A1 correct tree; A1 correct edges (not lengths) from A; B1 100.
+**(d) 2 marks.** Sketch and comment: network AB, AC, BE, ED, DC, CF. B1 labelled diagram; E1 needs both "the bound does not make a cycle" (OE) and "a tour is greater than 100" as a strict inequality.
+
+Report: (a) "very few" errors. (b): tours written under the table "usually" scored fully; working only in the table "often" hid the order. (c): "very many" showed too little working and lost some or all marks; edges must be identified. (d): "very few" gave the needed explanation, "often" noting it was not a tour without saying the tour must exceed 100.
+Own check: agrees. Own search: true minimum 118, the tour in (a).
+
+### L1-13: Prim on nine villages, then one village cut off
+DB2 (DB5). 9 marks. Q p14; S pp18-19; R p89.
+
+Givens: square with both diagonals through centre E, miles. AB 8, BC 15, AD 10, AE 14, BE 5, CE 13, CF 6, DE 17, EF 12, DG 4, GE 11, EH 7, EI 16, FI 14, GH 11, HI 9.
+
+**(a)(i) 4 marks.** Prim from E: EB, EH, AB, HI, AD, DG, EF, FC. M1 6+ edges, no cycles, edges not lengths or vertices, first 2 correct; B1 8 edges; A1 AB third; A1 all.
+**(a)(ii) 1 mark.** 61. B1.
+**(a)(iii) 2 marks.** M1 6+ edges, connected, no cycle; A1 correct with labels.
+**(b) 2 marks.** B unavailable: least tree on the other eight. Remove AB and BE and add one edge (11): 61 − 13 + 11 = 59.
+Scheme: M1 delete BA, BE and reconnect with 1 edge, or a 7-edge spanning tree without B (list or diagram; follow through from their (iii)); A1 59. 59 alone scores 2/2.
+Alternative (own): the reconnecting edge can be GE or GH (both 11), so there are two minimum trees; the scheme does not name the edge.
+
+Report: "very high scoring", "many" full marks. (a)(i) presented more clearly than on the previous summer's paper; "very few" left the tree unlabelled. (b) "no problem at all"; the only error was adding the wrong length; a "considerable minority" started again without B.
+Own check: agrees.
+
+### L1-14: newspaper round, route inspection with appearances
+DB3. 8 marks. Q p15; S pp19-20; R p89.
+
+Givens: metres. AD 30, DG 60, AC 105, DC 90, DF 30, GF 90, AB 195, GH 165, CB 75, CE 30, FE 15, FH 90, BE 120, EH 120. Total 1215 stated. Round trip from A.
+
+**(a) 1 mark.** Why each street cannot be walked exactly once from A and back: there are odd vertices (A, B, G, H). E1; "non-Eulerian" condoned.
+**(b) 5 marks.** AB 180 + GH 165 = 345; AG 90 (ADG) + BH 210 (BCEFH) = 300; AH 150 (ADFH) + BG 210 = 360. Length 1515.
+Scheme: M1 three sets of pairs; A2,1 totals; M1 1215 + their smallest (PI); A1 CSO 1515.
+**(c) 2 marks.** Occurrences of (i) F: 3; (ii) H: 2. B1, B1. Carries the repeated paths ADG and BCEFH.
+
+Report: (a) and (b) answered well; "the only significant error" was BG as 225 rather than 210. (c) caused problems, "usually" (c)(i), with 2 the common wrong answer.
+Own check: agrees.
+
+### L1-15: message costs, Prim on a table, then one member leaves
+DB2 (DB5). 9 marks. Q p16; S pp21-22; R p89.
+
+Givens: 8×8 symmetric table, pence. A: B 15, C 10, D 12, E 16, F 11, G 14, H 17. B: C 15, D 14, E 15, F 16, G 16, H 15. C: D 11, E 10, F 12, G 14, H 9. D: E 11, F 12, G 14, H 12. E: F 13, G 15, H 14. F: G 14, H 8. G: H 13.
+
+**(a)(i) 4 marks.** Prim from A: AC 10, CH 9, HF 8, CE 10, CD or ED 11 (tie), HG 13, DB 14. M1 5+ edges, no cycles, edges not lengths or vertices, first 4 correct; B1 7 edges; A1 CD (or ED) fifth; A1 all.
+**(a)(ii) 2 marks.** M1 spanning tree with 5+ edges; A1 correct and labelled (either CD or ED).
+**(a)(iii) 1 mark.** 75p. B1.
+**(b) 2 marks.** H leaves: new minimum 70p. Remove CH, HG, HF; add FA and one of GC, GA, GD, GF. M1 that, or a 6-edge spanning tree without H; A1 70. 70 alone scores 2/2.
+
+Report: a problem for "some" candidates, who did not understand Prim or Kruskal and kept looking for a route; better candidates did well. Candidates applied Prim but failed to show which edges, often working inside the table; an explicit statement of the order of choice is wanted. (b): "many" removed two edges instead of three; others gave unexplained numbers.
+Own check: agrees. Own search: two minimum trees on all eight (CD or DE); eight on the seven without H.
+
+### L1-16: bread deliveries, bounds that meet
+DB4. 10 marks. Q p17; S pp22-23; R p90.
+
+Givens: minutes, symmetric. AB 3, AC 11, AD 15, AE 5, BC 18, BD 12, BE 4, CD 5, CE 16, DE 10. Round trip from B.
+
+**(a) 1 mark.** Time of BACDEB: 33. B1.
+**(b) 3 marks.** Nearest neighbour from B ("another upper bound"): B A E D C B = 3 + 5 + 10 + 5 + 18 = 41. M1 tour visiting all; A1 correct tour; B1 41.
+**(c) 4 marks.** Delete C: tree AB 3, BE 4, ED 10 = 17; add CD 5 and CA 11. Bound 33. M1 spanning tree without C and 2 different edges from C (drawn or listed); A1 tree; A1 edges; B1 33.
+**(d) 2 marks.** Sketch and comment: the edges AB, BE, ED, DC, CA form a tour, so 33 is optimal. M1 correct network (may be earned in (c)); A1 optimal (OE).
+
+Report: "very accessible"; "vast majority" full marks on (a) and (b), errors being slips; most knew (c) though a "minority" still think only the answer matters; those succeeding in (c) "usually" got full marks in (d).
+Own check: agrees.
+
+### L1-17: gritting with parallel roads; three kinds of route
+DB3. 10 marks. Q p18; S pp23-24; R p90.
+
+Givens: ladder network, km. A-F two roads 10 and 18; B-E two roads 10 and 18; C-D two roads 28 and 34; AB 7, BC 7, FE 9, ED 9. Total 150 stated. Depot at A.
+
+**(a) 5 marks.** Odd vertices A, C, D, F: AC 14 (ABC) + FD 18 (FED) = 32; AF 10 + CD 26 (CBED) = 36; AD 26 + CF 24 = 50. Length 182.
+Scheme: M1 three sets of pairs in letters; A2,1 totals (26 + 24 may be left unadded if called too big); m1 150 + their smallest (PI); A1 cso 182.
+**(b) 2 marks.** From A to finish at C: repeat FD: 168. M1 (PI, or 182 − AC); A1 168. Unsupported 168 scores 2/2.
+**(c)(i) 2 marks.** Any start and finish: repeat AF: 160. M1 (PI); A1. Unsupported 160 scores 2/2.
+**(c)(ii) 1 mark.** C and D, both and only. B1.
+
+Report: (a) well attempted though "many" mis-paired or mis-measured; "almost all" found AC + FD = 32, but full credit needed all pair sums right. (b) and (c) "not well answered": much confusion about what to add to or take from 150 or "180".
+Own check: agrees. A shortest path, not a direct edge, is needed for CD (26, not 28).
+
+### L1-18: six locations: shortest times, both bounds
+DB4 (DB1). 15 marks. Q pp19-20; S pp24-26; R p90.
+
+Givens: road network, minutes: PQ 30, QR 20, QU 11, RS 16, PU 14, RU 30, US 10, ST 12, UT 12. Table gives row Q (P 25, R 20, S 21, T 23, U 11) and TU 12.
+
+**(a)(i) 2 marks.** Why shortest P to R is 40. E1 route PUSR (= 40); E1 less than any other route, or one other quoted (PQR 50, PUQR 45, PUR 44, PUTSR 54).
+**(a)(ii) 2 marks.** PR 40, PS 24, PT 26, PU 14, RS 16, RT 28, RU 26, ST 12, SU 10, TU 12. B1 6+ correct above or below the diagonal; B1 all.
+**(b)(i) 4 marks.** Nearest neighbour from Q on the table: Q U S T P R Q = 11 + 10 + 12 + 26 + 40 + 20 = 119. M1 tour visiting vertices once; m1 all; A1 order; B1 119.
+**(b)(ii) 2 marks.** Route with every place passed: Q U S T U P U S R Q. M1 any expansion of TP or PR (PI); A1.
+**(c) 5 marks.** Delete Q: tree PU 14, US 10, SR 16, and UT or ST 12 = 52; add QU 11 and QR 20. Bound 83. M1 spanning tree without Q and 2 different edges from Q; A1 UT or TS in a correct tree; B1 4 edges in a labelled tree without Q; A1 correct two edges; B1 83.
+
+Report: (a) "many" lost a mark by only checking PUSR is 40; "very few" marks lost in the table. (b): "some" used the diagram despite "on the table"; "many" gave only a number; "most" missed the point of (b)(ii) and repeated (b)(i). (c): method often unclear; "many" reached 83 through unlabelled sums; tree edges and the two edges at Q must be identified.
+Own check: agrees. Own search: true minimum on the table 99.
+
+### L1-19: park cabling and guard's route
+DB2 and DB3. 14 marks. Q p20; S pp27-28; R p90.
+
+Givens: metres. BG 19, GC 22, BC 22, BF 19, BA 22, CA 13, CH 20, BE 22, CD 16, FE 21, AE 14, AD 25, HD 22, ED 18, EI 15, DI 17. Total 307 stated.
+
+**(a)(i) 5 marks.** Prim from A: AC, AE, EI, CD, CH, EF, FB, BG. M1 Prim (not Kruskal or a path), 6+ edges, no cycles, edges, first 2 correct; B1 8 edges; A1 CH fifth; A1 EF sixth; A1 all.
+**(a)(ii) 1 mark.** 137. B1.
+**(a)(iii) 2 marks.** M1 6+ edges, no cycles; A1 correct with labels.
+**(b) 6 marks.** Odd vertices B, C, D, E: BC 22 + DE 18 = 40; BD 38 (BCD) + CE 27 (CAE) = 65; BE 22 + CD 16 = 38. Length 345.
+Scheme: E1 odd vertices (PI, CAO); M1 three lettered sets; A2,1 numbers; A1F 307 + their shortest (PI); B1 345. SC: 345 with no M mark 2 of the last 5; a route without 345 scores 0 of the last 5.
+Scheme note: it prints 5 as "last 5" although (b) has 6 marks.
+
+Report: "most" scored full marks or dropped one, on BD + CE in (b).
+Own check: agrees. Unique tree.
+
+### L1-20: one-way system, asymmetric table and its reversal
+DB4 (DB5). 10 marks. Q p21; S p29; R p90.
+
+Givens: km, From row To column. A: B 1.7, C 1.9, D 1.8, E 2.1. B: A 3.1, C 2.5, D 1.8, E 3.7. C: A 3.1, B 2.9, D 2.7, E 4.2. D: A 2.0, B 2.8, C 2.1, E 2.3. E: A 2.2, B 3.6, C 1.9, D 1.7. Round trip from B.
+
+**(a) 1 mark.** Length of BECDAB: 12.0. B1.
+**(b) 4 marks.** Nearest neighbour from B: B D A C E B = 1.8 + 2.0 + 1.9 + 4.2 + 3.6 = 13.5. M1 tour starting and finishing at B; m1 B twice, others once; A1 order (if only on a matrix, order of selection shown); B1 13.5.
+**(c) 1 mark.** Better upper bound: 12.0. B1F their smaller; naming "part (a)" condoned.
+**(d) 4 marks.** One-way directions reversed (transpose the table): B A D E C B = 1.7 + 2.0 + 1.7 + 4.2 + 2.5 = 12.1. Same four marks as (b).
+
+Report: "another high scoring question with only the weakest failing to score full marks".
+Own check: agrees. Own search: true minimum 10.7.
