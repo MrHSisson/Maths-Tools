@@ -104,3 +104,12 @@ One agent, working from page images. Marking was out of scope. It is not indepen
 **Small addition, not a blocker.** The style index in catalogues §4 gave only C-2(a) as an exam question on dimensionless quantities; C-9(a) also asks for it, and is now named.
 
 **Not checked.** What earns or loses marks; the recomputed answers to the textbook exercises and the wording of textbook claims beyond question style and method (a second auditor's ground); C2 pp1-2, read from the text layer only; the coverage.md exercise map.
+
+## Codex audit (applied 27 Dec 2026; rechecked, no blocker)
+
+Each finding was checked against the source pages before the change. No independent recheck of these edits has been made.
+
+| ID | Result | Check and change |
+|---|---|---|
+| MA-D1 | Applied | C p3, Cm pp5 and 13 viewed. The units exclusion is on C-9(a)'s method mark and C-9(b)'s B1; the report's zero-mark sentence sits under (a). Roadmap §units line and catalogues §7.3 now limit "no marks" to C-9(a) |
+| MA-D2 | Applied | O p225 viewed: 7.3A Q12 asks for the dimensions and SI units of I. Catalogues styles row reworded. The cases.md row already states the demand correctly and is unchanged |

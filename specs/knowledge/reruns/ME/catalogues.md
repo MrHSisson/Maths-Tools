@@ -1,6 +1,6 @@
 # ME Centres of mass and moments: catalogues
 
-Lookup layer for the rerun. Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** The readable route is in [roadmap.md](roadmap.md); marking points are counted in [counts.md](counts.md), built from [parts.csv](parts.csv) and [points.csv](points.csv) (that pass was checked against the source pages by a separate agent; see the register).
+Lookup layer for the rerun. Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. The readable route is in [roadmap.md](roadmap.md); marking points are counted in [counts.md](counts.md), built from [parts.csv](parts.csv) and [points.csv](points.csv) (that pass was checked against the source pages by a separate agent; see the register).
 
 **Locators.** Textbook: **C8 p**, **C9 p** = chapter PDF page of Cambridge chapters 8 and 9 (no print numbers); **H p** = Hodder printed page (chapters 10, 11); **O p** = Oxford printed page (chapter 25). Item ids such as C 8E-14 or H 11.2-7 are rows of [cases.md](cases.md). Exams: **C-n** current pack, **L1-n** and **L2-n** legacy packs; part rows and page locators are in the three exam records. Grouping into ids, families and themes is judgement (J). Counts were recounted by script from the records.
 
@@ -46,7 +46,7 @@ Exam entries named in the last column are examples, not complete lists.
 
 | Id | Statement | Conditions | Printed | Exam examples |
 |---|---|---|---|---|
-| S1 | Moment of F about O = F × d, d the **perpendicular** distance from O to the line of action; equivalently F d sin θ | Always name the point; zero if the line passes through it | H p220; O p780; C9 p2 | C-5, C-10 |
+| S1 | Moment of F about O = F × d, d the **perpendicular** distance from O to the line of action; equivalently F r sin θ, r the distance from O to a point on that line (usually where the force is applied) and θ the angle between that segment and the line of action (so d = r sin θ) | Always name the point; zero if the line passes through it | H p220, p230–231 (writes l for d and d for r); O p780, p782; C9 p2 (writes d for r) | C-5, C-10 |
 | S2 | Resultant moment = signed sum of the moments about the **same** point | 2D, one sense taken positive | C9 p3; O p780 | L1-27, L2-1 |
 | S3 | For an angled force, take components or the perpendicular distance | On a rod, the component along the rod has no moment about a point on the rod | C9 p4; H p230–232; O p782 | L1-21, L1-39 |
 | S4 | A couple has zero resultant force and a non-zero moment that is the same about every point; two equal unlike forces d apart give F d | Rigid body; three or more forces can also form a couple | C9 p11; H p220–221; O p780 | L1-31, L2-7, L2-15, C-10 |

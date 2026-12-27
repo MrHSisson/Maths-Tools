@@ -9,41 +9,47 @@ const end: [string, string][] = [["coverage", "What was read"], ["correction-reg
 export const readerTopics = new Map<string, Topic>([
   ["MA", {
     title: "Dimensional Analysis",
-    status: "Audited by Sonnet and Opus agents; serious findings fixed. Not independently approved.",
+    status: "Audited by Sonnet and Opus agents; serious findings fixed. Later Codex audit findings fixed and rechecked by agents. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record", "Exam questions"], ["cases", "Textbook questions"], ...end],
   }],
   ["MB", {
     title: "Momentum and Collisions",
-    status: "Audited by Sonnet and Opus agents, then a pre-merge check; findings fixed. Not independently approved.",
+    status: "Audited by Sonnet and Opus agents, then a pre-merge check; findings fixed. Later Codex audit findings fixed and rechecked by agents. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
   ["MC", {
     title: "Work, Energy and Power",
-    status: "Audited by Codex, Sonnet and Opus; findings fixed, apart from checks that need sources we do not have. Not independently approved.",
+    status: "Audited by Codex, Sonnet and Opus; findings fixed, apart from checks that need sources we do not have. Later Codex audit findings fixed and rechecked by agents. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record", "Exam questions"], ["s-register", "Skill register"], ...end],
   }],
   ["MD", {
     title: "Circular Motion",
-    status: "Audited by Sonnet and Opus agents; serious findings fixed. Not independently approved.",
+    status: "Audited by Sonnet and Opus agents; serious findings fixed. Later Codex audit findings fixed and rechecked by agents. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["counts", "Counted evidence"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
   ["ME", {
     title: "Centres of Mass and Moments",
-    status: "Audited by Sonnet and Opus agents; serious findings fixed. Not independently approved.",
+    status: "Audited by Sonnet and Opus agents; serious findings fixed. Later Codex audit findings fixed and rechecked by agents. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["counts", "Counted evidence"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1", "Exam questions: legacy 1"],
       ["exam-record-legacy2", "Exam questions: legacy 2"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
   ["DA", {
     title: "Graphs",
-    status: "Built and audited by agents; the last check found no blocker. Not independently approved.",
+    status: "Built and audited by agents; the last check found no blocker. Later Codex audit findings fixed and rechecked by agents. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
+  ["DB", {
+    title: "Networks",
+    status: "Built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.",
+    sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1", "Exam questions: legacy 1"], ["exam-record-legacy2", "Exam questions: legacy 2"],
+      ["cases", "Textbook questions"], ["cases-oxford", "Textbook questions: Oxford"], ["books-notes", "Textbook notes"], ["books-notes-oxford", "Textbook notes: Oxford"], ...end],
+  }],
   ["DD", {
     title: "Linear Programming",
-    status: "Built and checked by agents; the last checks found no blocker. Not independently approved.",
+    status: "Built and checked by agents; the last checks found no blocker. Later Codex audit findings fixed and rechecked by agents. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1a", "Exam questions: legacy 1a"],
       ["exam-record-legacy1b", "Exam questions: legacy 1b"], ["exam-record-legacy2", "Exam questions: legacy 2"], ["cases", "Textbook questions"],
       ["cases-oxford", "Textbook questions: Oxford"], ["books-notes", "Textbook notes"], ["books-notes-oxford", "Textbook notes: Oxford"], ...end],
@@ -56,7 +62,7 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["DG", {
     title: "Binary Operations",
-    status: "Built and audited by agents; the last check found no blocker. Four small wording fixes since are not rechecked. Not independently approved.",
+    status: "Built and audited by agents; the last check found no blocker. Later Codex audit findings fixed and rechecked by agents. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
 ]);

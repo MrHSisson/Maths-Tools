@@ -1,6 +1,6 @@
 # DA graphs: legacy exam record
 
-Status: built and audited by agents, last check found no blocker; not independently approved.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers; its fixes were checked by a fresh agent with no blocker left; not independently approved.
 
 ## Sources, coverage and counts
 
@@ -102,8 +102,8 @@ Errors that change an answer or a figure:
 Wording, conventions and ambiguity:
 
 9. **Hamiltonian cycle counting clashes.** L-30 and L-34 schemes give (n−1)! (each direction counted). L-59 says not to count the reverse. The L-30 and L-34 questions do not say. *To settle.*
-10. **L-13** does not say "simple". The scheme's 60 in (b) and the 53 in (c) need multiple edges; in a simple graph the greatest MST is 46.
-11. **L-30(c)** has 7 arcs on 4 vertices and can only be drawn with repeated edges (or loops). The question does not say multiple edges are allowed.
+10. **L-13** does not say "simple". The scheme's 60 in (b) needs multiple edges and no loops; the 53 in (c) needs a graph that is not simple (multiple edges or loops). In a simple graph the greatest MST is 46.
+11. **L-30(c)** has 7 arcs on 4 vertices and can only be drawn with repeated edges (or loops). The question does not say that either is allowed.
 12. **L-32 scheme** uses "loop" to mean a cycle (pp31-32).
 13. **L-45 scheme** (p40): the codes shown for (a) add to 4 against 6 marks.
 14. **L-41 scheme** (p38): "By (i)" should point to (c); "visible by 4" should be "divisible by 4".
@@ -271,7 +271,7 @@ Givens: connected graph, 5 vertices, 8 edges of lengths 8, 10, 10, 11, 13, 17, 1
 **(a) 2.** Least MST length: four smallest, 8+10+10+11 = 39. M1 four edges; A1 39.
 **(b) 2.** Greatest MST length. Scheme: 8+17+17+18 = 60 (M1 8, 18 and two others; A1 60). This puts 10, 10, 11, 13 parallel to the 8 edge.
 **(c) 3.** Ask: sketch a possible G whose MST is 53. MST can be 8,11,17,17 or 8,10,17,18. Scheme sketch: two 10s parallel to the 8; 11 with 13 parallel; 17 with 18 parallel; a 17 pendant. M1 connected, 5 vertices, all edges numbered from the list; A1 an MST of 53; A1 the other edges placed without changing it. Other layouts are possible (the scheme says so).
-Own check: (a) agrees. (b) and (c): the question does not say simple. In a simple graph the greatest MST is 46 (8+10+11+17) and 53 is impossible (checked over every simple graph). With loops allowed (b) could reach 65. The scheme assumes multiple edges and no loops. This record's own first answer to (b) was 46 (it assumed a simple graph); the wording does not require that, so the scheme's 60 stands.
+Own check: (a) agrees. (b) and (c): the question does not say simple. In a simple graph the greatest MST is 46 (8+10+11+17) and 53 is impossible (checked over every simple graph). With loops allowed (b) could reach 65, so the scheme's (b) assumes multiple edges and no loops. (c) does not need a repeated edge: a path 8, 11, 17, 17 on the five vertices with 10, 10, 13, 18 as loops has MST 53. This record's own first answer to (b) was 46 (it assumed a simple graph); the wording does not require that, so the scheme's 60 stands.
 Report: usual mark 4 of 7; very few got (b) or the last mark of (c). (a) usually correct. (b) usually wrong, with 13+17+17+18 = 65 almost universal. (c) most spotted one of the two MSTs; many who added the other edges changed the MST; some drew only the tree; a few drew separate diagrams.
 
 ### L-14 — one-way travel times between six places
@@ -719,4 +719,4 @@ Own check: agrees for true K4,4.
 ## Not done, unresolved
 
 - No page was skipped. Figures were read by eye and from embedded images; this record has been audited by an agent (round 1) and is not independently approved.
-- To settle (not settled by these sources): whether a Hamiltonian cycle and its reverse count once (L-30, L-34 against L-59); whether "graph" in L-13 allows multiple edges.
+- To settle (not settled by these sources): whether a Hamiltonian cycle and its reverse count once (L-30, L-34 against L-59); whether "graph" in L-13 allows multiple edges or loops.

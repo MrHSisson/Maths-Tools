@@ -1,6 +1,6 @@
 # DD Linear programming: exam chains
 
-Status: written by one agent from the question and mark scheme pages; checked once by agents and the fixes then rechecked, with no blocker found. Not independently approved.
+Status: written by one agent from the question and mark scheme pages; checked once by agents and the fixes then rechecked, with no blocker found. A later Codex audit fix was checked by a fresh agent, with no blocker. Not independently approved.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 
@@ -342,6 +342,7 @@ AS chains: 1 to 11 (12 questions, 84 marks). A level only chains: 12 to 17 (6 qu
 
 **This chain's own requirements**
 - C-11: the scheme's typical formulation prints p ≥ 1; it should be p ≥ 0.
+- C-11: all three constraint rows with v tie at ratio 0, so any of the three may be the pivot row; the scheme prints only the first-row pivot.
 
 **Other current forms.** Chain 16 is the version with the formulation printed. The same question is in DF chain 19.
 

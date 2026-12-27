@@ -2,7 +2,7 @@
 
 A readable route through the topic as the three textbook series and the exam papers present it. Every statement points to an entry in [catalogues.md](catalogues.md) (P = statement of the method, E = error, F = exam chain family, X = conflict, § = section), to a row in [cases.md](cases.md), or to a page, or is marked (J) as my judgement.
 
-**Status.** Built by Claude on 22 Dec 2026, overview first. Self-checked, then audited by fresh-context agents (Sonnet and Opus rounds, 22 Dec 2026), then a pre-merge pass on the marking rules (23 Dec 2026). It is not an independent approval. It is a consolidation of what the books and papers contain, not a design for any tool.
+**Status.** Built by Claude on 22 Dec 2026, overview first. Self-checked, then audited by fresh-context agents (Sonnet and Opus rounds, 22 Dec 2026), then a pre-merge pass on the marking rules (23 Dec 2026). It is not an independent approval. Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. It is a consolidation of what the books and papers contain, not a design for any tool.
 
 **Sources consolidated.** Cambridge 2 chapter 2, Hodder chapter 9 and Oxford 7.3 (87 numbered exercise questions); 33 exam entries, 138 marks: 20 current (C-1 to C-20) and 13 Legacy 1 (L1-1 to L1-13), with their schemes and the 26 numbered examiner reports.
 
@@ -83,7 +83,7 @@ The order below is one that all three books' content supports (J). The books' ow
 | Total | | 33 | 138 |
 
 - Eight of the 33 entries give units in the stem from which dimensions can be read: C-3, C-6, C-10, C-13, L1-1, L1-4, L1-6, L1-9 (for example kg m⁻² in C-6, N m² kg⁻² in C-10(b)).
-- The C-7 report states that dimensional analysis questions need dimensions, not units. What varies between schemes is whether units can still earn a mark: none in C-7 and C-9, one method mark in C-5, C-6(b) and C-16, all in C-17 (catalogues §7.3). Most schemes print nothing about units. The C-17 report advises the standard notation.
+- The C-7 report states that dimensional analysis questions need dimensions, not units. What varies between schemes is whether units can still earn a mark: none in C-7 and C-9(a), one method mark in C-5, C-6(b) and C-16, all in C-17; in C-9(b) the printed exclusion is on the B1, and no blanket zero is stated for the part (catalogues §7.3). Most schemes print nothing about units. The C-17 report advises the standard notation.
 - Judging consistency (F2, apart from circling in C-20) needs the dimensions of each term and a stated conclusion: "consistent" in C-12 and L1-1, "which is a force" in L1-2. A "show that the dimensions are …" part (C-14(a), C-15, C-18(a)) needs a complete argument that reaches the given dimensions; the typical solutions stop there with no closing sentence.
 
 ## 4. How students go wrong

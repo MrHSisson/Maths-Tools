@@ -1,6 +1,6 @@
 # DA textbook cases
 
-Status: built and audited by agents, last check found no blocker; not independently approved.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers; its fixes were checked by a fresh agent with no blocker left; not independently approved.
 
 Sources: C1 (Cambridge ch.1, 27 pages), H1 (Hodder ch.1, 21 pages), O12 (Oxford ch.12, printed pp.345-359), O28 (Oxford ch.28, printed pp.855-863). Every page of the four extracts was viewed as an image. C1 page numbers are PDF pages; the others are printed pages. No extract prints answers to its exercises: for exercise rows the last column is this pass's own result, and for worked examples it records the check of the printed solution. Defect codes are listed in books-notes.md. Textbook questions carry no marks.
 
@@ -237,7 +237,7 @@ Rows: C1 9, H1 7, O12 2, O28 2 (total 20).
 | H1 Ex1.2 Q3 p8 | Two crossed squares | Show planar and check Euler | - | Dots at the crossings (H1-D4) | With dots V 8, E 15, F 9 |
 | H1 Ex1.2 Q5 p9 | Circuit board wiring | (i) K2,3 planar; (ii) K2,4 planar; (iii) smallest case needing a crossing | - | Context | 3 and 3 |
 | O12 E3 p349 | 6-vertex graph with a multiple edge | Show Euler holds | Connected planar | - | V 6, E 8, F 4 |
-| O12 12.1A Q2 p352 | Table with one of V, E, F missing | Find it; draw a layout | Connected planar (J: question says planar) | c needs multiple edges | F = 4; E = 12; V = 4 |
+| O12 12.1A Q2 p352 | Table with one of V, E, F missing | Find it; draw a layout | Connected planar (J: question says planar) | c needs loops or multiple edges | F = 4; E = 12; V = 4 |
 | O28 28.1A Q6 p860 | K4,2 | a planar drawing; b complement | - | - | Complement is K4 plus a separate edge |
 | O28 28.1B Q3 p862 | Simple connected d-regular, n vertices | a non-Eulerian: what about n; b n = 6, which d are planar | Simple connected | d = 3 not determined (O28-D5) | a n even; b d = 2, 4 yes; 3 depends; 5 no |
 
@@ -311,8 +311,8 @@ Rows: C1 0, H1 4, O12 6, O28 0 (total 10).
 
 | Locator | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|
-| H1 Ex1.3 Q7 p13 | Ski lifts and runs (directed) | Which lift must be repeated | Directed | Route-inspection flavour | The lift out of the village |
-| H1 Ex1.5 Q6 p20 | Greedy vertex-colouring method | (i) to (iii): colour, improve, loops and repeated edges, timetable | Not in DA | Algorithm | 4 colours then 3 |
+| H1 Ex1.3 Q7 p13 | Ski lifts and runs (directed): two From/To tick tables, each a rectangular grid with different origins and destinations | Which lift must be repeated | Directed | Route-inspection flavour | The lift out of the village |
+| H1 Ex1.5 Q6 p20 | Greedy vertex-colouring method: in alphabetical order, the first colour no neighbour has; boxes beside the vertices, a already coloured in Fig 1.47 | (i) to (iii): colour, improve, loops and repeated edges, timetable | Not in DA | Algorithm | 4 colours then 3 (Fig 1.47: 1,2,3,1,4; lecture graph: 1,2,1,2,3,4; 3 is possible for both) |
 | H1 Ex1.5 Q7 p21 | Six people | Three mutual acquaintances or strangers | Not in DA | Ramsey proof | - |
 | H1 Ex1.5 Q8 p21 | Handshakes at a party | Two people with the same count | Not in DA (J: it is the degree fact F-4, examined at L-40(b)(ii)) | Pigeonhole | - |
 | O12 E6 p350 | Mixed directed and undirected graph | Matrix | Directed | Directed loop 1, undirected loop 2 | Agrees |

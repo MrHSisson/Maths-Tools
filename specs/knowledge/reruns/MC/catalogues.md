@@ -2,7 +2,7 @@
 
 Topic: Further Mechanics, work, energy and power. This is the lookup layer. The readable layer is [roadmap.md](roadmap.md).
 
-**Status.** Rewritten on 22 Dec 2026 after the audit by Codex, then audited by Sonnet and Opus agents, with a pre-merge self-check on 23 Dec 2026 ([correction-register.md](correction-register.md) §K). It is not an independent approval, and it makes no claim that any generator or tool can be built from it without further work.
+**Status.** Rewritten on 22 Dec 2026 after the audit by Codex, then audited by Sonnet and Opus agents, with a pre-merge self-check on 23 Dec 2026 ([correction-register.md](correction-register.md) §K). Fixes from a further Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. It is not an independent approval, and it makes no claim that any generator or tool can be built from it without further work.
 
 **How every statement is marked.**
 - A page citation (book and page, or scheme / report page) means the statement is printed there.
@@ -313,7 +313,7 @@ Every row is in print: the page of the examiner report, or the book's own warnin
 | E9 | Arguing the resultant force is smaller so the block travels farther before maximum speed (better answers note the tension is larger at maximum speed) | C-7(c), Cm41 |
 | E10 | A "show that" without a rearrangement or a three-figure value (h = 25/4.9 = 5.1 or h = 5.102… = 5.1 was needed); constant acceleration equations not credited where energy was stipulated; unfamiliarity with the meaning of "work done" | C-9, Cm41 |
 | E11 | "Resistance forces are not constant and so not valid" is too vague; good answers link the resistance to the speed | C-9(c)(iii), Cm41 |
-| E12 | Not explaining that acceleration is zero or the forces balance at maximum speed (loses the E1). In C-21 the report says many did explain it (Cm44) | C-10, Cm42; C-41, Cm46 |
+| E12 | Not explaining that acceleration is zero or the forces balance at maximum speed (loses the E1); C-41 needs the force equality said, see §7.3. In C-21 the report says many did explain it (Cm44) | C-10, Cm42; C-41, Cm46 |
 | E13 | Using incorrect formulae for elastic energy such as ke (modulus given, not stiffness); using the part (a) energy in part (b) | C-11(a)(b), Cm42 |
 | E14 | Giving an answer to the wrong accuracy for the g used (2 s.f. with g = 9.8); omitting units (required in C-11(c)) | C-11(c), Cm42; C-48(a), Cm47 |
 | E15 | C-11(d): trying to find a speed at C by energy, where comparing the forces at C was easier; a few energy or SHM arguments did succeed. C-12: assuming the speed at C is zero instead of using the forces there | C-11(d), Cm42; C-12, Cm42 |

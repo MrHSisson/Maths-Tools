@@ -1,6 +1,6 @@
 # DD Linear programming (including the Simplex algorithm): catalogues
 
-Status: built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Not independently approved. No tool, generator or lesson is designed here.
+Status: built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Fixes from a later Codex audit were checked by a fresh agent, with no blocker left. Not independently approved. No tool, generator or lesson is designed here.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark exam chains are in [chains.md](chains.md), and parts that recur across them in [styles.md](styles.md).
 
@@ -91,8 +91,8 @@ A level: C-2, C-5, C-8, C-11, C-15, C-18; L-3, L-5, L-7, L-9, L-11, L-13, L-16, 
 | Optimum by sliding the objective line; a whole edge is optimal if it is parallel to the objective line **and is the last edge reached** | objective line: C4 KP4.3 p9; H3 pp44, 46; O14 p436. Whole edge: C4 p9; O14 p436 | O14 p436 gives the parallel rule without the condition (O14-D5); H3 never states that a whole edge is optimal, and its p44 wording is inexact (H3-D3) |
 | Vertex testing | C4 KP4.3 p9, p10; H3 pp44-45; O14 p437 | |
 | Gradient of the objective line P = ax + by is −a/b | used in C4 p10 WE4.7 | C4 KP4.3 states a y = mx + c form that needs a positive y coefficient (C4-D6) |
-| A vertex stays optimal while the objective there is at least as good as at both neighbouring vertices (J; script) | examples: C-10, C4 WE4.7b, MP4 Q7, M-19(c)(iii) | along an edge without end the objective must not improve; "gradient between the edge gradients" holds only for some vertices (roadmap §2.6) |
-| Integer solutions: test nearby points against every constraint | C4 pp10-12; H3 p45; O14 p441 | H3: no guarantee |
+| A vertex stays optimal while the objective there is at least as good as at every neighbouring vertex (J; script) | examples: C-10, C4 WE4.7b, MP4 Q7, M-19(c)(iii) | along an edge without end the objective must not improve, and at a limit that whole ray can be optimal with no second vertex; "gradient between the edge gradients" holds only for some vertices (roadmap §2.6) |
+| Integer solutions: test nearby points against every constraint for a candidate, then rule out better ones (best y for each integer x) before declaring it optimal | nearby points: C4 pp10-12; H3 p45; O14 p441. Best y for each x: C4 pp10-12 | H3: nearby points give no guarantee. In M-5(d) the scheme's points miss the optimum (7, 54) (J; script) |
 | Slack variable s ≥ 0 | C4 KP4.4 p15; H3 p48; O30 p906 | |
 | Standard form | C4 KP4.5 p15; H3 p51; O30 pp907, 915 | maximise; ≤ non-negative constant; variables ≥ 0 |
 | Objective row from P − (objective) = 0 | C4 p15; H3 pp48-49; O30 pp907-908 | some schemes put the row last (L-41, L-53, L-58, M-3); a constant term in the objective goes in the value column (C4 p15, Ex4C Q9, MP4 Q8) |
@@ -105,7 +105,7 @@ A level: C-2, C-5, C-8, C-11, C-15, C-18; L-3, L-5, L-7, L-9, L-11, L-13, L-16, 
 | ≥ with zero or negative constant: multiply by −1 | C4 pp15-16; H3 p51 (WE3.7); O30 p915 | otherwise not standard (O30 p917, H3 p51) |
 | A percentage "of the total" is of the total the wording names | used in C4 pp5-7, O14 pp441-442 | may cover only some variables, or weight them by what each one contains (roadmap §2.2) |
 | Initial tableau read backwards: constraint rows give the inequalities; the objective row gives P = its value − (entries × variables), so signs change back and a non-zero value is a constant in P | asked in C4 p27 (MP4 Q8a); H3 pp54, 56; O30 pp913, 918-919 | exam: L-13, L-22, L-25, L-30, L-36, L-39, L-56, M-26, M-17 |
-| Rise in price (or fall in cost) needed for an unmade product: its objective-row entry at the final tableau (J) | asked in H3 pp54, 56, not stated | strictly more than the entry; equal gives a tie; textbook only |
+| Rise in price (or fall in cost) needed for an unmade product: its objective-row entry at the final tableau, **when the smallest ratio in its column is positive, or the column has no positive entry** (J; script) | asked in H3 pp54, 56, not stated | then strictly more than the entry is needed and equal gives a tie. With a smallest ratio of 0 the threshold can be higher than the entry: pivot and continue Simplex (roadmap §2.6). Textbook only |
 
 No formulae booklet is among the sources, so whether one prints any of these was not checked.
 
@@ -297,7 +297,7 @@ Full tables: [books-notes.md](books-notes.md) (C4-D1 to D15, H3-D1 to D6) and [b
 | L-38 | scheme figure draws y = 15 at about 12.5 |
 | L-39 | −1/6 for +1/6 in the final objective row |
 | L-42 | ambiguous integer wording: scheme £594, stricter reading £588 (J) |
-| L-45 | part (a) tableau has wrong r and s entries |
+| L-45 | scheme's working for (b) has wrong r and s entries from the first iteration; the tableau printed in (a) matches that final tableau. The question does not say (a) and (b) are the same problem, and (a) can be answered as printed |
 | L-49, L-60 | garbled inequality; 2/3 for 2/5 |
 | L-53 | objective value 20 for 0 |
 | L-54 | region boundary drawn at x = 2.5 beside the label 2 |

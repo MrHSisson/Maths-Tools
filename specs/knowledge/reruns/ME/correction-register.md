@@ -2,7 +2,7 @@
 
 What this rerun did with each earlier finding (F-ME-1 to F-ME-20 and the brief's ME instructions), and what it found wrong in the older records and in its own first-reading files. The older records in `specs/knowledge/mechanics/ME-centres-of-mass-and-moments/` were left unchanged; do not reuse them.
 
-Status: **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.**
+Status: **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left.
 
 ## Earlier findings
 
@@ -265,3 +265,12 @@ The 635 silent rows keep their verdicts and were not reopened. No verdict change
 **Wording changed** in roadmap.md (opening note, §2 and §4), catalogues.md (§3 and §7.2) and guide.md, so that both kinds show. No blocker was found.
 
 **Not checked.** Silent rows; parts.csv; the exam record rows; every textbook claim. Scheme text was read in full; pages were viewed as images only where the guidance is printed as a formula or diagram that decides the label.
+
+## Codex audit (applied 27 Dec 2026; rechecked, no blocker)
+
+Each finding was checked against the source pages before the change. No independent recheck of these edits has been made.
+
+| ID | Result | Check and change |
+|---|---|---|
+| ME-B1 (blocker) | Applied | C9 p2–3, H p230–232 and O p782 viewed. S1 now gives F × perpendicular distance, or F r sin θ with r to a point on the line of action. WE9.1 checked: 15 × 10 × sin 30° = 15 × 5 = 75 N m; WE9.2: 4 × 10 × sin 60° unchanged. The same ambiguity clarified in the two books-notes rows that write Fd sin α and F l sin θ. Roadmap §2.1 already correct |
+| ME-D1 | Applied | O p810 viewed: a graph is asked for each investigation; both added to O Expl-1 in cases.md. Marked by the book as beyond the exams; ME6 unchanged |

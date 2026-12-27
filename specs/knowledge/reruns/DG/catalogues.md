@@ -1,6 +1,6 @@
 # DG Binary operations: catalogues
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; a fresh agent checked those fixes with no blocker left. Not independently approved.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are in [chains.md](chains.md), and similar parts are grouped in [styles.md](styles.md).
 
@@ -103,10 +103,10 @@ The pack prints no series, year or level. An entry is called AS when every part 
 | Modulo, residue, congruent | ≡, (mod n) | clock arithmetic (C7 p3); +ₙ, ×ₙ; least residue 0 ≤ a < n |
 | Group, axioms | Section 2.8 of the roadmap | written (G, ∗), (C, +₄), (⟨10⟩, ×₁₃), ({1, 2, 3, 4}, ×₅) |
 | Order of a group | Number of elements | n(G) (H7 p110) |
-| Period of an element | Smallest positive n with xⁿ = e | "order" of an element (H7 p112; O31 p942) |
+| Period of an element | Smallest positive n with xⁿ = e; there may be none (infinite period), as for 1 in (ℤ, +) (J) | "order" of an element (H7 p112; O31 p942) |
 | Subgroup; trivial; non-trivial; proper; improper | Roadmap section 2.10 | improper = the group itself (C8 p5) |
 | Generator, cyclic | One element produces all the others | ⟨g⟩, `<g>`, ⟨g, ∗⟩ (H7 p112) |
-| Symmetry group | Symmetries of a shape under "followed by" | Dₙ, "dihedral" (H7 p114; O31 p943); Cₙ for rotations |
+| Symmetry group | Symmetries of a shape under "followed by" | Dₙ, "dihedral", for a regular n-gon (H7 p114; O31 p943); Cₙ for its rotations |
 | Klein four-group | The non-cyclic group of order 4 | V (H7 p114) |
 | Isomorphic | Same structure | ≅ |
 | Number sets | ℕ, ℤ, ℤ⁺, ℤ⁻, ℚ, ℝ | ℕ starts at 1 (O15 p468); ℤₙ with addition (H7) |
@@ -133,12 +133,12 @@ No formula sheet is among the sources, so whether any of these is supplied in an
 | Each element once in every row and column of a group table | C8 p4; H7 p111 | necessary, not sufficient (J) |
 | Group axioms | C8 p3; H7 p110; O31 p941 | H7, O31 require a non-empty set |
 | Abelian | C8 p3; H7 p110; O31 p942 | table symmetric (O31 p942) |
-| Order of a group; period of an element | C8 pp.3-4; H7 pp.110, 112; O31 p942 | period: smallest **positive** n (C8); H7 and O31 misprint "non-negative" |
-| Subgroup test | C8 p4; O31 p946; H7 p116 | {e} is proper in C8, H7, O31 |
+| Order of a group; period of an element | C8 pp.3-4; H7 pp.110, 112; O31 p942 | period: smallest **positive** n (C8), and an element of an infinite group may have none (J); H7 and O31 misprint "non-negative" |
+| Subgroup test | C8 p4; O31 p946; H7 p116 | {e} is proper in C8, H7, O31 when G has more than one element |
 | Symmetry group of a regular n-gon has order 2n | C8 p5; H7 p114; O31 p943 | rotations alone form Cₙ (C8 pp.6-7); H7 p121 omits "regular" |
 | Lagrange: a subgroup's order divides the order of a finite group | C8 p9; H7 p117; O31 p948 | converse false (H7 p117); period divides order (H7 p117; O31 p948) |
 | No proper non-trivial subgroup means cyclic of prime order | C8 p7 | for a non-trivial group |
-| Generator; cyclic group | C8 pp.6, 9; H7 p112; O31 p943 | H7: gⁿ = e and no smaller power, n the order; key point 8 (p121) drops "no smaller" |
+| Generator; cyclic group | C8 pp.6, 9; H7 p112; O31 p943 | H7: gⁿ = e and no smaller power, n the order; key point 8 (p121) drops "no smaller". These forms are for finite order; an infinite cyclic group needs all integer powers (J) |
 | Order 4: cyclic or Klein | H7 pp.114, 119; C8 p10 | |
 | Order 6: cyclic or D₃ | H7 pp.119, 121 | |
 | Every group of prime order is cyclic | C8 p10 | |
@@ -158,7 +158,7 @@ Each row names a style and examples of it; [cases.md](cases.md) has every row.
 | Calculate with modular arithmetic | O15 E1 p475, Ex15.2A Q1-Q3, Check Q6, Assessment Q2 |
 | Context for modular arithmetic | H7 Ex7.1 Q6, Ex7.3 Q5 |
 | Prove or disprove commutativity | C7 WE7.6, Ex7A Q2, Q4, Q5; O15 E2, Ex15.1A Q6, Q8 |
-| Prove associativity from a formula | C7 WE7.7, Ex7A Q6(b); H7 Ex7.1 Q1, Q2; O15 E3 |
+| Prove associativity from a formula | C7 WE7.7; H7 Ex7.1 Q1, Q2; O15 E3 |
 | Disprove associativity | C7 Ex7A Q3, Q6(c), Q7(b); H7 Ex7.1 Q4, Q10; O31 Ex31.1A Q3; O15 Assessment Q7 |
 | Unknown parameter in the operation | C7 Ex7A Q8 |
 | Complete a table from a rule | C7 WE7.8, Ex7B Q3-Q5; H7 E7.4, Ex7.1 Q3; O15 Ex15.2B Q1-Q2, Q4-Q5, Assessment Q6 |
@@ -166,7 +166,7 @@ Each row names a style and examples of it; [cases.md](cases.md) has every row.
 | Read identity and inverses from a table | C8 recap Q1; O15 E5, Ex15.1B Q1, Check Q5, Assessment Q5; O31 Assessment Q1 |
 | Find identity and inverses from a formula | C7 Ex7B Q1-Q2; C8 mixed practice Q7; O15 Ex15.1A Q7 |
 | Show there is no identity; one-sided identities | C7 WE7.9, Ex7B Q8; H7 Ex7.1 Q10; O15 Assessment Q7 |
-| Matrices under multiplication as a set with a table | C7 Ex7B Q7; O15 Ex15.1B Q4-Q7, Check Q8, Assessment Q8, Q10 |
+| Matrices under multiplication as a set with a table | C7 Ex7B Q7; O15 Ex15.1B Q4-Q6 (Q6 tabulates the transformations its matrices stand for), Check Q8, Assessment Q8, Q10 |
 | Show or disprove that something is a group | C8 WE8.1; H7 E7.5, Ex7.2 Q3-Q5, Q7; O31 Ex31.1A Q1-Q5, Q7, Assessment Q5, Q7 |
 | General proofs about groups | H7 Ex7.2 Q1, Q2, Q6, Ex7.3 Q1, Q3 |
 | Orders and periods | C8 WE8.2, Ex8A Q3-Q4; H7 E7.6; O31 Ex31.1A Q6 |
@@ -335,7 +335,7 @@ C-3, C-9, C-17 and C-20 also give commutativity as a property to use; they are n
 | Code | Where | Defect |
 |---|---|---|
 | C7-D3 | C7 Ex7A Q8(c) p6 | Asks to prove associative an operation that is not: (1∗1)∗0 = 0, 1∗(1∗0) = 2 |
-| C8-D5 | C8 Ex8B Q5(b) p13 | Asks to show a cyclic group of order 4 isomorphic to a Klein group: false |
+| C8-D5 | C8 Ex8B Q5(b) p13 | Ambiguous: a cyclic group of order 4 is to be matched with "one of the groups" of Q4. The rectangle's group (Klein) cannot match; only the cyclic group mentioned in Q4(b) could (J) |
 | O31-D2 | O31 E3 p949 | {0, 1, 5} called a subgroup under +₆; it is not closed |
 | H7-D1, O31-D1 | H7 pp.112, 121; O31 pp.942, 955 | Period "smallest non-negative n"; must be positive |
 | C8-D2 | C8 WE8.9 pp.9-10 | Faulty proof of a true result |
@@ -373,7 +373,7 @@ One further point, beyond the specification (J): C8 p9 says a group of order 12 
 | Composition order in a table | Row then column in C8 and O15; column first in H7 and O31 |
 | Inverses at AS | C7 says second year; the AS specification includes them |
 | Period or order of an element | C8 says period; H7 and O31 "period (or order)" |
-| Proper subgroup | All three group chapters and the schemes count {e}; H7 warns that other books differ |
+| Proper subgroup | All three group chapters and the schemes count {e} (G having more than one element); H7 warns that other books differ |
 | Saying a matching preserves the operation | The C-21 scheme and report look for more than a one-to-one matching; the C-26(c) scheme gives all 3 marks for a generator, a one-to-one matching and a conclusion, with no preservation statement |
 
 ## 10. Limits

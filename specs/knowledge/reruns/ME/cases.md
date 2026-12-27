@@ -775,7 +775,7 @@ Words or a proof asked rather than a number. (J)
 | O 25.3B-11 | O25 p793 | isosceles trapezium, parallel sides a and b | prove distance from AB is h(a + 2b)/(3(a + b)); why it holds for any trapezium | proof; horizontal shearing leaves each strip's height and mass | uniform | general result |
 | O 25.5-intro | O25 p799 | coplanar forces and couples | conditions for equilibrium | forces sum to zero in two directions; total moment zero | coplanar | statement, no question |
 | O 25.5B-19(b) | O25 p806 | toy on its hemisphere, tilted | explain what happens for G in hemisphere, in cone, at O | returns upright; tips further; stays | rough level surface | stability |
-| O Expl-1 | O25 p810 | drawbridge model (figure) | investigate tension as the bridge is raised and as a load crosses | open task | modelling | investigation |
+| O Expl-1 | O25 p810 | drawbridge model (figure) | investigate tension as the bridge is raised and as a load crosses, drawing a graph for each | open task; two graphs | modelling | investigation |
 | O A-20(b) | O25 p813 | solid rests at any tilt on the hemisphere | ρ | 25/27 | neutral equilibrium | G at O |
 | O A-23(a) | O25 p813 | rectangle plus triangle with a circular hole on the axis | explain why G is on CF | symmetry | uniform | 1 mark |
 | O A-23(d) | O25 p813 | same | why FG cannot be 1.1 m | would need r = 0.431 m, but r cannot exceed 0.4 m | uniform | limit from geometry |

@@ -1,6 +1,6 @@
 # DG Binary operations: coverage
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; a fresh agent checked those fixes with no blocker left. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -65,6 +65,7 @@ A fresh agent checked the lines changed by the round 2 and chain-check fixes aga
 ## Not checked
 
 - The four small fixes made after the changed-lines check have not been rechecked.
+- The fixes for the later Codex audit (three blockers, five discrepancies) have not been rechecked by a fresh agent.
 - The changed-lines check covered only the lines changed by the round 2 and chain-check fixes, and the pages they rest on.
 - Proof rows in `cases.md` were checked by argument, not written out in full. Finite tables were transcribed from page images, so a transcription slip cannot be ruled out in every case.
 - The locators in catalogues.md section 3 were not checked one by one, and not every single page locator elsewhere was re-opened.

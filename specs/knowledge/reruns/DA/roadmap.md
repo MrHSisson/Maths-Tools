@@ -1,6 +1,6 @@
 # DA Graphs: the combined textbook
 
-Status: built and audited by agents, last check found no blocker; not independently approved.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers; its fixes were checked by a fresh agent with no blocker left; not independently approved.
 
 This is the readable account of the topic, put together from the specification, four textbook extracts and two exam packs. Lookup tables, counts and defects are in [catalogues.md](catalogues.md). Source codes (`C1`, `H1`, `O12`, `O28`, `C-n`, `L-n`) are explained there. **(J)** marks a judgement or grouping made here.
 
@@ -67,7 +67,7 @@ Removing and inserting are different moves (H1 p11 contrasts them): a subdivisio
 
 ### 2.6 Matrices and complements
 
-- The **adjacency matrix** records how many edges join each pair. In the full form the rows and the columns are both the vertices; for an undirected graph it is symmetric and a loop puts 2 on the diagonal (C1 pp.7-8, H1 pp.9-10).
+- The **adjacency matrix** records how many edges join each pair. In the full form the rows and the columns are both the vertices; for an undirected graph it is symmetric and an undirected loop puts 2 on the diagonal (C1 pp.7-8, H1 pp.9-10). For a directed graph the entry counts the arcs from the row vertex to the column vertex, and a directed loop puts 1 (O12 p350). An unsymmetrical full table means direction, but a symmetrical one does not rule it out: a two-way road drawn as one arc each way (L-35(a)(iii)) gives equal entries. H1 p9 and O12 p350 are worded as if direction always breaks the symmetry.
 - A bipartite graph also has a **reduced** form: one set labels the rows and the other the columns. It need not be square or symmetric, and an unsymmetrical reduced table does not mean the graph is directed (O12 pp.350, 353). L-1, L-4, L-5, L-9 and L-26 call this table an adjacency matrix.
 - A simple graph is complete exactly when every entry off the diagonal of the full matrix is 1 (C-18(a)).
 - The **complement** of a simple graph has the same vertices and exactly the missing edges (C1 p9, H1 p11, O12 p351). On the full matrix, swap 0 and 1 away from the diagonal. C1 calls the set of missing edges the complement; the others call the resulting graph the complement.
@@ -224,7 +224,7 @@ All from examiner reports unless marked; entry-by-entry table in [catalogues.md 
 
 ## 6. Points the sources leave open
 
-- Whether an unqualified "graph" may have multiple edges. C-11(a) forces it: two vertices with degree sum 6 cannot form a simple graph, and its scheme draws a triple edge. The schemes of L-13 and L-30 assume multiple edges without saying so, and their answers depend on it.
+- Whether an unqualified "graph" may be non-simple (loops or multiple edges). C-11(a) forces it: two vertices with degree sum 6 cannot form a simple graph. Its scheme draws a triple edge; one edge with a loop at each end also fits. L-13 and L-30 do not say either. The L-13(b) scheme maximum of 60 holds with multiple edges and no loops. L-13(c) and L-30(c) need a graph that is not simple, and loops with no repeated edge are enough.
 - Whether a cycle and its reverse count once (2.8).
 - "Path" and "traversable" each have two meanings (2.3, 2.7).
 - Several printed figures and matrices do not match what is claimed of them ([catalogues.md section 9](catalogues.md)).

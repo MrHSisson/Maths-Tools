@@ -12,7 +12,7 @@ Pages: Cambridge ch.4 PDF pp1, 24–29. Hodder ch.3 printed pp43, 57. Oxford ch.
 
 ## How the chapters are summed up
 
-All three say the same core: decision variables, constraints and an objective; the feasible region satisfies every constraint; the objective line slides; the best value is at a vertex (integer answers may need the neighbouring points checking, said by Hodder). A level: slack variables turn inequalities into equations; pivot by the ratio test; repeat until the objective row has no negatives; basic variables are read from the columns, the rest are zero.
+All three say the same core: decision variables, constraints and an objective; the feasible region satisfies every constraint; the objective line slides; the best value is at a vertex (integer answers may need the neighbouring points checking, which Hodder says does not guarantee the optimum). A level: slack variables turn inequalities into equations; pivot by the ratio test; repeat until the objective row has no negatives; basic variables are read from the columns, the rest are zero.
 
 ## Cambridge Mixed practice 4 (14 questions)
 

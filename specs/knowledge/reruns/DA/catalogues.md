@@ -1,6 +1,6 @@
 # DA Graphs: catalogues
 
-Status: built and audited by agents, last check found no blocker; not independently approved.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers; its fixes were checked by a fresh agent with no blocker left; not independently approved.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are in [chains.md](chains.md) and loose question styles in [styles.md](styles.md).
 
@@ -69,7 +69,7 @@ Neighbouring clauses on spec p.28 (A level): DB1 node, arc, weight; DB2 spanning
 | Edge bounds E ≤ 3V − 6 and E ≤ 2V − 4 | O28 pp.859-860 only. No scheme in either pack lists a bound as a route; C-19(b) asks for a fully justified answer and its scheme uses Kuratowski |
 | Colouring, Ramsey and pigeonhole arguments | H1 Ex1.5 Q6-8 |
 | Linear programming | C-28(a) only |
-| Shortest path | L-27(a)(i), L-56(a); not among DB1 to DB5 on the supplied page |
+| Shortest path | L-27(a)(i), L-56(a); O28 28.1B Q4(b) p863 (path lengths between binary codes); O12 E10 p354 and 12.1B Q2 p355 (direct times or fares turned into shortest times or cheapest costs). Not among DB1 to DB5 on the supplied page |
 
 ### 2.3 Level of current-pack entries (J)
 
@@ -103,7 +103,7 @@ The current pack prints no series, year or level on any page. Entries whose sche
 | Hamiltonian cycle, tour | DA2 | C1 p13, H1 p5, O12 p356 ("tour"), O28 p856 | both packs; "tour" in L-14's scheme |
 | planar, face (region) | DA3, DA4 | C1 pp.16-17, H1 p6, O12 p348, O28 p859 | both packs |
 | isomorphic | DA7 | C1 p19, H1 p13, O12 p346, O28 p857 | C-13(b), C-16; L-39(d), L-45, L-50, L-57(b), L-58(c) |
-| Chinese postman (postperson), route inspection | DB3 | not in these extracts' DA pages | legacy route entries, e.g. L-7, L-47 |
+| Chinese postman (postperson), route inspection | DB3 | H1 p5 names the route inspection problem (a gritting-lorry example) and leaves the method to its chapter 2 | legacy route entries, e.g. L-7, L-47 |
 
 Notation: Kₙ and $K_{m,n}$ throughout. Euler's formula is written v − e + f = 2 (C1 p17), F + V = E + 2 (H1 p6), V + F − E = 2 (O12 p348, O28 p859).
 
@@ -132,7 +132,7 @@ Notation: Kₙ and $K_{m,n}$ throughout. Euler's formula is written v − e + f 
 | F-17 | Kₙ is non-planar for n ≥ 5; $K_{m,n}$ for m, n ≥ 3 | O28 p859 | C-16, C-19(b) | |
 | F-18 | Simple connected planar graph with V ≥ 3: E ≤ 3V − 6; if also bipartite, E ≤ 2V − 4. Breaking a bound proves non-planar; meeting it proves nothing | O28 pp.859-860 (conditions printed incompletely, O28-D1, D2) | not in any scheme | beyond the DA wording (J) |
 | F-19 | Kuratowski: a finite graph is non-planar exactly when some subgraph is a subdivision of K₅ or $K_{3,3}$ (each counts as a subdivision of itself) | C1 p18; H1 pp.17-18; O28 p860 | C-13(c), C-19(b), L-59(c) | a bipartite graph cannot contain K₅ itself but can contain a subdivision of it (H1-D8); $K_{3,3}$ plus one edge inside a set is not bipartite yet has no K₅ subdivision (derived, J) |
-| F-20 | Adjacency matrix, full form (vertices against vertices): entry = number of edges joining the pair; a loop gives 2 on the diagonal; symmetric for an undirected graph. Reduced form for a bipartite graph: rows one set, columns the other; need not be square or symmetric | C1 pp.7-8; H1 pp.9-10; O12 pp.349-350, 353; O28 p857 | full: C-9, C-18, C-27, L-31 (entries of 2); reduced: L-1, L-4, L-5, L-9, L-26 | a directed graph gives an unsymmetrical full table (L-31(c), L-14); an unsymmetrical reduced table says nothing about direction |
+| F-20 | Adjacency matrix, full form (vertices against vertices): entry = number of edges joining the pair; in a directed graph, the number of arcs **from** the row vertex **to** the column vertex (an edge with no arrow counts both ways). An undirected loop gives 2 on the diagonal, a directed loop 1 (O12 p350 E6). The full table of an undirected graph is symmetric, so an unsymmetrical full table means direction; a symmetrical one does **not** rule direction out, since equal numbers of arcs each way give equal entries (L-35(a)(iii): BE and EB). Reduced form for a bipartite graph: rows one set, columns the other; need not be square or symmetric | C1 pp.7-8; H1 pp.9-10; O12 pp.349-350, 353; O28 p857 | full: C-9, C-18, C-27, L-31 (entries of 2); reduced: L-1, L-4, L-5, L-9, L-26 | L-31(c) asks when a full table is not symmetrical (directed); L-14 is an unsymmetrical one-way table of times; an unsymmetrical reduced table says nothing about direction. H1 p9 and O12 p350 are worded as if direction always breaks symmetry, which paired arcs do not |
 | F-21 | Complement of a simple graph: same vertices, exactly the missing edges; matrix: swap 0 and 1 off the diagonal. Edges n(n − 1)/2 − e; degree n − 1 − d (derived, J) | C1 p9; H1 p11; O12 p351; O28 p857 | C-18(c), L-55(c) | |
 | F-22 | Isomorphic: a matching of vertices that keeps the number of edges between each pair and the number of loops at each vertex. Equal numbers of vertices and edges and equal degree lists are needed but do not prove it | C1 pp.19-20; H1 p13; O28 pp.857-858 | C-13(b), L-50, L-57(b) | O28 p857 states adjacency only, which is enough for simple graphs only (O28-D9; C1 Ex1C Q5 is the counter-case) |
 | F-23 | Every cycle in a bipartite graph has an even number of edges; so a bipartite graph whose sets differ in size has no Hamiltonian cycle (derived, J) | O28 p860 uses faces of at least four edges in a bipartite graph | L-48(c)-(d) | |
@@ -199,7 +199,7 @@ Rows and locators are in [cases.md](cases.md). Counts of rows per group are in s
 | F10 | Turn a rule or situation into a graph; classify it; find cycles, trails or paths | number labels (L-41, L-48, L-53), floor plans (L-49, L-52), a complement for pairing people (L-55), switch states and a cube isomorphism (L-57) |
 | F11 | Read one representation and produce another; sometimes allocate or test a property | allocation (C-3), allocation with a definition and a reason (C-25), matrix to completeness, status and complement (C-18), plain conversions (L-4, L-5, L-9, L-26), no matching (L-1), table with multiple edges (L-31) |
 | F12 | Find spanning trees or a correspondence; decide isomorphism; make a non-isomorphic example | spanning trees then compare (L-45); mapping then a non-isomorphic example (L-50) |
-| F13 | Settle what the graph may have (loops, multiple edges); sort the lengths; least tree: the shortest ones; greatest: depends on what is allowed (roadmap 3.2); sketch a graph achieving a value | multiple edges are assumed by the scheme in L-13 and L-30 and are not announced |
+| F13 | Settle what the graph may have (loops, multiple edges); sort the lengths; least tree: the shortest ones; greatest: depends on what is allowed (roadmap 3.2); sketch a graph achieving a value | the schemes of L-13 and L-30 use multiple edges that the questions do not announce; L-13(c) and L-30(c) could use loops instead (9.2) |
 | F14-F16 | Networks algorithms; see the entries | recorded for completeness; they belong to the networks topic |
 
 ### Demands that cut across families (J tags; an entry can carry several)
@@ -231,7 +231,9 @@ Judging or explaining a printed claim appears in the current pack at C-1(b), C-4
 | Dot template for a drawing | vertex dots given, edges drawn by the student | C-15(b), C-28(c)(ii) |
 | Two-column bipartite drawing | one set in each column | C-3, C-25; L-1, L-4, L-5, L-9, L-26 |
 | Coordinate grid with partly drawn boundary lines and a region to label | a linear programming region, not a graph in this topic's sense | C-28(a) |
-| Full 0/1 or count matrix | adjacency between all vertices, with multiplicity | C-9, C-18, C-27; L-31 |
+| Full 0/1 or count matrix | adjacency between all vertices, with multiplicity. For a bipartite graph with each set listed together: two square blocks of zeros, and two other blocks that are transposes of each other | C-9, C-18, C-27; L-31; O12 p350 E5 |
+| From/To tick tables | two tables of one-way links (lifts, runs), each a rectangular grid whose origin and destination labels differ | H1 Ex1.3 Q7 p13 |
+| Vertex boxes for a colouring | a box beside each vertex for its colour | H1 Ex1.5 Q6 p20 |
 | Reduced (two-set) 0/1 table | edges of a bipartite graph, rows one set and columns the other | L-1, L-4, L-5, L-9, L-26; O12 pp.350, 353 |
 | Blank degree table | the degree of each vertex, filled in | C-1(a) |
 | Table of expressions for v, e and f | counts written in an unknown | C-11(b), C-21 |
@@ -364,7 +366,7 @@ Full lists: books C1 (11 items), H1 (12), O12 (6) and O28 (8) in [books-notes.md
 | Point | The sources |
 |---|---|
 | Is a cycle the same as its reverse? | Yes: H1 Ex1.1 Q1, E1.6, L-59. No: H1 Ex1.2 Q7, schemes of L-30 and L-34 |
-| May "graph" have multiple edges when not said? | Yes by force in C-11(a) (it cannot be met by a simple graph, and the scheme draws a triple edge); L-13 and L-30(c) schemes assume so without saying; C-4(c)(i) wording also allows more than one answer |
+| May "graph" be non-simple (loops, multiple edges) when not said? | Yes by force in C-11(a) (no simple graph meets it; the scheme draws a triple edge, and one edge with a loop at each end also fits). The L-13(b) scheme maximum of 60 assumes multiple edges and no loops; L-13(c) and L-30(c) cannot be simple, but loops can replace the schemes' multiple edges; C-4(c)(i) wording also allows more than one answer |
 | "Path" | see section 3 |
 | "Traversable" | see section 3 |
 | Bipartite: must the graph be simple? | C1 yes; H1, O12, O28 no such condition |
@@ -376,4 +378,4 @@ Full lists: books C1 (11 items), H1 (12), O12 (6) and O28 (8) in [books-notes.md
 - Exams: the current pack prints no series, year or level, so no entry is assigned to AS or A level from the source, and counts by year or paper are not possible.
 - The legacy pack shows an earlier specification's styles. It is not evidence of what the current specification includes.
 - Families and demand tags are one classifier's judgement (J).
-- Built and audited by agents (two full rounds on the current pack and specification, legacy pack and textbooks, then a focused check and a chain check); the last check found no blocker; not independently approved. See [correction-register.md](correction-register.md).
+- Built and audited by agents (two full rounds on the current pack and specification, legacy pack and textbooks, then a focused check and a chain check); then a later Codex audit (27 Dec 2026) that found two blockers, whose fixes a fresh agent checked with no blocker left; not independently approved. See [correction-register.md](correction-register.md).

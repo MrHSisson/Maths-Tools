@@ -285,7 +285,7 @@ A chain is a set of asks that a real exam question put in a set order. Use these
 
 **This chain's own requirements**
 - C-21 and C-35: the final answer must have units.
-- C-21 and C-35: "fully justify" is the first mark. The driving force and resistance must be said to be equal, not just used as equal.
+- C-21 and C-35: "fully justify" is the first mark, and the reason must be said, not just used. C-21 accepts either that the driving force equals the resistance or that the acceleration is zero. C-35 asks for maximum power to be at maximum speed, where the driving force equals the resistance, or equivalent.
 - C-21: the report says the commonest error was not changing km/h to m/s.
 
 **Other current forms.** In C-21 the resistance depends on the speed, so the force mark is a method mark on their speed. In C-35 it does not, so that mark is for the value 4800.

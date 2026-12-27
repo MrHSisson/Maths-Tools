@@ -1,6 +1,6 @@
 # MD circular motion: catalogues
 
-Status: built overview first by Claude (agent `md-synth`, Sonnet 5.6) on 22 Dec 2026 from the evidence records in this folder, self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); **not independently approved.** Lookup layer only: start at [roadmap.md](roadmap.md). Evidence: [exam-record-current.md](exam-record-current.md) (C-1 to C-28), [exam-record-legacy.md](exam-record-legacy.md) (L1-1 to L1-32, L2-1 to L2-30), [books-notes.md](books-notes.md) and [cases.md](cases.md) (496 textbook rows).
+Status: built overview first by Claude (agent `md-synth`, Sonnet 5.6) on 22 Dec 2026 from the evidence records in this folder, self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); **not independently approved.** Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. Lookup layer only: start at [roadmap.md](roadmap.md). Evidence: [exam-record-current.md](exam-record-current.md) (C-1 to C-28), [exam-record-legacy.md](exam-record-legacy.md) (L1-1 to L1-32, L2-1 to L2-30), [books-notes.md](books-notes.md) and [cases.md](cases.md) (496 textbook rows).
 
 **Locators.** C-n, L1-n, L2-n = exam entry, with part. `C4 p` / `C7 p` = page of the Cambridge chapter PDF; `H p` = Hodder printed page (chapters 7 and 12); `O p` = Oxford printed page (chapters 9 and 24). MD-S, MD-F, MD-C = IDs in this file. (J) = my judgement or grouping. `C#n` = numbered report error n in the current record §8.
 
@@ -318,7 +318,7 @@ Full lists: current record §9, legacy record "Printed defects", books-notes def
 | Item | Defect |
 |---|---|
 | L2-28(b)(i) | Scheme prints reaction 11/5 mg. Its own line R = −(4/15)mg + mg gives +11/15 mg, after a sign change from mv²/r = mg + R. Rederived with R towards the centre (v² = 4gr/15, mg + R = mv²/r): R = −(11/15)mg, so **11mg/15 upward** |
-| L2-16 | (b)(i) misses a ½; parts add to 15 against [16] |
+| L2-16 | (b)(i) misses a ½ in the main energy line; its subtotal 3 is printed before the last (A1), so the printed subtotals read 15 against [16]: counting that A1 (the alternative shows four codes) the part is 4 and the total 16 |
 | L2-2(b) | Scheme ends with a stray μ ≤ 0.4; its own line gives μ ≥ 4704/11760, so μ ≥ 0.4 as the question prints |
 | L2-9(b)(ii) | Fraction printed upside down (784/392); it should be 392/784 = 0.5 |
 | L2-27(b) | cos θ written √30/20 (should be √300/20) |
@@ -338,7 +338,7 @@ Full lists: current record §9, legacy record "Printed defects", books-notes def
 
 ## 12. Limits
 
-- Self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved. Families and shapes are my grouping (J).
+- Self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved. Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. Families and shapes are my grouping (J).
 - Counted evidence: every scheme and report page was read again for the tables. Which parts a point "could arise in", and the labels in parts.csv, are my grouping (J), so the totals M can shift by a few; the stated verdicts are the firmest, then the readings (J), which no script or examiner has confirmed. A method credited only because it is the scheme's own route is counted as a reading.
 - The paper identities, years and levels of the 90 entries are unconfirmed; no frequency is claimed beyond these 90 entries, and they are a collection, not a balanced sample of papers.
 - Textbook answers have no publisher check (books-notes); the formula table states conditions from the books and from my own derivation, marked (J) where not printed.

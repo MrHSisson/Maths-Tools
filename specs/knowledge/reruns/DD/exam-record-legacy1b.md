@@ -1,6 +1,6 @@
 # DD Linear programming: legacy exam record, set 1, second half (L-29 to L-60)
 
-Status: built by one agent; audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Not independently approved.
+Status: built by one agent; audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Fixes from a later Codex audit were checked by a fresh agent, with no blocker left. Not independently approved.
 
 Sources: `L1.pdf` (legacy questions, set 1, 62 pages) and `L1m.pdf` (their mark schemes and examiner reports, 125 pages). Page numbers are PDF page numbers: `Q p` = `L1.pdf`, `S p` = `L1m.pdf` scheme pages, `R p` = `L1m.pdf` report pages.
 
@@ -524,7 +524,7 @@ Q p49; S p86-87; R p124. Topic (J): DD3, DD4; A level.
 ### (b) 9 marks
 - **Steps.** y first: ratios 1/2, 1/3, pivot 3 (second row). Then x: ratios 2/5 and 1, pivot 5/3 (first row). In fifths and fifteenths the correct final rows are (5, 0, 0, 8, 3, 6 | 12), (0, 5, 0, −2, 3, −4 | 2), (0, 0, 15, 12, −3, 9 | 3). P = 2.4, x = 0.4, y = 0.2, z = 0, both slacks 0.
 - **Scheme (S p87).** M1 A1: tableau. M1: pivot. M1: row reduction. A1: all correct. M1, M1, A1: the second iteration. B1: all positive, so P = 2.4, x = 0.4, y = 0.2, z = 0.
-- **Printed defect, important (Q p49; S p87; checked at zoom and by script).** The part (a) tableau is the final tableau of the part (b) problem, but its r and s entries are wrong in all three rows: it prints (1, 9), (1, −1), (−1, 6) where the correct entries are (3, 6), (3, −4), (−3, 9). The scheme's working for (b) carries the same error from its first iteration (row printed 5, 0, −2, **1, −1** for 5, 0, −2, **3, −4**). The value column, the x, y, z columns, the answers and the optimality conclusion are unaffected. A candidate with correct working will not match the scheme's slack columns.
+- **Printed defect, important (Q p49; S p87; checked at zoom and by script).** The scheme treats the part (a) tableau as the final tableau of the part (b) problem. The question does not say the two are the same problem, and (a) can be answered on its own as printed; but as the result of (b) its r and s entries are wrong in all three rows: it prints (1, 9), (1, −1), (−1, 6) where the correct entries are (3, 6), (3, −4), (−3, 9). The scheme's working for (b) carries the same error from its first iteration (row printed 5, 0, −2, **1, −1** for 5, 0, −2, **3, −4**). The value column, the x, y, z columns, the answers and the optimality conclusion are unaffected. A candidate with correct working will not match the scheme's slack columns.
 - **Report (R p124).** Well answered; "most" chose the correct pivot at each stage.
 
 ## L-46 (16 marks) Florist: show, graph, maximise, then an extra strict condition

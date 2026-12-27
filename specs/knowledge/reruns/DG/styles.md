@@ -1,6 +1,6 @@
 # DG Binary operations: question styles
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; a fresh agent checked those fixes with no blocker left. Not independently approved.
 
 This is a loose layer on top of the chains, for finding related questions. It is a judgement, not a rule, and it changes nothing in the chains. The first table groups whole chains that look alike. The sections after it gather single parts that keep coming back in different chains, with each part's own marks in square brackets. Marks differ from question to question, so take them from the chain you are building from.
 
@@ -103,7 +103,7 @@ C-26(a) [5] also needs this, as one mark of showing a group.
 
 ### Show not associative
 
-**Shared:** Work out both bracketings for one choice of three elements (or in letters), say the two are different, and conclude.
+**Shared:** Work out both bracketings for one choice of three elements (or in letters, then give values where the two differ; under a modulus, different-looking expressions can still always be congruent), say the two are different, and conclude.
 
 **Differences:** The operation is given by a formula or a table. C-20 asks students to decide first. C-8 goes on to say "so not a group". C-24 answers someone's claim.
 
@@ -124,7 +124,7 @@ C-26(a) [5] also needs this, as one mark of showing a group.
 
 ### Generators and cyclic groups
 
-**Shared:** Combine one element with itself until every element appears.
+**Shared:** Combine one element with itself until every element appears (every group here is finite).
 
 **Differences:** C-12(b)(i) does no combining: it only asks for the word "generator".
 

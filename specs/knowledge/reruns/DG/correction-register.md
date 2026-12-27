@@ -1,6 +1,6 @@
 # DG Binary operations: correction register
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; a fresh agent checked those fixes with no blocker left. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the exam record). This register is for faults found **in this folder**.
 
@@ -126,3 +126,31 @@ Not changed: chain 18 does not list the values in the three wrong tables, so its
 | O-4 | The current pack prints no series, year or level |
 | O-5 | No legacy pack |
 | O-6 | The C-26(c) scheme gives full marks without saying the matching preserves the operation; the C-21 scheme and report look for more |
+
+## Codex audit
+
+Report: `specs/knowledge/audits/DG-codex.md` at commit 14f8d682. Each finding was checked against the source page or by calculation. **A fresh agent checked these fixes and found no blocker.**
+
+### Blockers
+
+| ID | Finding | Handling |
+|---|---|---|
+| DG-B1 | Unknown modulus: the rule required the modulus to divide every coefficient | **Applied** (roadmap 2.6 and method table). The test is now on the value of x∗e − x for every permitted x. Counterexample checked: x² + y² (mod 2) on {0, 1}. C-13 still gives 11 and k = 7 or 9. Same kind of claim: the associativity proof and method row now allow congruence, not only identical expressions |
+| DG-B2 | Generator search and subgroup finding did not end for infinite groups | **Applied**: period may not exist, integer powers defined, listing and Lagrange steps restricted to finite groups (roadmap 2.9 to 2.12 and 3.1; catalogues 3 and 4; books-notes C8-D3; styles) |
+| DG-B3 | 2n symmetries stated for any polygon | **Applied**: "regular" added (roadmap 2.13; catalogues 3; chapter-ends, which repeated Hodder's key point). C8 p13 Ex8B Q4 checked |
+
+### Discrepancies
+
+| ID | Finding | Handling |
+|---|---|---|
+| DG-D1 | A special case (third input 0) listed as proving associativity | **Applied**: C7 Ex7A Q6(b) removed from that style (catalogues 5). C7 p6 checked |
+| DG-D2 | O15 Ex15.1B Q7 listed as a table task | **Applied**: now Q4-Q6 (catalogues 5). O15 p473 checked |
+| DG-D3 | C8-D5 called false; the reference is ambiguous | **Applied** (books-notes, catalogues 9.1, cases, guide). C8 p13 checked. This replaces the "false as printed" verdict in the round 2 note above |
+| DG-D4 | C8-D7 said the element list needs b of period 5 | **Applied** (books-notes, cases). Checked by calculation: with b of period 15, a is b^5 or b^10 and a^i b^j still gives all 15 powers once |
+| DG-D5 | {e} called proper without saying G is non-trivial | **Applied** (roadmap 2.10; catalogues 4 and 9.3; books-notes). C8 p5 and O31 p946 checked |
+
+Rejected: none. Already fixed: none. Unresolved: none.
+
+Outside this folder: the DG status line in `api/_knowledgeTopics.ts` was not changed here and does not yet mention the Codex audit.
+
+After the fresh check of the Codex fixes (27 Dec 2026), its optional wording suggestions were applied; these small edits are not rechecked.

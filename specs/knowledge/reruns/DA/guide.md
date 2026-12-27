@@ -1,6 +1,6 @@
 # DA Graphs: entry page
 
-Status: **built and audited by agents, last check found no blocker; not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers; its fixes were checked by a fresh agent with no blocker left; not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DA. AS covers DA1 to DA3, DA5 and DA6. A level adds DA4 (Kuratowski) and DA7 (isomorphism).
 
@@ -34,7 +34,7 @@ AQA Further Maths, Decision, section DA. AS covers DA1 to DA3, DA5 and DA6. A le
 
 ## Before relying on it
 
-- Agents built the folder and audited it: two full rounds (current pack and specification, legacy pack, textbooks), a focused round 3 and a chain check. Their findings are applied, and short checks of the final fixes (rounds 4 and 5) ended with no blocker. No person has approved it.
+- Agents built the folder and audited it: two full rounds (current pack and specification, legacy pack, textbooks), a focused round 3 and a chain check. Their findings are applied, and short checks of the final fixes (rounds 4 and 5) ended with no blocker. A later Codex audit (27 Dec 2026) found two blockers; a fresh agent checked the fixes and found no blocker. No person has approved it.
 - Chain marks are guide marks from exam-style questions, not exam board backed.
 - The current exam pack prints no series, year or level.
 - Several printed answers and figures in the sources are wrong: read [catalogues.md section 9](catalogues.md) before copying anything from a book or scheme.

@@ -1,6 +1,6 @@
 # DG Binary operations: the combined textbook
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; a fresh agent checked those fixes with no blocker left. Not independently approved.
 
 This is the readable account of the topic, put together from the specification, five textbook extracts and the current exam pack. There is no legacy exam pack for DG. Lookup tables, counts and printed defects are in [catalogues.md](catalogues.md). Source codes (`C7`, `C8`, `H7`, `O15`, `O31`, `C-n`) are explained there. **(J)** marks a judgement, grouping or reasoning made here rather than printed in a source.
 
@@ -62,7 +62,7 @@ To show closure: show that a general result has the required form (a matrix of t
 ### 2.4 Associativity (AS)
 
 - ∗ is **associative** on S if (a∗b)∗c = a∗(b∗c) for **all** a, b, c in S (C7 p5; H7 p107; O15 p469).
-- **To prove it**: work out both bracketings separately with general letters until they are visibly the same, then say so (C-6(b), C-13(a)(ii), C-26(a); C7 WE7.7; O15 p469).
+- **To prove it**: work out both bracketings separately with general letters until they are visibly the same, then say so (C-6(b), C-13(a)(ii), C-26(a); C7 WE7.7; O15 p469). Under a modulus the two sides need only be congruent for every permitted a, b, c; they need not be the same expression (J).
 - **Other routes the books use**:
   - quote it where it is allowed (section 3.2);
   - a subset keeps it from the larger set (C8 p3-4);
@@ -89,7 +89,7 @@ To show closure: show that a general result has the required form (a matrix of t
 - **Show a given element is the identity**: combine it with a general element on each side (or one side and quote commutativity), get the element back, conclude (C-2(a), C-4(a), C-16(c)).
 - **Find it from a formula**: solve a∗e = a; the answer must not depend on a, must be in S, and must work on the other side too (C-26(a); C7 Ex7B Q1).
 - **Find it from a table**: the element whose row repeats the column headings and whose column repeats the row headings (C-5(b), C-11(b), C-17(a)(i); O15 p471).
-- **Find an unknown modulus, given the identity** (C-13(b)): x∗e ≡ x for every x makes the constant left over a multiple of the modulus, so, when only a constant is left over (as in x + y + c), the modulus **divides** it; if terms in x are left too, it must divide every coefficient as well. In C-13 it divides 11, and (k − 8)² + 10 ≥ 10 rules out 1, leaving 11. "Modulus = the constant" is not a general rule: a left-over constant of 12 would give several divisors to test.
+- **Find an unknown modulus, given the identity** (C-13(b)): x∗e ≡ x for every x in the set means the modulus divides the value of x∗e − x for **every permitted x**. When that value is a constant (as in x + y + c), the modulus **divides the constant**. In C-13 it divides 11, and (k − 8)² + 10 ≥ 10 rules out 1, leaving 11. When x is still in it, test the values, not the coefficients: the modulus need not divide each coefficient. If ∗ is not commutative, test e∗x − x as well (J). For example, x∗y = x² + y² (mod 2) on {0, 1} has identity 0, because x² − x is even for every x, although 2 divides neither coefficient of x² − x (J). "Modulus = the constant" is not a general rule: a left-over constant of 12 would give several divisors to test.
 - **Show there is none**: the only candidate is not in the set (C7 WE7.9b); e would have to change with a, or works on one side only (H7 E7.3, Ex7.1 Q10; O15 assessment Q7); no row and column repeat the headings (C7 Ex7B Q5).
 
 ### 2.7 Inverses (AS)
@@ -127,8 +127,8 @@ H7 and O31 also require the set to be non-empty. An **abelian** group is one who
 | Term | Meaning | Where |
 |---|---|---|
 | order of a group | number of elements (may be infinite) | C8 p3; H7 p110; O31 p942 |
-| period (or order) of an element x | smallest **positive** n with xⁿ = e; the identity has period 1 | C8 pp.3-4 |
-| xⁿ | x combined with itself n times; under addition this is a multiple, nx | C8 p4; H7 p112 |
+| period (or order) of an element x | smallest **positive** n with xⁿ = e; the identity has period 1. If no positive n works, x has no finite period (infinite order), like 1 in (ℤ, +) (J) | C8 pp.3-4 |
+| xⁿ | x combined with itself n times; under addition this is a multiple, nx. Among integer powers, x⁰ = e and x⁻ⁿ is the inverse of xⁿ (J) | C8 p4; H7 p112 |
 | abelian | commutative group | C8 p3 |
 
 H7 (pp.112, 121) and O31 (pp.942, 955) print "smallest **non-negative** n". That is wrong: n = 0 would always do.
@@ -137,8 +137,8 @@ H7 (pp.112, 121) and O31 (pp.942, 955) print "smallest **non-negative** n". That
 
 - A **subgroup** of G is a subset that is itself a group under the same operation (H7 p116; O31 p946).
 - **Test**: contains the identity; closed; contains the inverse of each of its elements (C8 p4; O31 p946 adds "non-empty"). Associativity comes with G.
-- **Trivial** subgroup: {e}. **Non-trivial**: any other, including G itself. **Proper**: any subgroup except G, so **{e} is proper**. All three group chapters agree (C8 p5; H7 p116, which warns that some books differ; O31 p946), and so do the schemes (C-8(c), C-26(b)). "Proper non-trivial" excludes both ends (C-1, C-16(d)).
-- **To find them**:
+- **Trivial** subgroup: {e}. **Non-trivial**: any other, including G itself. **Proper**: any subgroup except G, so **{e} is proper** when G has more than one element. All three group chapters agree (C8 p5; H7 p116, which warns that some books differ; O31 p946), and so do the schemes (C-8(c), C-26(b)). "Proper non-trivial" excludes both ends (C-1, C-16(d)).
+- **To find them** (these steps are for a finite group; an infinite group can have endlessly many subgroups, such as the multiples of each whole number in (ℤ, +), so there use the test on a given set, as in O31 E1 pp.946-947) (J):
   1. use Lagrange to list the possible orders (section 2.11);
   2. in a finite group, take the powers of each element: each set ⟨g⟩ is a subgroup (H7 E7.9; C-8(c)(ii), C-16(d)). In an infinite group the inverses (negative powers) are needed too; H7 p117 says positive powers are enough there, which is wrong (H7-D7);
   3. if G is not cyclic, also test larger sets, because some subgroups are not the powers of one element: the square's symmetry group has 10 subgroups but only 7 come from one element (H7 Ex7.5 Q1);
@@ -154,9 +154,9 @@ H7 (pp.112, 121) and O31 (pp.942, 955) print "smallest **non-negative** n". That
 
 ### 2.12 Cyclic groups and generators
 
-- g is a **generator** of G if repeating the operation on g produces every element (C8 p9; O31 p943). A group with a generator is **cyclic** (H7 p112; C8 p6). In an infinite cyclic group the generator's inverse powers are needed as well, as in (ℤ, +) (J).
-- **Show a group is cyclic**: list the powers of one element and show they give every element, then say so (C-10(a)(i), C-21(a)(i)).
-- **Show it is not**: no element has period equal to the order (C8 WE8.10), for example when every element is self-inverse in a group of order 4.
+- g is a **generator** of G if repeating the operation on g produces every element (C8 p9; O31 p943). A group with a generator is **cyclic** (H7 p112; C8 p6). In an infinite cyclic group all integer powers of the generator are needed (positive, zero and negative): in (ℤ, +), 1 generates every integer although adding 1 repeatedly never returns to 0 (J).
+- **Show a group is cyclic**: in a finite group, list the powers of one element and show they give every element, then say so (C-10(a)(i), C-21(a)(i)). In an infinite group a list cannot finish: show that a general element is an integer power of g (J).
+- **Show a finite group is not cyclic**: no element has period equal to the order (C8 WE8.10), for example when every element is self-inverse in a group of order 4.
 - ⟨g⟩ means the set generated by g; it is written ⟨g⟩, `<g>`, or with the operation, (⟨g⟩, ×₁₃).
 - Cyclic groups are abelian, because powers of one element commute (J; H7 p112 puts this as a discussion question).
 - In a cyclic group of order n with generator a, aᵏ is also a generator exactly when k and n share no factor above 1 (J; this is the answer to H7 Ex7.3 Q4).
@@ -167,14 +167,14 @@ H7 (pp.112, 121) and O31 (pp.942, 955) print "smallest **non-negative** n". That
 | Group | What it is | Where |
 |---|---|---|
 | Symmetry group of a regular n-gon (Dₙ, dihedral) | n rotations and n reflections, order 2n, under "followed by" | C8 p5; H7 p114; O31 p943 |
-| Rotations only | cyclic of order n | C8 pp.6-7; O31 p943 |
+| Rotations of a regular n-gon only | cyclic of order n | C8 pp.6-7; O31 p943 |
 | {0, …, n − 1} under +ₙ | cyclic of order n | C8 p7 |
 | Klein four-group V | order 4, every element self-inverse, not cyclic; also the symmetries of a non-square rectangle | H7 p114; C8 p10, Ex8B Q4 |
 | Modular multiplication groups, matrix groups, complex roots such as {1, i, −1, −i}, functions under composition | examples used throughout | C-8, C-21; H7 Activity 7.3 |
 
 Every group of order 4 is cyclic or Klein (H7 pp.114, 119; C8 p10), and every group of order 6 is cyclic or D₃ (H7 pp.119, 121). Every group of prime order is cyclic (C8 p10). These are useful background; the specification does not list a classification.
 
-A polygon's **full** symmetry group has order 2n, so "symmetries of a square" (order 8) is not the same as "rotations of a square" (order 4).
+A **regular** n-gon's full symmetry group has order 2n, so "symmetries of a square" (order 8) is not the same as "rotations of a square" (order 4). The rule needs "regular": a non-square rectangle has four sides but only 4 symmetries (identity, half turn, two reflections; C8 p13 Ex8B Q4).
 
 ### 2.14 Isomorphism
 
@@ -198,17 +198,17 @@ A polygon's **full** symmetry group has order 2n, so "symmetries of a square" (o
 | Given | Asked | Start by |
 |---|---|---|
 | A formula | commutative | writing b∗a |
-| A formula | associative | writing both bracketings; if they differ, choose numbers |
+| A formula | associative | writing both bracketings; if they differ, find numbers that give different results (under a modulus, different expressions can still always be congruent) |
 | A formula | identity or inverse | the equation a∗e = a, or a∗x = e |
 | A rule and a small set | anything about identity, inverses, closure | building the table |
 | A table | identity | the row and column that repeat the headings |
 | A partly filled table | complete it | the rule or relations, if given; then commutativity (mirror cells), the Latin property in a group, or associativity on a known triple |
-| An element or a group | a generator, whether cyclic, or the order of ⟨g⟩ | in a group, successive powers until the identity appears |
-| The identity and an unknown modulus | find the modulus | x∗e ≡ x: the modulus divides what is left over (every coefficient, if more than a constant) |
+| An element or a group | a generator, whether cyclic, or the order of ⟨g⟩ | finite group: successive powers until the identity appears. Infinite group: the powers may never return to e, so argue with a general integer power |
+| The identity and an unknown modulus | find the modulus | x∗e ≡ x: the modulus divides the value of x∗e − x for every permitted x (if that is a constant, it divides the constant); if ∗ is not commutative, test e∗x − x too |
 | "Group?" | show | all four axioms and a conclusion |
 | "Group?" | disprove | the quickest axiom to break (closure, then identity, then inverses, then associativity) |
-| A group | possible subgroup orders | Lagrange |
-| A group | all subgroups | orders, then powers of elements, then larger sets if not cyclic |
+| A finite group | possible subgroup orders | Lagrange |
+| A finite group | all subgroups | orders, then powers of elements, then larger sets if not cyclic |
 | Two groups | isomorphic? | compare order, then whether cyclic, then self-inverses and periods |
 
 ### 3.2 What may be quoted without proof

@@ -31,6 +31,26 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-27: DB Networks knowledge base
+
+- **New knowledge base, on the Knowledge Base tab:** DB (networks: spanning trees, route inspection and travelling salesperson bounds) in `specs/knowledge/reruns/DB/`: guide, roadmap, catalogues, exam chains, condensed families, chapter ends, question styles, three exam record files, textbook rows and book notes.
+- **Sources:** the specification pages, 23 current exam entries (133 marks), two legacy packs of 118 entries (1172 marks) and three textbook series (215 rows).
+- **Checked by agents:** two audit rounds, a changed-lines check, a chain check and a final check. The final check found no blocker; its small fixes were not rechecked. No person has approved it.
+- **Not done:** DC and DE. No textbook answers were supplied. One legacy entry cannot be checked because its diagram is missing.
+
+Branch: `claude/kind-bohr-57dzai`. Files: `specs/knowledge/reruns/DB/`, `api/_knowledgeTopics.ts`.
+
+Agent: Claude Code
+Notes: Build Log block b_my5iy090b5e58f94.
+
+## 2026-12-27 — Codex audit findings fixed (DA, DD, DG and Mechanics)
+
+- Fixed all 9 serious findings and the 31 minor entries in Graphs, Linear programming, Binary operations and groups, and the five Mechanics topics. One detail of the report (a graph colouring) was wrong and was not used.
+- Fresh agents checked the fixes and found no serious error. Their small wording suggestions were applied and are not rechecked. No topic is independently approved.
+
+Agent: Claude Code
+Notes: Build Log block b_my5ydcbcbf649938. Each topic's correction register has a "Codex audit" section by finding number.
+
 ## 2026-12-26 — Bigger screen preview, with Flag
 - New page `/preview` (landing menu when logged in): the site at laptop, large screen or tablet size, shrunk to fit a phone, with zoom, a tool picker, Home, Back and Reload.
 - Flag saves a note, the screen size and the page address as a Fix on the tool's card (or on a "Flagged in the preview" card).

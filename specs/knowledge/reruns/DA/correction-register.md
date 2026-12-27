@@ -1,6 +1,6 @@
 # DA Graphs: correction register
 
-Status: built and audited by agents, last check found no blocker; not independently approved.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers; its fixes were checked by a fresh agent with no blocker left; not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the two exam records). This register is for faults found **in this folder**.
 
@@ -19,7 +19,7 @@ None before round 1. This folder was built without opening the earlier first pas
 | ID | Point |
 |---|---|
 | O-1 | Whether a Hamiltonian cycle and its reverse count once: L-30 and L-34 schemes against L-59, H1 E1.6 against H1 Ex1.2 Q7 |
-| O-2 | L-13 does not say "simple"; the scheme's values need multiple edges |
+| O-2 | L-13 does not say "simple"; the scheme's 60 needs multiple edges and no loops, and its 53 needs a graph that is not simple |
 | O-3 | The level of C-31 is not printed |
 
 ## Audit findings
@@ -151,3 +151,35 @@ This addition has not been audited.
 **Family checked for chains B1 (a given carried from an earlier part or the stem).** Every multi-part current chain against its question page, and the legacy rows against their questions. Also added: chain 27 (c)(ii) (eight edges and v + w = 4 still apply), and the missing stem conditions in the legacy rows for L-13, L-19, L-22, L-25, L-28, L-30, L-32, L-37, L-40, L-43, L-48 and L-54. The legacy rows are summaries of other styles, not full questions: the exact lists of lengths are in the exam record.
 
 These fixes have not been audited.
+
+## Codex audit (27 Dec 2026)
+
+An audit by another model ([specs/knowledge/audits/DA-codex.md](../../audits/DA-codex.md), made against `2af7739`; 2 blockers, 16 discrepancies). Each finding was checked against the source pages or by calculation before it was applied. **These fixes have not been rechecked.**
+
+| ID | Finding | Handling |
+|---|---|---|
+| DA-B1 | A full adjacency matrix can be symmetric although edges are directed; a directed loop is 1, not 2 | Applied: catalogues F-20; roadmap 2.6; books-notes H1 table. Checked against L1 p24, L1m p33 (one arc each way on BE), O12 p350 Example 6 (B to B is 1, D to D is 2), H1 p9 and O28 p857 |
+| DA-B2 | "Needs multiple edges" excludes valid drawings with loops | Applied: roadmap section 6; catalogues 9.2 and F13; chains legacy rows L-13 and L-30; exam-record-legacy defects 10 and 11, L-13 and the closing list; O-2 above. Checked: one edge with a loop at each end gives degrees 3 and 3; a path 8, 11, 17, 17 with loops 10, 10, 13, 18 has tree 53; a path 4, 5, 8 with loops 4.5, 6.5, 7, 9 has tree 17 |
+
+Same kind of claim elsewhere: cases.md O12 12.1A Q2(c) also said multiple edges were needed (V 4, E 9, F 7 can be met with loops); corrected.
+
+| ID | Finding | Handling |
+|---|---|---|
+| DA-D1 | C-4(c)(i) mark row asked for one particular drawing | Applied: chains 16 |
+| DA-D2 | C-27(c) implied degrees and the extra A with B calculation missing from the A1 | Applied: chains 22 |
+| DA-D3 | C-22: a star is not possible in the table; only CE and EF are interchangeable | Applied: chains C-22 requirements; exam-record-current C-22(a) |
+| DA-D4 | C-23: banned link not named; a unit is needed, not the £ sign | Applied: chains C-23 requirements and "to settle" 6 |
+| DA-D5 | L-12 degree signs, omission and inequality conditions | Applied: chains legacy L-12 |
+| DA-D6 | L-37(b)(ii) follow-through; L-54(a) and (b) credit | Applied: chains legacy |
+| DA-D7 | L-16(a)(iii) special case; L-38(c)(i) drawing; L-51 drawing in each part | Applied: chains legacy |
+| DA-D8 | L-39(d) codes and part credit; L-41(b)(ii) n greater than 2 | Applied: chains legacy |
+| DA-D9 | L-48(a) and L-49(b), (c) credit | Applied: chains legacy |
+| DA-D10 | L-58 drawings and report credit | Applied: chains legacy |
+| DA-D11 | L-2 and L-3 method conditions and start vertices | Applied: chains legacy |
+| DA-D12 | L-36(b) mark codes | Applied: chains legacy |
+| DA-D13 | L-7 and L-10 codes, vertices and follow-through | Applied: chains legacy |
+| DA-D14 | L-35(a)(iii), L-47(a), (b), (d), L-56(a) asks | Applied: chains legacy |
+| DA-D15 | H1 names route inspection; shortest-path list incomplete | Applied: catalogues 2.2 and section 3 |
+| DA-D16 | Three layout details | Applied: catalogues section 7; cases H1 Ex1.3 Q7 and Ex1.5 Q6. The audit's colouring of the lecture graph (1,2,1,1,2,3) is **rejected**: a and d are joined (H1 p20), so it is not a proper colouring. First-fit in alphabetical order gives 1,2,1,2,3,4 (by script) |
+
+After the fresh check of the Codex fixes (27 Dec 2026), its optional wording suggestions were applied; these small edits are not rechecked.

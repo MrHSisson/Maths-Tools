@@ -236,7 +236,7 @@ Moment ("turning effect"), fulcrum, pivot, pivot edge, rigid body / body, rigid 
 | Text | Equilibrium: resultant force zero and total moment zero (checking one point is enough) | – | 221, 244 |
 | Note | A freely hinged joint can exert a force in any direction but no moment | negligible friction in the hinge | 222 |
 | Text | The single force equivalent to two parallel forces has their sum and a line found by equating moments; with unlike forces it may lie outside them or reverse | forces not forming a couple (the P = Q case is not discussed here) | 224–225 |
-| Text | Moment of an angled force = Fd sin α, or the moment of the perpendicular component alone | the parallel component passes through O | 230–232, 244 |
+| Text | Moment of an angled force = Fd sin α (here d is the length OA to the point of application, not the perpendicular distance, and α the angle between OA and the force), or the moment of the perpendicular component alone | the parallel component passes through O | 230–232, 244 |
 | Text | A surface's resultant contact force must act through a point on both surfaces | – | 238 |
 | Text | Sliding limit: F = μR. Toppling limit: pivot at the lowest contact point E; centre of mass directly above E and the resultant reaction acts vertically through E | the second holds when gravity and the contact are the only forces | 238–239 |
 | Text | Three non-parallel forces in equilibrium are concurrent | three forces | 239 |
@@ -388,7 +388,7 @@ Moment, torque, pivot, resultant moment, couple, cantilever, "clamped", "coplana
 |---|---|---|
 | 780, 808 | Moment = F × d, d the perpendicular distance; anticlockwise positive; resultant is the signed sum | about a named point |
 | 780, 808 | Couple: two equal and opposite forces not in the same line; moment F × d about any point | – |
-| 782 | Angled force: components, or perpendicular distance; both give F l sin θ | θ between force and rod |
+| 782 | Angled force: components, or perpendicular distance; both give F l sin θ | l from the point to where the force acts (end of the rod), so l sin θ is the perpendicular distance; θ between force and rod |
 | 784, 808 | M = Σ mᵢ; M x̄ = Σ mᵢxᵢ; M ȳ = Σ mᵢyᵢ | point masses |
 | 788 | Symmetry; triangle: medians, two thirds from the vertex; arc: r sin α / α; sector: 2r sin α / (3α) | uniform; α in radians, half the angle; "listed in your formula booklet" |
 | 790 | mass = area × area density; density may differ between parts | laminas |
