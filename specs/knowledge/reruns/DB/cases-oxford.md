@@ -27,8 +27,8 @@ printed answer key. (J) marks a judgement. Defect numbers (D1 ...) refer to book
 | 12.3B 3a, p365 | 6 by 6 table of translation costs per thousand words | MST | Kruskal; complete graph from a table | 117 (per thousand words), unique |
 | 12.3B 3b, p365 | Tree from (a); 10 000-word document in one language | Cheapest sequence of translations and its cost | Read a direction out of the tree from a root | Tree read as a chain of operations. German to English, then Spanish, then Italian and Portuguese, then French from Italian; £1170 |
 | 12.3B 3c, p365 | Same | Cost of translating directly into each language; why that might be preferred | Open explanation | Model evaluation (DB5): £1720; reasons such as errors building up along a chain (J) |
-| 12.3B 4a, p365 | Picture map: 5 islands, two labelled shores, crossings priced | Draw a network | Modelling from a picture | Whether the two shores are one node or two is not said (D4) |
-| 12.3B 4b, p365 | Same | Passes to buy for access to all areas at least cost | Kruskal | One mainland node: £354. Two shore nodes: £432 (D4) |
+| 12.3B 4a, p365 | Picture map: 5 islands in an inlet, two labelled shores, crossings priced, including one straight from the north shore to the south shore (130) | Draw a network | Modelling from a picture | The text speaks of the mainland, so the two shores are one node (J); the 130 crossing is then a loop (D4) |
+| 12.3B 4b, p365 | Same | Passes to buy for access to all areas at least cost | Kruskal | £354 with one mainland node, the intended answer (J); the 130 loop is never bought. (Treating the shores as two nodes would give £432.) |
 
 ## 12.4 Minimum spanning trees and Prim (topic DB2)
 
@@ -130,7 +130,7 @@ printed answer key. (J) marks a judgement. Defect numbers (D1 ...) refer to book
 | 12.6B 3c | Same | Inequalities for the optimal cost | Use both | 950 ≤ C ≤ 980 |
 | 12.6B 4a, p391 | Tree of paths with unnamed junctions, 5 nest boxes | Complete network of shortest distances | Network is a tree | AB950 AC890 AD860 AE590 BC800 BD770 BE860 CD410 CE800 DE770 |
 | 12.6B 4b | Same; boxes visited in alphabetical order | Delete A; show at most 120 m could be saved | Compare tour with bound | Tour 3520, bound 3400. 3520 is in fact optimal (twice the tree) |
-| 12.6B 5a, p391 | 7 by 7 matrix | MST by Prim; upper bound | None | 29 (BG or EF tie), bound 58 |
+| 12.6B 5a, p391 | 7 by 7 matrix | MST by Prim; upper bound | None | 29 (unique tree; BG and EF, both 6, are both in it, so the tie affects only the order), bound 58 |
 | 12.6B 5b | Same | Short cuts to get below 50 km | Target | Several possible, e.g. 44; optimum 42 |
 | 12.6B 5c-d | Same | Delete A for a lower bound; inequalities | With (b) | LB 34 (other deletions reach 39); 34 ≤ T ≤ the bound found in (b) |
 | 12.6B 6a, p391 | 5 locations, 7 arcs | Complete network of shortest distances | Practical | AB7 AC3 AD7 AE4 BC9 BD14 BE11 CD7 CE5 DE3 |

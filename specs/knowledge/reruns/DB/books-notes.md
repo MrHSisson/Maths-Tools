@@ -30,7 +30,7 @@ Companion to `cases.md`. Wording is ours; steps keep the books' own structure. *
 | Tour | a closed route through every node that may pass through a node more than once | C19 |
 
 ### Algorithms and methods, as printed
-- **Kruskal** (C3): list arcs in increasing order of weight; step 1, add a least weight arc that makes no cycle; step 2, stop when there is a spanning tree, otherwise repeat. Equal weights in any order; the whole list need not be written but must reach far enough to include every node (C4). Evidence of the method is the list with ticks and crossings-out, all on one diagram (C5).
+- **Kruskal** (C3): list arcs in increasing order of weight; step 1, add a least weight arc that makes no cycle; step 2, stop when there is a spanning tree, otherwise repeat. Equal weights in any order; the whole list need not be written but must reach far enough to include every node (C3). Evidence of the method is the list with ticks and crossings-out, all on one diagram (C4).
 - **Prim** (C5): start at any node (usually given); step 1, add a least weight arc from an included node to one not included; step 2, stop at a spanning tree, else repeat. Evidence is the arc list in order (C6).
 - **Prim, table form** (C6): from the weight table of a connected graph: (1) cross out any one row and mark its column; (2) choose a least uncircled entry in the marked columns; (3) stop if there is none; (4) circle it, mark the column named by its row and cross out that row; (5) go to (2). Marked columns are nodes in the tree; circled entries are its arcs (C6). The worked layout uses arrows over marked columns and a side list of arcs (C7-C8).
 - **Several minimum trees** can arise from the start node or the order of equal arcs (C6).
@@ -57,8 +57,7 @@ Checklist of learning C23; Mixed practice 2 C24-C28 (questions 1-12; 8 marked AQ
 | C15 (2B.6b) | Shortest B to F is stated as 20; B-D-G-F is **19**. The conclusion (totals over 30) still holds. |
 | C18 (WE2.10) | All three working tables show 14 in row C, column A; the given matrix has 12. The answer is unaffected. |
 | C20 | The reason given for the lower bound says the two tour arcs at a node total **no more than** the two cheapest arcs there. It must be **no less than**. |
-| C5 (WE2.2) | The list never shows the arc CF (5) being considered and rejected, although the crossings-out are described as the evidence (C5). |
-| C7-C8 (WE2.5) | Some dashes are missing from cells of the final working table. |
+| C4 (WE2.2) | The list never shows the arc CF (5) being considered and rejected, although the crossings-out are described as the evidence (C4). |
 | C12 | The "common error" box is overlapped by the next worked example's heading. |
 | C15 (2B.8) | "Every route" where "every arc" is meant. |
 | C22 (2C.6a) | Asks for the least Hamiltonian cycle of a network that has none; (J) possibly deliberate. |
@@ -86,7 +85,7 @@ Checklist of learning C23; Mixed practice 2 C24-C28 (questions 1-12; 8 marked AQ
 |---|---|---|
 | Node, arc | used in place of vertex and edge | H22 |
 | Network, weight | a weighted graph, with a number on each arc (distance, time, cost) | H22 |
-| Table of weights (distance matrix) | represents a network with no loops, multiple or directed arcs; convenient for a computer | H22 |
+| Table of weights (distance matrix) | can represent a network such as Figure 2.1, which has no loops, multiple or directed arcs; convenient for a computer | H22 |
 | Minimum connector | a spanning tree of minimum weight | H23, H42 |
 | Route inspection (Chinese postman) | the shortest route covering every arc at least once, returning to the start if required | H27-H28, H42 |
 | Eulerian / semi-Eulerian / neither | no / two / four or more odd nodes | H28 |
@@ -126,7 +125,6 @@ Learning outcomes and seven key points H42; Exercise 2.4 (H39-H41) is the closin
 | H33 | The figure number 2.17 is used twice (the Exercise 2.2 road network and the three-node network). |
 | H34 | The conversion sentence names Figures 2.18 to 2.19 and 2.19 to 2.20; it should be 2.17 to 2.19 and 2.18 to 2.20. |
 | H36 | Says the nearest neighbour run from C (C L O B Y) cannot return to C. The arc Y-C (150) exists: the cycle closes with total 546. |
-| H37 (Ex.2.9) | The list of removed arcs omits Okehampton-Plymouth (31); without removing it the kept set would not be what is listed. The total 241 and bound 286 are right. |
 | H27 (2.1.7) | "16 possible pipes": there are 19 downhill pairs. 16 results only if the three that pass through the manhole are left out, which is not said (J). The requirement that the manhole connect to the sewer can be read as directly or not; direct only gives 310 m instead of 300 m. |
 
 ## Differences and conflicts between the two books
@@ -138,13 +136,13 @@ Learning outcomes and seven key points H42; Exercise 2.4 (H39-H41) is the closin
 | Practical to classical conversion | not taught | taught (H33-H34) |
 | Prim in table form | taught (C6-C8) | not taught |
 | Removing heaviest arcs | not taught | taught first (H23) |
-| Kruskal | list all arcs in order; ticks and crossings-out as evidence (C3-C5) | next shortest without a cycle; show the order (H25) |
+| Kruskal | list all arcs in order; ticks and crossings-out as evidence (C3-C4) | next shortest without a cycle; show the order (H25) |
 | Route inspection with different ends | leave two odd nodes and pair the other two (C13) | three end cases, including one specified end (H29) |
 | Closing nearest neighbour | by the direct arc if there is one; stalling described (C17-C18) | "return directly"; failure shown in examples (H36) |
 | Improving an upper bound | shortcuts and switches (C19) | four-node swap algorithm (H36) |
 | Best bounds | smallest upper (C19), largest lower (C21) | same (H35-H37) |
 | Weight table name | weighted, distance, cost or time matrix (C2) | table of weights or distance matrix (H22) |
-| Directed networks | introduced (C2); used in M2.10, M2.11 | excluded from the table definition (H22) but used in 2.4.3, 2.4.6, 2.4.7 |
+| Directed networks | introduced (C2); used in M2.10, M2.11 | not introduced with the table of weights (H22 only notes that Figure 2.1 has no directed arcs); used in 2.4.3, 2.4.6, 2.4.7 |
 | Odd nodes | "odd-degree nodes" | "odd nodes", "odd vertices" |
 
 ### Both books: bounds on incomplete networks (matters for any question built on this)
@@ -156,7 +154,7 @@ Learning outcomes and seven key points H42; Exercise 2.4 (H39-H41) is the closin
 |---|---|---|---|
 | Weighted network diagram | nodes, arcs, weights | crossing arcs without a node; curved arcs; weights beside their arc; not to scale | C3; H22, H29 |
 | Weight table / matrix | the same, one cell each way | dash for no arc; symmetric unless directed; "from" rows, "to" columns | C3, C27; H23, H41 |
-| Sorted arc list | Kruskal order | ticks and strike-throughs | C4-C5; H25-H26 |
+| Sorted arc list | Kruskal order | ticks and strike-throughs | C3-C4; H25-H26 |
 | Selection-order list | Prim order | arc with weight, ties noted | C6; H24 |
 | Prim table | tree built on the matrix | rows struck, columns arrowed, entries circled | C7-C8 |
 | Nearest neighbour table | visiting order | columns struck, circles | C18 |

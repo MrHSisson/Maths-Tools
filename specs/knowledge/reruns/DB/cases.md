@@ -11,7 +11,7 @@ Topic labels: MST = minimum spanning tree, RI = route inspection, TSP = travelli
 |---|---|---|---|---|---|
 | C "Before you start" 1 (C1) | unweighted graph, 4 nodes, 5 edges drawn with a crossing | a cycle through every node; a tree joining every node | none | recall of cycle and tree; two asks a, b | e.g. A-D-B-C-A; tree e.g. AB, BC, AD |
 | C WE2.1 (C3) | network diagram, 8 nodes, 15 arcs, weights are costs in units of £10 | write it as a weighted (cost) matrix | simple, undirected | representation change diagram → matrix; dash for no arc; note that in a directed network rows are "from", columns "to" | matrix printed agrees with diagram (checked) |
-| C WE2.2 (C4-C5) | the WE2.1 network | MST by Kruskal | ties in any order | sorted arc list with ticks and a crossing-out; growing forest drawn; stops when connected | weight 21 |
+| C WE2.2 (C3-C4) | the WE2.1 network | MST by Kruskal | ties in any order | sorted arc list with ticks and a crossing-out; growing forest drawn; stops when connected | weight 21 |
 | C WE2.3 (C5) | the WE2.1 network | a different MST | — | swap between two equal arcs (DE for BC) | weight 21; these are the only two MSTs (script) |
 | C WE2.4 (C5-C6) | the WE2.1 network | MST by Prim from a named node | start A | arcs listed in order of selection, one diagram; BC or DE tie noted | weight 21 |
 | C WE2.5 (C6-C8) | the same network as a distance matrix | MST by Prim in table form from A | start A | rows crossed, columns arrowed, chosen entries circled, arc list at side | weight 21; order AB, BD, BC, CE, EH, EF, EG |
@@ -96,7 +96,7 @@ Hodder pages are the printed page numbers 22-42 (PDF page + 21 across H2a.pdf an
 | H 2.1.4 (H26) | the 2.1.3 network | Prim from A, order shown, total weight | network is held as a table; no table method taught in this chapter | order and total | AB, AF, FE, ED, EC: 51 | MST |
 | H 2.1.5 (H26) | the 2.1.3 network | Kruskal, order shown | — | same tree by the other method | 51 (DE, CE, AB, AF, EF; CD rejected) | MST |
 | H 2.1.6 (H27), "MEI adapted" | 7 depots, 11 road links | i: apply a suitable algorithm, show cables used; ii: an eighth depot with three links, new minimum | method free | extend the network and re-solve | i 107; ii 106 (two new links replace one old arc) | MST |
-| H 2.1.7 (H27) | plan of 5 houses, a sewer point S and a manhole M on a slope, with horizontal and vertical spacings | i: matrix of "16" possible pipes; ii: Prim connector, length, does it drain; iii: is the manhole worthwhile | pipes must run downhill | build the network from geometry; a direction condition the algorithm ignores; model evaluation | ii 300 m (16 minimum trees, 4 of which drain); iii without M 270 m, so not worth it on length. (J) 16 pipes means the three lines through M are excluded | MST, modelling |
+| H 2.1.7 (H27) | plan of 5 houses, a sewer point S and a manhole M on a slope, with horizontal and vertical spacings | i: matrix of "16" possible pipes; ii: Prim connector, length, does it drain; iii: is the manhole worthwhile | pipes must run downhill | build the network from geometry; a direction condition the algorithm ignores; model evaluation | ii 300 m (16 minimum trees, 4 of which drain); iii without M 270 m (the shortest network that still drains; the plain minimum connector without M is 260 m and does not drain), so not worth it on length. (J) 16 pipes means the three lines through M are excluded | MST, modelling |
 
 ## Hodder: route inspection (H27-H33)
 
@@ -114,8 +114,8 @@ Hodder pages are the printed page numbers 22-42 (PDF page + 21 across H2a.pdf an
 | H 2.2.2 (H32) | 5 cities, 8 road links (miles) | closed from a named city | — | two pairings tie | 925 + 265 = 1190 (either tied pairing) |
 | H 2.2.3 (H32) | same network | start at the named (even) city, end at a different one | one end fixed, and it is even | free choice of the other end | 1053, ending at York |
 | H 2.2.4 (H32) | same network | start and end at any two different cities | open | cheapest single pair | 979 (ends Bristol and York) |
-| H 2.2.5 (H32) | 10 towns, 18 arcs (the Ex.2.1 map less one town) | closed from a named town | six odd nodes | 15 pairings | 616 + 101 = 717 |
-| H 2.2.6 (H32) | same network | any start and finish | open, six odd | best ends | 616 + 58 = 674 (ends Plymouth and Taunton) |
+| H 2.2.5 (H32) | 10 towns, 17 arcs (Figure 2.15: the Ex.2.1 map less one town and less the Plymouth-Okehampton arc) | closed from a named town | four odd nodes (Barnstaple, Bude, Exeter, Taunton) | three pairings (70, 125, 103) | 585 + 70 = 655 |
+| H 2.2.6 (H32) | same network | any start and finish | open, four odd | best ends | 585 + 35 = 620: repeat Exeter-Taunton (ends Barnstaple and Bude) or Barnstaple-Bude (ends Exeter and Taunton) |
 | H 2.2.7 (H33) | 9-node road network, 15 arcs, manhole inspection from a depot | i: least distance; ii: a route; iii: times one node is visited | closed | context; full route and visit count | i 83 + 18 = 101; ii e.g. D I H G H I A B F C F H D F G E C B A D; iii 3 |
 
 ## Hodder: travelling salesperson (H33-H38)

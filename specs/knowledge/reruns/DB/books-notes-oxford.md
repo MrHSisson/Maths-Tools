@@ -137,7 +137,7 @@ estate plans; a logo; a chess board.
 | D1 | 360 | Sub-graphs with no cycle are called trees; without being connected they need not be | Definition slip |
 | D2 | 360-361 | Terms switch from vertex and edge to node and arc with no statement that they match (J) | Vocabulary |
 | D3 | 362, 370 | The 9-node network (12.3A 1c, 12.4A 1b) has two minimum spanning trees (AH or BH, total 307) but the question speaks of one | Answer not unique |
-| D4 | 365 | Islands problem: the two shores are labelled separately but the text speaks of one mainland. One node: £354; two nodes: £432 | Ambiguous model |
+| D4 | 365 | Islands problem: the two shores are labelled separately, but the setting is an inlet and the text speaks of the mainland, so they are one node (£354). The direct shore-to-shore crossing (130) is then a loop that is never bought, which is the main modelling point. (Two shore nodes would give £432.) | Labelling invites a second reading; 354 intended (J) |
 | D5 | 368 | The question's matrix already shows 1 above column A, and no start node is stated in words | Minor |
 | D6 | 371 | Prim example list jumps from 1st to 3rd: the second arc, AF 240, is missing. The total 1490 m includes it | Wrong working as printed |
 | D7 | 372 | The 6-town matrix sits under part a of 12.4B question 2 but is the data for b and c | Layout |
