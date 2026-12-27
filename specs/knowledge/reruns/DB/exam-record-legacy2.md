@@ -216,3 +216,100 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 - **Report:** a good discriminator, a number scoring full marks; only the most able handled the algebra in (d).
 - **Check:** agrees on (a), (c), (d). (b) is ambiguous (J): 34 is right if the layout is free, but the picture's layout of 30 plants needs 38.
 - **Printed defects:** the scheme prints "Mairs" for mains, and writes the (d) expression as 61n/60+3 although the question uses x.
+
+### L2-21 · route inspection on pitch lines · 8 marks · Q19–20, S27–28, R66
+
+- **Givens:** (a) a 50 by 20 rectangle A B C (top), F E D (bottom) with a centre line BE; AB, BC, FE, ED 25; AF, BE, CD 20. (b) the same with a semicircular goal line of radius 5 at each end: on AF, AP 5, PQ 10, QF 5 and arc PXQ; on CD, CR 5, RS 10, SD 5 and arc RYS.
+- **(a) [3]** Start and finish at A: distance and a route. Odd B, E; repeat BE; 160+20 = 180; for example A B E B C D E F A. M1 A1 B1.
+- **(b)(i) [2]** Which vertices are suitable starting points for a closed route: scheme B, E, P, Q, R, S (the odd vertices); B2, or B1 for four correct. (J) A closed route has the same length from any start, so every point is suitable.
+- **(b)(ii) [3]** Optimal route and length: repeat BE 20, PQ 10, RS 10; 160+10π+40 = 200+10π ≈ 231.4. B1 route repeating PQ, RS, EB; M1 correct method (lengths); A1 cao 200+10π, AWRT 231.4.
+- **Report:** candidates were expected to find and pair odd vertices; answered well, the majority scoring full marks.
+- **Check:** agrees on (a) and (b)(ii); disagrees on (b)(i) (J). Printed defects: (b)(i) as worded does not ask for the odd vertices the scheme expects (J).
+
+### L2-22 · spanning tree and travelling salesman on a network · 12 marks · Q20–21, S28–29, R66
+
+- **Givens:** network of 8 towns. XY20, YZ11, YE3, YD10, XE14, XA9, ED8, EA14, AD19, AB11, BD5, BC4, CD4, DZ8, ZC11.
+- **(a) [3]** Minimum spanning tree: XA9, AB11, BC4, CD4, DE8, DZ8, EY3; 47. M1 correct algorithm, A1, A1 cao 47.
+- **(b)(i) [2]** Nearest neighbour from Z: Z D C B A X E Y Z = 64. M1 A1.
+- **(b)(ii) [3]** From Y: Y E D C B A X, then Z is not joined to X, so return through visited towns: X E Y Z Y; 78. M1, M1 for going back through X E Y, A1 cao 78.
+- **(c) [3]** Delete X: tree on the rest 38, plus 9 and 14 = 61. B1 38, M1 38+14+9, A1 follow-through; 38+2×9 = 56 allowed.
+- **(d) [1]** 61 ≤ L ≤ 64. B1 follow-through.
+- **Carries:** bounds from (b) and (c) into (d); the best upper bound is from (b)(i).
+- **Report:** any suitable algorithm allowed in (a), with a number of careless slips; getting back to Y after X was demanding (printed as part (c)(i), meaning (b)(ii) (J)); the last two parts answered well.
+- **Check:** agrees. Optimum 64 (J). **Printed defects:** the question calls both answers in (b) improved upper bounds although 78 is larger than 64; the multiplication sign in the scheme's alternative is garbled.
+
+### L2-23 · Kruskal from a distance chart · 5 marks · Q21, S29–30, R66
+
+- **Givens:** triangular chart for Bradford, Halifax, Harrogate, Huddersfield, Leeds, Wakefield. Br–Ha10, Br–Hg20, Ha–Hg30, Br–Hu12, Ha–Hu8, Hg–Hu32, Br–Le13, Ha–Le22, Hg–Le19, Hu–Le24, Br–Wa15, Ha–Wa22, Hg–Wa32, Hu–Wa14, Le–Wa12.
+- **(a) [4]** Kruskal, showing working at each stage: Ha–Hu 8, Br–Ha 10, (Br–Hu rejected), Le–Wa 12, Br–Le 13, (Hu–Wa, Br–Wa rejected), Hg–Le 19.
+- **(b) [1]** Length 62.
+- **Working expected:** a sketch at each stage (the scheme draws five).
+- **Scheme:** M1 correct algorithm, starting Ha–Hu; A1 Ha–Hu first; A1 Le–Wa next rather than a Huddersfield edge; A1 cao final tree. (b) B1 62.
+- **Report:** not as well answered as corresponding questions in earlier years; working not shown was penalised; candidates must know the chosen edge need not join the tree so far; some had trees with only four edges.
+- **Check:** agrees. Printed defects: none found.
+
+### L2-24 · route inspection with four odd vertices · 6 marks · Q21–22, S31, R66
+
+- **Givens:** network on A, B, C, D with AB8, AC5, AD4, BC7, DC10, BD5.5; all four odd.
+- **(a) [2]** The pairings: AB+CD, AC+BD, AD+BC. B2 (B1 for two).
+- **(b) [3]** Sums of shortest distances and route length: AB+CD = 8+9 = 17 (C to D through A); AC+BD = 5+5.5 = 10.5; AD+BC = 4+7 = 11; 39.5+10.5 = 50. B1 17 using 9; B1 both others; B1 follow-through 50.
+- **(c) [1]** Least number of extra edges to make the graph Eulerian: 2. B1.
+- **Carries:** (a) into (b).
+- **Report:** answered well by the majority, many scoring full marks.
+- **Check:** agrees. **Printed defects:** the scheme labels the 10.5 line AB+BD instead of AC+BD.
+
+### L2-25 · spanning tree of a graph with given edge lengths · 6 marks · Q22, S31–32, R66
+
+- **Givens:** a connected graph on 5 vertices with edge lengths 7, 7, 7, 9, 11, 12, 13, 15, 16.
+- **(a) [1]** "Fully connected" is explained; why this graph is not: that needs 10 edges and there are 9. E1.
+- **(b)(i) [1]** Least possible length of a minimum spanning tree: 7+7+7+9 = 30. B1.
+- **(b)(ii) [1]** Why it may not be achievable: the three 7s may form a cycle. E1.
+- **(b)(iii) [3]** Sketch a graph whose minimum spanning tree has length 34: make the three 7s a triangle, then 7+7+9+11. M1 the 7s form a cycle, M1, A1 9 and 11 form no cycle. **Valid alternative (J):** 7+7+7+13 = 34, with 9, 11 and 12 each closing a cycle; the scheme does not mention it.
+- **Report:** discriminating; all could attempt it, very few correct answers to (b)(iii).
+- **Check:** agrees. **Printed defects:** the scheme says "loop" where it means cycle.
+
+### L2-26 · route inspection and counting pairings · 10 marks · Q22–23, S32–33, R66
+
+- **Givens:** road network. GB12, GS10, GC4, BC8.5, BW11, SC4.5, SW18, CW5.5; total 73.5. Odd G, B, S, W.
+- **(a)(i) [1]** The three pairings. B1.
+- **(a)(ii) [4]** Shortest inspection distance: GB+SW = 22, GW+BS = 22.5, GS+BW = 19.5; 93. M1 A2 (A1 for one correct pair), B1 73.5+19.5.
+- **(b) [2]** Pairings of 6 odd vertices: 15. M1 A1.
+- **(c) [3]** n odd vertices: (n−1)(n−3)…×1. M1 A2 (A1 for the (n−3) factor, A1 for ending at 1).
+- **Report:** candidates could start and pair the odd vertices but found the shortest pairing difficult; a few got (b); no fully correct answers to (c).
+- **Check:** agrees. Printed defects: none found.
+
+### L2-27 · spanning tree and repeated lower bounds · 10 marks · Q23, S33–34, R66
+
+- **Givens:** symmetric table for A to F. AB22, AC26, AD16, AE30, AF26, BC20, BD32, BE10, BF12, CD34, CE16, CF16, DE34, DF32, EF8.
+- **(a) [4]** Minimum spanning tree: EF, BE, CE or CF (tie), AD, AB; 72. M1 Prim or Kruskal; A3 for the edges, −1 each error.
+- **(b) [6]** Deleting E and deleting F are given as 84; find the other four lower bounds: A 104, B 88, C 88, D 104. M1, M1 (method, for one and for all), A1 each; for example delete A: tree 8+10+16+32 plus 16+22.
+- **Report:** any suitable algorithm allowed in (a); candidates should then have seen that twice the tree is an immediate upper bound, and the explanation of it was poorly answered (the printed question pages show parts (a) and (b) only as recorded here (J)); the last two parts were accessible to all.
+- **Check:** agrees. Optimum 106 (J). Printed defects: "Kruskal" is misspelt in the scheme; the report describes parts that do not match this question's parts (J).
+
+### L2-28 · Prim from a table · 7 marks · Q24, S34–35, R66
+
+- **Givens:** symmetric table for A to F. AB3, AC5, AD10, AE13, AF19, BC4, BD7, BE13, BF23, CD7, CE10, CF22, DE17, DF18, EF9.
+- **(a) [5]** Prim, showing working: AB3, BC4, then BD 7 or CD 7 (tie, either), CE10, EF9. M1 overall method, A1 BC, A1 BD or CD without a cycle, A1 CE, A1 cao.
+- **(b) [1]** Length 33. B1.
+- **(c) [1]** Why Prim rather than Kruskal for a table: cycles need no checking. E1.
+- **Report:** (a) and (b) well answered; weaker candidates showed no working in (a) and were penalised; candidates should know how the two algorithms differ and their merits, yet very few scored (c).
+- **Check:** agrees. Printed defects: none found.
+
+### L2-29 · route inspection in a theme park · 7 marks · Q24–25, S35, R66
+
+- **Givens:** paths SI145, IR140, RW165, SC80, CI60, CR80 (a bridge), IW90 (under the bridge), CW80; total 840. Odd R and W.
+- **(a)(i) [2]** Shortest inspection walk from R: repeat R C W (160, shorter than RW 165). M1, A1 must show that repeat; for example R I S C R W I C W C R.
+- **(a)(ii) [1]** Length 1000. B1.
+- **(b)(i) [2]** A new service path so every vertex is even: joins R and W. B1, E1.
+- **(b)(ii) [2]** It makes the walk shorter; largest integer length: 840+l < 1000, so 159. M1 l < 160 (80+80), A1 159 (160 earns the special case B mark).
+- **Carries:** (a)(ii) into (b)(ii).
+- **Report:** well answered, though a number did not see the quickest R to W is through C; some missed that an integer was required.
+- **Check:** agrees. Printed defects: none found.
+
+### L2-30 · nearest neighbour upper bound · 4 marks · Q25, S36, R66
+
+- **Givens:** distances in km among A to D: AB120, AC80, AD60, BC75, BD90, CD65.
+- **(a) [3]** Tour from A by nearest unvisited town: A D C B A = 320. M1 A1, A1.
+- **(b) [1]** Why an upper bound: it is a tour (it may be bettered). E1.
+- **Report:** the majority scored a substantial number of marks, full marks rare.
+- **Check:** agrees. Optimum 305, by A C B D A (J). **Printed defects:** the scheme gives the unit as minutes, the question as km.
