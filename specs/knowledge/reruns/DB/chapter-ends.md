@@ -1,6 +1,8 @@
 # DB Networks: chapter openings, mixed practice and summaries
 
-Read from the page images on 27 Dec 2026, in our own words. Not independently checked. Textbook sources add styles and shape the At a Glance; they have no AQA mark scheme and do not outrank exam questions. No marks are given to textbook questions. (J) marks a judgement.
+Status: written by one agent; not yet checked by another. Not independently approved.
+
+Read from the page images on 27 Dec 2026, in our own words. Textbook sources add styles and shape the At a Glance; they have no AQA mark scheme and do not outrank exam questions. No marks are given to textbook questions. (J) marks a judgement.
 
 Pages: **C** = Cambridge chapter 2, "Networks" (PDF page of C2.pdf, p1-28). **H** = Hodder chapter 2, "Networks" (printed p22-42; H2a.pdf and H2b.pdf). **O** = Oxford sections 12.3-12.6 (printed p360-391; O12.pdf). Every page of the four files was viewed. Oxford sections 12.1 and 12.2, the Oxford chapter opening and any Oxford review pages were not supplied. None of the files supplies answers.
 

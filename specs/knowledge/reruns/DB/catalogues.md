@@ -1,6 +1,6 @@
 # DB Networks: catalogues
 
-Status: audited twice by agents; the second-round changes were then checked once (2 blockers, fixed), and those latest fixes are not yet rechecked. Exam chains and question styles are written, not yet checked. Not independently approved.
+Status: audited twice by agents; the second-round changes were then checked once (2 blockers, fixed), and those latest fixes are not yet rechecked. Exam chains and question styles checked once by an agent and fixed; those fixes are not rechecked. Condensed families and chapter ends are not yet checked. Not independently approved.
 
 Page letters: **C** = Cambridge chapter (PDF page of the supplied file), **H** = Hodder chapter (printed page), **O** = Oxford sections (printed page). Exam entries: **C-n** current pack, **L1-n** and **L2-n** legacy packs. "C p3" is a Cambridge page; "C-3" is a current entry. (J) = judgement of this folder. How questions are marked is not covered here; it belongs in chains.md (not yet written). Entry detail is in the three exam records; textbook rows are in [cases.md](cases.md) and [cases-oxford.md](cases-oxford.md).
 
@@ -370,4 +370,4 @@ The full lists, with smaller slips, are in [books-notes.md](books-notes.md) and 
 - No answers to textbook exercises were supplied; computed answers are this folder's own.
 - Exam packs print no series, year or level.
 - Families and demand tags are judgements; another reader could move borderline entries (for example between ST-2 and MX-2 for L2-44).
-- chains.md and styles.md are written, not yet checked.
+- chains.md and styles.md were checked once by an agent and fixed; those fixes are not rechecked. condensed.md and chapter-ends.md are not yet checked.

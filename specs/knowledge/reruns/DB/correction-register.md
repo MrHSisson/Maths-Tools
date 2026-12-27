@@ -1,6 +1,6 @@
 # DB Networks: correction register
 
-Status: round 1 and round 2 audit findings applied; the round 2 changes were checked once and the findings of that check applied. The latest fixes are not yet rechecked. Not independently approved.
+Status: round 1 and round 2 audit findings applied; the round 2 changes were checked once and the findings of that check applied. The chain check findings are applied too. The fixes from both of those checks are not yet rechecked. Not independently approved.
 
 Defects printed in the sources are listed in [catalogues.md](catalogues.md) section 9; this register is for faults found in this folder.
 
@@ -199,3 +199,22 @@ Report agent-audit/lines1.md: 2 blockers and 7 discrepancies. Each was checked a
 | Fault | Fix, and where |
 |---|---|
 | L1-42 titled a nine-vertex network; the page shows ten vertices A to J (nine is the number of tree arcs) | legacy 1 record, index and entry heading |
+
+## Chain check (round-chains)
+
+Report agent-audit/round-chains.md: no blockers, 12 discrepancies. Each was checked against its source page, or against chains.md where the point is about grouping. All were applied; none was rejected. State of every row: fixed, not yet rechecked.
+
+| # | Fault | Checked against | Fix, and where |
+|---|---|---|---|
+| D1 | L1-19(b) named a start, A; the question names none | L1 p20 | chains, L1-19 |
+| D2 | L1-19(a)(i) said the order is asked for; it is not | L1 p20 | chains, L1-19 |
+| D3 | C-7 report: two errors share "most common", not one | Cm p23 | chains, chain 7 |
+| D4 | To settle 6 gave a reason for the second mark that C-5 contradicts | Cm pp4, 6, 10 | chains, To settle 6 |
+| D5 | To settle 9 left out questions that need units, and C-19 | Cm pp2, 3, 4, 6, 7, 9, 10, 13, 15, 17, 18, 22, 24 | chains, To settle 9 |
+| D6 | To settle 10 was about rounding inside one question | Cm p7 | chains: row removed, the advice moved to chain 13 |
+| D7 | "Then explain or adapt" was not true of chains 1 and 2 | chains.md | styles, whole chains, row 1 |
+| D8 | the bounds row was not true of chains 15 and 16 | chains.md | styles, whole chains, row 5 |
+| D9 | "Compare the three pairings" failed where there are two or six odd vertices | L2m pp4, 10, 18, 23, 27 | styles, shortest closed route |
+| D10 | L1-59(a)(ii) listed as asking for a route | L1 p59 | styles: moved to length only, and added under visits to a vertex |
+| D11 | L2-10(b)(ii) listed as asking for a sketch | L2 p9 | styles: group renamed, own row |
+| D12 | two counts of marks across questions | styles.md | styles: both removed, with the matching count for current questions |

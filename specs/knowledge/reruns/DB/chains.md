@@ -1,6 +1,6 @@
 # DB Networks: exam chains
 
-Status: written by one agent from the question and scheme pages; not yet checked by another. Not independently approved.
+Status: written by one agent, then checked once by one agent against every exam page (no blockers, 12 discrepancies, all applied); the fixes are not yet rechecked. Not independently approved.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 
@@ -182,7 +182,7 @@ A chain is a set of asks that a real exam question put in a set order. Use these
 | (c) | Comment on why the modelling in (b) may not give an accurate estimate | 1 | B1: a limitation of using an average cost per unit length, such as cost not being proportional to length | C-7(c) |
 
 **This chain's own requirements**
-- C-7(a)(i): "maximise" is printed in bold. The report says that minimising was by far the most common mistake.
+- C-7(a)(i): "maximise" is printed in bold. The report names two errors together as by far the most common mistake: minimising, or including an incorrect arc.
 - C-7(b): the network is in metres and the total in kilometres, so a change of units is needed.
 - C-7(b): the report says some gave the cost of the tracks kept.
 - C-7(c): the comment must be about the model in (b). The report says about half scored.
@@ -310,7 +310,7 @@ A chain is a set of asks that a real exam question put in a set order. Use these
 
 **This chain's own requirements**
 - C-8(a): "pm" is needed for the last mark. The report names leaving it out as a common loss.
-- C-8(a): the time is 35 min 20 s. The scheme's solution prints 7:36 pm and allows 7:35 pm, which is the nearest minute.
+- C-8(a): the time is 35 min 20 s. The scheme's solution prints 7:36 pm and allows 7:35 pm, which is the nearest minute. In a new question use 7:35, or ask for the first whole minute by which the job is done if 7:36 is wanted (J).
 - C-8(b): only an explanation is asked for. No new length or choice of ends is needed.
 - C-8(b): the report says the second mark needs a clear statement that the distance is less.
 - C-8: the scheme's solution calls the truck a traffic warden. That is a slip.
@@ -615,7 +615,7 @@ Doubled arcs: a lower bound should add the two different shortest arcs from the 
 - **L2-11**: five planets, distances in terms of x, from M and back. (a) [3] J is nearest to M; find three inequalities: B1 B1 B1. (b) [3] for one integer x, nearest neighbour gives the unique tour M J S P N M, and S comes straight after J; find two more: M1 A1 x + 4 < 2x − 3, A1 x + 4 < 3x − 2. (c) [5] hence x and the length of the tour: B1 x > 3, B1 x < 9, B1 x > 7, B1 x = 8, B1 104.
 
 **Spanning tree and route inspection on one network**
-- **L1-19**: nine points in a park, 307 m in total. (a)(i) [5] Prim from A showing the order: M1 at least six arcs with the first two correct, B1 eight arcs, A1 CH fifth, A1 EF sixth, A1 all. (a)(ii) [1] length: B1 137. (a)(iii) [2] draw: M1 at least six arcs and no cycle, A1 correct with labels. (b) [6] shortest route along every path, from A back to A: E1 the odd vertices B, C, D, E, M1 three sets of pairs, A2 totals, A1F 307 plus their shortest, B1 345.
+- **L1-19**: nine points in a park, 307 m in total. (a)(i) [5] Prim from A to find the least length: M1 at least six arcs with the first two correct, B1 eight arcs, A1 CH fifth, A1 EF sixth, A1 all. (a)(ii) [1] length: B1 137. (a)(iii) [2] draw: M1 at least six arcs and no cycle, A1 correct with labels. (b) [6] shortest route along every path, returning to the start (no start is named): E1 the odd vertices B, C, D, E, M1 three sets of pairs, A2 totals, A1F 307 plus their shortest, B1 345.
 - **L1-37**: a ski resort, twelve points and a shop S, 1135 m in total. (a)(i) [5] Prim from S, working at each stage: M1 first four arcs, B1 twelve arcs, A1 HG sixth, A1 EI ninth, B1 all. (a)(ii) [1] length: B1 391. (a)(iii) [3] draw: M1 at least ten arcs, A1 twelve arcs, A1 all correct. (a)(iv) [2] the seventh and eighth arcs Kruskal adds: B1 GF, B1 GH. (b) [6] shortest route along every edge, from L back to L: E1 the odd vertices, M1 two sets of pairs, A3 totals, B1 1334.
 - **L1-58**: lights on nine trees and the mains supply M, paths 264 m in total. (a)(i) [5] Kruskal for the least cable, and its length: B1 109, M1 the right algorithm, M1 nine arcs, A1 DE not chosen, A1 all. (a)(ii) [2] draw: M1 nine arcs, A1 correct. (b) [4] with a table of shortest distances between A, B, H and I, the shortest route along every path from M back to M: B1 AB and HI, E1 rejects the other two pairings, M1 264 plus 39, A1 303.
 - **L2-3**: a drawn grid of triangles with 16 vertices, every arc of length 1. (a)(i) [1] shortest distance from A to K: B1 3. (a)(ii) [2] length of a minimum spanning tree: M1 n − 1, A1 15. (b)(i) [4] length of a shortest route along every arc from A back to A: M1 the odd vertices, M1 all arcs plus repeats, A1 plus 3, B1 36. (b)(ii) [1] which arcs are used twice: B1 AE, EL, LP. (b)(iii) [2] AE and LP are removed; find the new length: M1 E and L are now odd, A1F 32.
@@ -653,10 +653,9 @@ These are places where current questions differ and no earlier part explains it.
 | 3 | 16 to 18, the 3 marks for a lower bound | C-1 gives M1 for four arcs with at least two right, A1 for the tree, A1F for the bound. C-9 gives M1 for two right arcs, A1 the tree, B1F the bound. C-17 and C-23 give B1 the tree, M1 the two arcs from the deleted place, and a final A mark | B1 tree, M1 two arcs, A1F bound (C-17). It gives one mark to each step |
 | 4 | 16 to 20, the method mark for nearest neighbour | C-1 and C-9 give M1 for the first two arcs. C-13, C-17, C-19 and C-23 need the whole cycle. C-13 and C-17 allow the return to be missing; C-19 and C-23 do not say | The whole cycle, with the return allowed to be missing for the M1 (C-17) |
 | 5 | 3 and 4, a banned link that is not in the tree | C-3 gives E1F E1 and needs at least three correct arcs. C-16 gives M1 A1 with no such condition | Keep the condition (C-3). Without it a wrong tree could earn both marks |
-| 6 | 1, 5, 7 and 8, adding up the tree | C-2 and C-5 give 1 mark. C-7 and C-12 give 2, a method mark and an accuracy mark | One mark when the arcs are already listed (C-2, C-5). Two only for a longer sum with units (C-7, C-12) |
+| 6 | 1, 5, 7 and 8, adding up the tree | C-2(b) and C-5(a)(ii) give 1 mark. C-7(a)(ii) and C-12(a)(ii) give 2, a method mark and an accuracy mark. The size of the sum and the units do not explain it: C-5 adds nine arcs and needs units | One mark (C-2, C-5), or two when a method mark is wanted (C-7, C-12) |
 | 7 | 1 to 8, how much of the tree earns the method mark | Four of six arcs in C-2, two of four in C-3, five of nine in C-5, four of eight in C-7 and C-12, four of five in C-16, a clear attempt in C-14, and one correct weight in C-21 | Keep each chain's own number. For a new question, about half the arcs |
 | 8 | 4, 8 and 11, why the real value may differ | C-16 and C-20 give 1 mark, but C-20 also asks for the effect on the time. C-12 gives 2 marks, for the values being estimates and for the answer being more or less | One mark for a reason alone (C-16). When the effect is wanted too, two marks and a question that asks for it |
-| 9 | All, units | C-3 needs units, and so do C-7 and C-12 for a total. C-1, C-2, C-11, C-20 and C-12(c) condone missing units | Name the unit in the question and ask for it in the answer. Keep each chain's own rule for marking |
-| 10 | 13, rounding | C-8(a) accepts 7:35 pm or 7:36 pm, and its sample answer uses 7:36. The working gives 35 minutes and 20 seconds, which is 7:35 to the nearest minute | Use 7:35 as the answer. If 7:36 is wanted, the question should ask for the first whole minute by which the job is done |
+| 9 | All, units | Units are needed in C-3(a), C-5(a)(ii), C-7(a)(ii), C-7(b), C-12(a)(ii), C-16(a)(i) and C-21, and C-8(a) needs "pm". Missing units are condoned in C-1(a) and (b), C-2(b), C-11(a) and (b), C-12(c), C-19(a) (from the report) and C-20(a) | Name the unit in the question and ask for it in the answer. Keep each chain's own rule for marking |
 
 Nothing in our copy of the question or scheme pages is unread.

@@ -1,6 +1,6 @@
 # DB Networks: question styles
 
-Status: written by one agent alongside [chains.md](chains.md); not yet checked by another. Not independently approved.
+Status: written by one agent alongside [chains.md](chains.md); then checked once by one agent against every exam page (no blockers, 12 discrepancies, all applied); the fixes are not yet rechecked. Not independently approved.
 
 This is a loose layer on top of the chains, for finding related questions. It is a judgement, not a rule, and it changes nothing in the chains. The first table groups whole chains that look alike. The sections after it gather single parts that keep coming back in different chains, with each part's own marks in square brackets. Marks differ from question to question, so take them from the chain you are building from.
 
@@ -8,11 +8,11 @@ This is a loose layer on top of the chains, for finding related questions. It is
 
 | Style | Shared | Chains | Current questions |
 |---|---|---|---|
-| Least total, then a comment or a change | Find a minimum spanning tree without being told an algorithm, then explain or adapt | 1 to 6 | C-2, C-21, C-3, C-16, C-5, C-14 |
+| Least total, sometimes with a comment or a change | Find a minimum spanning tree without being told an algorithm, sometimes followed by a comment or a change | 1 to 6 | C-2, C-21, C-3, C-16, C-5, C-14 |
 | Greatest total, then a comment or a change | Keep the largest arcs in a maximum spanning tree, find the total, criticise the model | 7, 8 | C-7, C-12 |
 | Closed route in context | Route inspection, then turn the length into fuel, time or a check | 9 to 12 | C-6, C-10, C-20, C-22 |
 | Closed route, then free ends | Route inspection, then let the start and finish differ | 13, 14 | C-8, C-11 |
-| Both bounds, then a judgement | Nearest neighbour, delete a place, then use the two bounds | 15 to 18 | C-4, C-9, C-1, C-17, C-23 |
+| Bounds for a round trip | One or more of: nearest neighbour, delete a place, use the two bounds. Chain 15 only chooses the best bounds; chain 16 has no judgement | 15 to 18 | C-4, C-9, C-1, C-17, C-23 |
 | Upper bound in context | Nearest neighbour with a speed and stopping times, then a closed road | 19 | C-13 |
 | Both kinds of route on one network | Route inspection for one person, bounds for another, then compare | 20 | C-19 |
 
@@ -84,16 +84,16 @@ This is a loose layer on top of the chains, for finding related questions. It is
 
 ### Shortest closed route along every arc
 
-**Shared:** Name the odd nodes, compare the three pairings, add the least to the total.
+**Shared:** Name the odd nodes, pair them in the cheapest way, add that to the total.
 
-**Differences:** The total is given or has to be found; the length may be turned into time or fuel; some legacy questions also want the route.
+**Differences:** There may be one pair of odd nodes, three pairings to compare, or more; the total is given or has to be found; the length may be turned into time or fuel; some legacy questions also want the route.
 
 | Where | Parts |
 |---|---|
 | Current, total given | C-6 [6], C-10(a) [4], C-8(a) [6], C-11(a) [4], C-19(a) [5] |
 | Current, total not given | C-20(a) [5], C-22(b) [4] |
-| Legacy, length only | L1-1(a) [5], L1-6(a) [6], L1-8(a) [5], L1-11(a) [5], L1-14(b) [5], L1-17(a) [5], L1-19(b) [6], L1-22(a) [6], L1-30 [5], L1-34(a) [6], L1-37(b) [6], L1-40(b) [5], L1-44(a) [6], L1-51 [4], L1-58(b) [4], L2-3(b)(i) [4], L2-26(a)(ii) [4], L2-39(a)(ii) [4], L2-46(a) [5], L2-58(a) [4] |
-| Legacy, route as well | L1-45(b) [6], L2-13(a)(ii) [6], L2-21(a) [3], L1-59(a)(ii) [7], L2-7(c) [4], L2-12(b)(i) [4], L2-17(c) [3], L2-35(d) [3], L2-45(a)(ii) [6], L2-52(a) [5], L2-56(c) [4], L2-57(b) [6] |
+| Legacy, length only | L1-1(a) [5], L1-6(a) [6], L1-8(a) [5], L1-11(a) [5], L1-14(b) [5], L1-17(a) [5], L1-19(b) [6], L1-22(a) [6], L1-30 [5], L1-34(a) [6], L1-37(b) [6], L1-40(b) [5], L1-44(a) [6], L1-51 [4], L1-58(b) [4], L1-59(a)(ii) [7] (with the visits to each vertex), L2-3(b)(i) [4], L2-26(a)(ii) [4], L2-39(a)(ii) [4], L2-46(a) [5], L2-58(a) [4] |
+| Legacy, route as well | L1-45(b) [6], L2-13(a)(ii) [6], L2-21(a) [3], L2-7(c) [4], L2-12(b)(i) [4], L2-17(c) [3], L2-35(d) [3], L2-45(a)(ii) [6], L2-52(a) [5], L2-56(c) [4], L2-57(b) [6] |
 
 ### Let the start and finish differ
 
@@ -113,7 +113,7 @@ This is a loose layer on top of the chains, for finding related questions. It is
 
 **Shared:** Go to the nearest place not yet visited, then return to the start.
 
-**Differences:** The current questions give 2 marks, or 5 when times have to be added. The legacy ones usually give 4.
+**Differences:** C-13 also adds driving and delivery times in the same part. In some legacy questions the times depend on direction.
 
 | Where | Parts |
 |---|---|
@@ -152,7 +152,7 @@ This is a loose layer on top of the chains, for finding related questions. It is
 
 **Shared:** It is a tour, and it may be improved.
 
-**Differences:** Nearly always 2 marks. No current question asks it on its own.
+**Differences:** No current question asks it on its own.
 
 | Where | Parts |
 |---|---|
@@ -247,12 +247,12 @@ This is a loose layer on top of the chains, for finding related questions. It is
 
 **Shared:** Half the degree after the repeats are added, with care at the start.
 
-**Differences:** One or two vertices, or a total over all of them.
+**Differences:** One or two vertices, every vertex, or a total over all of them.
 
 | Where | Parts |
 |---|---|
 | Current | none |
-| Legacy | L1-1(b) [2], L1-6(b) [1], L1-8(b) [1], L1-14(c) [2], L1-22(b) [1], L1-40(c) [2] |
+| Legacy | L1-1(b) [2], L1-6(b) [1], L1-8(b) [1], L1-14(c) [2], L1-22(b) [1], L1-40(c) [2], L1-59(a)(ii) [7] (same part as the length) |
 
 ### Total for a tour that is given
 
@@ -265,17 +265,18 @@ This is a loose layer on top of the chains, for finding related questions. It is
 | Current | none |
 | Legacy | L1-3(a) [1], L1-5(a) [1], L1-12(a) [1], L1-16(a) [1], L1-20(a) [1], L1-33(a)(i) [1], L1-36(a) [2], L1-36(b) [1], L1-38(b)(i) [1], L1-38(b)(ii) [1], L1-41(a)(i) [1], L1-41(a)(ii) [1], L1-47(a)(i) [2], L1-49(a)(i) [2], L1-52(a)(i) [1], L1-54(a) [1], L2-5(a)(i) [2], L2-18(a)(i) [2] |
 
-### Sketch the arcs of the lower bound and comment
+### Say whether the arcs of the lower bound make a tour
 
 **Shared:** See whether they make a tour.
 
-**Differences:** If they do, the bound is the answer. If not, the best tour is longer.
+**Differences:** If they do, the bound is the answer. If not, the best tour is longer. The first two rows ask for a sketch and a comment; L2-10(b)(ii) asks only for an explanation.
 
 | Where | Parts |
 |---|---|
 | Current | none |
 | Legacy, a tour | L1-16(d) [2], L1-33(c) [2], L1-49(c) [2] |
-| Legacy, not a tour | L1-3(e) [2], L1-12(d) [2], L2-10(b)(ii) [2] |
+| Legacy, not a tour | L1-3(e) [2], L1-12(d) [2] |
+| Legacy, not a tour, explanation only | L2-10(b)(ii) [2] |
 
 ### Complete a table of shortest distances, or give the actual route
 

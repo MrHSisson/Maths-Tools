@@ -1,6 +1,6 @@
 # DB Networks: coverage
 
-Status: audited twice by agents; the second-round changes were then checked once, and the fixes from that check are not yet rechecked. Exam chains and question styles are written, not yet checked. Not independently approved.
+Status: audited twice by agents; the second-round changes were then checked once, and the fixes from that check are not yet rechecked. Exam chains and question styles checked once by an agent and fixed; those fixes are not rechecked. Condensed families and chapter ends are not yet checked. Not independently approved.
 
 ## Specification
 
@@ -79,10 +79,21 @@ One further agent checked every line changed by the round 2 fixes, apart from th
 
 The fixes were applied by one further agent. It viewed the question pages of every current DB entry, to compare their givens with the current chain rows in catalogues section 6, the scheme pages for C-7 and C-19, and the pages behind the other findings. It did not check the givens in the legacy column beyond the entries named in the findings. These latest fixes are not yet rechecked.
 
+## Chain check
+
+One agent checked chains.md and styles.md against every page of the six exam files, viewed as images: [round-chains](agent-audit/round-chains.md). It found no blockers and 12 discrepancies. Its report lists what it did not check.
+
+The fixes were applied by one further agent, which opened the question, scheme or report pages behind the source-based findings. These fixes are not yet rechecked.
+
+## Condensed families and chapter ends
+
+- [condensed.md](condensed.md) groups the current chains. A script checked that the 21 current networks questions are each in exactly one family, that titles and marks match chains.md and the current record, that every one-mark part of a current chain is listed once, and that every legacy networks question appears once. The families themselves are judgements.
+- [chapter-ends.md](chapter-ends.md) states the textbook pages it was read from.
+
 ## Not read or not done
 
 - The synthesis did not reopen L1.pdf, L1m.pdf, L2.pdf or L2m.pdf, the other Cm.pdf pages, or Oxford pp362-367, 370-371, 378-379, 388-391. Statements about those rest on the records and case files, each made by one reader.
 - Transcribed weights and table entries: the auditors compared them with the pages, with the limits each report states. The current-against-legacy contrasts and textbook question styles were not all checked example by example.
 - The HTML and text exports and inventories listed in manifest.json were not among the supplied sources and were not used.
-- chains.md and styles.md are written, not yet checked.
+- The passages of chains.md and styles.md changed after the chain check have not been rechecked. condensed.md and chapter-ends.md have not been checked by a second agent.
 - The passages changed to apply the lines1 findings have not been rechecked.

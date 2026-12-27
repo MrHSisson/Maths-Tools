@@ -1,6 +1,6 @@
 # DB Networks: entry page
 
-Status: audited twice by agents (round 1: 7 blockers, 49 discrepancies; round 2: 2 blockers, 53 discrepancies; all applied). A check of the lines changed after round 2 found 2 blockers and 7 discrepancies, all applied; those fixes have not been rechecked. Exam chains and question styles are written, not yet checked. Not independently approved.
+Status: audited twice by agents (round 1: 7 blockers, 49 discrepancies; round 2: 2 blockers, 53 discrepancies; all applied). A check of the lines changed after round 2 found 2 blockers and 7 discrepancies, all applied; those fixes have not been rechecked. Exam chains and question styles checked once by an agent and fixed; those fixes are not rechecked. Condensed families and chapter ends are not yet checked. Not independently approved.
 
 AQA Further Mathematics, DB1-DB5: network language, spanning trees, route inspection, travelling salesperson bounds, and models. All five statements are worded the same for AS and A level.
 
@@ -13,8 +13,10 @@ AQA Further Mathematics, DB1-DB5: network language, spanning trees, route inspec
 | [exam-record-current.md](exam-record-current.md), [legacy 1](exam-record-legacy1.md), [legacy 2](exam-record-legacy2.md) | every exam entry, solved |
 | [cases.md](cases.md), [cases-oxford.md](cases-oxford.md) | every textbook example and exercise question |
 | [books-notes.md](books-notes.md), [books-notes-oxford.md](books-notes-oxford.md) | definitions, algorithms and defects book by book |
-| [chains.md](chains.md) | exam chains with guide marks (written, not yet checked) |
-| [styles.md](styles.md) | loose groups of similar chains (written, not yet checked) |
+| [condensed.md](condensed.md) | current exam chains grouped into families by idea, one-mark asks and legacy-only additions apart (not yet checked) |
+| [chapter-ends.md](chapter-ends.md) | how each book opens and sums up, and its mixed practice (not yet checked) |
+| [chains.md](chains.md) | exam chains with guide marks (checked once and fixed; fixes not rechecked) |
+| [styles.md](styles.md) | loose groups of similar chains and parts (checked once and fixed; fixes not rechecked) |
 
 ## Where to find an answer
 
@@ -27,6 +29,8 @@ AQA Further Mathematics, DB1-DB5: network language, spanning trees, route inspec
 | How do the algorithms run? | roadmap section 2 |
 | Which method does a question want? | roadmap section 3 |
 | What are the usual exam chains, and how common? | catalogues section 6 (all 141 entries) |
+| What parts and marks did a real question have? | chains.md; condensed.md for a short list by idea |
+| What does a book's mixed practice ask? | chapter-ends.md |
 | What goes wrong, and where is it printed? | catalogues section 8 |
 | Which printed values are wrong? | catalogues section 9 |
 
@@ -37,4 +41,4 @@ AQA Further Mathematics, DB1-DB5: network language, spanning trees, route inspec
 - Do not use Oxford's upper bound example on pp384-385: it contradicts itself.
 - C-15 and C-18 in the current pack are network flow questions, not DB.
 - Families and demand tags are judgements. Weights were read by one builder and compared with the pages by auditing agents, not by a person.
-- The passages changed after the second audit were checked once. The fixes made after that check have not been checked. Fixes can introduce faults.
+- The passages changed after the second audit were checked once. The fixes made after that check, and those made after the chain check, have not been checked. Fixes can introduce faults.
