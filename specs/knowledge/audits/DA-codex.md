@@ -32,6 +32,19 @@ Each row is a **DISCREPANCY**. These are local omissions or overstatements. A sh
 | `catalogues.md:72,106` | H1 p5, O28 p863 Q4(b), O12 pp354–355 | H1 explicitly names the route inspection problem in the lorry example. The shortest-path list misses the binary-code distances and the textbook work converting direct times or fares to shortest times or cheapest costs. These tasks are already in `cases.md:306,320,323`. |
 | `catalogues.md:135,234–235`, `cases.md:149,314–315` | O12 p350, H1 pp13, 20 | The conversion and activities are indexed but three layout details are absent. Grouping the two vertex sets gives two square zero blocks and mutually transposed off-diagonal blocks. The ski problem uses two rectangular From/To tick tables with different origins and destinations. The colouring task uses ordered first-fit with boxes beside the vertices, starting with a already coloured in Fig 1.47. Alphabetical order gives 1,2,3,1,4 there. The lecture graph gives 1,2,1,1,2,3. |
 
+## Targeted second pass
+
+Both blockers stand. L1 p24 Q35 requires one traversal each way on BE. The two directed entries therefore coincide even though their meaning differs from an undirected edge. In Q13 (L1 p9), the wording changes from simple in Q12 to connected in Q13. Removing the four loops in the proposed construction leaves the unique path tree, 8 + 11 + 17 + 17 = 53. Requiring parallel edges would reject it.
+
+### Coverage checklist
+
+- [x] Rehashed all local source PDFs against the manifest.
+- [x] Screened 32 roadmap lines and 39 catalogue lines containing all, only, never, always or level labels. Checked the range of 80 explicit numbered pack references on those lines. Counts are line and reference occurrences, including repeated citations.
+- [x] Checked level boundaries. DA1–3, 5 and 6 at AS. DA4 and DA7 are additional at A level (7366 p21 and 7367 pp27–28).
+- [x] Rechecked selected marking conditions and consequential source errors. Cm p11 Q21 allows the candidate’s own parity values. This is separate from Q11’s two marks for reasoning and selection. The L-45 code shortage remains unresolved by the printed subtotal, so the missing allocation cannot be inferred.
+- [x] Checked overlap where applicable. No Mechanics overlap applies.
+- [ ] Independent proof of every screened statement and every inferred credit rule. The scan checks reference ranges, not the truth of each attribution. The source checks above identify the additional evidence reviewed.
+
 ## What I checked and did not check
 
 - I checked all 35 manifest entries from the private index. I computed SHA-256 on the ten PDFs, thirteen Markdown files and two HTML files locally and compared Drive's SHA-256 metadata for the other ten HTML files. All matched. I used the PDFs for the page evidence. No source files are in this commit.
