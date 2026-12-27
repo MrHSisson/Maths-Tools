@@ -80,3 +80,73 @@ Topic labels: MST = minimum spanning tree, RI = route inspection, TSP = travelli
 | C M2.11 (C27) | 6-node "from" table with two directed arcs; totals 107 (undirected) and 150 | least weight route using every arc, a: from and to U; b: from U to X | directed arcs one way only | route inspection on a mixed network (beyond the chapter's method) | a 180 (repeat WZ and X→U); b 162 (repeat WZ) | RI |
 | C M2.12 (C27-C28) | 8 railway stations, fare table in pence with two letter codes; other-station UBs and LBs quoted | a: NN from one station; b: best UB; c: LB removing that station; d: best LB; e: conclusion | tie inside NN | large table; combine own bound with quoted ones | a £52.70; b £48.50; c £43.90; d £44.50; e between £44.50 and £48.50 (optimum £48.50, script). Quoted UBs £50.40 and £49.60 are not produced by NN from any station (script) | TSP |
 
+## Hodder: opener, language and minimum connector (H22-H27)
+
+Hodder pages are the printed page numbers 22-42 (PDF page + 21 across H2a.pdf and H2b.pdf).
+
+| Locator | Given | Asked | Conditions | What differs | Solved | Topic |
+|---|---|---|---|---|---|---|
+| H opener (H22) | 4 nodes, 5 arcs | shortest route visiting all four and returning | repeats not ruled out | opening puzzle: a route with repeats beats the Hamiltonian cycle | 14 (the only Hamiltonian cycle is 17) | TSP |
+| H Ex.2.1 (H23-H24) | 11 towns, 19 arcs (distances in miles), diagram and table of weights | a minimum spanning tree | cable-laying context | **remove arcs from heaviest down**, keeping the network connected; arcs that cannot go are named | 279 | MST |
+| H Ex.2.2 (H24-H25) | H Ex.2.1 network | Prim from a named town, order of selection clear | ties named at the side | order list plus drawn tree; a different tree from Ex.2.1 | 279 | MST |
+| H Ex.2.3 (H25-H26) | H Ex.2.1 network | Kruskal, order clear | wording gives a start town (meaningless for Kruskal) | rejected arcs noted with the cycle reason; third tree | 279 (three MSTs in all, differing in how Plymouth joins) | MST |
+| H 2.1.1 (H26) | H Ex.2.1 network | Prim from another town | — | same method, new start | 279 | MST |
+| H 2.1.2 (H26) | network diagram, 8 nodes, 12 arcs | make its table of weights | — | diagram → table | 8 × 8 symmetric table, 24 filled cells; arc total 57 | language |
+| H 2.1.3 (H26) | 6-node table of weights, 10 arcs | draw the network | — | table → diagram | 10 arcs | language |
+| H 2.1.4 (H26) | the 2.1.3 network | Prim from A, order shown, total weight | network is held as a table; no table method taught in this chapter | order and total | AB, AF, FE, ED, EC: 51 | MST |
+| H 2.1.5 (H26) | the 2.1.3 network | Kruskal, order shown | — | same tree by the other method | 51 (DE, CE, AB, AF, EF; CD rejected) | MST |
+| H 2.1.6 (H27), "MEI adapted" | 7 depots, 11 road links | i: apply a suitable algorithm, show cables used; ii: an eighth depot with three links, new minimum | method free | extend the network and re-solve | i 107; ii 106 (two new links replace one old arc) | MST |
+| H 2.1.7 (H27) | plan of 5 houses, a sewer point S and a manhole M on a slope, with horizontal and vertical spacings | i: matrix of "16" possible pipes; ii: Prim connector, length, does it drain; iii: is the manhole worthwhile | pipes must run downhill | build the network from geometry; a direction condition the algorithm ignores; model evaluation | ii 300 m (16 minimum trees, 4 of which drain); iii without M 270 m, so not worth it on length. (J) 16 pipes means the three lines through M are excluded | MST, modelling |
+
+## Hodder: route inspection (H27-H33)
+
+| Locator | Given | Asked | Conditions | What differs | Solved |
+|---|---|---|---|---|---|
+| H Ex.2.4 (H28-H29) | 6 nodes, 9 arcs, two odd | shortest closed route covering every arc | closed | repeated path is two arcs; multigraph drawn with the repeats | 54 + 11 = 65 |
+| H Activity 2.1 (H29) | Ex.2.4 multigraph | a route from and to A | — | write out the route | e.g. A C B F E D F B D C B A |
+| H Ex.2.5 (H29-H30) | Ex.2.4 plus one long arc; four odd nodes | shortest closed route | closed | six distances by inspection, three pairings listed | 74 + 13 = 87 |
+| H Activity 2.2 (H30) | Ex.2.5 network | a route from and to A | — | write out the route | e.g. A C D E F E A C B F D B A |
+| H Activity 2.3 (H30) | Ex.2.5 network | strategy from A to a finish at B | different fixed ends, one end even | parity set changes: make B odd, A stays odd | repeat BC and EF |
+| H Activity 2.4 (H30) | as 2.3 | that shortest route | — | length | 88 |
+| H Discussion (H30) | Ex.2.5 network | strategy when both ends are free | — | repeat only the cheapest pair | repeat AC, ends E and F, 77 |
+| H Ex.2.6 (H30-H32) | 8-city railway, 12 stretches, times in hours, total 57 | i: quickest closed route from A and its time; ii: from A to H; iii: best ends and time | three end conditions in one question | degrees listed; pairings with paths named; repeated arcs drawn; route written | i 68; ii 69; iii ends A and G, 59 |
+| H 2.2.1 (H32), "MEI adapted" | 4 nodes, 5 arcs | i: closed from node 1; ii: any ends | two odd | closed vs open | i 87; ii 76 (ends 1 and 3) |
+| H 2.2.2 (H32) | 5 cities, 8 road links (miles) | closed from a named city | — | two pairings tie | 925 + 265 = 1190 (either tied pairing) |
+| H 2.2.3 (H32) | same network | start at the named (even) city, end at a different one | one end fixed, and it is even | free choice of the other end | 1053, ending at York |
+| H 2.2.4 (H32) | same network | start and end at any two different cities | open | cheapest single pair | 979 (ends Bristol and York) |
+| H 2.2.5 (H32) | 10 towns, 18 arcs (the Ex.2.1 map less one town) | closed from a named town | six odd nodes | 15 pairings | 616 + 101 = 717 |
+| H 2.2.6 (H32) | same network | any start and finish | open, six odd | best ends | 616 + 58 = 674 (ends Plymouth and Taunton) |
+| H 2.2.7 (H33) | 9-node road network, 15 arcs, manhole inspection from a depot | i: least distance; ii: a route; iii: times one node is visited | closed | context; full route and visit count | i 83 + 18 = 101; ii e.g. D I H G H I A B F C F H D F G E C B A D; iii 3 |
+
+## Hodder: travelling salesperson (H33-H38)
+
+| Locator | Given | Asked | Conditions | What differs | Solved |
+|---|---|---|---|---|---|
+| H text, Figures 2.17-2.20 (H33-H34) | two small networks | (worked in the text) why repeats can be shorter; convert to a complete network of shortest distances | practical vs classical | conversion device | 6 against 13; converted tables as printed |
+| H Ex.2.7 (H34) | 5-city network (not complete) | an upper bound for a Hamiltonian cycle | — | three routes chosen by hand, smallest kept | 574 |
+| H Ex.2.8 (H35) | same network | lower bound algorithm | method stated as only guaranteed for complete networks | one node isolated in the example, then all five in the text; minimum connector by removing arcs | 450 (B); then O 450, L 418, C 449, Y 516: best 516 |
+| H text, nearest neighbour (H35-H36) | same network | NN from every node | — | a start that cannot return | 546 from B, O, C, Y; L cannot return; 516 ≤ optimum ≤ 546 (546 is optimal, script) |
+| H text, tour improvement (H36) | routes of Ex.2.7 | improve a tour by swapping middle pairs | — | method outside the other book | 644 → 616 or 574 |
+| H Ex.2.9 (H37) | 10-town map, not complete | lower bound isolating a named town | — | removal list, kept arcs, two shortest arcs | 241 + 45 = 286 |
+| H Activity 2.5 (H37) | same map | NN from a named town | not complete | the algorithm fails | stalls at Truro with Bude unvisited |
+| H 2.3.1 (H38) | 8-node, 12-arc network (not complete) | lower bound isolating each node; the bound it gives | — | all eight deletions | A 21, B 21, C 24, D 22, E 33, F 21, G 21, H 24: 33. **A route with repeats of length 30 exists**, so 33 bounds Hamiltonian cycles only |
+| H 2.3.2 (H38) | same network | NN from each node; upper bound | — | ties and failures on an incomplete network | 33 (from B it cannot return; a tie from F gives 33 or fails) |
+| H 2.3.3 (H38) | 6-node network (2.1.3), not complete | lower bound, each node | — | all six | A 66, B 66, C 62, D 62, E 63, F 66: 66 |
+| H 2.3.4 (H38) | same network | NN from each node | — | all six | 74, 69, 74, 74, 69, 74: best 69 (optimal) |
+| H 2.3.5 (H38) | 6 nodes, 6 arcs with two dead ends | table of shortest distances for the complete network | — | practical → classical conversion only | 15 distances, e.g. AD 13, DE 11 |
+| H 2.3.6 (H38) | 7-place road map, not complete | i: route from one town visiting all, least distance; ii: same with one road blocked | revisits allowed (J) | NN is not optimal here; re-solve after deleting an arc | i 95 (NN gives 103); ii 103 |
+| H 2.3.7 (H38-H39) | 8 × 8 distance table, depot and 7 customers | i: plan a delivery route; ii: two reasons the shortest may not be best | "suitable" route: not necessarily optimal | large table; model criticism | (J) NN best start gives 370; optimum 357; best single-node lower bound 348; reasons e.g. traffic, road type, delivery times |
+
+## Hodder: Exercise 2.4, mixed (H39-H41)
+
+| Locator | Given | Asked | Conditions | What differs | Solved | Topic |
+|---|---|---|---|---|---|---|
+| H 2.4.1 (H39) | n odd vertices | number of pairings for 4, 6, 8, 20 | — | counting | 3, 15, 105, 654 729 075 | RI |
+| H 2.4.2 (H39) | 7-node, 11-arc road graph (metres) | i: odd vertices; ii: why not Eulerian; iii: shortest closed route from A and length | closed | four odd, shortest paths indirect | i B, D, F, G; iii 2200 m (repeat B-F and D-E-G) | RI |
+| H 2.4.3 (H39-H40) | 5 × 5 one-way cleaning-time table | i: formulate as TSP, NN from one flavour; ii: test a claim that starting elsewhere is better | each once per cycle | asymmetric (directed) table; NN read along rows | i 73; ii 77, claim false (optimum 71) | TSP |
+| H 2.4.4 (H40) | 5 × 5 distance table, demands and vehicle capacity | route two vehicles (hint: an artificial depot) | two tours from the depot | vehicle routing, beyond the specification (J) | 237 (A-B-C-A 132, A-D-E-A 105) | TSP |
+| H 2.4.5 (H40-H41) | mooring-rope diagrams, no weights | i a, b: node orders and why Eulerian; ii a-c: orders, why not Eulerian, consequence, closed route; d: two open routes from C with at most two repeated arcs | arcs unweighted: count repeats | route inspection without lengths | i all order 2; ii odd A, B, C, D; repeat AD and BC (8 arcs); d finish at D (repeat two arcs) or at B (repeat AD) | RI |
+| H 2.4.6 (H41), "MEI" | 6 × 6 one-way fare table and leaving taxes | i: NN from A and show not minimal; ii: number of tours; iii: total-cost table; iv: a pair whose cheapest route changes with tax; v: does tax change the best tour | tour = each city once | directed TSP, shortest path, model refinement | i 640 (minimum 370); ii 120; iv e.g. E to A: E-D-A without tax, direct with; v no, every tour adds 140 | TSP (iv shortest path) |
+| H 2.4.7 (H41), "MEI" | 5 × 5 one-way dye-changing cost table | i: why like TSP; ii: NN from each colour; iii: a sequence of cost 12 from white; iv: why node deletion gives no lower bound | return to first colour | directed TSP; limits of the bound | ii best 12 (from green); iii W-G-B-R-Y-W | TSP |
+
+Both chapter parts read in full: Cambridge 28 of 28 pages, Hodder 21 of 21 pages.
