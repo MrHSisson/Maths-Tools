@@ -518,3 +518,95 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 - **Carries:** (b) into (c).
 - **Report:** all could draw the network, helped by the printed points; a sizeable minority used Prim, not Kruskal; in (c) too many re-priced the same tree without seeing that CD now beats AD.
 - **Check:** agrees. Printed defects: none found. The table's small figures need care (F–G and F–H are both 18).
+
+### L2-51 · nearest neighbour, minimum connector and optimality · 12 marks · Q44–45, S56, R68
+
+- **Givens:** symmetric table for D to J (also printed twice more for working): DE7, DF6, DG9, DH7, DI10, DJ8, EF11, EG6, EH12, EI10, EJ7, FG10, FH11, FI11, FJ12, GH13, GI11, GJ8, HI8, HJ12, IJ9.
+- **(a) [4]** Nearest neighbour from D: D F G E J I H D = 53. M1 A1 A1, B1 53.
+- **(b) [5]** Minimum spanning tree of E to J, with the tree: EG6, EJ7, HI8, IJ9, FG10 = 40 (the path F G E J I H). Kruskal or Prim. M1 A1 A1, B1 40, B1 drawing.
+- **(c) [3]** Why (a) is optimal: lower bound 40+6+7 = 53 equals it. M1 A1, A1.
+- **Carries:** (a) and (b) into (c).
+- **Report:** nearest neighbour and Kruskal or Prim handled extremely well; (c) done well by a lot of candidates, who saw that the tree and the two shortest links at D do form a Hamiltonian cycle.
+- **Check:** agrees. Printed defects: none found.
+
+### L2-52 · route inspection, then a changed network · 7 marks · Q45, S57, R68
+
+- **Givens:** holiday park paths: PQ45, PT20, TU25, UQ20, PS45, QR45, TW25, UV25, TX10, XW10, XV10, WV25, SW20, VR20; total 345. Odd P, Q, U, X.
+- **(a) [5]** Shortest closed route from P and one route: pairings PQ+UX = 80, PU+QX = 100, PX+QU = 50; 395; for example P Q R V W S P T U Q U V X W T X T P. M1, A1 three sums, B1 395, M1 A1 route.
+- **(b) [2]** WV removed and SR added: number of odd vertices and of pairings: 8, 105. B1, B1.
+- **Report:** in (a) some were slip-shod, not showing that all pairings of the four odd vertices had been considered.
+- **Check:** agrees; the scheme's route is valid. **Printed defects:** the scheme's total has a stray plus sign.
+
+### L2-53 · minimum connector for gritting, then a distance condition · 12 marks · Q46, S58–59, no report
+
+- **Givens:** symmetric table for towns A to H (dash = no road): AB10, AC9, AD5, AE7, AF6, AG7, BC7, BD8, BG8, BH9, CE7, CF8, CH8, DF9, DG9, EF8, EG9, EH7, FG6, FH9.
+- **(a) [6]** Prim from A, the roads and total: AD5, AF6, FG6, AE7, then EC, CB, EH (all 7); 45. Ties among 7s (AG, AE, EH, and later BC) are resolved by what is already joined; the edge set is unique (J). M1 start AD, A1 AF, A1 FG, M1 dealing with the 7s, M1 (matrix method alternative); sub-totals 2, 2, 2.
+- **(b) [3]** Graph of the connector and the A to B distance on it: A–E–C–B = 21. M1 A1, B1 follow-through.
+- **(c) [3]** Change the plan so every town is under 15 miles from A: grit BD instead of BC; total 46 (A–D–B = 13). B1 A to B too long, M1 the swap, A1 (one extra mile).
+- **Carries:** (a) into (b), (b) into (c).
+- **Report:** none.
+- **Check:** agrees. **Printed defects:** (a) is worth 6 but five codes are printed; (b) prints the sum as 7+7+21 where 7+7+7 = 21 is meant.
+
+### L2-54 · connector, upper and lower bounds from a table · 14 marks · Q47, S59–60, no report
+
+- **Givens:** symmetric table for A to E: AB45, AC60, AD50, AE90, BC67, BD25, BE80, CD50, CE70, DE35.
+- **(a) [4]** Least cable to link all: AB, BD, CD, DE = 155. M1, A2, B1.
+- **(b) [4]** A tour from A shorter than 270: for example nearest neighbour A B D E C A = 235. M1 A2, A1.
+- **(c) [4]** Lower bound deleting E: tree of the rest 45+25+50 = 120, plus 35+70; 225. M1, A1 tree, M1, A1 the two links (2×35 allowed).
+- **(d) [2]** Upper bound and why: any tour is one, 235. M1 A1; twice the connector earns M0.
+- **Carries:** (b) into (d).
+- **Report:** none.
+- **Check:** agrees. **Printed defects:** the scheme's sum in (b) shows the first term as 25 although AB is 45 (the total 235 is right); the sub-total column shows 14 as one block.
+
+### L2-55 · Prim for a phone tree, then halved costs · 9 marks · Q47–48, S60, R68
+
+- **Givens:** table of call costs (pence) among A to G: AB80, AC20, AD95, AE10, AF20, AG10, BC70, BD45, BE60, BF70, BG80, CD80, CE60, CF25, CG25, DE70, DF80, DG90, EF25, EG15, FG30.
+- **(a) [5]** Cheapest way to reach everyone from A, by Prim or otherwise: AE, AG, AC, AF, BE, BD = £1.65. Ties AE/AG and AC/AF can be taken in either order; the tree is unique. M1 (method implied by order), A1, M1 A1 B1.
+- **(b) [4]** A's own calls now cost half: the effect, without rerunning the whole method: A's links halve and AB (40) replaces BE (60); £1.15. M1 A1 (first link not at A, BE, is beaten by AB), M1 A1; only halving the values from (a) earns M1.
+- **Carries:** (a) into (b).
+- **Report:** Prim usually very straightforward, but the matrix version upset many; even those right in (a) failed to see that (b) is an essentially different problem.
+- **Check:** agrees. Printed defects: none found.
+
+### L2-56 · shortest path and route inspection · 14 marks · Q48, S61–62, no report
+
+- **Givens:** network AB4, AD5, AE6, BC5, BE1, BF4, CE5, CF2, DE2, DF2, EF1; total 37. Odd A, C, D, E.
+- **Topic (J):** (a) and (b) shortest path; (c) route inspection.
+- **(a) [7]** Shortest A to C by a named algorithm, with working and a description: A B E F C = 8. Dijkstra: permanent order A 0, B 4, E 5 and D 5 (tie, either first), F 6, C 8; working values E 6 then 5, F 8 then 6, C 9 then 8. Scheme: M1 Dijkstra, A1 working values at E, A1 working values, A1 labels, B1 describes repeating and tracing back, B1 route, B1 length.
+- **Working expected:** order box, final value box and crossed-out working values at each vertex.
+- **(b) [3]** Shortest routes from A to the others: AB 4, AD 5, ABE 5, ABEF 6. M1 uses (a), A1, A1; alternative B1 B1 B1 for the routes to E and F and their lengths.
+- **(c) [4]** Route inspection from A: AD+CE = 5+3 = 8 (AC+DE = 10, AE+CD = 9); 45; for example A D A B C F E C F B E F D E A. M1, A1 AD repeated, A1 pairings, A1 length.
+- **Carries:** (a) into (b).
+- **Report:** none.
+- **Check:** agrees; the scheme's route is valid. Printed defects: none found.
+
+### L2-57 · shortest path and route inspection · 11 marks · Q49, S62–63, R68
+
+- **Givens:** network AC200, AB150, BC450, BF75, CD400, CF400, CE500, DE75, DG200, EF50, EG100, FG200; total 2800. Odd B, C, D, G.
+- **Topic (J):** (a) shortest path; (b) route inspection.
+- **(a) [5]** Shortest A to G showing the algorithm; the question states an answer alone earns no credit. Dijkstra order A, B 150, C 200, F 225, E 275 (from 700), D 350 (from 600), G 375 (from 425); route A B F E G = 375. M1, A1 working values, A1 labels, B1 route, B1 length.
+- **(b) [6]** Why not Eulerian, all pairings, a route from A and its length: BC+DG = 350+175 = 525; BD+CG = 200+550; BG+CD = 225+400; 3325; for example A C A B C D E D G E G F E C F B A. B1 odd vertices, B1 each pairing (three), B1 route, B1 3325.
+- **Carries:** paths found in (a) help the distances in (b) (J).
+- **Report:** evidence of the algorithm often lacking in (a); only a minority considered all pairings in (b), as required.
+- **Check:** agrees; the scheme's route is valid. Printed defects: none found.
+
+### L2-58 · route inspection for delivery rounds · 9 marks · Q49–50, S63, R68
+
+- **Givens:** estate roads: AB100, BC300, BE100, BH300, CD200, CE100, DF100, DG300, EF200, EH100, FG100, FI100, GI300; total 2300. Odd A, C, D, G.
+- **(a) [4]** Shortest round for a delivery covering each road once or more, from A, by an appropriate algorithm: AC (A B E C, 300) + DG (D F G, 200) = 500 (AG+CD = 700, AD+CG = 900); 2800. M1 odd vertices, A2 repeats (may be implied), A1 2800.
+- **(b) [3]** A postman walking each road twice: every vertex then even, so 2×2300 = 4600. M1 A1, B1 explanation.
+- **(c) [2]** On a bicycle, going along each road once in each direction: is it further? No, 4600: the directed graph has as many ways in as out at every vertex. B1 (directed graph needed, still traversable), B1 (route or in-equals-out argument).
+- **Carries:** (b) into (c).
+- **Report:** most attempted and it discriminated well. (a): a surprisingly large proportion named or evidenced no algorithm, many seemed not to consider odd vertices and showed little computing of distances; removing AB (travelled out and back) was noted as a valid simplification. (b): adding the distance arc by arc with a correct route was accepted. (c): many saw it equals (b); some justified it by giving their route; some attempted the harder general argument.
+- **Check:** agrees. **Printed defects:** "vertices" is misspelt in the scheme.
+
+## Tallies and overall notes
+
+- **Entries:** 58, L2-1 to L2-58, all solved and recorded.
+- **Where this record disagrees with a scheme (J):** L2-8(b), L2-10(b)(i), L2-14(c), L2-18(c) (each prints a weaker lower bound, doubling the shortest edge, beside or before the two-edge figure); L2-16(b)(ii) ((n−1)! against (n−1)!/2 distinct cycles); L2-19(a) (scheme drawing does not match the matrix); L2-21(b)(i) (any start point serves a closed route).
+- **Ambiguous or incomplete (J):** L2-20(b) (layout not fixed: 34 or 38); L2-27 (report refers to a part not on the printed question); L2-42(b)(i) (a second valid set of repeated lines); L2-44(c) (two valid answers, not asked for the shortest).
+- **Topics (J):** most entries are spanning trees, route inspection or travelling salesman; graph and matrix ideas are L2-9, L2-19, L2-43; shortest path appears in L2-56(a)–(b) and L2-57(a); L2-20 is a connector in context.
+- **Reports:** none printed for L2-37, 38, 39, 41, 45, 47, 49, 53, 54, 56.
+
+## Coverage
+
+All 50 pages of L2.pdf and all 68 pages of L2m.pdf (page 1 is blank) were viewed as images. Small tables and weights in doubt were enlarged. Nothing in this part is unread. Entry givens were transcribed by one reader and have not had a second check.
