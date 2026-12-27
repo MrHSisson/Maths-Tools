@@ -19,6 +19,49 @@ Notation: "AB 10" is the arc A to B with capacity 10; "AB 8-10" is lower capacit
 
 Topic labels are judgement (J): **DC** for every entry except L-29 (**DA**, graphs).
 
+## Index
+
+| Id | Subject | Label (J) | Marks | Q page | Scheme | Report |
+|---|---|---|---|---|---|---|
+| L-1 | Deductions from a flow and a cut; an impossible network | DC | 6 | p1 | p2 | p65 |
+| L-2 | Initial routes, labelling procedure, flow, cut | DC | 9 | pp2-3 | pp3-4 | p65 |
+| L-3 | Reading a network with an initial flow | DC | 8 | p4 | pp4-5 | p65 |
+| L-4 | Two sources, three sinks, labelling from a given flow | DC | 11 | pp5-7 | pp5-6 | p65 |
+| L-5 | Lower and upper capacities: cut, complete a feasible flow, augment | DC | 14 | pp7-10 | pp6-9 | p65 |
+| L-6 | Table of all cuts, max flow, then two capacities raised | DC | 16 | pp10-12 | pp9-11 | p66 |
+| L-7 | Super-source and super-sink, given routes, augment, cut | DC | 11 | pp13-14 | pp11-12 | p66 |
+| L-8 | Two sources, one exit: cut, routes, labelling, vertex restriction | DC | 13 | pp15-16 | pp12-14 | p67 |
+| L-9 | Cut table, max flow, then extra pipes | DC | 15 | pp16-19 | pp15-17 | p67 |
+| L-10 | Lower capacities: cut, feasible flow, augment, minimum cut | DC | 14 | pp19-22 | pp17-19 | p68 |
+| L-11 | Airport corridors: two arrival gates, one exit, vertex restriction | DC | 14 | pp23-25 | pp19-21 | p69 |
+| L-12 | Lower capacities, large network, two-route cut | DC | 16 | pp25-28 | pp21-24 | p69 |
+| L-13 | Lakes to reservoirs: super nodes, cut, augment, one arc's flow | DC | 13 | pp28-30 | pp25-27 | p70 |
+| L-14 | Lower capacities with a fixed arc: cut, feasible flow, augment | DC | 13 | pp30-33 | pp28-31 | p70 |
+| L-15 | Oil pipelines: cut, initial routes, labelling, proof of maximum | DC | 15 | pp33-35 | pp31-34 | p71 |
+| L-16 | Lower capacities: feasible flow, augment, cut | DC | 14 | pp35-37 | pp35-37 | p71 |
+| L-17 | Lower capacities: cut bound, feasible flow, augment | DC | 15 | pp37-39 | pp37-39 | p71 |
+| L-18 | School corridors: two sources, labelling, vertex restriction | DC | 16 | pp39-41 | pp39-41 | p71 |
+| L-19 | Building corridors: cut deduction, routes, labelling | DC | 15 | pp42-43 | pp41-43 | p72 |
+| L-20 | One-way system from zero flow; where to add a road | DC | 7 | p44 | p44 | p72 |
+| L-21 | Fire drill: cuts, a given flow value, junction restrictions | DC | 8 | pp45-46 | p45 | p72 |
+| L-22 | Garden pipes: sources, sink, cut, augment from zero, vertex restriction | DC | 11 | pp46-47 | pp45-47 | p72 |
+| L-23 | Two sources, two sinks, unknowns, augment to a stated value | DC | 11 | p48 | pp47-48 | p72 |
+| L-24 | Drainage pipes: two cuts, augment from zero | DC | 10 | p49 | pp48-49 | p72 |
+| L-25 | Cuts, flows by inspection, blocked arcs | DC | 10 | pp50-51 | pp50-51 | p73 |
+| L-26 | Greengrocer: super nodes, routes, augment, proof | DC | 12 | pp52-53 | pp51-53 | p73 |
+| L-27 | Deductions, infeasibility, augment from zero | DC | 10 | pp53-54 | pp53-54 | p73 |
+| L-28 | One-way system: augment from zero, minimum cut | DC | 8 | p55 | pp55-56 | p73 |
+| L-29 | Graph from a matrix of a directed graph | DA | 4 | p56 | p56 | p73 |
+| L-30 | Given cut value, augmenting paths, which arc to enlarge | DC | 10 | pp56-57 | p57 | none |
+| L-31 | Augment from zero, cut, saturation argument | DC | 12 | pp57-58 | pp58-59 | none |
+| L-32 | Two cuts, missing flows, two augmenting paths | DC | 11 | p59 | p59 | none |
+| L-33 | Factories and supermarkets: cuts, augment, demand proof | DC | 16 | p60 | pp60-61 | p73 |
+| L-34 | Two sources: super-source, flow of 20, cut | DC | 10 | p61 | p62 | none |
+| L-35 | Augment from zero, cut | DC | 6 | pp61-62 | p63 | p73 |
+| L-36 | Roads: augment from zero, cut, new underpass | DC | 11 | pp62-63 | pp63-64 | p73 |
+
+Total 415 marks, of which DC 411 and DA 4.
+
 ## L-1 · Deductions from a flow and a cut; an impossible network (DC)
 6 marks · Q p1 · scheme p2 · report p65
 
@@ -388,3 +431,109 @@ Givens: (a) cut 25 with flow 25; cut 25 with flow 15. (b) lower/upper: AB 6-7, A
 - Report: (a) "not very accurate"; (b) descriptions weak, only the restrictions at F were needed; (c) well answered, "a small number" gave a final flow with no sign of method.
 - Printed defects: the scheme labelling diagram shows 4 in both directions on GH (capacity 4) (p54). (J) The question calls the (c) values the "maximum flow" along each arc.
 - Own check: agrees.
+
+## L-28 · One-way system: augment from zero, minimum cut (DC)
+8 marks · Q p55 · scheme pp55-56 · report p73
+
+Givens (cars per hour), A to H: AB 400, AD 200, AC 300, BE 200, BD 150, CD 100, CG 250, DE 50, DF 250, DG 100, EF 100, EH 300, FH 50, FG 400, GH 400.
+
+- **(a)** [6] Augment from zero on Figure 1, final flow on Figure 2: maximum 700. M1 AB or AC started; A1 both initial correct; A1 BE and CG; A1 GH, EH; A1 all (oe); B1 final solution (oe).
+- **(b)** [2] A minimum cut of 700: BE, DE, FH, GH, with EF crossing backward (condone omitting it). M1 A1.
+- Report: "all the candidates" answered well; "many different initial flows".
+- Printed defects: the scheme prints the DE and FH values as (5) and (5) for 50 and 50 (p56). The scheme's final-flow diagram puts 100 on EF, which breaks conservation at E and F and must be 0 (p55).
+- Own check: agrees (700, unique minimum cut {A,B,C,D,F,G}).
+
+## L-29 · Graph from a matrix of a directed graph (DA)
+4 marks · Q p56 · scheme p56 · report p73
+
+Givens: 4 × 4 from/to matrix on A, B, C, D, rows: A 0,2,1,0; B 1,0,1,1; C 1,1,2,2; D 1,0,3,1.
+
+- **(a)** [3] Draw the directed graph: an arc per unit, loops from the diagonal (2 at C, 1 at D), 17 arcs counting the 3 loops. B1 directed graph with one (entry) correct; B1 the loops correct; B1 fully correct.
+- **(b)** [1] Why it must be directed: the matrix is not symmetric (E1, OE).
+- Report: "a straightforward graph theory question"; "a number" read the entries as lengths.
+- Printed defects: the scheme's drawing (a line with two opposite arrows meaning one arc each way) does not match the matrix: it has two arcs each way between B and C (matrix 1 each) and only one arc from C to D (matrix 2). The printed note "C→C, D→" stops mid-entry (p56).
+- Own check: (b) agrees; (a) the scheme drawing is wrong as above.
+
+## L-30 · Given cut value, augmenting paths, which arc to enlarge (DC)
+10 marks · Q pp56-57 · scheme p57 · no report
+
+Givens: SA 7, SB 7, SC 5, BA 6, CB 3, AT 4, BT 8, CT 5. (b) a flow of 13: SA 2, SB 7, SC 4, BA 2, CB 3, AT 4, BT 8, CT 1.
+
+- **(a)** [2] Find a cut of 16: AT, SB, SC, {S,A}. M1 A1. Own check: the only one.
+- **(b)(i)** [2] Path with one middle vertex raising 13 to 14: SCT 1 (M1 A1).
+- **(b)(ii)** [2] Further path to 16: SABCT 2, back along BA and CB (M1 A1).
+- **(c)** [1] No flow exceeds a cut, and there is a cut of 16 (B1).
+- **(d)** [3] One arc to raise so that 19 is possible: AT. B1 AT; M1 it must be in the minimum cut of (a); A1 it must also be in {AT, BT, CT}, a cut of 17. Own check: AT raised to 7 gives 19.
+- Own check: agrees.
+
+## L-31 · Augment from zero, cut, saturation argument (DC)
+12 marks · Q pp57-58 · scheme pp58-59 · no report
+
+Givens: SA 6, SC 5, SE 10, AB 4, AC 4, CB 3, CD 2, ED 3, EF 3, DF 4, BT 6, DT 4, FT 8.
+
+- **(a)** [5] From zero, augment to 14 (e.g. SABT 4, SACBT 2, SCDT 2, SEDFT 3, SEFT 3). Scheme shows A1 A1 A1 A1: any two paths, then the rest to total 14 ("or 2 for cao").
+- **(b)** [2] Cut EF, ED, CD, BT = 14 (M1 A1). Own check: unique.
+- **(c)(i)** [1] SE at most 6 because E can pass on only 3+3 (B1).
+- **(c)(ii)** [2] C passes on at most 3+2 = 5, so with AC full at 4, SC carries at most 1 (M1 A1).
+- **(c)(iii)** [2] With AC full, S sends at most 6+1+6 = 13 < 14 (M1 A1).
+- Printed defect: only four codes are printed for the 5-mark (a) (p58).
+- Own check: agrees.
+
+## L-32 · Two cuts, missing flows, two augmenting paths (DC)
+11 marks · Q p59 · scheme p59 · no report
+
+Givens: SW 15, SY 15, WX 15, WY 10, WZ 5, YZ 10, XZ 10, XT 15, ZT 15; cuts C1, C2. (b) flow with SY 0, WY 5, WZ 5, XT 5, ZT 10; four arcs blank.
+
+- **(a)** [2] C1 = 30, C2 = 25 (B1 B1).
+- **(b)** [3] YZ 5, XZ 0 (M1 A1); WX 5, SW 15 (A1).
+- **(c)** [4] Two paths of value 5: SYZT and SYWXT (back along WY). M1 A1 each.
+- **(d)** [2] No more paths: flow is 15+5+5 = 25 (M1), equal to cut C2 and no flow exceeds a cut (A1).
+- Own check: agrees.
+
+## L-33 · Factories and supermarkets: cuts, augment, demand proof (DC)
+16 marks · Q p60 · scheme pp60-61 · report p73
+
+Givens (lorry loads per day): S1A 10, S1D 8, S2D 15, DA 7, AB 8, AC 7, DC 8, DE 7, CB 2, CE 8, CT2 5, BT1 10, BT2 4, ET2 4, ET3 12; dashed cut L.
+
+- **(a)** [2] Add S and T: SS1 18, SS2 15, T1T 10, T2T 13, T3T 12 (or more). M1 vertices, A1 arcs.
+- **(b)(i)** [1] L = 8+2+5+4+12 = 31 (B1).
+- **(b)(ii)** [2] A lower cut: AB, AC, DC, DE, or AB, CB, CT2, CE, DE (both 30). M1 A1.
+- **(c)** [6] From zero, augment to 30. Printed: SS1ABT1T 8, SS1DET3T 7, SS2DCET3T 5, SS2DACT2T 5, SS1ACBT2T 2, SS1DCET2T 3. M1 A1, then A1 A1 A1 A1.
+- **(d)** [2] All flows are at most all cuts (M1), so at most 30 by (b)(ii) (A1).
+- **(e)** [3] Three deliveries of 10 are impossible: T1 = 10 needs BT1 = 10 (M1); B takes at most 10 in, so BT2 = 0 (A1); then T2 gets only CT2 and ET2, at most 9 (A1).
+- Report: understood, but presentation "very muddled"; state the final flow clearly or draw it separately.
+- Printed defect: the last printed route starts S S1, which puts 10 on S1D (capacity 8); with S S2 D C E T2 T the set is feasible (p60).
+- Own check: agrees on 30; the two printed cuts are the only minimum cuts.
+
+## L-34 · Two sources: super-source, flow of 20, cut (DC)
+10 marks · Q p61 · scheme p62 · no report
+
+Givens: S1A 4, S1C 6, S2C 5, S2E 6, AB 5, AC 4, CD 8, CE 6, EF 8, DB 6, FD 6, BT 9, DT 5, FT 9.
+
+- **(a)** [2] Add S with SS1 at least 10 and SS2 at least 11 (M1 A1).
+- **(b)** [5] Augment to a flow of 20: SS1ABT 4, SS1CDT 5, SS2CDBT 3, SS2EFT 6, SS2CEFT 2. M1 A1 A1 A1 A1. Own check: feasible.
+- **(c)** [3] Cut S1A, CD, EF = 20 (AC runs back), so no flow exceeds 20. M1 A1 A1.
+- Own check: agrees; minimum cut unique ({S,S1,S2,C,E}).
+
+## L-35 · Augment from zero, cut (DC)
+6 marks · Q pp61-62 · scheme p63 · report p73
+
+Givens: SA 5, SC 4, AB 2, AC 2, CB 3, BT 6, CT 2.
+
+- **(a)** [4] Augment to 7: SCT 2, SCBT 1, SACBT 2, SABT 2. M1 A1 A1 A1.
+- **(b)** [2] Cut AB, CB, CT = 7 (M1 A1).
+- Report: "most" got flow and cut 7; working sometimes very hard to follow; a separate final diagram is good practice.
+- Printed defect: (b) refers to part (a)(i), which does not exist (p62).
+- Own check: agrees; minimum cut unique ({S,A,C}).
+
+## L-36 · Roads: augment from zero, cut, new underpass (DC)
+11 marks · Q pp62-63 · scheme pp63-64 · report p73
+
+Givens (cars per hour): SA 500, SD 400, AB 100, AC 100, AD 150, DC 200, DE 300, CB 150, CE 100, EB 200, BT 500, ET 300. (c) adds CT.
+
+- **(a)** [6] From zero, augment to 650; working on Figure 1, full flow on Figure 2. M1, A1 A1, A1 A1, B1 650; maximum of 3 marks for a final flow only.
+- **(b)** [2] Cut DE, CE, CB, AB = 650 (M1 A1). Own check: unique.
+- **(c)** [3] With the underpass C to T (no capacity given), show how to augment by 50 and that no more is possible: B1 the augmentation (printed SDCT); M1 A1 cut AB, AC, DC, DE = 700. SDCT is available only if the candidate's flow in (a) leaves 50 spare on SD; with SD full, SADCT does the same (own).
+- Report: "most" got (a), (b) and the extra 50; "very few" saw that a cut of 700 is the neatest proof.
+- Printed defects (p63): the (a) route list is broken. One line has only "300" with no route; the four named routes add to 300, so even with it the total is 600, not the printed 650; and they put 200 through AD (capacity 150). Do not use it as a model solution. A valid set (own, script-checked): SDET 300, SABT 100, SDCBT 50, SDCEBT 50, SACBT 100, SADCEBT 50 = 650.
+- Own check: agrees on 650 and 700.
