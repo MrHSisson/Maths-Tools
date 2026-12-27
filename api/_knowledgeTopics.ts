@@ -41,6 +41,12 @@ export const readerTopics = new Map<string, Topic>([
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
+  ["DB", {
+    title: "Networks",
+    status: "Built and audited once by agents; findings fixed, the fixes not yet rechecked. Exam chains not yet written. Not independently approved.",
+    sections: [...start, ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1", "Exam questions: legacy 1"], ["exam-record-legacy2", "Exam questions: legacy 2"],
+      ["cases", "Textbook questions"], ["cases-oxford", "Textbook questions: Oxford"], ["books-notes", "Textbook notes"], ["books-notes-oxford", "Textbook notes: Oxford"], ...end],
+  }],
   ["DD", {
     title: "Linear Programming",
     status: "Built and checked by agents; the last checks found no blocker. Not independently approved.",
