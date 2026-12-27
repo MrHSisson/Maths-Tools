@@ -1,6 +1,6 @@
 # DB networks: exam record, legacy pack 1
 
-Status: complete for all 60 entries. Audited twice by agents; the second-round changes were checked once. The L1-42 title was corrected afterwards and is not rechecked. Not independently approved.
+Status: built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved. All 60 entries are recorded.
 
 ## Sources and conventions
 

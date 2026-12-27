@@ -19,5 +19,5 @@ it("tracks each chapter once and links to existing records", () => {
 
 it("marks extraction only where the rebuilt records exist", () => {
   expect(topicLayers("MC").map(cell => cell.on)).toEqual([true, true, true, true]);
-  expect(topicLayers("DB")[1].on).toBe(false);
+  expect(topicLayers("DC")[1].on).toBe(false);
 });

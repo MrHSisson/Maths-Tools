@@ -1,6 +1,6 @@
 # DB Networks: chapter openings, mixed practice and summaries
 
-Status: written by one agent; not yet checked by another. Not independently approved.
+Status: built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.
 
 Read from the page images on 27 Dec 2026, in our own words. Textbook sources add styles and shape the At a Glance; they have no AQA mark scheme and do not outrank exam questions. No marks are given to textbook questions. (J) marks a judgement.
 
@@ -33,7 +33,7 @@ Along the way: "Rewind", "Fast forward", "Tip", "Common error" and "Did you know
 
 Side notes, numbered Activities and Discussion points run through the text.
 
-**Oxford, the sections.** Each opens with a banner (section number, title, photograph) and a "Fluency and skills" half, then a "Reasoning and problem-solving" half with a numbered "Strategy" box. Key point boxes run through both. No objectives or prerequisite check on the supplied pages.
+**Oxford, the sections.** Each opens with a banner (section number, title, photograph) and a "Fluency and skills" half, then a "Reasoning and problem-solving" half with a numbered "Strategy" box. Key point boxes are in the first half; only 12.5 has one in the second. No objectives or prerequisite check on the supplied pages.
 
 | Section | Opens on | How it opens |
 |---|---|---|
@@ -46,7 +46,7 @@ Needed first: graph theory (cycle, tree, Eulerian and Hamiltonian).
 
 ## How they are summed up
 
-- **Cambridge (C p23): "Checklist of learning and understanding".** Restates the key points: network, nodes, arcs, directed arcs, matrix; spanning tree, minimum connector and total weight; Kruskal or Prim; route inspection, with Eulerian, doubled arcs and semi-Eulerian for different ends; travelling salesperson as the least Hamiltonian cycle; nearest neighbour for an upper bound (smallest is best); deletion lower bound (largest is best); a tour may repeat nodes. The algorithm steps are not repeated and nothing covers modelling.
+- **Cambridge (C p23): "Checklist of learning and understanding".** Restates the key points: network, nodes, arcs, directed arcs, matrix; spanning tree, minimum connector and total weight; Kruskal or Prim; route inspection, with Eulerian, doubled arcs and semi-Eulerian for different ends; travelling salesperson as the least Hamiltonian cycle; nearest neighbour for an upper bound (smallest is best); deletion lower bound (largest is best); a tour may repeat nodes. Kruskal's and Prim's steps are not repeated; the lower-bound steps are. Nothing covers modelling.
 - **Hodder (H p42): "Learning outcomes" (5) and "Key points" (7).** The outcomes run in the order of DB1 to DB5, ending with evaluate, modify and refine models. The key points: network as a weighted graph; minimum connector by removing heaviest arcs, Prim or Kruskal; route inspection sorted by odd nodes into Eulerian, semi-Eulerian or neither; travelling salesperson as at least one visit and a return; classical against practical with the conversion; lower bound method and nearest neighbour; computers may use tour improvement.
 - **Oxford: no section or chapter summary on the supplied pages.** The Key point and Strategy boxes are the only summaries.
 
@@ -70,7 +70,7 @@ Coloured difficulty circles with no key on the supplied pages. Questions 8 and 9
 | 8 | 25-26 | Six places, complete table of times: time of a given order; why it is an upper bound; nearest neighbour; deletion lower bound; why a claimed time is impossible | DB4, DB5 · TSP-1 |
 | 9 | 26 | Eight towns, salting roads: Prim from a named town showing the order; draw the tree; cost; cost again with a road impassable | DB2, DB5 · ST-2 |
 | 10 | 26-27 | Four-node "from" table with entries x and 2x and one one-way arc: find x from the least total weight that connects the nodes | DB2 · no exam family |
-| 11 | 27 | Six-node "from" table with two one-way arcs: least route using every arc, closed; then ending elsewhere | DB3 · RI-2 |
+| 11 | 27 | Six-node "from" table with two one-way arcs, totals given (107 undirected, 150 for all): least route using every arc, closed; then ending elsewhere | DB3 · RI-2 |
 | 12 | 27-28 | Eight stations, table of fares with letter codes: nearest neighbour; pick the best upper bound from quoted values; deletion lower bound; pick the best lower bound; conclude | DB4 · TSP-1 |
 
 By main family: DB1 one (2), DB2 five (1, 4, 7, 9, 10), DB3 three (3, 6, 11), DB4 three (5, 8, 12).
@@ -106,6 +106,6 @@ The supplied pages have no chapter review, assessment or mixed exercise, and the
 
 - **Families:** none added or removed. Every mixed question falls in DB1-DB5 or at an edge already noted: one-way tables, vehicle routing, counting pairings, shortest path.
 - **Mixing:** no question in either mixed set asks for two of spanning tree, route inspection and travelling salesperson; C M2.4 and M2.5 are separate questions on one network. Neither mixed set asks for a maximum spanning tree.
-- **Styles worth having (J):** find an unknown weight from a total (C M2.10); route inspection with no weights, judged by visit counts (C M2.6, H 2.4.5); choose the best bounds from quoted values and conclude (C M2.12); explain why a claimed value is impossible (C M2.8); solve again after a road closes (C M2.9); read a finished tree as a chain, a path or a site (O 12.3B 3, 12.4B 2c and 3c).
+- **Styles worth having (J):** find an unknown weight from a total (C M2.10); route inspection with no weights, judged by visit counts (C M2.6) or by the orders of the nodes and at most two repeated arcs (H 2.4.5); choose the best bounds from quoted values and conclude (C M2.12); explain why a claimed value is impossible (C M2.8); solve again after a road closes (C M2.9); read a finished tree as a chain, a path or a site (O 12.3B 3, 12.4B 2c and 3c).
 - **Order:** all three books go spanning trees, then route inspection, then the travelling salesperson.
 - **For the At a Glance:** Hodder's end pages are the closest model, being one short page that matches DB1-DB5. Cambridge's checklist is a second, with modelling to be added.

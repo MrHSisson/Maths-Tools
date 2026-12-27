@@ -1,8 +1,8 @@
 # DB Networks: condensed families
 
-Status: a proposal for Harry to change. Grouped by Claude from the exam chains; a script checked that every current networks question is in exactly one family, not that it is the right one. Not yet checked by another agent. Not independently approved.
+Status: a proposal for Harry to change. Grouped by Claude from the exam chains; a script checked that every current networks question is in exactly one family, not that it is the right one. Built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.
 
-A **family** is one idea a student has to use. A **chain** is one order of asks and marks inside it, kept for repeating a style; the parts and what each mark is for are in [chains.md](chains.md). Current questions decide the families, and every grouping is a judgement (J). Marks are guide marks from the exam questions named. Textbook end-of-chapter styles add depth; they are not exam questions and carry no marks. Legacy-only styles are kept apart, near the end.
+A **family** is one idea a student has to use. A **chain** is one order of asks and marks inside it, kept for repeating a style; the parts and what each mark is for are in [chains.md](chains.md). Current questions decide the families, and every grouping is a judgement (J). One-markers is the exception to the one-idea rule: it is grouped by size. Marks are guide marks from the exam questions named. Textbook end-of-chapter styles add depth; they are not exam questions and carry no marks. Legacy-only styles are kept apart, near the end.
 
 ## Coverage: 21 of 21 current networks questions
 
@@ -29,7 +29,7 @@ A whole question worth one mark. Quick-fire.
 
 ## Join everything for the least total
 
-See that "all joined, directly or not" means a minimum spanning tree, and find its total.
+See that "all joined, directly or not" means a minimum spanning tree, and find its total. C-2 names the tree.
 
 Find it, no change to the network:
 
@@ -56,7 +56,7 @@ The same idea turned round: a maximum spanning tree.
 
 ## Cover every arc and return
 
-Route inspection: name the odd nodes, pair them in the cheapest way, then use the length.
+Route inspection: name the odd nodes, pair them in the cheapest way, then use the length, or in C-10 the street total.
 
 - Chain 9 · Is there enough fuel to cover every road? · C-6 · marks 6
 - Chain 10 · Shortest walk along every street, then check a regulation · C-10 · marks 6

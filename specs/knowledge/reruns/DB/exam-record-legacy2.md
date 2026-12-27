@@ -2,7 +2,7 @@
 
 Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and its mark schemes and reports (L2m.pdf, 68 pages). The pages are private and are not copied here; everything below is in this record's own words.
 
-Status: audited twice by agents; the second-round changes were checked once. One sentence in L2-16(c) was corrected afterwards and is not rechecked. Not independently approved.
+Status: built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.
 
 ## How to read this record
 

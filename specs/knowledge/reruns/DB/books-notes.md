@@ -1,5 +1,7 @@
 # DB Networks: book notes (Cambridge and Hodder)
 
+Status: built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.
+
 Companion to `cases.md`. Wording is ours; steps keep the books' own structure. **C** = Cambridge chapter, page = page of C2.pdf (28 pages, no printed page numbers seen). **H** = Hodder chapter, printed page numbers 22-42 (PDF page + 21 across H2a.pdf and H2b.pdf). (J) = judgement. "Script" = checked by computer here. The Oxford chapter is not covered by these notes.
 
 ## Cambridge

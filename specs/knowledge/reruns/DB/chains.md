@@ -1,6 +1,6 @@
 # DB Networks: exam chains
 
-Status: written by one agent, then checked once by one agent against every exam page (no blockers, 12 discrepancies, all applied); the fixes are not yet rechecked. Not independently approved.
+Status: built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 

@@ -1,5 +1,7 @@
 # DB Networks: textbook cases
 
+Status: built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.
+
 One row per worked example and exercise question. No marks are given to textbook questions.
 Locators: **C** = Cambridge chapter (C2.pdf, page = PDF page; no printed page numbers seen), **H** = Hodder chapter (pages 1-21 of H2a.pdf then H2b.pdf).
 "Solved" is worked here (checked by script where it is arithmetic); neither chapter part read here prints an answer section for the exercises. (J) marks judgement.

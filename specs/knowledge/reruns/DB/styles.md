@@ -1,6 +1,6 @@
 # DB Networks: question styles
 
-Status: written by one agent alongside [chains.md](chains.md); then checked once by one agent against every exam page (no blockers, 12 discrepancies, all applied); the fixes are not yet rechecked. Not independently approved.
+Status: built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.
 
 This is a loose layer on top of the chains, for finding related questions. It is a judgement, not a rule, and it changes nothing in the chains. The first table groups whole chains that look alike. The sections after it gather single parts that keep coming back in different chains, with each part's own marks in square brackets. Marks differ from question to question, so take them from the chain you are building from.
 

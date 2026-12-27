@@ -43,7 +43,7 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["DB", {
     title: "Networks",
-    status: "Built and audited twice by agents; a check of the second-round changes found 2 blockers, fixed and not yet rechecked. Exam chains and question styles checked once by an agent and fixed; those fixes are not rechecked. Condensed families and chapter ends not yet checked. Not independently approved.",
+    status: "Built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1", "Exam questions: legacy 1"], ["exam-record-legacy2", "Exam questions: legacy 2"],
       ["cases", "Textbook questions"], ["cases-oxford", "Textbook questions: Oxford"], ["books-notes", "Textbook notes"], ["books-notes-oxford", "Textbook notes: Oxford"], ...end],
   }],

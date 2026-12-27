@@ -1,6 +1,6 @@
 # DB Networks: correction register
 
-Status: round 1 and round 2 audit findings applied; the round 2 changes were checked once and the findings of that check applied. The chain check findings are applied too. The fixes from both of those checks are not yet rechecked. Not independently approved.
+Status: built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.
 
 Defects printed in the sources are listed in [catalogues.md](catalogues.md) section 9; this register is for faults found in this folder.
 
@@ -180,7 +180,7 @@ Round 2 (reports agent-audit/round2-*.md): 2 blockers and 53 discrepancies. Each
 
 ## Check of the round 2 changes (lines1)
 
-Report agent-audit/lines1.md: 2 blockers and 7 discrepancies. Each was checked against its source page, or by script, before it was applied. All were applied; none was rejected. State of every row: fixed, not yet rechecked.
+Report agent-audit/lines1.md: 2 blockers and 7 discrepancies. Each was checked against its source page, or by script, before it was applied. All were applied; none was rejected. State of every row: fixed; covered by the final check (final1, below).
 
 | # | Fault | Fix, and where |
 |---|---|---|
@@ -202,7 +202,7 @@ Report agent-audit/lines1.md: 2 blockers and 7 discrepancies. Each was checked a
 
 ## Chain check (round-chains)
 
-Report agent-audit/round-chains.md: no blockers, 12 discrepancies. Each was checked against its source page, or against chains.md where the point is about grouping. All were applied; none was rejected. State of every row: fixed, not yet rechecked.
+Report agent-audit/round-chains.md: no blockers, 12 discrepancies. Each was checked against its source page, or against chains.md where the point is about grouping. All were applied; none was rejected. State of every row: fixed; covered by the final check (final1, below).
 
 | # | Fault | Checked against | Fix, and where |
 |---|---|---|---|
@@ -218,3 +218,24 @@ Report agent-audit/round-chains.md: no blockers, 12 discrepancies. Each was chec
 | D10 | L1-59(a)(ii) listed as asking for a route | L1 p59 | styles: moved to length only, and added under visits to a vertex |
 | D11 | L2-10(b)(ii) listed as asking for a sketch | L2 p9 | styles: group renamed, own row |
 | D12 | two counts of marks across questions | styles.md | styles: both removed, with the matching count for current questions |
+
+## Final check (final1)
+
+Report agent-audit/final1.md: no blockers, 14 discrepancies. Each was checked against its source page, or against the folder's own files where the point is about wording. 13 were applied and 1 rejected. State of the applied rows: fixed, not rechecked.
+
+| # | Fault | Fix, and where |
+|---|---|---|
+| D1 | "then use the length" is wrong for C-10 (b), which uses the street total | condensed |
+| D2 | C-2 names the spanning tree outright | condensed |
+| D3 | One-markers is grouped by size, not by idea | condensed |
+| D4 | only Oxford 12.5 has a Key point box in its reasoning half | chapter-ends |
+| D5 | H 2.4.5 is not judged by visit counts | chapter-ends |
+| D6 | Cambridge's checklist repeats the lower-bound steps | chapter-ends |
+| D7 | Mixed Practice 2 question 11 prints both totals | chapter-ends |
+| D8 | C-8 (a) start time and accuracy missing | catalogues 6 |
+| D9 | C-13 time at each stop is printed | catalogues 6 |
+| D10 | C-14 (c) offers two new paths, one to be built | catalogues 6 |
+| D11 | printed fuel (C-6) and 25 m limit (C-10) not named | catalogues 6 |
+| D12 | L2-4 and C-23 also check an answer against a printed figure | catalogues 6, conversion or limit row: now 11 current, 7 legacy, 18 |
+| D13 | L2-16 (c) said to read "5 with 6" | Rejected: exam-record-legacy2.md already reads "5 with 6.5", which matches the drawing (L2m p22) |
+| D14 | chains.md described as not yet written | catalogues and roadmap introductions |

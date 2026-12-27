@@ -1,5 +1,7 @@
 # DB textbook cases: Oxford sections (O12, book pages 360 to 391)
 
+Status: built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.
+
 One row per worked example and exercise question or part. Built from page images of all 32 pages.
 Page numbers are the printed ones; PDF page = printed page minus 359. No marks (textbook questions get none).
 Figures are described, not reproduced. "Computed" answers are this folder's own working (scripts run on the

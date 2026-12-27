@@ -113,9 +113,11 @@ State: `/dimensional-analysis-exam` is built (commit 120aafd), developing-tools 
 
 - DA: merged (PR #229). Six mark-scheme points to settle at the end of `../reruns/DA/chains.md`. Not approved by a person. 29 of its 30 chains rest on one current question.
 - MA to ME: done. Sixteen marking points across their chains are still unsettled. Old general marking rules remain in some MA to MC files and counted evidence in MD and ME: build from chains, not those.
-- DB to DG: not started. Old record folders there are unaudited drafts; builders write from the originals.
+- DD, DF and DG: built (`../reruns/<code>/`), checked by agents, not independently approved.
+- DB: built on branch `claude/kind-bohr-57dzai` (`../reruns/DB/`), checked by agents; the final check found no blocker, its small fixes are not rechecked. Not independently approved.
+- DC and DE: not started. Old record folders there are unaudited drafts; builders write from the originals.
 - Not done for DA: Project dashboard records; checking the DA reader tab on the live site.
-- **Next topic: DG (Binary operations), not DB** (owner, 24 Dec 2026).
+- **DG notes** (it was taken before DB, owner, 24 Dec 2026, and is now built):
   - AQA 7366 PDF 23-24, 7367 PDF 30-31. DG1-6 at AS; A level adds DG7-12. 131 page positions in 9 PDFs, 26 exam entries, 17 numbered reports. Index link in `DG-binary-operations/handoff.json`.
   - **No dedicated legacy question and scheme pair is in the collection.** Say so in the folder; do not treat it as "never examined". Overlap with legacy MFP1 and D1 items was noted in an earlier audit.
   - So builders are two (current exams with specification; textbooks), and audits have two parts.

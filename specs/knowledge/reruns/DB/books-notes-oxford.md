@@ -1,5 +1,7 @@
 # DB book notes: Oxford sections (O12)
 
+Status: built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.
+
 Companion to cases-oxford.md. Page numbers are the printed ones (PDF page = printed page minus 359).
 Definitions and algorithms are reworded here, keeping the book's terms; check the page before quoting.
 (J) marks a judgement.
