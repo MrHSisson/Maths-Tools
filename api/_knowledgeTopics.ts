@@ -50,7 +50,7 @@ export const readerTopics = new Map<string, Topic>([
   ["DC", {
     title: "Network Flows",
     status: "Built and audited by agents (two audit rounds and a chain check; no blocker in the last two). The small fixes after the chain check are not rechecked. Not independently approved.",
-    sections: [...start, ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
+    sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
   ["DD", {
