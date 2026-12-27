@@ -218,11 +218,13 @@ An entry can appear in several rows.
 
 | Error | Entries whose report says so |
 |---|---|
-| Order of arcs not shown, so no evidence of the method | L1-15, L1-32, L1-35, L1-37, L1-48, L1-53, L2-2, L2-10, L2-23, L2-28; C-21 |
+| Order of arcs not shown, so no evidence of the method | L1-15, L1-32, L1-35, L1-37, L1-48, L1-53, L2-2, L2-10, L2-23, L2-28 |
+| Not making clear which algorithm was used (no order of arcs was asked) | C-21 |
 | Wrong algorithm used | L2-10, L2-15, L2-34, L2-50 |
 | Vertex or weight named, or vertices listed, when arcs were asked | L1-2, L1-4, L1-10, L1-21, L2-48 |
 | Tree left unlabelled | L1-39, L1-42, L1-46, L1-50 |
 | Mistakes in drawing the tree | L2-6 |
+| A wrong arc taken into the tree, or a cycle made | C-1, C-2, C-5 |
 | Wrong value for the largest possible minimum tree | L1-25 |
 | Minimised when the maximum was wanted | C-7 |
 | After a change: started again, re-priced the old tree, or removed too few arcs | L1-13, L1-15, L2-50, L2-55 |
@@ -248,7 +250,13 @@ An entry can appear in several rows.
 | From and To confused in one-way tables | L1-36, L1-38, L2-4 |
 | Table question answered from the diagram, or order hidden in table working | L1-5, L1-9, L1-12, L1-18, L1-31 |
 | Actual route not expanded from the shortest-distance answer | L1-9, L1-18, L1-60 |
-| Units or "pm" missing; comment not tied to the model; no clear conclusion | C-3, C-8; C-7; C-10 |
+| Units or "pm" missing; comment not tied to the model; no clear conclusion | C-3, C-5, C-8; C-7; C-10 |
+| Walk length used where the street total was needed (called the most common error there) | C-10 |
+| Not saying that the walk is 615 m because the two bounds are equal (most lost a mark) | C-19 |
+| Costing the tracks kept, not those removed | C-7 |
+| Looking for an Eulerian cycle | C-6 |
+| A relaxed condition answered without saying that less distance is travelled | C-8 |
+| Nearest neighbour started at the wrong place | C-9 |
 | Real-world reason not relevant to the model | C-5, C-19 |
 
 Reports are missing for C-11 to C-17, C-22, C-23 and for L2-37, 38, 39, 41, 45, 47, 49, 53, 54, 56.
