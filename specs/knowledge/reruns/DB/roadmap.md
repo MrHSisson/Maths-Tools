@@ -106,7 +106,7 @@ The problem: the shortest route that covers every arc at least once, returning t
 **Conclusions.**
 
 - Write best lower ≤ optimal length ≤ best upper, with ≤ at both ends, since either bound may be attained (reports L1-47, L1-52, L1-57, L2-8).
-- If the two bounds are equal the route found is optimal (C p20, H p37; C-19, L1-16, L1-38, L1-49). If the arcs of a lower bound themselves form a tour, it is optimal (O p387; L1-33(c), L2-51(c)).
+- If the two bounds are equal the route found is optimal among the routes the lower bound covers (C p20, H p37; C-19, L1-16, L1-38, L1-49). If the arcs of a lower bound themselves form a tour, it is optimal (O p387; L1-33(c), L2-51(c)).
 - A claim below the best lower bound is impossible (C-1, L1-5, L1-54); a claim between the bounds is **not** thereby true. In C-17 and C-23 the bounds cannot settle the claim, although an exhaustive search does (this folder's check).
 - A nearest neighbour answer is an upper bound because it is a real tour; it **might**, not must, be improvable (reports L1-28, L1-57).
 
@@ -160,7 +160,7 @@ What the current entries do that the legacy ones do less or not at all (J, from 
 From examiner reports (entry IDs) and book warnings. The fuller list is in [catalogues.md](catalogues.md), section 8.
 
 - **Spanning trees:** no order of arcs, so no evidence of the algorithm (L1-15, L1-48, L1-53, L2-23); the wrong algorithm (L1-39, L2-10, L2-50); minimising when the maximum is wanted (C-7); naming a node when an arc is asked (L1-2, L1-21); redoing the whole problem, or only rescaling the old tree, after a change (L1-46, L2-50, L2-55).
-- **Route inspection:** using the direct road, not the shortest path (L1-40, L1-44, L1-59, L2-35); not showing all pairings (C-8, L1-51, L2-52, L2-57); forgetting repeats when counting visits (L1-1, L1-6, L1-22); not coping with freed or fixed ends (L1-11, L1-17, L1-34, L2-32).
+- **Route inspection:** using the direct road, not the shortest path (L1-40, L1-44, L1-59, L2-35); not showing all pairings (C-8, L1-51, L2-52, L2-57); wrong visit counts, often from ignoring the repeats (L1-1, L1-6, L1-22); not coping with freed or fixed ends (L1-11, L1-17, L1-34, L2-32).
 - **Travelling salesperson:** not returning to the start (C-1, L1-23, L2-4); wrong arcs for the lower bound (C-19, L1-47, L1-49, L2-18); giving the tree length as the bound (L1-9); strict inequalities (L1-47, L2-8); saying a tour "can" be improved (L1-57); not reading From and To (L1-36, L2-4).
 - **Context:** missing units or "pm" (C-3, C-8); a comment that does not refer to the model (C-7); a comparison with no clear conclusion (C-10).
 
