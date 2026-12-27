@@ -1,6 +1,6 @@
 # DB Networks: coverage
 
-Status: audited once by agents; the round 1 findings are applied and not yet rechecked. Not independently approved.
+Status: audited twice by agents; the second-round fixes are applied and not yet rechecked. Not independently approved.
 
 ## Specification
 
@@ -60,10 +60,23 @@ Four auditors, each with a fresh context. Reports are in [agent-audit/](agent-au
 
 The fixes were applied by one further agent, which opened the source pages for the findings it changed. That agent did not reread any pack or book in full.
 
+## Round 2 audit
+
+A second audit, by agents, of the folder after the round 1 fixes. Each report states its own coverage and limits.
+
+| Part | Report | Found |
+|---|---|---|
+| Current | [round2-current](agent-audit/round2-current.md) | 1 blocker, 13 discrepancies |
+| Legacy 1 | [round2-legacy1](agent-audit/round2-legacy1.md) | 1 blocker, 12 discrepancies |
+| Legacy 2 | [round2-legacy2](agent-audit/round2-legacy2.md) | 0 blockers, 17 discrepancies |
+| Textbooks | [round2-books](agent-audit/round2-books.md) | 0 blockers, 11 discrepancies |
+
+The fixes were applied by one further agent, which checked each finding against the source pages it needed, or by script. It did not reread any pack or book in full.
+
 ## Not read or not done
 
 - The synthesis did not reopen L1.pdf, L1m.pdf, L2.pdf or L2m.pdf, the other Cm.pdf pages, or Oxford pp362-367, 370-371, 378-379, 388-391. Statements about those rest on the records and case files, each made by one reader.
 - Transcribed weights and table entries: the auditors compared them with the pages, with the limits each report states. The current-against-legacy contrasts and textbook question styles were not all checked example by example.
 - The HTML and text exports and inventories listed in manifest.json were not among the supplied sources and were not used.
 - chains.md and styles.md are not written.
-- The passages changed by the round 1 fixes have not been rechecked.
+- The passages changed by the round 2 fixes have not been rechecked.

@@ -57,6 +57,7 @@ Checklist of learning C23; Mixed practice 2 C24-C28 (questions 1-12; 8 marked AQ
 | C15 (2B.6b) | Shortest B to F is stated as 20; B-D-G-F is **19**. The conclusion (totals over 30) still holds. |
 | C18 (WE2.10) | All three working tables show 14 in row C, column A; the given matrix has 12. The answer is unaffected. |
 | C20 | The reason given for the lower bound says the two tour arcs at a node total **no more than** the two cheapest arcs there. It must be **no less than**. |
+| C20, C23 | The two arcs that rejoin the deleted node are called a "minimum connector" (key point 2.16 and the checklist), against the book's own definition of a minimum connector as a minimum spanning tree (C3). |
 | C4 (WE2.2) | The list never shows the arc CF (5) being considered and rejected, although the crossings-out are described as the evidence (C4). |
 | C12 | The "common error" box is overlapped by the next worked example's heading. |
 | C15 (2B.8) | "Every route" where "every arc" is meant. |
@@ -152,8 +153,8 @@ Learning outcomes and seven key points H42; Exercise 2.4 (H39-H41) is the closin
 ## Representations met in the two books
 | Representation | Encodes | Layout features that matter | Pages |
 |---|---|---|---|
-| Weighted network diagram | nodes, arcs, weights | crossing arcs without a node; curved arcs; weights beside their arc; not to scale | C3; H22, H29 |
-| Weight table / matrix | the same, one cell each way | dash for no arc; symmetric unless directed; "from" rows, "to" columns | C3, C27; H23, H41 |
+| Weighted network diagram | nodes, arcs, weights | crossing arcs without a node; curved arcs; weights beside their arc; not to scale | C2-C3; H22, H29 |
+| Weight table / matrix | the same, one cell each way | dash for no arc; symmetric unless directed; "from" rows, "to" columns | C2, C27; H23, H41 |
 | Sorted arc list | Kruskal order | ticks and strike-throughs | C3-C4; H25-H26 |
 | Selection-order list | Prim order | arc with weight, ties noted | C6; H24 |
 | Prim table | tree built on the matrix | rows struck, columns arrowed, entries circled | C7-C8 |

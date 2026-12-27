@@ -1,6 +1,6 @@
 # DB Networks: current exam record and specification
 
-Status: audited once by agents; the round 1 findings are applied and not yet rechecked. Not independently approved.
+Status: audited twice by agents; the second audit found no wrong number, mark split or claimed printed defect in this record. Not independently approved.
 
 Sources: `spec.pdf` (A level, one page, printed page 28; 7367 PDF page 27), `AS.pdf` (AS Further Mathematics 7366, version 1.2, 11 January 2018, printed pages 21-22), `C.pdf` (questions, 22 pages), `Cm.pdf` (mark schemes and examiner reports, 24 pages). Page numbers below are PDF page numbers unless marked printed: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report.
 

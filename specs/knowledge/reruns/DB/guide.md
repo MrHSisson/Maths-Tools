@@ -1,6 +1,6 @@
 # DB Networks: entry page
 
-Status: audited once by agents (round 1: 7 blockers, 49 discrepancies, all applied). The fixes have not been rechecked. Exam chains are not yet written. Not independently approved.
+Status: audited twice by agents (round 1: 7 blockers, 49 discrepancies; round 2: 2 blockers, 53 discrepancies; all applied). The second-round fixes have not been rechecked. Exam chains are not yet written. Not independently approved.
 
 AQA Further Mathematics, DB1-DB5: network language, spanning trees, route inspection, travelling salesperson bounds, and models. All five statements are worded the same for AS and A level.
 
@@ -36,5 +36,5 @@ chains.md and styles.md are not yet written.
 - The lower bound by deleting a node bounds every closed route only on a network of shortest distances.
 - Do not use Oxford's upper bound example on pp384-385: it contradicts itself.
 - C-15 and C-18 in the current pack are network flow questions, not DB.
-- Families and demand tags are judgements. Weights were read by one builder and compared with the pages by one auditor, not by a person.
-- The passages changed after the audit have not been checked. Fixes can introduce faults.
+- Families and demand tags are judgements. Weights were read by one builder and compared with the pages by auditing agents, not by a person.
+- The passages changed after the second audit have not been checked. Fixes can introduce faults.

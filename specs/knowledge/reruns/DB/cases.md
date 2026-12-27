@@ -5,12 +5,12 @@ Locators: **C** = Cambridge chapter (C2.pdf, page = PDF page; no printed page nu
 "Solved" is worked here (checked by script where it is arithmetic); neither chapter part read here prints an answer section for the exercises. (J) marks judgement.
 Topic labels: MST = minimum spanning tree, RI = route inspection, TSP = travelling salesperson, NN = nearest neighbour, UB/LB = upper/lower bound.
 
-## Cambridge, Section 1: spanning trees (C3-C11)
+## Cambridge, Section 1: spanning trees (C2-C11)
 
 | Locator | Given | Asked | Conditions | What differs | Solved |
 |---|---|---|---|---|---|
 | C "Before you start" 1 (C1) | unweighted graph, 4 nodes, 5 edges drawn with a crossing | a cycle through every node; a tree joining every node | none | recall of cycle and tree; two asks a, b | e.g. A-D-B-C-A; tree e.g. AB, BC, AD |
-| C WE2.1 (C3) | network diagram, 8 nodes, 15 arcs, weights are costs in units of £10 | write it as a weighted (cost) matrix | simple, undirected | representation change diagram → matrix; dash for no arc; note that in a directed network rows are "from", columns "to" | matrix printed agrees with diagram (checked) |
+| C WE2.1 (C2) | network diagram, 8 nodes, 15 arcs, weights are costs in units of £10 | write it as a weighted (cost) matrix | simple, undirected | representation change diagram → matrix; dash for no arc; note that in a directed network rows are "from", columns "to" | matrix printed agrees with diagram (checked) |
 | C WE2.2 (C3-C4) | the WE2.1 network | MST by Kruskal | ties in any order | sorted arc list with ticks and a crossing-out; growing forest drawn; stops when connected | weight 21 |
 | C WE2.3 (C5) | the WE2.1 network | a different MST | — | swap between two equal arcs (DE for BC) | weight 21; these are the only two MSTs (script) |
 | C WE2.4 (C5-C6) | the WE2.1 network | MST by Prim from a named node | start A | arcs listed in order of selection, one diagram; BC or DE tie noted | weight 21 |
@@ -116,7 +116,7 @@ Hodder pages are the printed page numbers 22-42 (PDF page + 21 across H2a.pdf an
 | H 2.2.4 (H32) | same network | start and end at any two different cities | open | cheapest single pair | 979 (ends Bristol and York) |
 | H 2.2.5 (H32) | 10 towns, 17 arcs (Figure 2.15: the Ex.2.1 map less one town and less the Plymouth-Okehampton arc) | closed from a named town | four odd nodes (Barnstaple, Bude, Exeter, Taunton) | three pairings (70, 125, 103) | 585 + 70 = 655 |
 | H 2.2.6 (H32) | same network | any start and finish | open, four odd | best ends | 585 + 35 = 620: repeat Exeter-Taunton (ends Barnstaple and Bude) or Barnstaple-Bude (ends Exeter and Taunton) |
-| H 2.2.7 (H33) | 9-node road network, 15 arcs, manhole inspection from a depot | i: least distance; ii: a route; iii: times one node is visited | closed | context; full route and visit count | i 83 + 18 = 101; ii e.g. D I H G H I A B F C F H D F G E C B A D; iii 3 |
+| H 2.2.7 (H33) | 9-node road network, 15 arcs, manhole inspection from a depot | i: least distance; ii: a route; iii: times one node is visited | closed | context; full route and visit count | six odd nodes (A, B, C, F, G, I), all 15 pairings open, no restriction or symmetry offered; i 83 + 18 = 101; ii e.g. D I H G H I A B F C F H D F G E C B A D; iii 3 |
 
 ## Hodder: travelling salesperson (H33-H38)
 
@@ -146,7 +146,7 @@ Hodder pages are the printed page numbers 22-42 (PDF page + 21 across H2a.pdf an
 | H 2.4.2 (H39) | 7-node, 11-arc road graph (metres) | i: odd vertices; ii: why not Eulerian; iii: shortest closed route from A and length | closed | four odd, shortest paths indirect | i B, D, F, G; iii 2200 m (repeat B-F and D-E-G) | RI |
 | H 2.4.3 (H39-H40) | 5 × 5 one-way cleaning-time table | i: formulate as TSP, NN from one flavour; ii: test a claim that starting elsewhere is better | each once per cycle | asymmetric (directed) table; NN read along rows | i 73; ii 77, claim false (optimum 71) | TSP |
 | H 2.4.4 (H40) | 5 × 5 distance table, demands and vehicle capacity | route two vehicles (hint: an artificial depot) | two tours from the depot | vehicle routing, beyond the specification (J) | 237 (A-B-C-A 132, A-D-E-A 105) | TSP |
-| H 2.4.5 (H40-H41) | mooring-rope diagrams, no weights | i a, b: node orders and why Eulerian; ii a-c: orders, why not Eulerian, consequence, closed route; d: two open routes from C with at most two repeated arcs | arcs unweighted: count repeats | route inspection without lengths | i all order 2; ii odd A, B, C, D; repeat AD and BC (8 arcs); d finish at D (repeat two arcs) or at B (repeat AD) | RI |
+| H 2.4.5 (H40-H41) | mooring-rope diagrams, no weights | i a, b: node orders and why Eulerian; ii a-c: orders, why not Eulerian, consequence, closed route; d: two open routes from C with at most two repeated arcs | arcs unweighted: count repeats | route inspection without lengths | i all order 2; ii odd A, B, C, D; repeat AD and BC (8 arcs); d (any two routes asked), for example finish at B (repeat AD, one arc), or at D, E (AD, BE) or F (AD, BF) with two arcs repeated | RI |
 | H 2.4.6 (H41), "MEI" | 6 × 6 one-way fare table and leaving taxes | i: NN from A and show not minimal; ii: number of tours; iii: total-cost table; iv: a pair whose cheapest route changes with tax; v: does tax change the best tour | tour = each city once | directed TSP, shortest path, model refinement | i 640 (minimum 370); ii 120; iv e.g. E to A: E-D-A without tax, direct with; v no, every tour adds 140 | TSP (iv shortest path) |
 | H 2.4.7 (H41), "MEI" | 5 × 5 one-way dye-changing cost table | i: why like TSP; ii: NN from each colour; iii: a sequence of cost 12 from white; iv: why node deletion gives no lower bound | return to first colour | directed TSP; limits of the bound | ii best 12 (from green); iii W-G-B-R-Y-W | TSP |
 

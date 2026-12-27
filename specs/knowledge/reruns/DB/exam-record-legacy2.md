@@ -2,7 +2,7 @@
 
 Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and its mark schemes and reports (L2m.pdf, 68 pages). The pages are private and are not copied here; everything below is in this record's own words.
 
-Status: audited once by agents; the round 1 findings are applied and not yet rechecked. Not independently approved.
+Status: audited twice by agents; the second-round fixes are applied and not yet rechecked. Not independently approved.
 
 ## How to read this record
 
@@ -83,7 +83,7 @@ Status: audited once by agents; the round 1 findings are applied and not yet rec
 - **(a) [1]** Why a B–E route must be repeated: B and E are odd. E1.
 - **(b) [2]** The B–E routes and lengths: BE 2x−1; BAE 13; BCDE x+11. B2,1,0.
 - **(c) [4]** x = 10: length and route. Repeat BAE (13): 53+13 = 66; for example B A E B C D E A B. B1 repeat BAE; M1 A1 66 (M1 for 53 plus a route); B1 route of the right number of letters (scheme example BAEDCBEAB).
-- **(d) [5]** Show which route is never used: BCDE. Compare: x+11 < 2x−1 needs x > 12, x+11 < 13 needs x < 2; these cannot both hold. Scheme: M1 M1 inequalities (x<7 and x<12; x<7 and x>2; x>12 and x<2), A1, E1 not BCDE. Alternatives: M1 A1 that x ≤ 2 gives BE < BCDE, M1 A1 that x > 2 gives BAE < BCDE, E1; a full table of x = 1 to 11 earns M2 A2 E1; substituting only values such as 1 and 5 without explanation is covered by a special case.
+- **(d) [5]** Show which route is never used: BCDE. Compare: x+11 < 2x−1 needs x > 12, x+11 < 13 needs x < 2; these cannot both hold. Scheme: M1 M1 inequalities (x<7 and x<12; x<7 and x>2; x>12 and x<2), A1, E1 not BCDE. Alternatives: M1 A1 that x ≤ 2 gives BE < BCDE, M1 A1 that x > 2 gives BAE < BCDE, E1; a full table of x = 1 to 11 earns M2 A2 E1; a special case, "Either 1/5 (no explanation of values)", gives only 1 of the 5 marks for substituting values with no explanation.
 - **Carries:** (b)'s three expressions into (c) and (d).
 - **Report:** a good discriminator; in (c) wrong choice of repeated route after substituting x = 10; (d) answered well only by the best; full marks needed an argument for every x, and a significant number substituted random values and thought that was a proof.
 - **Check:** agrees. **Printed defects:** the scheme's line for BAE < BE turns 13 < 2x − 1 into x < 7; it should be x > 7 (S11). The conclusion is unaffected.
@@ -114,7 +114,7 @@ Status: audited once by agents; the round 1 findings are applied and not yet rec
 - **(b)(ii) [2]** Why the bound cannot be achieved: the tree plus the two edges at A is not a single cycle (T would be joined to more than two places). E2,1: joining A to T twice does not give a tour, or four loose ends.
 - **Report:** (a) routine, yet many lost marks by using Kruskal or showing only the final tree; a significant proportion of Prim users made careless errors; (b)(i) routine, with full marks available after an earlier error; (b)(ii) poorly answered, the vast majority saying the graph is not Eulerian instead of that no Hamiltonian cycle results.
 - **Check:** disagrees on the main answer in (b)(i): 88 doubles the shortest edge; 95 is the standard bound (J). Optimum 112 (J).
-- **Printed defects:** two different lower bounds printed together.
+- **Printed defects:** two different lower bounds printed together. In (b)(ii) the scheme counts 4 single nodes after joining A to T twice; there are three (S, C, H). Four is the count with A joined to T once; with A joined to T and to C there are two (S, H) (J).
 
 ### L2-11 · travelling salesman with algebraic distances · 11 marks · Q10, S15–16, R65
 
@@ -132,7 +132,7 @@ Status: audited once by agents; the round 1 findings are applied and not yet rec
 - **(a) [6]** Prim from A: AC6, AE7, EG7, GD1, DB4, GI6, IH7, CF8; length 46. M1 correct algorithm; A1 AE second; M1 eight edges; A1 DB fifth; A1 all correct; B1 46. **Kruskal or no working:** at most 3 of 6.
 - **(b)(i) [4]** Optimal route inspection route from A, shortest distances by inspection: odd vertices A and I; repeat A B D G I = 19. M1 odd A, I (may be implied); A1 the 19 path; M1 121 plus their repeat; B1 a route (each vertex visited: A3, B3, C2, D2, E3, F1, G3, H2, I2).
 - **(b)(ii) [1]** Length 140. B1.
-- **Report:** (a) high marks, though a significant number of scripts had careless slips; in (b) candidates saw that A to I is repeated but did not use the tree from (a) to find the least extra distance.
+- **Report:** (a) high marks, though a significant number of scripts had careless slips; in (b) candidates saw that A to I is repeated but did not use the tree from (a) to find the least extra distance. That advice is wrong here (J): the path A to I in the tree, A E G I, is 20, and the shortest path, A B D G I, is 19.
 - **Check:** agrees. **Printed defects:** the scheme calls the repeated A–I path a minimum connector.
 
 ### L2-13 · route inspection and counting pairings · 10 marks · Q12, S18–19, R65
@@ -169,7 +169,7 @@ Status: audited once by agents; the round 1 findings are applied and not yet rec
 - **(a) [1]** Edges in a minimum spanning tree of a 4-vertex graph: 3. B1.
 - **(b)(i) [1]** For the complete graph on n vertices: n−1. B1.
 - **(b)(ii) [2]** Number of Hamiltonian cycles in the complete graph: (n−1)!/2 distinct cycles (J). Scheme: M1 A1 for (n−1)!.
-- **(c) [3]** Sketch a connected 4-vertex graph with arc lengths 4, 4.5, 5, 6.5, 7, 8, 9 whose minimum spanning tree is 17. The only three of these totalling 17 with a tree are 4, 5, 8 (J), so 4.5 must close a cycle with 4 alone: two parallel arcs, or else be a loop (J). Seven arcs on four vertices cannot be a simple graph (at most six). Scheme codes: M1, M1 connected, A1 tree 17, A1 other arcs; the drawing has two arcs 4 and 4.5 sharing ends, then 5, 6.5, 7, 8, 9.
+- **(c) [3]** Sketch a connected 4-vertex graph with arc lengths 4, 4.5, 5, 6.5, 7, 8, 9 whose minimum spanning tree is 17. The only three of these totalling 17 with a tree are 4, 5, 8 (J), so 4.5 must close a cycle with 4 alone: two parallel arcs, or else be a loop (J). The arcs lighter than 8 must all lie on the three vertices that 4 and 5 join, so at least one of 6.5 and 7 is also a parallel arc or a loop (J). Seven arcs on four vertices cannot be a simple graph (at most six). Scheme codes: M1, M1 connected, A1 tree 17, A1 other arcs; the drawing has two parallel pairs, 4 with 4.5 and 5 with 6.5, then 7, 8, 9.
 - **Carries:** (a) to (b)(i).
 - **Report:** most made a reasonable attempt, very few scored full marks; many did not link (a) and (b)(i); in (c) many drew a correct tree but very few added the other arcs successfully.
 - **Check:** disagrees on (b)(ii) if a cycle is counted once regardless of direction: (n−1)!/2 (J).
@@ -204,7 +204,7 @@ Status: audited once by agents; the round 1 findings are applied and not yet rec
 - **Topic (J):** graphs and their matrices.
 - **Report:** straightforward, but a number took the entries to be lengths and argued from unequal distances.
 - **Check:** agrees with the answer to (b); disagrees with the scheme's drawing.
-- **Printed defects:** the scheme's graph does not match the matrix: B–C has two arcs each way, C→D has one arc, and C has one loop.
+- **Printed defects:** the scheme's graph does not match the matrix: B–C has two arcs each way and C→D has one arc. At C it draws one circle carrying two arrow marks, which by the drawing's own convention probably means the two loops the matrix needs (J).
 
 ### L2-20 · shortest piping (spanning tree) for rows of plants · 9 marks · Q18–19, S26–27, R66
 
@@ -292,7 +292,7 @@ Status: audited once by agents; the round 1 findings are applied and not yet rec
 - **Givens:** symmetric table for A to F. AB3, AC5, AD10, AE13, AF19, BC4, BD7, BE13, BF23, CD7, CE10, CF22, DE17, DF18, EF9.
 - **(a) [5]** Prim, showing working: AB3, BC4, then BD 7 or CD 7 (tie, either), CE10, EF9. M1 overall method, A1 BC, A1 BD or CD without a cycle, A1 CE, A1 cao.
 - **(b) [1]** Length 33. B1.
-- **(c) [1]** Why Prim rather than Kruskal for a table: cycles need no checking. E1.
+- **(c) [1]** Why Prim rather than Kruskal for a table. The scheme's reason: loops are easier to detect. E1.
 - **Report:** (a) and (b) well answered; weaker candidates showed no working in (a) and were penalised; candidates should know how the two algorithms differ and their merits, yet very few scored (c).
 - **Check:** agrees. Printed defects: none found.
 
@@ -320,8 +320,8 @@ Status: audited once by agents; the round 1 findings are applied and not yet rec
 - **Givens:** symmetric table for A to F. AB12, AC20, AD14, AE15, AF25, BC23, BD7, BE13, BF8, CD16, CE16, CF12, DE20, DF9, EF15.
 - **(a) [4]** Kruskal: BD7, BF8, (DF9 rejected), AB12, CF12, BE13. M1 BD, BF; A1 evidence of method; M1 AB, CF, BE; A1 DF avoided. **Prim or inspection:** 3 of 5.
 - **(b) [1]** Length 52. B1 follow-through.
-- **Report:** the majority scored full marks; working at each stage must be shown for full marks.
-- **Check:** agrees. Printed defects: none found.
+- **Report:** the majority scored full marks; working at each stage must be shown for full marks. It also says to continue until every vertex has been included.
+- **Check:** agrees. **Printed defects:** the report's stopping rule is wrong for Kruskal (J): every vertex can be included while the chosen edges are still in separate pieces (in L2-15 all eight are included after five edges, in three pieces). Stop at n − 1 edges.
 
 ### L2-32 · route inspection, gritting and drawing without lifting the pen · 9 marks · Q26–27, S36–37, R67
 
@@ -503,7 +503,7 @@ Status: audited once by agents; the round 1 findings are applied and not yet rec
 
 - **Givens:** symmetric table on P to V: PQ5, PR4, PS3, PT4, PU5, PV4, QR7, QS3, QT4, QU5, QV8, RS6, RT8, RU6, RV7, ST4, SU6, SV9, TU7, TV8, UV8.
 - **(a) [4]** Nearest neighbour route from P: P S Q T U R V P = 34. M1 any appropriate method, A1 A1 A1.
-- **(b) [3]** Minimum spanning tree of Q to V: QS3, QT4, QU5, UR6, RV7 = 25. M1 A1, A1.
+- **(b) [3]** Minimum spanning tree of Q to V: QS3, QT4, QU5, UR6, RV7 = 25. M1 A1, A1. Four trees of length 25: QT or ST (4), with RU or RS (6) (J).
 - **(c) [4]** Deduce 32 ≤ L ≤ 34: upper from (a); lower 25 plus the two shortest links from P, 3+4. B1, M1 A1, A1.
 - **Carries:** (a) and (b) into (c).
 - **Report:** none.

@@ -75,7 +75,7 @@ printed answer key. (J) marks a judgement. Defect numbers (D1 ...) refer to book
 | 12.5A 3c, p376 | 6 nodes, 8 arcs | Same | Four odd | 76; repeat AB and CE |
 | 12.5A 3d, p376 | 6 nodes, 9 arcs | Same | Four odd | 109; repeat BC and DF |
 | 12.5A 4a-b, p377 | 7 nodes, 10 arcs, total stated | Show two solutions; list repeats; length | Tie between pairings | {AB, DC, CF} or {AD, BC, CF}; 104 |
-| 12.5B 1a, p378 | Estate road plan with right angles and one semicircular road; only some lengths labelled | Sections travelled twice; distance, in and out at A | Missing lengths deduced from the rectangle | Two roads join C and D (straight and curved). 4040 m; repeat A to I (via J or K) and F to H (via G or L) (D11) |
+| 12.5B 1a, p378 | Estate road plan with right angles and one curved road (a crescent, its length given as 300 m); only some lengths labelled | Sections travelled twice; distance, in and out at A | Missing lengths deduced from the rectangle | Two roads join C and D (straight and curved). 4040 m; repeat A to I (via J or K) and F to H (via G or L) (D11) |
 | 12.5B 1b | Same | Enter at H, leave at I: effect | Ends are two given odd nodes | Only A and F need pairing (740 m): 3980 m |
 | 12.5B 1c | Same | Best start and end; distance | Free ends | Repeat H to I (140): start and end A and F, 3380 m |
 | 12.5B 2a-b, p378-379 | 6-town road table | Draw network; roads to repeat and journey "length" | Start and finish A; from a matrix | Two equal best pairings: {AC, EF} or {AF, CE}; 128 km (D12) |

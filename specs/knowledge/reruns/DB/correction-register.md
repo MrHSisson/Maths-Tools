@@ -1,6 +1,6 @@
 # DB Networks: correction register
 
-Status: round 1 audit findings applied; not yet rechecked. Not independently approved.
+Status: round 1 and round 2 audit findings applied; the round 2 fixes are not yet rechecked. Not independently approved.
 
 Defects printed in the sources are listed in [catalogues.md](catalogues.md) section 9; this register is for faults found in this folder.
 
@@ -15,13 +15,13 @@ Defects printed in the sources are listed in [catalogues.md](catalogues.md) sect
 | # | Point |
 |---|---|
 | O1 | L1-22 cannot be checked (diagram missing) |
-| O2 | L1-25(b)(c): the question says "graph", so repeated edges are read as allowed (J). A built question must say |
+| O2 | L1-25(b)(c): the question says "graph". The scheme's 60 needs repeated edges allowed and loops not allowed (J); with loops it would be 65. A built question must say both |
 | O3 | Whether current papers would ever expect a shortest path algorithm, a one-way table or six odd nodes: the specification wording does not say |
 | O4 | C M2.10, C 2C.6a, C 2C.7c, O 12.5B 4b: the intention of the printed question is unclear |
 
 ## Audit findings
 
-Round 1 (reports in agent-audit/). All 7 blockers and 49 discrepancies were accepted and applied; none was rejected. State of every row: fixed, not yet rechecked.
+Round 1 (reports in agent-audit/). All 7 blockers and 49 discrepancies were accepted and applied; none was rejected. The round 2 audit then checked the folder again; its findings are in the next section. The round 1 fixes were not separately signed off.
 
 ### Current pack
 
@@ -100,3 +100,80 @@ Round 1 (reports in agent-audit/). All 7 blockers and 49 discrepancies were acce
 | D8 | H 2.1.7 plain connector without M | cases.md |
 | D9 | Oxford islands problem | cases-oxford; books-notes-oxford; catalogues 9.2 |
 | D10 | Oxford 12.6B 5a tie | cases-oxford |
+
+## Round 2 audit findings
+
+Round 2 (reports agent-audit/round2-*.md): 2 blockers and 53 discrepancies. Each was checked against its source page, or by script, before it was applied. All were applied; one is applied in a different row from the one suggested (textbooks D11). State of every row: fixed, not yet rechecked.
+
+### Current pack
+
+| # | Fault | Fix, and where |
+|---|---|---|
+| B1 | MX-2 current chain did not say the minimum connector for the walker's lower bound is printed (C-19) | catalogues 6; roadmap 2.4. The other current chain rows were checked for printed values that change what is asked: network totals in RI-1 and RI-2, the total of all links in C-7 |
+| D1 | removal rule needs the network to stay connected | roadmap 2.2 |
+| D2 | rule for a new cheap or free arc missing | roadmap 2.2 |
+| D3 | C-21 missing links described as dashes | roadmap 2.1 |
+| D4 | closed-route row lacked C-8, C-11, C-19 | roadmap 2.3 |
+| D5 | C-23(c) lower-bound note missing | roadmap 2.4; catalogues 4 |
+| D6 | C-19 uses the deletion bound on an incomplete network | roadmap 2.4; catalogues 9.3 (checked by script: it holds) |
+| D7 | direct-arc remark covered C-19 only | roadmap 2.4 |
+| D8 | conversion and limitation lists | roadmap 2.5 |
+| D9 | report on C-5 listed under tables | roadmap 3 |
+| D10 | "fully justify" attributed to C-22 | catalogues 6 |
+| D11 | where the network total is printed; RI-2 second parts | catalogues 6 |
+| D12 | C-14(a) missing from the n − 1 rows | catalogues 4; roadmap 2.2 |
+| D13 | report errors missing | catalogues 8.1 |
+
+### Legacy pack 1
+
+| # | Fault | Fix, and where |
+|---|---|---|
+| B1 | L1-25: loops must be excluded for the scheme's 60 | catalogues 9.1; legacy 1 record; open point O2 |
+| D1 | L1-26 tour is not a unique minimum | legacy 1 record; catalogues 9.1 |
+| D2 | L1-41 scheme legs do not add to the total | legacy 1 record; catalogues 9.1 |
+| D3 | weaker lower bound row lacked L1 entries | catalogues 9.1 (the legacy 2 entries of the same family added too) |
+| D4 | L1-54, L1-56 equal bounds | catalogues 4; roadmap 2.4 |
+| D5-D7 | report errors missing or in the wrong row | catalogues 8.1 |
+| D8 | visit counts attribution | catalogues 8.1; roadmap 5 |
+| D9 | L1-43(b) missing from classical and practical | roadmap 2.4 |
+| D10 | legacy wording of "each place once" | roadmap 2.4 |
+| D11 | L1-28 example of a tour | catalogues 6 |
+| D12 | "can be improved" accepted by one scheme | roadmap 2.4; catalogues 9.3 |
+
+### Legacy pack 2
+
+| # | Fault | Fix, and where |
+|---|---|---|
+| D1 | RI-3 chain shape | catalogues 6 |
+| D2 | conversion demand row | catalogues 6 |
+| D3 | L2-32(b) ends free | roadmap 2.3 |
+| D4 | L2-10(b)(ii) | roadmap 2.4; catalogues 4 |
+| D5 | report errors missing | catalogues 8.1; roadmap 5 |
+| D6 | "may" and "can" source conflict | catalogues 8.1, 9.3; roadmap 2.4 |
+| D7 | TSP-1 and TSP-2 rows | catalogues 6 |
+| D8 | representations missing | catalogues 7 |
+| D9 | L2-32 one-way demand | catalogues 6 |
+| D10 | why Prim on a table (L2-28) | roadmap 2.2; legacy 2 record |
+| D11 | L2-12 report advice is wrong | legacy 2 record; roadmap 2.2; catalogues 9.3 |
+| D12 | L2-31 report stopping rule is wrong | legacy 2 record; roadmap 2.2; catalogues 9.3 |
+| D13 | L2-10(b)(ii) count of single nodes | legacy 2 record; catalogues 9.1 |
+| D14 | L2-7(d) special case | legacy 2 record |
+| D15 | L2-19 loop at C | legacy 2 record |
+| D16 | L2-16(c) parallel arcs | legacy 2 record |
+| D17 | L2-49(b) four trees | legacy 2 record |
+
+### Textbooks
+
+| # | Fault | Fix, and where |
+|---|---|---|
+| D1 | Cambridge WE2.1 is on p2 | cases.md; books-notes; catalogues 7 |
+| D2 | Cambridge's second use of "minimum connector" | books-notes; catalogues 9.2 |
+| D3 | H 2.4.5 finishes | cases.md |
+| D4 | H 2.2.7 six odd nodes | cases.md |
+| D5 | textbook items with six or more odd nodes | roadmap 2.3; catalogues 9.3 |
+| D6 | two start and finish rows | roadmap 2.3 |
+| D7 | C M2.6 counts the ends | roadmap 2.3 |
+| D8 | crescent called semicircular | cases-oxford |
+| D9 | Oxford p381 omits "complete" (now D19) | books-notes-oxford; catalogues 9.2 |
+| D10 | twice the tree in Oxford | catalogues 4 |
+| D11 | textbook style examples | catalogues 5. C 2C.6c-d is listed under "change the network", not "reverse": the parts add an arc and ask again (C p22) |

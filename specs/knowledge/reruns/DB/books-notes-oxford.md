@@ -152,6 +152,7 @@ estate plans; a logo; a chess board.
 | D16 | 380 | "as efficiently a possible" for "as possible" | Typo |
 | D17 | 381 | Checking all tours is called exponential order; the count given is factorial (J) | Terminology |
 | D18 | 387 | "No lower bound forms a tour, so the optimum is greater" is safe only if every choice among equal arcs and equal trees is checked (J) | Condition missing |
+| D19 | 381 | The key point says "a network with n nodes" has ½(n−1)! possible tours, without "complete"; only the sentence before it mentions the complete network | Condition missing |
 
 Smaller notes, not defects: p375 has an unrecorded equal route for D to E (18); p389-390 Example 6 ends
 with 16 < T ≤ 18 although every cycle of that network costs 18; p391 question 4b is true but the

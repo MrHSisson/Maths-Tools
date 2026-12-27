@@ -1,6 +1,6 @@
 # DB networks: exam record, legacy pack 1
 
-Status: complete for all 60 entries. Audited once by agents; the round 1 findings are applied and not yet rechecked. Not independently approved.
+Status: complete for all 60 entries. Audited twice by agents; the second-round fixes are applied and not yet rechecked. Not independently approved.
 
 ## Sources and conventions
 
@@ -29,7 +29,7 @@ Disagreements with the scheme:
 Cannot be checked:
 - L1-22: the network diagram is missing from both the question and the scheme.
 
-Printed defects (details in the entry): L1-1, L1-6, L1-7 (report part letter), L1-9, L1-19, L1-24 (report part letter), L1-29, L1-39, L1-40, L1-42, L1-43, L1-46, L1-47, L1-48, L1-51, L1-54 (note), L1-56, L1-58.
+Printed defects (details in the entry): L1-1, L1-6, L1-7 (report part letter), L1-9, L1-19, L1-24 (report part letter), L1-26, L1-29, L1-39, L1-40, L1-41, L1-42, L1-43, L1-46, L1-47, L1-48, L1-51, L1-54 (note), L1-56, L1-58.
 
 ## Index
 
@@ -448,14 +448,14 @@ Givens: a connected graph with 5 vertices and 8 edges, weights 8, 10, 10, 11, 13
 **(b) 2 marks.** Largest possible length of the minimum spanning tree. Scheme: 60 = 8 + 17 + 17 + 18. M1 8 + 18 + two others; A1 60.
 **(c) 3 marks.** Draw a network whose minimum spanning tree is 53. Scheme: M1 connected 5-vertex graph with every edge numbered; A1 tree of 53 (8, 11, 17, 17 or 8, 10, 17, 18); A1 the remaining edges placed without changing it.
 
-**Note.** The scheme's (b) and (c) use repeated edges between a pair of vertices (its drawing has three edges between one pair). The question says "graph", not "simple graph", so this is allowed and 60 and 53 stand (J). For a simple graph, exhaustive search over every placing of the eight weights on 8 of the 10 possible edges gives a largest minimum spanning tree of 46, and 53 cannot be made. A built version must say whether repeated edges are allowed.
+**Note.** The scheme's (b) and (c) use repeated edges between a pair of vertices (its drawing has three edges between one pair). The question says "graph", not "simple graph", so this is allowed and 53 stands (J). The 60 also needs loops to be **not** allowed: with loops at the vertices (8, 10, 10, 11 as loops) the largest minimum spanning tree is 65 = 13 + 17 + 17 + 18, the answer the report calls wrong. For a simple graph, exhaustive search over every placing of the eight weights on 8 of the 10 possible edges gives a largest minimum spanning tree of 46, and 53 cannot be made. A built version must say both whether repeated edges and whether loops are allowed.
 Report: usual score 4 of 7, "very few" getting (b) or the last mark of (c). (a) "usually correct". (b) "usually incorrect", with 65 (13 + 17 + 17 + 18) "almost universal". (c) "most" found one of the two trees; added edges "frequently" changed the tree.
-Own check: agrees, with multiple edges allowed.
+Own check: agrees, with repeated edges allowed and loops not allowed.
 
 ### L1-26: table with algebraic entries
 DB4 (DB1). 13 marks. Q p25; S pp37-39; R p92.
 
-Givens: symmetric 5×5 table of costs: AB x+6, AC 2x−4, AD 3x−7, AE 4x−14, BC 3x−7, BD 3x−9, BE x+9, CD 2x−1, CE x+8, DE 2x−2. Nearest neighbour from A.
+Givens: symmetric 5×5 table of distances: AB x+6, AC 2x−4, AD 3x−7, AE 4x−14, BC 3x−7, BD 3x−9, BE x+9, CD 2x−1, CE x+8, DE 2x−2. Nearest neighbour from A.
 
 **(a)(i) 2 marks.** First edge chosen is AC: show x < 10. From 2x−4 < x+6. M1 an inequality comparing AC with another entry from A; A1 CSO, answer given.
 **(a)(ii) 2 marks.** Two other inequalities: x > 3 (against 3x−7), x > 5 (against 4x−14). B1 B1 (any expression from the table being positive is allowed).
@@ -465,6 +465,7 @@ Givens: symmetric 5×5 table of costs: AB x+6, AC 2x−4, AD 3x−7, AE 4x−14,
 
 Report: inequalities were where "many" failed, often writing equations. (a)(i) well answered, (a)(ii) slightly less. (b)(i) success "usually" led to full marks after; "most" solved the inequality although not asked. (b)(ii) the last major hurdle. In (b)(iii) "many" had the wrong x.
 Own check: agrees; only x = 8 gives an untied nearest-neighbour run (7 and 9 give ties).
+Printed defect: (b)(iii) calls ACDEBA a "unique minimum" tour. At x = 8 it is 72 but ABDECA is 71, so it is not the minimum; it is the unique nearest neighbour result. The values x = 8 and 72 stand.
 
 ### L1-27: spanning tree facts and Kruskal on ten vertices
 DB2 (DB1). 10 marks. Q pp25-26; S pp39-41; R p92.
@@ -669,6 +670,7 @@ Givens: places L, N, O, P, R, S; From row To column. L: N 35, O 30, P 30, R 37, 
 
 Report: discriminated; a "significant number" could not handle a directed network in (a); (b) beyond "the majority", who quoted the definition; (c)(i) well answered, some not returning to S; (c)(ii) "poorly answered" although bookwork; "only the most able" got (c)(iii).
 Own check: agrees. 138 is the true minimum.
+Printed defect: the scheme (S p62) prints the legs of LONL as 35, 40, 25 beside the total 95; they add to 100. L to O is 30.
 
 ### L1-42: Prim on a nine-vertex network
 DB2. 6 marks. Q p42; S pp63-64; R p94.
