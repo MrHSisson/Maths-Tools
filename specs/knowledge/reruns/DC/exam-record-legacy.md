@@ -98,3 +98,90 @@ Givens: SA 18, SB 7, SC 5, AT 12, AB 5, BT 10, BC 3, CT 8; a dashed cut. (b): SC
 - Report: (a)(i) "many" showed the working; (a)(ii) "far fewer" got the three values; (a)(iii) "some" wanted the maximum cut, others wrote max flow at most min cut; (a)(iv) correct when max was 29, "some" exceeded a capacity; (b) "some" did not add the 4s; "many" still do not show both forward and backward values; original values should stay readable; partial credit for correct augmentation short of 33.
 - Printed defect: the scheme prints a margin total of 2 beside the 1-mark (a)(iv) (p9). The cut table is otherwise consistent.
 - Own check: agrees.
+
+## L-7 · Super-source and super-sink, given routes, augment, cut (DC)
+11 marks · Q pp13-14 · scheme pp11-12 · report p66
+
+Givens (van loads per week): sources P, Q, R; sinks Y, Z: PU 12, QV 10, RV 8, RW 9, VU 7, VW 9, UY 10, UX 8, WX 5, WZ 10, XY 8, XZ 7.
+
+- **(a)** [2] Add S and T with capacities: SP at least 12, SQ 10, SR 17; YT at least 18, ZT 17. Scheme: B1 S placed with arrows and capacities, B1 T.
+- **(b)** [2] Maximum flow along SPUYT: 10; along SRVWZT: 8. B1 each.
+- **(c)(i)** [2] Forward and backward values after those two routes: PU 2 and 10, UY 0 and 10 (B1); RV 0 and 8, VW 1 and 8, WZ 2 and 8 (B1). One B1 withheld if the arcs to S and T are not updated.
+- **(c)(ii)** [4] Augment to 33. Printed table: SPUYT 10, "SRYWZT" 8, SPUXYT 2, SQVUXYT 6, SRWXZT 5, SRWZT 2 (other sets possible). Scheme: M1 two correct routes and flows; A1 all additional flows, total 33; M1 at least 4 arcs adjusted both ways; A1cso final values (needs the table A1); UY, UX, WX, WZ end saturated and backward values on XY and XZ total 13.
+- **(d)** [1] Cut UY, UX, WX, WZ (B1). Own check: the only minimum cut.
+- Report: (a) "most" correct; (b) "few" had trouble, "some" gave 9 for the second route (possibly misread) and were not penalised heavily if the final maximum was right; (c) "only a few" failed to show both directions; keep initial values readable; (d) those with a correct maximum "usually" found the cut.
+- Printed defect: scheme table prints SRYWZT for SRVWZT (p12).
+- Own check: agrees (33).
+
+## L-8 · Two sources, one exit: cut, routes, labelling, vertex restriction (DC)
+13 marks · Q pp15-16 · scheme pp12-14 · report p67
+
+Givens (people per minute), sources A and G, sink X: AB 16, AC 8, CB 15, GC 7, GF 19, GH 36, HF 11, HE 24, FB 18, FD 12, BX 40, BD 16, DX 27, ED 6, EX 20; dashed cut crossing BX, DX, ED, HE.
+
+- **(a)** [1] Cut value 40+27+0+24 = 91 (ED runs back). B1.
+- **(b)** [3] ABDX 16, GFBX 18, GHEX 20. B1 each.
+- **(c)(i)** [5] Labelling from that flow (54) to 85. Scheme: M1 one feasible route with extra flow; A1 two more routes, total flow at least 80; A1cso all routes, total 85; M1 forward and backward values, at least 8 arcs "correct", directions clear; A1cso augmented values. Printed set: GCBX 7, ACBX 8, GHFDX 11, GHEDBX 4, GFDBX 1 (GHEDBX goes back along BD).
+- **(c)(ii)** [2] 85 (B1) and a flow (B1). Scheme flow: AB 16, AC 8, CB 15, GC 7, GF 19, GH 35, HF 11, HE 24, FB 18, FD 12, BX 38, BD 11, DX 27, ED 4, EX 20.
+- **(d)** [2] Only 45 per minute may pass through B: new maximum 81. M1 "their" AB+CB+FB minus 45 (4 fewer); A1cao 81.
+- Alternatives: four minimum cuts, source sides {A,G,H}, {A,C,G,H}, {A,F,G,H}, {A,C,F,G,H}. Own check of (d) by splitting B: 81.
+- Report: (a) "many" wrong, usually subtracting 6 instead of adding 0; (b) "few" had trouble; (c) only the best saw the need to augment from D to B, "not many" passed 80, "very few" reached 85 with a fully correct diagram; (d) "most" saw the reduction of 4, "only the best" got the answer.
+- Own check: agrees. Scheme flow and route table checked: total 85.
+
+## L-9 · Cut table, max flow, then extra pipes (DC)
+15 marks · Q pp16-19 · scheme pp15-17 · report p67
+
+Givens (litres per minute): SA 38, SB 25, AT 22, AB 6, AC 12, BC 19, CT 34; dashed cut {S,C}. (b) adds BD 13, DC 8, DT 6.
+
+- **(a)(i)** [1] Show the cut is 97: 38+25+34 with AC and BC back. B1 (AG), correct addition must be shown.
+- **(a)(ii)** [4] Missing cut values: {S,A} 65, {S,B} 57, {S,B,C} 72, {S,A,B,C} 56. B1 each.
+- **(a)(iii)** [2] 53 with reason minimum cut = maximum flow: B1ft (their least cut), E1.
+- **(a)(iv)** [2] A flow of 53: AT 22, AC 12, BC 19, CT 31, AB = x, SA = 34+x, SB = 19-x, 0 to 4 for x. M1 their maximum on SA, SB or AT, CT; A1 all correct.
+- **(b)(i)** [4] Label from the (a)(iv) flow and augment: SBDT 6, SABDCT 3. M1 initial forward and backward values (two slips condoned, ft); M1 one correct path and flow; A1 table totals 9; A1 final network correct with evidence of labelling.
+- **(b)(ii)** [2] 62 (B1) and a flow (B1); the scheme also allows SA 38, AB 4, SB 24.
+- Report: (a)(i) "most" managed it after crossing out; (a)(ii) only the best got all four; (a)(iii) "many" wrote inequalities instead of saying max flow equals min cut, "several" ignored the given 53; (b)(i) "only a few" omitted a direction, "some" started from zero instead of their flow; (b)(ii) correct maximum "usually" shown well.
+- Own check: agrees. Minimum cuts unique ({S,A,B}; new network {S,A,B,C,D}).
+- Printed defect: report has a garbled "This(ii)" (p67).
+
+## L-10 · Lower capacities: cut, feasible flow, augment, minimum cut (DC)
+14 marks · Q pp19-22 · scheme pp17-19 · report p68
+
+Givens (litres per minute): SA 5-17, SC 6-14, AB 4-10, AC 4-5, BC 4-8, BD 1-1, BT 1-6, CD 7-13, CE 4-9, DE 2-6, DT 5-10, ET 10-15; dashed cut Q crossing AB, BC, BD, DT, ET. Figure 1: flow of 24 with BT, DE, ET blank.
+
+- **(a)** [2] 10+10+15-4-1 = 30. M1 (one slip condoned if working shown), A1.
+- **(b)** [2] BT 2, DE 3, ET 12. B1 any two, B1 all.
+- **(c)(i)** [2] Forward and backward values: M1 at least 6 pairs (single arrow with number pairs condoned); A1 all (single-arrow pairs need a key).
+- **(c)(ii)** [5] Augment to 28: SABT 2, SCDET 1, SACBT 1 (or SCBT 1; SACBT goes back along BC). M1 first path; A1 another; A1 all (other sets); M1 augmenting both directions, 6 pairs; A1 correct.
+- **(c)(iii)** [2] A flow of 28: SA 15, SC 13, AB 10, AC 5, BC 4, BD 1, BT 5, CD 13, CE 9, DE 4, DT 10, ET 13 (alternative SA 14, SC 14, AC 4). M1 A1: at least 8 read correctly from their labelling with 24 < their maximum < 29.
+- **(d)** [1] Cut AB, CB, CD, CE, {S,A,C}, provided their network carries 28 (one slip condoned). Question invites showing it on the network.
+- Report: (a) "most" could not value the cut, "some" subtracted 9 for 5, others just added; (b) "almost everyone" full marks; (c)(i) "some" could not show increases and decreases from the initial flow; (c)(ii) "majority" found only two paths; 29 seen "quite often" (impossible); negative-flow augmentation is not expected; (c)(iii) partial credit for transfer; full marks need 28; (d) "very few" used saturated arcs; "many" read a cut off their flow diagram.
+- Printed defect: the scheme prints B1B1 for the 1-mark (d) (p19).
+- Own check: agrees; minimum cut unique.
+
+## L-11 · Airport corridors: two arrival gates, one exit, vertex restriction (DC)
+14 marks · Q pp23-25 · scheme pp19-21 · report p69
+
+Givens (passengers per minute): RQ 42, RS 18, QV 31, QP 20, VP 53, SP 37, TS 17, TP 29, UV 35, UT 45; dashed cut around P and T.
+
+- **(a)** [1] Arrival gates (sources) U and R (B1).
+- **(b)** [1] Cut 45+53+20+37+0 = 155 (TS runs back). B1.
+- **(c)** [2] UTSP 17, RQVP 31. B1 each.
+- **(d)(i)** [6] Label from 48 and augment: RSP 18, RQP 11, UTP 28, UVP 22, UVQP 9 (the last goes back along QV), total 136. B1 initial values on those two routes both directions; M1 first new route; A1 another; A1 table; M1 attempt at both directions on the network; A1 all.
+- **(d)(ii)** [2] 136 (B1) and a flow (B1, others possible): RQ 42, RS 18, QV 22, QP 20, VP 53, SP 35, TS 17, TP 28, UV 31, UT 45.
+- **(e)** [2] At most 50 per minute through V: 133. M1 "their" maximum minus 3; A1.
+- Report: (a) "most"; (b) "quite a few" wrong, common 138 and 172; (c) "usually" correct; (d) "only a few" omitted a direction; (d)(ii) 127 seen "far more often" than 136 because the last 9 needs flow reduced on a saturated arc; (e) correct when (d) was, others credited for taking 3 off or explaining rerouting.
+- Own check: agrees; minimum cut unique ({Q,R,U,V}); restricted maximum 133 by splitting V.
+
+## L-12 · Lower capacities, large network, two-route cut (DC)
+16 marks · Q pp25-28 · scheme pp21-24 · report p69
+
+Givens (litres per second): SA 30-36, SD 5-9, AB 26-30, DA 1-4, AE 6-9, DE 3-5, FD 0-3, EF 4-10, EG 8-14, FG 2-5, BE 10-17, BT 9-13, ET 8-12, GT 17-20; dashed cut C crossing AB, BE, ET, GT. Figure 1: flow of 40 with AE, EF, FG blank.
+
+- **(a)** [2] 30-10+12+20 = 52. M1 A1; scheme states full marks for a correct answer without working.
+- **(b)** [3] AE 9, EF 5, FG 4 (B1 each).
+- **(c)(i)** [3] Forward/back: SA 2/4, AB 1/3, BT 1/3, SD 3/1, DA 0/3, AE 0/3, BE 0/7, DE 2/0, ET 1/3, FD 2/1, EF 5/1, EG 1/5, FG 1/2, GT 3/0. M1 at least 5 pairs; A1 10 pairs; A1 all.
+- **(c)(ii)** [4] Augment by 4: SABT 1, SADET 1 (or SDET), SDFGT 1, SDEGT 1 (SADET and SDFGT use backward flow). M1 first path and flow; A1 table; M1 adjusting both ways; A1 correct.
+- **(d)** [2] Flow of 44 on Figure 3: SA 36, SD 8, DA 3, AB 30, AE 9, BE 17, BT 13, DE 5, ET 12, EF 5, FD 0, EG 14, FG 5, GT 19 (or SA 35, SD 9, DA 4). M1 (up to 2 slips), A1.
+- **(e)** [2] Minimum cut: M1 cut through their saturated arcs; A1 AB, AE, DE, DF (the arc FD), or BT, ET, EG, FG.
+- Alternatives: a third minimum cut, {S,A,B,D}: AE, DE, FD, BE, BT.
+- Report: (a) "most" wrong, "many" subtracted 17 for 10; (b) "almost everyone" full marks; (c) "some" could not show the values; "majority" found only 3 paths; (d) correct augmentation "usually" completed it; (e) "very few" used saturated arcs; "many" read a cut such as BT, ET, GT off the final flow.
+- Own check: agrees.
