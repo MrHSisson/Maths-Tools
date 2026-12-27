@@ -713,3 +713,136 @@ Givens: CD 10, DI 20, BC 14, DE 16, IH 9, BE 13, EH 24, AB 8, EF 11, HG 22, AF 1
 
 Report: good source of marks; some drawings unlabelled.
 Own check: agrees; unique tree.
+
+### L1-51: walking every path of a village
+DB3. 4 marks. Q p51; S p75; R p95.
+
+Givens: walking times in seconds on a network of houses: AY 20, YI 40, NA 55, AM 10, MY 30, YS 30, SI 10, IX 10, NM 60, MS 70, SX 30, NU 40, UM 10, MB 20, BS 50, SR 10, RX 50, UB 40, BR 40, UF 40, FB 40, BE 10, ER 10. Total 725 stated. Start and finish at N.
+
+**4 marks (single part).** Odd vertices N, A, I, X. Cheapest pairing NA + IX = 65. Time 790.
+Scheme: M1 odd vertices; A1 the minimum pairing; E1 no other pairing is quicker; B1 790.
+Own working: NA 55 + IX 10 = 65; NI and AX, NX and AI are longer.
+
+Report: all scored something, full marks "rarely" seen; the three pairings must be shown and the choice justified.
+Own check: agrees.
+Printed defect: S p75 prints "NA + MIX = 65" (stray M).
+
+### L1-52: five villages, two lower bounds and the interval
+DB4. 13 marks. Q p52; S pp75-77; R p95.
+
+Givens: km, symmetric. AB 11, AC 10, AG 13, AV 8, BC 13, BG 11, BV 9, CG 5, CV 4, GV 6.
+
+**(a)(i) 1 mark.** Length of AGCVBA: 42. B1.
+**(a)(ii) 4 marks.** Nearest neighbour from A: A V C G B A = 39. M1; M1; A1; B1.
+**(b)(i) 3 marks.** Delete A: tree CV 4, CG 5, BV 9 = 18; add AV 8 and AC 10. Bound 36. M1 3 edges; A1 (or (4+5+9) + 16 = 34 as printed); B1.
+**(b)(ii) 3 marks.** Delete G: tree CV 4, AV 8, BV 9 = 21; add CG 5 and GV 6. Bound 32. M1; A1 (or + 10 = 31); B1.
+**(c) 2 marks.** Smallest interval: 36 ≤ T ≤ 39 (the scheme also shows 34 ≤ T ≤ 39; "their max (b)" to "their min (a)"). B1F B1F.
+
+Report: scored well on (a); (b) "very mixed", many using a tour instead of a minimum spanning tree; (c) some took 32 as the best lower bound instead of 36, and some wrote strict inequalities.
+Own check: agrees. Own search: true minimum 39.
+
+### L1-53: Kruskal with two minimum trees
+DB2. 7 marks. Q p53; S pp77-78; R p95.
+
+Givens: miles. BE 8, AB 3, BD 7, DE 5, AD 7, DG 13, AC 11, CD 9, DF 10, GF 4, CF 6.
+
+**(a) 4 marks.** Kruskal: AB, FG, ED, FC, BD or AD (tie at 7), CD. M1 SCA; A1 FG second; B1 6 edges; A1.
+**(b) 1 mark.** 34. B1.
+**(c) 2 marks.** Draw both minimum trees. B1, B1F.
+
+Report: "many" did not show Kruskal had been used; order of edges must be listed; a "surprising number" had full marks in (a), (b) but failed to identify the second tree.
+Own check: agrees (two trees).
+
+### L1-54: five film sets, both bounds and a claim
+DB4. 12 marks. Q p54; S pp78-79; R p96.
+
+Givens: minutes, symmetric. AB 7, AC 11, AD 9, AE 3, BC 8, BD 6, BE 12, CD 5, CE 4, DE 10. Start and finish at A.
+
+**(a) 1 mark.** Time of ABCDEA: 33. B1.
+**(b) 2 marks.** Why an upper bound: E1 a tour; E1 may be improved.
+**(c) 4 marks.** Nearest neighbour from A: A E C D B A = 25. M1 tour; M1 all visited; A1 order; B1 25.
+**(d) 4 marks.** Delete A: tree CE 4, CD 5, BD 6 = 15; add AE 3 and AB 7. Bound 25. M1 3 edges; A1; M1; A1. The scheme also prints "or 15 + 2 × 3 = 21" beside the last mark.
+**(e) 1 mark.** Why 20 minutes is impossible: it is below a lower bound. E1.
+
+Report: scored well on (a), (c); (b) "very few" correct, many saying the bound can be improved; (d) better than in earlier series; (e) needed the 20 to be related to (d), some wrote long irrelevant explanations.
+Own check: agrees; bounds meet at 25, so 25 is optimal.
+Printed note: the "21" alternative doubles the shortest edge, which other reports in this pack reject (L1-47, L1-49).
+
+### L1-55: route inspection with an unknown length
+DB3. 4 marks. Q p55; S p79; R p96.
+
+Givens: miles. AB 13, BC 14, AC 12 (straight), AC 11 (curved), AF 10, CD 9, DF x with x < 13, FE 6, ED 7. An optimal closed route from A is 100 miles.
+
+**4 marks (single part).** Find x. Odd vertices D, F. The shortest D-F route is the direct road (x < 13 beats DEF = 13). 2x + 82 = 100, x = 9.
+Scheme: E1 odd vertices (may be implied); B1 repeat x (or 13, or DF) (may be implied); M1 the equation; A1 x = 9.
+
+Report: scored highly, but full marks by "less than half"; needed to say a route from F to D is repeated and that the direct road is the shortest.
+Own check: agrees.
+
+### L1-56: five American cities, both bounds
+DB4. 10 marks. Q p56; S p80; R p96.
+
+Givens: miles, symmetric. LA-LV 190, LA-PS 210, LA-SB 90, LA-SD 185, LV-PS 180, LV-SB 140, LV-SD 300, PS-SB 230, PS-SD 150, SB-SD 250.
+
+**(a) 4 marks.** Nearest neighbour from LA: LA SB LV PS SD LA = 745. M1; M1 (independent); A1 both; B1.
+**(b) 5 marks.** Delete LA: tree LV-SB 140, PS-SD 150, LV-PS 180 = 470; add 90 and 185. Bound 745. M1 SCA; A1 3 edges; A1 470; M1 (or 2 × 90 added); A1 745 (650 also shown).
+**(c) 1 mark.** Statement about the optimal length T: T = 745 (650 ≤ T ≤ 745 also shown). B1F.
+
+Report: better than expected; difficulty in (c) with understanding the bounds; "many" weaker students had the wrong tree in (b).
+Own check: agrees; the bounds meet, so T = 745 exactly.
+Printed defect: the diagonal cells of the question table print "¾" instead of a dash.
+
+### L1-57: six appointments, both bounds
+DB4. 13 marks. Q p57; S pp81-82; R p96.
+
+Givens: minutes, symmetric. AB 18, AC 14, AD 17, AE 31, AF 15, BC 16, BD 22, BE 27, BF 18, CD 13, CE 22, CF 15, DE 29, DF 18, EF 30. Start and finish at C.
+
+**(a)(i) 5 marks.** Nearest neighbour from C: C D A F B E C = 112. M1 tour; M1 every vertex; A1 F after A (needs start at C); A1 all correct; B1 112. SC: the six times added to 112 with no letters 4/5.
+**(a)(ii) 2 marks.** Why an upper bound: E1 a tour; E1 may be improved.
+**(b) 5 marks.** Delete C: tree AF 15, AD 17, AB (or FB) 18, BE 27 = 77; add the two shortest edges at C, CD 13 and CA 14. Bound 104. M1 spanning tree; A1 4 edges; A1 77 CAO; M1; A1.
+**(c) 1 mark.** Interval: 104 ≤ T ≤ 112. B1F.
+
+**Disagreement.** S p82 prints the main line as 77 + 13 × 2 = 103 and 103 ≤ T ≤ 112, with 77 + 13 + 14 = 104 and 104 ≤ T ≤ 112 beside them as alternatives (CAO beside 104). The two different shortest edges at C are 13 and 14, so 104 is correct; 103 is a weaker bound obtained by using one edge twice.
+Report: nearest neighbour done well; in (a)(ii) a common wrong answer was that the tour could be improved rather than may; (b) only the best scored full marks; a "significant number" lost the (c) mark with strict inequalities.
+Own check: agrees with 104.
+
+### L1-58: tree lights: cabling and route inspection
+DB2 and DB3. 11 marks. Q p58; S pp83-84; R p96.
+
+Givens: metres. BD 17, DF 14, FH 9, AB 18, BC 6, CD 8, DE 13, EF 19, FG 15, GH 10, HI 24, AC 11, CE 9, EG 16, GI 12, AM 30, MI 33. Total 264 stated. Shortest distances given for A, B, H, I: AB 17, AH 42, AI 48, BH 37, BI 43, HI 22.
+
+**(a)(i) 5 marks.** Kruskal: BC, CD, CE, FH, GH, AC, GI, DF, AM = 109. B1 109; M1 SCA; M1 9 edges (the two marks independent; CE, FH either order); A1 DE not chosen; A1 all correct (the A marks need both M marks).
+**(a)(ii) 2 marks.** Draw the tree. M1 9 edges; A1.
+**(b) 4 marks.** Closed route from M. Odd A, B, H, I: AB 17 + HI 22 = 39 (the others are 80 and 85). Length 303. B1; E1 rejects the other pairings; M1 264 + 39; A1 CAO.
+Special cases as printed: "248 with no working 2/4"; a misread with odd set A, B, H, I, M: M1 repeat HB, A1 309.
+
+Report: (a) well done by the majority, some weaker candidates thinking a spanning tree should give a cycle; (b) "poorly answered": many treated it as unrelated and found a route on the four vertices in the table only, earning some credit for the pairing.
+Own check: agrees; unique tree.
+Printed defect: the 248 in the special case does not match the answer 303 or any obvious error (J).
+
+### L1-59: fish van: route inspection and counting pairings
+DB3. 10 marks. Q p59; S p85; R p96.
+
+Givens: metres. AF 100, AB 125, FB 250, FE 150, BG 175, BC 100, EG 100, GC 100, ED 50, GD 100, CD 250 (total 1500, not stated).
+
+**(a)(i) 1 mark.** Why no closed route uses each street once: there are odd vertices. E1.
+**(a)(ii) 7 marks.** Length of an optimal route from A and the number of visits to each vertex. Odd C, D, E, F: CD 200 (CGD) + EF 150 = 350; CE 200 + DF 200 = 400; CF 325 + DE 50 = 375. Length 1850. Visits A 2, B 2, C 2, D 2, E 2, F 2, G 3, counting A at both start and finish.
+Scheme: M1; A2,1,0 totals; B1 repeat CGD and EF; M1 a tour; A1 the visit counts; B1F 1850.
+Note: A has degree 2, so it is passed once; the scheme's A2 counts the start and the finish separately.
+
+**(b) 2 marks.** Another network has 6 odd vertices: number of ways of pairing them. 5 × 3 × 1 = 15. M1, A1.
+
+Report: (a)(i) "majority" right; (a)(ii) "many" missed the minimum pairing and did not use shortest paths, and many who found 350 still repeated the direct road CD (250); (b) "poorly answered", standard bookwork.
+Own check: agrees.
+
+### L1-60: Sicilian towns: shortest distances, upper bound, actual route
+DB4 (DB1, DB5). 9 marks. Q p60; S pp85-86; R p96.
+
+Givens: km. PT 105, PE 135, PC 40, TC 60, CE 90, TA 170, CA 85, EA 95. Table gives all rows A and C. Start and finish at C.
+
+**(a) 3 marks.** Complete the table of shortest distances: EP 130, ET 150, PT 100. B3,2,1,0.
+**(b) 4 marks.** Nearest neighbour from C on the table: C P T A E C = 40 + 100 + 145 + 95 + 90 = 470. M1 tour from and to C; M1 every vertex; A1; B1 470.
+**(c) 2 marks.** Actual route followed: C P C T C A E C. M1; A1 (A, E, P, T once each, C the extra visits).
+
+Report: all scored something; a "surprising number" missed shortest distances in (a); (b) well answered; (c) "poorly answered", many just rewriting CPTAEC with town names.
+Own check: agrees. Carries forward: (a) feeds (b), and (b) is expanded back through C in (c).
