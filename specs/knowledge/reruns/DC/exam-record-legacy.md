@@ -185,3 +185,89 @@ Givens (litres per second): SA 30-36, SD 5-9, AB 26-30, DA 1-4, AE 6-9, DE 3-5, 
 - Alternatives: a third minimum cut, {S,A,B,D}: AE, DE, FD, BE, BT.
 - Report: (a) "most" wrong, "many" subtracted 17 for 10; (b) "almost everyone" full marks; (c) "some" could not show the values; "majority" found only 3 paths; (d) correct augmentation "usually" completed it; (e) "very few" used saturated arcs; "many" read a cut such as BT, ET, GT off the final flow.
 - Own check: agrees.
+
+## L-13 · Lakes to reservoirs: super nodes, cut, augment, one arc's flow (DC)
+13 marks · Q pp28-30 · scheme pp25-27 · report p70
+
+Givens (millions of litres per hour): sources P, Q; sinks U, V, W: PY 15, PX 7, QX 7, QZ 8, YX 4, YU 5, YV 7, XZ 17, ZV 12, ZW 14; dashed cut C crossing PY, YX, XZ, QZ.
+
+- **(a)** [2] Add S, T and capacities (SP 22, SQ 15, UT 5, VT 19, WT 14): M1 positions, A1 values.
+- **(b)(i)** [1] 15+0+17+8 = 40 (B1). **(b)(ii)** [1] maximum flow at most 40 (E1).
+- **(c)** [2] SQZWT 8, SPYXZVT 4 (B1 B1).
+- **(d)(i)** [2] Add S and T to Figure 3, show both directions after those routes: M1 three pairs, A1 all initial values.
+- **(d)(ii)** [4] Augment to 37. Printed set: SPYUT 5, SPYVT 6, SPXZVT 7, SQXZWT 6, SQXYVT 1 (back along YX); many others. M1 two or more correct flows; A1 table adds to 37; M1 at least two augmented on the diagram; A1 final values (ZV, VT, ZW, WT can differ).
+- **(e)** [1] Flow from Y to X at the maximum: 3 (B1). Own check: forced.
+- Alternatives: minimum cuts through original arcs PY, PX, QX, QZ, or QZ, YU, YV, XZ.
+- Report: (a) all knew the idea; very large capacities such as 100 "often caused problems", "some" wrongly used 20; 22 and 15 "usually the most successful"; (b) "quite a few" wrong, common 36; "several" said max flow equals this cut; (c) "usually" correct; (d) "most" showed both directions; do not obliterate the initial flow; (e) "some" gave the whole maximum flow, "very few" read the diagram correctly.
+- Printed defect: the blank network for (d)(i) is captioned Figure 1 though the question calls it Figure 3 (p30).
+- Own check: agrees.
+
+## L-14 · Lower capacities with a fixed arc: cut, feasible flow, augment (DC)
+13 marks · Q pp30-33 · scheme pp28-31 · report p70
+
+Givens (litres per second): SP 18-25, SQ 4-8, SR 6-12, PU 12-17, PQ 6-8, UQ 9-11, QV 13-16, QR 8-8, RW 13-20, WV 5-7, VU 14-14, VT 4-8, UT 15-20, WT 8-11; dashed cut C crossing PU, UQ, QV, RW. Figure 1: flow of 32 with PQ, UQ, UT blank.
+
+- **(a)(i)** [1] 17-9+16+20 = 44 (B1). **(a)(ii)** [1] maximum flow at most 44 (B1ft).
+- **(b)** [3] PQ 7, UQ 10, UT 17 (B1 each).
+- **(c)(i)** [2] Both-direction values: M1 5 pairs, A1 all.
+- **(c)(ii)** [5] Augment by 7: SPUT 3, SQVT 2, SRWT 1, SRWVT 1. M1 one path adjusted on the network; A1 adjusting correct; M1 an additional flow in the table; A1 second flow; A1 all.
+- **(c)(iii)** [1] Flow of 39 on Figure 3 (B1, several possible): SP 23, SQ 7, SR 9, PU 16, PQ 7, UQ 10, QV 16, QR 8, RW 17, WV 6, VU 14, VT 8, UT 20, WT 11.
+- Report: (a) "about half" could not value the cut; (b) "almost everyone"; (c)(i) "some" could not show the values; (c)(ii) many correct solutions, same maximum; (c)(iii) correct augmentation "usually" led to 39.
+- Own check: agrees; minimum cut VT, UT, WT (unique). Scheme flow checked: conserved and within bounds.
+
+## L-15 · Oil pipelines: cut, initial routes, labelling, proof of maximum (DC)
+15 marks · Q pp33-35 · scheme pp31-34 · report p71
+
+Givens (millions of barrels per hour): SA 20, SD 16, SF 9, AB 10, AD 12, BD 4, EB 6, BT 15, DE 14, DF 7, FE 8, ET 17, FT 15; dashed cut C crossing BT, EB, DE, DF, SF.
+
+- **(a)(i)** [1] 15+0+14+7+9 = 45 (B1). **(a)(ii)** [2] maximum flow at most 45: M1 "at most their value" or "less than 45", A1.
+- **(b)** [2] SABT 10, SDET 14, SFT 9 (B1 one correct, B1 "two more correct"; may appear in the table).
+- **(c)(i)** [6] Label from 33 and augment to 40: printed SADFT 6, SADFET 1 (several possibilities). M1 another route; A1 its flow; A1 one more route; A1 table complete, total 40; M1 used and potential flows on the network (double arcs allowed); A1 updated values ("strict").
+- **(c)(ii)** [2] 40 (B1) and a flow (B1): SA 17, SD 14, SF 9, AB 10, AD 7, BD 0, EB 0, BT 10, DE 14, DF 7, FE 1, ET 15, FT 15.
+- **(c)(iii)** [2] Prove maximal: M1 cut through saturated arcs (scheme lists AB, BD, DE, DF, SF; BD runs back and adds nothing); A1 cut shown to be 40 and linked to maximum flow.
+- Report: (a) "a number" of errors, common 39; "several" thought max flow equals this cut; (b) "usually" correct; (c) "some" did not show both directions; "quite a few" found the cut but did not convince that it proves the maximum.
+- Own check: agrees; minimum cut {S,A,D}, unique.
+
+## L-16 · Lower capacities: feasible flow, augment, cut (DC)
+14 marks · Q pp35-37 · scheme pp35-37 · report p71
+
+Givens (litres per second): SM 3-9, SP 6-8, PM 2-3, MN 5-8, NP 3-6, NQ 0-4, NT 1-4, PQ 5-11, QT 8-12. Figure 1: flow of 10 with MN, PQ, NP, NT blank.
+
+- **(a)** [4] MN 6, NT 2, PQ 7, NP 3 (B1 each).
+- **(b)(i)** [6] Augment from that flow. M1 initial values as spare forward and backward; M1 flow augmentation used; A1 one path (e.g. SMNT 2); A1 all (SPQT 2); M1 amending values (needs the first M1); A1 final state with saturation at M and P.
+- **(b)(ii)** [2] 14 (B1) and a flow (B1): SM 6, SP 8, PM 2, MN 8, NP 3, NQ 1, NT 4, PQ 9, QT 10.
+- **(c)** [2] A cut of 14, described or drawn, on the original network: M1 through 2 of their saturated arcs, A1. Own check: SP, PM, MN with {S,M}: 8+8-2 = 14 (unique).
+- Report: "most" completed the first network; working "rarely" shown properly in (b)(i), the two-arrow method recommended; for the cut "only a minority" used the original capacities.
+- Printed defect: the scheme's final labelling diagram shows backward value 4 on SP where flow 8 minus lower 6 is 2 (p36).
+- Own check: agrees.
+
+## L-17 · Lower capacities: cut bound, feasible flow, augment (DC)
+15 marks · Q pp37-39 · scheme pp37-39 · report p71
+
+Givens (litres per second): SM 9-14, SQ 6-11, MN 2-5, MP 8-12, PN 4-8, PQ 3-7, QR 7-13, NR 3-6, NT 4-9, RT 10-16; dashed cut C crossing MN, PN, NR, RT. Figure 1: flow of 20 with MP, PN, QR, NR blank.
+
+- **(a)(i)** [1] 5+8+16-3 = 26 (B1). **(a)(ii)** [1] maximum flow at most 26 (E1ft).
+- **(b)** [4] MP 9, PN 5, NR 4, QR 12 (B1 each).
+- **(c)(i)** [2] Both-direction values: M1 6 pairs, A1 all (scheme list: SM 2/3, MN 2/1, NT 5/0, MP 3/1, SQ 3/2, PQ 3/1, PN 3/1, QR 1/5, NR 2/1, RT 0/6).
+- **(c)(ii)** [5] Augment by 4: SMNT 2, SQPNT 1, SQRNT 1 (back along PQ, NR). M1A1 adjusting flows on the network; B1 first path and flow; B1 second; B1 the rest.
+- **(c)(iii)** [2] Flow of 24: SM 14, SQ 10, MN 5, MP 9, PN 6, PQ 3, QR 13, NR 3, NT 8, RT 16 (or MN 4, MP 10, PN 7; or MN 3, MP 11, PN 8). M1 6 flows, A1 all.
+- Alternatives: minimum cuts {Q,S} and {Q,R,S}.
+- Report: (a) "very few" were ready for lower capacities, correct value "rarely seen"; (b) "almost everyone"; (c)(i) "many" could not show the values; (c)(ii) augmentation "not widely understood"; (c)(iii) correct augmentation "usually" gave 24.
+- Printed defect: scheme list prints "OM" for SM (p38).
+- Own check: agrees.
+
+## L-18 · School corridors: two sources, labelling, vertex restriction (DC)
+16 marks · Q pp39-41 · scheme pp39-41 · report p71
+
+Givens (pupils per minute), playgrounds A and G: AB 25, AD 17, AF 15, BD 32, EB 13, ED 12, GE 28, GD 13, GF 16, FD 35; dashed cut enclosing B and D. Blank and arrowed figures and the route table are printed before the question text.
+
+- **(a)** [1] Assembly hall (sink) D (B1).
+- **(b)** [1] 17+25+35+13+12+13 = 115 (B1).
+- **(c)** [2] ABD 25, GED 12 (B1 B1).
+- **(d)(i)** [6] Label from 37 and augment to 105: GFD 16, GD 13, AD 17, AFD 15, GEBD 7. M1 forward and backward values; M1 adjusting on the diagram; M1 routes and flows in a table; A1 one new route correct; A1 another; A1 all.
+- **(d)(ii)** [2] 105 (B1) and a flow (B1): AB 25, AD 17, AF 15, BD 32, EB 7, ED 12, GE 19, GD 13, GF 16, FD 31.
+- **(d)(iii)** [2] Cut AF, AD, BD, DE, DG, GF: M1 through 3 saturated arcs ("fairly generous"), A1.
+- **(e)** [2] At most 15 per minute through E: 101. M1 reduce the maximum by their GE flow from 19 to 15; A1; a correct answer earns both.
+- Report: (a) "usually" correct; (b) "a number" of errors; (c) "usually" correct; (d) "some" omitted a direction, "very few" found a matching cut; (e) "well answered" by most with the right maximum.
+- Printed defects: the route table's first row reads ABC where ABD is meant (p40). The report refers to insert "Figure 4" and "Figure 5", which the pack numbers 1 and 2 (p71).
+- Own check: agrees; minimum cut unique ({A,B,E,G}); restricted maximum 101 by splitting E.
