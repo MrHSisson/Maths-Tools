@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/knowledge.ts": { "includeFiles": "specs/knowledge/reruns/{MA,MB,MC,MD,ME,DA,DB,DD,DF,DG}/{*.md,sources.json}" }
+    "api/knowledge.ts": { "includeFiles": "specs/knowledge/reruns/{MA,MB,MC,MD,ME,DA,DB,DC,DD,DF,DG}/{*.md,sources.json}" }
   },
   "rewrites": [
     {
