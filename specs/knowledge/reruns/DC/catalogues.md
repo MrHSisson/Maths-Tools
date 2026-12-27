@@ -4,6 +4,8 @@ Status: built and audited by agents (audit rounds 1 and 2 applied; round 2 fixes
 
 Citations: C- and L- entries are in [exam-record-current.md](exam-record-current.md) and [exam-record-legacy.md](exam-record-legacy.md); textbook locators are those of [cases.md](cases.md) (C3 p = PDF page; H5, O12, O28 printed pages). (J) marks a judgement of this folder. Counts were made by script from the lists shown here.
 
+Mark-by-mark exam chains are in [chains.md](chains.md) and loose question styles in [styles.md](styles.md).
+
 ## 1. Book starting points and sequence
 
 | Book | Starts from | Order |

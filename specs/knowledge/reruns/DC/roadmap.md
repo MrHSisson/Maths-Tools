@@ -119,7 +119,7 @@ The routes chosen and the final pattern need not be unique; the maximum value is
 
 ## 4. How it is examined
 
-Counts over all entries, by script, are in [catalogues §6](catalogues.md). Marks and alternative answers are in the records; exam chains (chains.md) are not written yet.
+Counts over all entries, by script, are in [catalogues §6](catalogues.md). Marks and alternative answers are in the records; mark-by-mark exam chains are in [chains.md](chains.md), loosely grouped in [styles.md](styles.md).
 
 - **Current specification** (17 entries, 81 marks by printed totals). Augmentation appears in 4 entries (C-4, C-9, C-14, C-17; 39 marks). Most others are short cut, supersource and theorem questions, including tick-box and circle-the-answer items (C-1, C-5, C-10, C-11, C-12, C-13). "Judge a claim" occurs in C-2, C-4, C-6, C-9; interpretation in context in C-14(a)(ii); explaining forced or impossible flows in C-17.
 - **Legacy** (35 DC entries, 411 marks): 31 involve augmentation, 17 of them with a potential-labelling step; 21 ask to find or list a cut; 25 ask to confirm, prove or justify the maximum and 29 ask for that or a bound. Legacy styles that lie beyond AS: augmentation, lower capacities, node limits (J).
