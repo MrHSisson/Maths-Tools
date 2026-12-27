@@ -271,3 +271,120 @@ Givens (pupils per minute), playgrounds A and G: AB 25, AD 17, AF 15, BD 32, EB 
 - Report: (a) "usually" correct; (b) "a number" of errors; (c) "usually" correct; (d) "some" omitted a direction, "very few" found a matching cut; (e) "well answered" by most with the right maximum.
 - Printed defects: the route table's first row reads ABC where ABD is meant (p40). The report refers to insert "Figure 4" and "Figure 5", which the pack numbers 1 and 2 (p71).
 - Own check: agrees; minimum cut unique ({A,B,E,G}); restricted maximum 101 by splitting E.
+
+## L-19 · Building corridors: cut deduction, routes, labelling (DC)
+15 marks · Q pp42-43 · scheme pp41-43 · report p72
+
+Givens (people per minute): SU 17, SX 24, UV 7, UX 5, UY 9, XV 8, XY 13, YV 6, VW 9, VZ 7, YW 9, YZ 14, WZ 3, WT 16, ZT 24; dashed cut C with sink side {W,Y,Z,T}.
+
+- **(a)(i)** [1] 9+7+0+9+13 = 38 (YV runs back). B1.
+- **(a)(ii)** [2] maximum flow at most 38: M1 "less than their cut"; A1ft "at most 38"; M0 for "equals".
+- **(b)** [2] SUYWT 9, SXYZT 13 (B1 B1).
+- **(c)(i)** [6] Label from 22 and augment to 37: SUVWT 7, SXVZT 7, SXVWZT 1. M1 flows from (b) shown (preferably as backward); M1 A1 first new flow; m1 A1 second; A1 third. Many possibilities.
+- **(c)(ii)** [2] A flow (B1): SU 16, SX 21, UV 7, UX 0, UY 9, XV 8, XY 13, YV 0, VW 8, VZ 7, YW 9, YZ 13, WZ 1, WT 16, ZT 21; value 37 (B1).
+- **(c)(iii)** [2] A cut of 37: M1 attempt through saturated arcs; A1 UV, UY, XV, XY.
+- Report: (a) 44 "very common" (counting YV); "a number" said max flow equals the cut and scored nothing; (b) "almost all" correct; (c) show existing and spare flow as two figures, cross through lightly, setting out needs "much greater attention"; cut accepted drawn, as a list of arcs, or as the two vertex sets, each for full marks.
+- Printed defect: the line giving the vertex-set form of the cut sits under (c)(ii) instead of (c)(iii) (p43).
+- Own check: agrees; minimum cut unique ({S,U,X}). Scheme flow checked: conserved.
+
+## L-20 · One-way system from zero flow; where to add a road (DC)
+7 marks · Q p44 · scheme p44 · report p72
+
+Givens (cars per 5 minutes), A to J: AB 20, AD 10, AC 20, BE 15, BD 15, CD 15, CF 15, DG 10, EH 15, EG 10, FG 15, FI 5, GJ 30, HJ 10, IJ 10.
+
+- **(a)** [4] Augment from zero on the printed figure: maximum 40. M1 "SCA"; A1 first flow; A1 second flow; B1 40. No route list is printed; no initial routes are suggested.
+- **(b)** [1] Cut BE, DG, CF (B1). Own check: the only minimum cut ({A,B,C,D}).
+- **(c)** [2] Which two vertices a new road should join for a flow above 50. Since arcs out of A total 50 and arcs into J total 50, it must go from A to J. B1 (out of A at most 50), B1 (same at J, so join AJ).
+- Report: good candidates scored most marks with clearly labelled diagrams; "weaker" ones lost (a); listing each path is encouraged; (c) "the least well answered question on the paper".
+- Note (J): the question gives no capacity for the new road; AJ needs more than 10 to take the total above 50, which the scheme does not mention.
+- Own check: agrees.
+
+## L-21 · Fire drill: cuts, a given flow value, junction restrictions (DC)
+8 marks · Q pp45-46 · scheme p45 · report p72
+
+Givens (pupils per minute), rooms A, B, C, exits O, P, Q: AD, BE, CF 100; LO, MP, NQ 100; DE, FE, DG, EG, EH, FH 80; GI, HI, IJ, IK 150; JL, JM, KM, KN, ML, MN 80; two dashed cuts C1, C2.
+
+- **(a)** [2] C1 = 100+80+150 = 330 (DE runs back); C2 = 80+80+100+80+80 = 420. B1 each.
+- **(b)** [3] Show a flow of 300: e.g. 100 on each entry and exit; DG 80, DE 20, EG 70, EH 70, FE 20, FH 80, GI 150, HI 150, IJ 150, IK 150, JL 80, JM 70, KM 70, KN 80, ML 20, MN 20. M1 A1 A1 (OE). No labelling procedure asked.
+- **(c)(i)** [1] At most 120 through I: 120 (B1).
+- **(c)(ii)** [2] At most 120 through H instead: 270. M1 (H can carry 150 now), A1.
+- Report: a "good discriminator"; "weaker" often lost (a) and (b); (a) showed lack of understanding of cuts; (b) list the paths; (c)(i) well answered, only the best got (c)(ii).
+- Own check: agrees (300; 120; 270).
+
+## L-22 · Garden pipes: sources, sink, cut, augment from zero, vertex restriction (DC)
+11 marks · Q pp46-47 · scheme pp45-47 · report p72
+
+Givens (cm³ per second): AE 10, AH 10, BE 20, BF 20, CF 30, CG 30, DG 40, DH 40, EI 50, HI 50, FI 50, GI 50; a dashed cut line.
+
+- **(a)** [1] Sources A, B, C, D (B1). **(b)** [1] Sink I (B1).
+- **(c)** [2] Value of the drawn cut: 180. M1 (20+20+10+10+40+50+30), A1.
+- **(d)(i)** [4] From zero flow augment to the maximum, 180: M1 SCA; M1 one complete flow; A1 final flow (OE): AE 10, BE 20, EI 30, AH 10, DH 40, HI 50, BF 20, CF 30, FI 50, DG 20, CG 30, GI 50.
+- **(d)(ii)** [1] Why maximal: it equals the cut in (c) (own answer; no scheme entry).
+- **(e)** [2] At most 20 through E: 170, by inspection. M1 "their" maximum minus 10; A1 CAO.
+- Alternatives: four minimum cuts, including AE, BE, HI, FI, GI.
+- Report: first question with multiple sources; (a), (b) "generally" well answered; "nearly all" valued the cut; (d)(i) full marks only if each augmentation was shown.
+- Printed defects: the question calls the cut X but the figure carries no X label (p46). The scheme has nothing for (d)(ii) and shows only three codes for (d) (pp46-47).
+- Own check: agrees.
+
+## L-23 · Two sources, two sinks, unknowns, augment to a stated value (DC)
+11 marks · Q p48 · scheme pp47-48 · report p72
+
+Givens (capacity, flow): AD 30 (20), AB 17 (17), DG 34 (20), BG 19 (19), EB 20 (2), EH 35 (y), EG 21 (0), CE 45 (36), CB 32 (0), CI 16 (13), CF 18 (14), FI 14 (x), HG 24 (24), HI 11 (10).
+
+- **(a)(i)** [1] Sources A, C (B1). **(a)(ii)** [1] sinks G, I (B1).
+- **(b)** [3] Initial flow 100; x = 14; y = 34 (B1 each).
+- **(c)** [6] Augment on the figure to a flow of 122. B1 122; M1 initial diagram; M1 SCA; A1 one flow (OE); M1 second flow; A1 all (OE). No routes printed.
+- Report: (b), (c) lost by "weaker" candidates; "lack of understanding" of an initial flow; augmentation concentrated on the sources or the sinks only; list the paths; 22 extra units needed.
+- Note: the maximum flow of this network is 124, not 122 (own script; cut AD, BG, CE, CI, FI = 30+19+45+16+14). The question asks only for 122, so it is not wrong, but 122 must not be quoted as the maximum.
+- Own check: agrees for (a), (b) and a flow of 122.
+
+## L-24 · Drainage pipes: two cuts, augment from zero (DC)
+10 marks · Q p49 · scheme pp48-49 · report p72
+
+Givens (m³ per minute): SA 12, SB 14, SC 10, BA 2, BC 2, AD 8, AE 8, BE 14, CE 6, CF 6, DG 10, ED 8, EH 8, EF 8, FI 10, HG 4, HI 4, GT 12, HT 12, IT 12; dashed cuts C1, C2.
+
+- **(a)** [3] C1 = 42 (B1); C2 = 10+8+14+6+10 = 48 (ED and EF run back). M1 A1.
+- **(b)** [7] From zero flow, augment on the figure to the maximum 28. Scheme: M1 SCA, M1 one flow, M1 second flow, A1 first, A1F second, A1 all correct (each OE); B1 maximum 28.
+- Report: "nearly all" got C1, "very few" got C2; (b) "generally" well answered; showing each augmentation helps to see saturation.
+- Own check: agrees; minimum cut DG, EH, FI (unique).
+
+## L-25 · Cuts, flows by inspection, blocked arcs (DC)
+10 marks · Q pp50-51 · scheme pp50-51 · report p73
+
+Givens: A source, J sink: AB, AC, AD 10; CB, CD 5; BE 10; CE, CG, CF 5; DF 10; EH 10; EG, FG 5; FI 10; GH, GI 5; GJ 10; HJ, IJ 10; dashed cuts C1, C2.
+
+- **(a)** [2] C1 = 40; C2 = 35 (GI runs back). B1 each.
+- **(b)** [2] A flow of 30 by inspection (M1 A1).
+- **(c)** [2] GJ blocked: maximum 20, flow shown (M1 A1).
+- **(d)(i)** [2] EH blocked (GJ open): maximum 25, flow shown (M1 A1).
+- **(d)(ii)** [2] Show maximal: M1 an attempted cut; A1 GH, GJ, IJ (or the C2 arcs without EH), min cut = max flow.
+- Alternatives: (d) has six minimum cuts, for example CG, CF, DF, EG.
+- Report: "far more challenging" than expected; "very few" correct in (a); "a number" scored nothing on (b)-(d); "more than one" candidate got a flow of 40.
+- Own check: agrees.
+
+## L-26 · Greengrocer: super nodes, routes, augment, proof (DC)
+12 marks · Q pp52-53 · scheme pp51-53 · report p73
+
+Givens (van loads per week): suppliers A, B; outlets X, Y, Z: AC 20, AD 10, BD 15, BE 18, CX 9, CY 7, DY 20, EY 6, EZ 6.
+
+- **(a)** [2] Add S and W: SA 30, SB 33, XW 9, YW 33, ZW 6. M1 for S and W; A1 for the five arcs.
+- **(b)** [2] SADYW 10, SBEZW 6 (B1 B1).
+- **(c)(i)** [6] From that flow augment to 48: M1 starts with the two routes; M1 SCA; A1 AC; A1 SA; A1 SB; B1 final flow (OE): SA 26, SB 22, AC 16, AD 10, BD 10, BE 12, CX 9, CY 7, DY 20, EY 6, EZ 6, XW 9, YW 33, ZW 6.
+- **(c)(ii)** [2] Proof: M1 maximum 48; A1 cut CX, YW, EZ = 9+33+6.
+- Alternatives: CX, CY, DY, EY, EZ = 48 uses only original arcs (own check; eight minimum cuts in all with these super-arc capacities). CX, YW, EZ depends on YW being given capacity 33.
+- Report: (a) well answered, "a number" gave arcs less than the totals at A and B; (b) well answered; "many excellent solutions".
+- Printed defect: a stray superscript mark after the A1 note for (a) (p51).
+- Own check: agrees. Scheme flow checked: conserved.
+
+## L-27 · Deductions, infeasibility, augment from zero (DC)
+10 marks · Q pp53-54 · scheme pp53-54 · report p73
+
+Givens: (a) cut 25 with flow 25; cut 25 with flow 15. (b) lower/upper: AB 6-7, AC 5-8, AD 6-9, BE 6-8, CE 1-3, CF 4-5, DF 3-4, DG 3-4, EH 7-8, FH 4-5, GH 3-4. (c) the upper values alone as capacities.
+
+- **(a)** [2] Maximum flow 25; maximum flow from 15 to 25. E1 each.
+- **(b)** [2] At F at least 7 enters and at most 5 leaves. M1 minimum in 7, A1 maximum out 5.
+- **(c)(i)** [5] From zero flow augment to 17: M1 SCA; M1 A1 one complete flow; A1 second; A1 all. No routes printed.
+- **(c)(ii)** [1] Any cut of 17 (B1): DG, EH, FH or EH, FH, GH.
+- Report: (a) "not very accurate"; (b) descriptions weak, only the restrictions at F were needed; (c) well answered, "a small number" gave a final flow with no sign of method.
+- Printed defects: the scheme labelling diagram shows 4 in both directions on GH (capacity 4) (p54). (J) The question calls the (c) values the "maximum flow" along each arc.
+- Own check: agrees.
