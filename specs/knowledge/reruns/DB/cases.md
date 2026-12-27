@@ -129,6 +129,7 @@ Hodder pages are the printed page numbers 22-42 (PDF page + 21 across H2a.pdf an
 | H text, tour improvement (H36) | routes of Ex.2.7 | improve a tour by swapping middle pairs | — | method outside the other book | 644 → 616 or 574 |
 | H Ex.2.9 (H37) | 10-town map, not complete | lower bound isolating a named town | — | removal list, kept arcs, two shortest arcs | 241 + 45 = 286 |
 | H Activity 2.5 (H37) | same map | NN from a named town | not complete | the algorithm fails | stalls at Truro with Bude unvisited |
+| H Discussion (H36) | — | how nearest neighbour differs from Prim | — | comparison in words | (J) nearest neighbour extends only from the latest node and closes a cycle; Prim extends from any collected node and builds a tree |
 | H 2.3.1 (H38) | 8-node, 12-arc network (not complete) | lower bound isolating each node; the bound it gives | — | all eight deletions | A 21, B 21, C 24, D 22, E 33, F 21, G 21, H 24: 33. **A route with repeats of length 30 exists**, so 33 bounds Hamiltonian cycles only |
 | H 2.3.2 (H38) | same network | NN from each node; upper bound | — | ties and failures on an incomplete network | 33 (from B it cannot return; a tie from F gives 33 or fails) |
 | H 2.3.3 (H38) | 6-node network (2.1.3), not complete | lower bound, each node | — | all six | A 66, B 66, C 62, D 62, E 63, F 66: 66 |
