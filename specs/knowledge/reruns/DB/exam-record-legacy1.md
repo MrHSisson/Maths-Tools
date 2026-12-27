@@ -317,7 +317,7 @@ DB2. 11 marks. Q p22; S pp30-31; R p91.
 
 Givens: miles. AB 12, BC 27, AD 21, AE 22, BE 17, BF 16, CF 21, CG 14, DE 8, EF 18, FG 22, DH 20, EH 20, FI 19, GI 11, HI 6, DJ 25, HJ 10, IJ 9, GJ 26.
 
-**(a) 6 marks.** Kruskal showing order: HI, DE, IJ, IG, AB, CG, BF, BE, FI. Rejected: HJ (10), EF (18). All weights used in the choice differ or cause no tie that matters; unique tree.
+**(a) 6 marks.** Kruskal showing order: HI, DE, IJ, IG, AB, CG, BF, BE, FI. Rejected: HJ (10), EF (18). Every weight up to the last one chosen (19) is different, so the tree is unique.
 Scheme: M1 6+ edges in ascending order (one slip condoned); B1 9 edges; A1 IJ third; A1 AB fifth; A1 BF seventh; A1 all.
 **(b) 1 mark.** 112. B1.
 **(c) 3 marks.** Draw: M1 7+ edges; A1 9 edges; A1 correct.
@@ -432,10 +432,149 @@ Printed defect: the scheme's edge list prints a stray "or" beside AJ.
 ### L1-30: route inspection on eleven towns
 DB3. 5 marks. Q pp29-30; S p44; R p92.
 
-Givens: DB 15, DE 15, DI 10, BE 16, EI 8, AB 12, BF 16, EF 16, IF 10, IK 10, AF 30, FK 30, AC 10, CF 19, FG 10, FJ 5, KJ 15, CG 11, GJ 13, CH 10, GH 12, HJ 15; total 308. Shortest D to H is given as 40.
+Givens (times in minutes): DB 15, DE 15, DI 10, BE 16, EI 8, AB 12, BF 16, EF 16, IF 10, IK 10, AF 30, FK 30, AC 10, CF 19, FG 10, FJ 5, KJ 15, CG 11, GJ 13, CH 10, GH 12, HJ 15; total 308. Shortest D to H is given as 40.
 
 **5 marks (single part).** Odd vertices A, D, H, K: AD 27 + KH 30 = 57; AH 20 + DK 20 = 40; AK 46 + DH 40 = 86. Length 348.
 Scheme: B1 odd vertices; M1 pairings; A2,1,0 totals; B1 348.
 
-Report: "pleasingly well done", even by those who had not managed the preceding part.
-Own check: agrees. Note: the report mentions a part (a), so this entry looks like one part of a longer question (J).
+Report: "pleasingly well done", even by those who had not managed part (a).
+Own check: agrees. Note: the report mentions a part (a) but the question printed here has one part only, so it appears to be an extract (J).
+
+### L1-31: reading bounds, then a four-town problem
+DB4 (DB1, DB5). 10 marks. Q pp30-31; S pp44-45; R p92.
+
+**(a) 1 + 1 marks.** Best of the upper bounds 43, 40, 43, 41, 55, 43, 43: 40. Best of the lower bounds 33, 40, 33, 38, 33, 38, 38: 40. B1 each. (The equal values would mean an optimal tour of 40; not asked.)
+**(b) 1 mark.** Another problem, upper bound 55, lower bound 45: interpret. 45 ≤ T ≤ 55. B1.
+**(c)** Roads in km: AB 20, BC 18, BD 15, CD 35. Visit all from A and return.
+- (i) 2 marks. Table of shortest distances (AC 38 given): AB 20, AD 35, BC 18, BD 15, CD 33. B1 three correct; B1 all.
+- (ii) 3 marks. Nearest neighbour from A: A B D C A = 20 + 15 + 33 + 38 = 106. M1 tour visiting all; A1 order (follow through their CD); B1 106.
+- (iii) 2 marks. Actual route: A B D B C B A. M1 any expansion of (ii); A1.
+
+Report: (a) "usually" correct. (b) harder; "many" thought a verbal answer was needed and some missed the point; the word "between" lost the mark as too vague. (c): "many" put 35 for CD, then confused diagram and table; presentation generally poor.
+Own check: agrees.
+
+### L1-32: spanning tree facts and Prim on eleven vertices
+DB2 (DB1). 10 marks. Q pp31-32; S pp45-47; R p92.
+
+Givens: 11 vertices. GD 17, DB 15, BA 18, AC 19, BC 13, CF 16, FJ 17, GH 18, GK 12, DE 18, BE 21, EH 20, HK 17, CE 21, EI 14, HI 18, IK 17, EF 19, IJ 18, JK 16.
+
+**(a) 1 + 1 marks.** Edges in a minimum spanning tree: 10 for 11 vertices; n − 1. B1 each.
+**(b) 8 marks.** (i) Prim from A; (ii) length; (iii) draw. Length 155. Two minimum trees: one uses DG, the other FJ (both 17).
+Scheme: M1 Prim; A1 BD third; A1 CF fourth; A1 all; B1 10 edges; B1 155; M1 spanning tree of 8+ edges (a cycle is M0); A1 correct. The alternative tree with FJ for DG is shown. Parts done together are condoned.
+
+Report: (a) "almost always" correct. (b): "great majority" used Prim, but a "small but significant minority" did not make that clear; order of edges must be clear; "a few" started at G; a "considerable number" were right until the sixth or seventh edge; BC "often" missed for a long time; drawing and total "almost all" correct.
+Own check: agrees (two trees).
+
+### L1-33: five sights in Rome
+DB4. 16 marks. Q p33; S pp47-50; R p93.
+
+Givens: places B, C, P, T, V; table of symmetric times. BC 43, BP 57, BT 52, BV 18, CP 18, CT 13, CV 56, PT 8, PV 48, TV 51.
+
+**(a)(i) 1 mark.** Time of TPVBCT: 130. B1.
+**(a)(ii) 4 marks.** Nearest neighbour from T: T P C B V T = 138. M1 (vertices in letters); M1 all visited; A1 order; B1 138.
+**(a)(iii) 2 marks.** Interpret: E1 a possible tour; E1 it may be improved ("can" allowed here, since (i) is already smaller).
+**(b)(i) 5 marks.** Delete B: tree on C, P, T, V: PT 8, CT 13, PV 48 = 69; add BV 18 and BC 43. Bound 130. M1 3-edge tree; A1; m1; A1; A1 CSO.
+**(b)(ii) 2 marks.** Explain why the value is a lower bound: E1 a tour of this length may not exist (OE); E1 it cannot be lowered (OE).
+**(c) 2 marks.** Sketch the route B V P T C B and comment. B1 sketch; E1 it is a tour and optimal (same as (a)(i), lower bound equals upper bound).
+
+Report: discriminated well. (a)(i) "almost always" right, "most" (ii); errors were numbers without route or no return. (a)(iii) separated candidates. (b): some would not say which numbers were which edges; a "large number" gave tours without B; "few" knew the properties sought in (b)(ii). (c): drawings and comments often inconsistent with earlier answers.
+Own check: agrees; 130 is optimal.
+
+### L1-34: estate roads inside a circular road
+DB3. 11 marks. Q p34; S pp50-51; R p93.
+
+Givens: metres. Circle arcs AB 300, BC 300, CD 290, DA 280; spokes AE, BF, CG, DH 120; inner square EF 30, FG 30, GH 30, HE 20; EI, FI, GI, HI 40. Total 1920 stated.
+
+**(a) 6 marks.** Round trip from A. Odd A, B, C, D: AB 270 (via E, F) + CD 270 = 540; AC 290 + BD 290 = 580; AD 260 + BC 270 = 530. Length 2450. M1 odd vertices; m1 three pairings; A2,1,0; A1F repeat AD and BC; B1.
+**(b) 2 marks.** Start A, finish D: B and C must be paired: 1920 + 270 = 2190. E1, B1 (2190 unsupported E0 B1).
+**(c)(i) 2 marks.** Any start and finish: repeat AD: 2180. E1, B1 (unsupported E0 B1).
+**(c)(ii) 1 mark.** Start at B or C. B1.
+
+Report: (a) method well known; "a surprising number" got one of the three totals wrong. Afterwards "a lot of problems": "roughly a third" tried inspection for (b) and (c)(i), about half of them successfully; "another third" tried to trace a route, usually unsuccessfully; the "clear majority" answer to (c)(ii) was A, B, C and D.
+Own check: agrees.
+
+### L1-35: Prim with a three-way choice of last branch
+DB2. 10 marks. Q p35; S pp52-53; R p93.
+
+Givens: AB 5.5, BC 8, CD 14, DE 9, EF 12, BD 13, DF 12, AI 9, BI 15, BH 17, DH 21, DG 11, GF 12, IH 16.5.
+
+Ask: (a) Prim from A; (b) length; (c) draw; (d) how many other spanning trees have the same length.
+**(a) 5 marks.** AB, BC, AI, BD, DE, DG, one of DF / EF / GF, IH. B1 8 edges; M1 correct method (SCA); A1 AI third; A1 BD fourth; A1.
+**(b) 1 mark.** 84. B1.
+**(c) 3 marks.** M1; B1 8 edges; A1 (DF or GF in place of EF accepted).
+**(d) 1 mark.** 2. B1. Carries (a): the three trees differ only in which of DF, EF, GF is used.
+
+Report: the order of adding edges must be listed; a "significant number" started correctly but did not finish.
+Own check: agrees: three minimum trees (DF, EF, GF all 12).
+
+### L1-36: one-way times between four places
+DB4. 8 marks. Q pp35-36; S pp53-54; R p93.
+
+Givens: From row To column. A: B 8, C 6, D 11. B: A 14, C 13, D 25. C: A 14, B 9, D 17. D: A 26, B 10, C 18.
+
+**(a) 2 marks.** Length of ABCDA: 64. M1 four numbers (in either part); A1.
+**(b) 1 mark.** Length of ADCBA: 52. A1.
+**(c) 4 marks.** Nearest neighbour from A: A C B D A = 6 + 9 + 25 + 26 = 66. M1 tour; M1 all; A1; B1. On a matrix: M1 3 numbers, M1 a 4th in different rows and columns, A1, B1.
+**(d) 1 mark.** Best upper bound: 52. B1F ("part (b)" accepted).
+
+Report: (a), (b) well answered though "some" confused From and To; (c) "usually" well answered, some without a clear tour on the matrix; in (d) 66 was "a common wrong answer".
+Own check: agrees. Own search: true minimum 47.
+
+### L1-37: ski runs: floodlight cabling and route inspection
+DB2 and DB3. 17 marks. Q pp36-37; S pp55-57; R p93.
+
+Givens: metres, points A-L and shop S. SA 14, SB 16, SC 13, SD 12, AB 27, BC 21, CD 29, AD 75 (outer arc), AE 87, BF 86, CG 100, DH 75, EF 24, FG 22, GH 23, EI 81, FJ 97, GK 83, HL 91, IJ 12, JK 131, KL 16. Total 1135 stated.
+
+**(a)(i) 5 marks.** Prim from S: SD, SC, SA, SB, DH, HG, GF, FE, EI, IJ, GK, KL. M1 (first 4, one slip allowed); B1 12 edges; A1 HG sixth; A1 EI ninth; B1 all.
+**(a)(ii) 1 mark.** 391.
+**(a)(iii) 3 marks.** M1 10+ edges; A1 12; A1.
+**(a)(iv) 2 marks.** With Kruskal, seventh and eighth edges: GF (22), GH (23). B1, B1.
+**(b) 6 marks.** Start and finish at L. Odd E, H, J, K: EH 69 + JK 131 = 200; EJ 93 + HK 106 = 199; EK 129 + JH 142 = 271. Length 1334. E1; M1 two correct sets; A3,2,1,0; B1.
+
+Report: a "minority" still did not show edge order; first three parts "generally" well done; (a)(iv) "often" wrong, BC appearing regularly. (b) "a real advance": the "vast majority" found the three pairings; a "small number" had 6 odd nodes, although the report says the specification allows no more than 4; only a small number added up all the edges instead of using the total.
+Own check: agrees.
+
+### L1-38: sights in Oslo, symmetric then one-way
+DB4. 14 marks. Q pp37-38; S pp57-59; R p94.
+
+Givens (a): places G, A, N, P, R, symmetric: GA 165, GN 185, GP 65, GR 160, AN 155, AP 115, AR 275, NP 205, NR 125, PR 225.
+
+**(a)(i) 4 marks.** Nearest neighbour from G: G P A N R G = 620. M1; M1; A1; B1.
+**(a)(ii) 5 marks.** Lower bound deleting G: tree PA 115, AN 155, NR 125 = 395; add GP 65 and GR 160 = 620. M1; m1 A1; m1; A1.
+**(a)(iii) 1 mark.** Conclusion: the minimum is exactly 620 (bounds meet). E1F.
+**(b)** Public transport times, From to To: G: I 20, M 17, V 30. I: G 15, M 32, V 16. M: G 26, I 18, V 21. V: G 19, I 27, M 24.
+- (i) Length of GIMVG: 92. B1.
+- (ii) Length of GVMIG: 87. B1.
+- (iii) Number of different tours: 6. B1.
+- (iv) With n museums: n!. B1.
+
+Report: (a)(i) "usually" well done, a few not returning to G; (a)(ii) not done well by "most", method unclear; (a)(iii) many answers implied a minimum above a maximum. (b)(i), (ii) "often" given in reverse order; (iii), (iv) poorly answered, n!/2 more popular than n!.
+Own check: agrees. (n!/2 is wrong because direction matters.)
+
+### L1-39: spanning tree facts and Kruskal on ten vertices
+DB2 (DB1). 10 marks. Q pp38-39; S pp59-61; R p94.
+
+Givens: miles. AB 6, BC 18, AF 13, CG 15, BD 8, BE 17, FD 20, DE 14, EG 9, DH 19, EI 7, HI 12, FH 16, GI 5, HJ 11, IJ 10.
+
+**(a) 1 + 1 marks.** Edges: 9; n − 1. B1 each.
+**(b)(i) 5 marks.** Kruskal: GI, EI, AB, BD, (EG rejected), IJ, HJ, (HI rejected), AF, DE, CG. B1 9 edges; M1 SCA; A1 starts with GI; A1 IJ fifth; A1 all.
+**(b)(ii) 1 mark.** 89.
+**(b)(iii) 2 marks.** M1; A1.
+Order note: ascending weights are GI 5, AB 6, EI 7, BD 8, so the second and third edges are AB then EI.
+
+Report: a good source of marks for "virtually all"; "few" used the wrong algorithm; a common mistake was including FH; some trees unlabelled.
+Own check: agrees; unique tree.
+Printed defect: a garbled extra line ("111 1Z,") in the scheme's edge list, S p60.
+
+### L1-40: route inspection in Tijuana
+DB3. 8 marks. Q p40; S pp61-62; R p94.
+
+Givens: metres. AC 150 (arc), AB 100, BC 120, AD 200, BE 250, CF 200, DE 100, EF 100, DG 80, EG 100, FG 150, DH 160, GI 100, FJ 160, HI 40, IJ 80. Total 2090 stated.
+
+**(a) 1 mark.** Why no closed route uses each road once: odd vertices (A, B, C, I). E1.
+**(b) 5 marks.** AB 100 + CI 440 = 540; AC 150 + BI 450 = 600; AI 380 + BC 120 = 500. Length 2590. M1; A2,1,0; E1 repeat AI and BC (may be implied); B1.
+**(c) 2 marks.** A statue at each of B to J: how many times she passes one on her route: 18 (sum of visits B to J: B 2, C 2, D 3, E 2, F 2, G 3, H 1, I 2, J 1). M1; A1.
+
+Report: "majority" right on (a); (b) pairing understood but "many" missed the minimum pairing, shortest distances must be used, and many with AI + BC did not reach the right pair total of 500; (c) "poorly answered": adding the repeated edges makes the visit counts apparent.
+Own check: agrees. Note: the report calls 500 "the correct answer"; it is the repeated distance, the route being 2590.
+Printed defect: S p61 lists the odd vertices as "4: B, C, I", omitting A.
