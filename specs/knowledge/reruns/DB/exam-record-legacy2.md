@@ -114,3 +114,105 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 - **Report:** (a) routine, yet many lost marks by using Kruskal or showing only the final tree; a significant proportion of Prim users made careless errors; (b)(i) routine, with full marks available after an earlier error; (b)(ii) poorly answered, the vast majority saying the graph is not Eulerian instead of that no Hamiltonian cycle results.
 - **Check:** disagrees on the main answer in (b)(i): 88 doubles the shortest edge; 95 is the standard bound (J). Optimum 112 (J).
 - **Printed defects:** two different lower bounds printed together.
+
+### L2-11 · travelling salesman with algebraic distances · 11 marks · Q10, S15–16, R65
+
+- **Givens:** symmetric table for planets M, J, S, N, P in terms of x: MJ 3x+6, MS x+24, MN 2x+17, MP 5x, JS x+4, JN 2x−3, JP 3x−2, SN x+13, SP 2x−1, NP x+6.
+- **(a) [3]** J is nearest to M: x < 9 (against MS), x < 11 (against MN), x > 3 (against MP). B1 B1 B1, −1 for using equals signs; a special case covers reading J→M wrongly (B2).
+- **(b) [3]** For an integer x the nearest neighbour tour is uniquely M J S P N M. At J, S beats N and P: x+4 < 2x−3 gives x > 7; x+4 < 3x−2 gives x > 3. M1 A1, A1.
+- **(c) [5]** Hence x and the tour length: 7 < x < 9, so x = 8; 30+12+15+14+33 = 104. B1 x>3, B1 x<9, B1 x>7, B1 x = 8, B1 104.
+- **Carries:** inequalities from (a) and (b) into (c).
+- **Report:** candidates were led through in stages; nearly all scored some marks and those who followed the instructions scored full marks.
+- **Check:** agrees. **Printed defects:** the scheme's (b) prints the first comparison as x = 4 < (2x−3) instead of x+4.
+
+### L2-12 · Prim and route inspection · 11 marks · Q11, S17–18, R65
+
+- **Givens:** network of 9 towns A to I. DB4, DG1, BG6, BA8, BE8, GE7, GI6, AE7, EI16, AC6, CE9, EH8, IH7, CH9, CF8, HF11; total 121.
+- **(a) [6]** Prim from A: AC6, AE7, EG7, GD1, DB4, GI6, IH7, CF8; length 46. M1 correct algorithm; A1 AE second; M1 eight edges; A1 DB fifth; A1 all correct; B1 46. **Kruskal or no working:** at most 3 of 6.
+- **(b)(i) [4]** Optimal route inspection route from A, shortest distances by inspection: odd vertices A and I; repeat A B D G I = 19. M1 odd A, I (may be implied); A1 the 19 path; M1 121 plus their repeat; B1 a route (each vertex visited: A3, B3, C2, D2, E3, F1, G3, H2, I2).
+- **(b)(ii) [1]** Length 140. B1.
+- **Report:** (a) high marks, though a significant number of scripts had careless slips; in (b) candidates saw that A to I is repeated but did not use the tree from (a) to find the least extra distance.
+- **Check:** agrees. **Printed defects:** the scheme calls the repeated A–I path a minimum connector.
+
+### L2-13 · route inspection and counting pairings · 10 marks · Q12, S18–19, R65
+
+- **Givens:** gritting network. AB5, AC7, BC6, BD14, BE9, BF12.5, FE16, CD4.5, DE8; total 82.
+- **(a)(i) [1]** Why each road cannot be travelled once only: there are odd vertices. E1.
+- **(a)(ii) [6]** Odd vertices B, C, D, E. BC+DE = 14; BD+CE = 10.5+12.5 = 23; BE+CD = 13.5. Length 95.5; for example A B C D E F B E B D C A. M1 considering odd vertices; A2,1,0 three pairings; M1 82 plus their least; A1 follow-through 95.5; B1 route.
+- **(b)(i) [1]** Pairings of 6 odd vertices: 15. B1.
+- **(b)(ii) [2]** n odd vertices: (n−1)(n−3)…×3×1. M1 A1.
+- **Report:** a disappointing number failed to pair the odd vertices correctly; a surprising number with the right length wrote no route; (b) the hardest part of the paper, only a few getting (b)(ii).
+- **Check:** agrees. **Printed defects:** in the scheme's BD+CE line the two values are the wrong way round (BD 10.5, CE 12.5).
+
+### L2-14 · minimum connector, nearest neighbour, lower bound from a table · 13 marks · Q13–14, S20–21, R65
+
+- **Givens:** table of distances among 7 places R, C, Md, S, Mn, L, W (printed three times on Q13–14, two copies labelled as figures for working). RC3, RMd7, RS8, RMn6, RL5, RW4; CMd9, CS6, CMn8, CL7.5, CW6.5; MdS14, MdMn12, MdL11.5, MdW12; SMn13, SL12, SW11; MnL10, MnW9; LW8.
+- **(a) [5]** Minimum connector: RC, RW, RL, CS, RMn, RMd; 31. M1 correct algorithm; M1 six edges; A1 uses C–S; A1 correct tree; B1 31.
+- **(b) [4]** Nearest neighbour from R: R C S W L Mn Md R = 57. M1, M1, A1 full cycle, B1 57.
+- **(c) [4]** Lower bound by deleting R, "from the connector in (a)": the tree on the other six must be found afresh: CS, CW, CL, CMn, CMd = 37; add 3+4; 44. M1 A1 the tree, M1 37+2×3 (37+3+4 allowed), A1 follow-through 43, then "= 44".
+- **Working expected:** table method or a drawn network; the report says few drew the network.
+- **Report:** candidates worked on the insert and only a few drew the network; a significant number used nearest neighbour in (a) and doubled the minimum connector in (b); (c) a good discriminator, with most marks still available after a numerical slip in the tree.
+- **Check:** disagrees on the main answer in (c): 43 doubles the shortest edge; 44 is the standard bound (J). Optimum 57 (J), so (b) is optimal.
+- **Printed defects:** (c) has a stray capital I after "lower bound", and its wording suggests deleting R from the tree of (a), which would not give a spanning tree of the rest; two lower bounds are printed together in the scheme.
+
+### L2-15 · Kruskal · 6 marks · Q15, S21–22, R65
+
+- **Givens:** 8-vertex network. AB8, AH12, AD8.5, BD5.5, BC7, HG6.5, HF13.5, DC9, DE9.5, GF9, GE13, FE6, CE11.5.
+- **Ask:** Kruskal showing order, final tree and length: BD, FE, HG, BC, AB, (AD and DC rejected), GF, DE; 51.5.
+- **Scheme:** M1 correct algorithm; A1 starts BD; A1 FE second; A1 HG third; B1 correct tree; B1 length. **Prim or no method:** up to 4.
+- **Report:** generally well done, though some used Prim; not drawing the tree or not stating the length lost marks.
+- **Check:** agrees on the tree. **Printed defects:** the scheme prints the length as 5.15 for 51.5.
+
+### L2-16 · spanning trees and Hamiltonian cycles in general graphs · 7 marks · Q15, S22, R65
+
+- **(a) [1]** Edges in a minimum spanning tree of a 4-vertex graph: 3. B1.
+- **(b)(i) [1]** For the complete graph on n vertices: n−1. B1.
+- **(b)(ii) [2]** Number of Hamiltonian cycles in the complete graph: (n−1)!/2 distinct cycles (J). Scheme: M1 A1 for (n−1)!.
+- **(c) [3]** Sketch a connected 4-vertex graph with arc lengths 4, 4.5, 5, 6.5, 7, 8, 9 whose minimum spanning tree is 17. The only three of these totalling 17 with a tree are 4, 5, 8 (J), so 4.5 must close a cycle with 4 alone: two parallel arcs. Seven arcs on four vertices cannot be a simple graph (at most six). Scheme codes: M1, M1 connected, A1 tree 17, A1 other arcs; the drawing has two arcs 4 and 4.5 sharing ends, then 5, 6.5, 7, 8, 9.
+- **Carries:** (a) to (b)(i).
+- **Report:** most made a reasonable attempt, very few scored full marks; many did not link (a) and (b)(i); in (c) many drew a correct tree but very few added the other arcs successfully.
+- **Check:** disagrees on (b)(ii) if a cycle is counted once regardless of direction: (n−1)!/2 (J).
+- **Printed defects:** (c) is worth 3 but four codes are printed; the wording does not warn that repeated edges are needed.
+
+### L2-17 · route inspection with an unknown length · 6 marks · Q16, S23, R65
+
+- **Givens:** network for a traffic warden, x > 0. AB14, AC 10+2x, AD13, BC12, BE12, BF29, CE10, CD13, ED12.5, DF31, two E–F arcs 16 and 13+x. Odd vertices A and E.
+- **(a) [1]** Why part of A to E is repeated: A and E are odd. E1.
+- **(b) [2]** A C E is the second shortest A–E route: 25.5 < 20+2x ≤ 26, so 2.75 < x ≤ 3 (at x = 3 it ties with A B E). M1 inequality with 20+2x; A1 2.75 < x ≤ 3, in words allowed, and x < 3 allowed; a special case gives 1 of 2 for stating x = 3 and x = 2.75.
+- **(c) [3]** Least distance in x and a route: total of arcs 185.5+3x; repeat A D E (25.5); 211+3x; for example A B C A D C E B F E F D E D A (vertex visits: A3, D3, E3, B2, C2, F2). M1 185.5+3x; A1 211+3x; B1 route repeating ADE.
+- **Carries:** (b) fixes which A–E route is shortest for (c).
+- **Report:** many knew odd vertices mattered in (a) but elaborated vaguely, not penalised; most attempted (b), many with poor arithmetic; some did not link (b) and (c) and repeated ACE.
+- **Check:** agrees (the scheme's route is valid). Printed defects: none found.
+
+### L2-18 · travelling salesman, changeover table · 13 marks · Q17, S24–25, R66
+
+- **Givens:** symmetric table for A to G. A–B..G: 13, 17, 18, 16, 15, 14. B–C..G: 19, 16, 18, 17.5, 16.5. C–D..G: 24, 22, 21.5, 22. D–E..G: 23, 22, 21. E–F, E–G: 20, 19. F–G: 18.
+- **(a)(i) [2]** Total for A B C D E F G A: 131. M1 A1; 117, or a route stopping at G, earns B1.
+- **(a)(ii) [2]** Why an upper bound: it is a tour, it may be improved. B1, E1.
+- **(b) [4]** Nearest neighbour from A: A B D G F E C A = 127. M1 starts and ends at A; m1 visits all; A1 order; B1 127 (special case for a correct route or length without the return earns B2; its wording is garbled).
+- **(c) [5]** Lower bound ignoring A: tree on B to G (BD16, BG16.5, BF17.5, BE18, BC19) = 87; add 13 and 14; 114. Codes M1, A1 (five edges), B1 87, M1; main line 87+2×13 = 113 "or 87+13+14 = 114", follow-through.
+- **Report:** candidates well prepared; most scored well, very few full marks; many vague answers and simple arithmetic errors in (a)(ii); in (c) many included A, and others made a cycle from B to B and added two shortest distances from B.
+- **Check:** disagrees on the main answer in (c): 114 is the standard bound (J). Optimum 127 (J).
+- **Printed defects:** (c) is worth 5 but four codes are printed; two bounds printed together.
+
+### L2-19 · directed graph from a matrix · 4 marks · Q18, S25–26, R66
+
+- **Givens:** From/To matrix on A to D, rows A: 0 2 1 0; B: 1 0 1 1; C: 1 1 2 2; D: 1 0 3 1.
+- **(a) [3]** Draw the directed graph: A→B twice, A→C, B→A, B→C, B→D, C→A, C→B, two loops at C, C→D twice, D→A, D→C three times, one loop at D. B1 a directed graph partly correct; B1 the loops at C and D; B1 fully correct.
+- **(b) [1]** Why directed: the matrix is not symmetric. E1.
+- **Topic (J):** graphs and their matrices.
+- **Report:** straightforward, but a number took the entries to be lengths and argued from unequal distances.
+- **Check:** agrees with the answer to (b); disagrees with the scheme's drawing.
+- **Printed defects:** the scheme's graph does not match the matrix: B–C has two arcs each way, C→D has one arc, and C has one loop.
+
+### L2-20 · shortest piping (spanning tree) for rows of plants · 9 marks · Q18–19, S26–27, R66
+
+- **Givens:** plants 1 m apart in rows 2 m apart; water mains 5 m from the first plant. The picture shows rows of 8, 8, 8, 3, 3 (30 plants).
+- **(a) [3]** Show 376 m for 365 plants (seven rows of 50 and one of 15): along rows 7×49+14 = 357, between rows 7×2 = 14, mains 5. M1, M1, A1.
+- **(b) [1]** Least length for 30 plants: scheme 29+5 = 34 (one row). B1.
+- **(c) [3]** m rows of n plants: m(n−1) + 2(m−1) + 5 = mn+m+3. M1 along rows or between rows; A1 the other; A1 cao.
+- **(d) [2]** x plants in rows of 60: m = x/60, so 61x/60 + 3. M1, A1 cao.
+- **Carries:** (c) into (d).
+- **Report:** a good discriminator, a number scoring full marks; only the most able handled the algebra in (d).
+- **Check:** agrees on (a), (c), (d). (b) is ambiguous (J): 34 is right if the layout is free, but the picture's layout of 30 plants needs 38.
+- **Printed defects:** the scheme prints "Mairs" for mains, and writes the (d) expression as 61n/60+3 although the question uses x.
