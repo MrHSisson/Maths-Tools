@@ -84,7 +84,7 @@ Q p1; S p2; R p22. Series, year, level: not printed.
 
 **Expected layout:** the cycle as a letter sequence with the sum of its arcs; the tree arcs listed with total, then the two arcs at A. **Bare answer:** scheme silent; both (a) and (b) method marks are worded in terms of arcs shown.
 
-**Valid alternatives:** none for the cycle or tree (no ties). Every start gives a different-sized bound (A 111, B 110, C 115, D 124, E 111, F 111; script), which this question does not ask. True shortest tour 108 (brute force): A B C E D F A.
+**Valid alternatives:** none for the cycle or tree (no ties). The bound depends on the start (A 111, B 110, C 115, D 124, E 111, F 111; script); this question asks only for A. True shortest tour 108 (brute force): A B C E D F A.
 
 **Report (R p22):** (a) "just over three-quarters" got both marks; some left off the return arc, some built a spanning tree instead. (b) over 60% got all three; most common loss was a wrong arc in the tree. (c) just under two-thirds got the mark.
 
