@@ -43,8 +43,8 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["DB", {
     title: "Networks",
-    status: "Built and audited twice by agents; second-round fixes not yet rechecked. Exam chains not yet written. Not independently approved.",
-    sections: [...start, ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1", "Exam questions: legacy 1"], ["exam-record-legacy2", "Exam questions: legacy 2"],
+    status: "Built and audited twice by agents; second-round fixes not yet rechecked. Exam chains and question styles written, not yet checked. Not independently approved.",
+    sections: [...start, ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1", "Exam questions: legacy 1"], ["exam-record-legacy2", "Exam questions: legacy 2"],
       ["cases", "Textbook questions"], ["cases-oxford", "Textbook questions: Oxford"], ["books-notes", "Textbook notes"], ["books-notes-oxford", "Textbook notes: Oxford"], ...end],
   }],
   ["DD", {
