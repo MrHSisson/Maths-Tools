@@ -1,6 +1,6 @@
 # DC Network flows: current-specification exam record (C-1 to C-17)
 
-Built by one agent from C.pdf (21 pages), Cm.pdf (18 pages), AS.pdf and spec.pdf, judged from page images. Every part was solved (by hand, then by a cut and flow script) before the scheme was read. Not independently audited.
+Built by one agent from C.pdf (21 pages), Cm.pdf (18 pages), AS.pdf and spec.pdf, judged from page images. Every part was solved (by hand, then by a cut and flow script) before the scheme was read. Checked by an agent audit (round 1), corrections applied; not independently approved.
 
 ## Specification wording (read from the two specification pages)
 
@@ -38,7 +38,7 @@ So augmentation, lower capacities and restricted nodes are A level only; cuts, t
 | C-6 | 7 | 5 | 16–17 | 5 | supersink in words, cut, judge claim | DC2, DC3, DC4, DC6 |
 | C-7 | 8 | 6 | 17 | 4 | cut value, find a cut, deduce bound | DC2, DC3 |
 | C-8 | 8 | 6 | none | 4 | two drawn cuts, add supersink | DC2, DC4 |
-| C-9 | 9–10 | 7–8 | 17 | 10 | supersink with lower bounds, augment, prove, judge claim | DC3, DC4, DC5, DC6 |
+| C-9 | 9–10 | 7–8 | 17 | 10 | supersink with lower bounds, augment, prove, judge claim | DC2, DC3, DC4, DC5, DC6 |
 | C-10 | 11 | 8 | none | 1 | cut with lower capacities (circle) | DC2, DC6 |
 | C-11 | 12 | 8 | none | 1 | what a cut implies (circle) | DC2, DC3 |
 | C-12 | 13 | 8 | none | 1 | sources and sinks (tick) | DC4 |
@@ -46,7 +46,7 @@ So augmentation, lower capacities and restricted nodes are A level only; cuts, t
 | C-14 | 15–17 | 9–10 | 18 | 10 | cut, potential increases, augment, upgrade a pipe | DC2, DC3, DC5 |
 | C-15 | 17 | 11 | 18 | 6 | cut, deduction, supersource and supersink | DC2, DC3, DC4 |
 | C-16 | 18–19 | 12 | none | 4 | all cuts, max flow, a maximal flow | DC2, DC3 |
-| C-17 | 19–21 | 13–15 | none | 11 | forced flows, impossibility, augment, prove, restricted node | DC3, DC5, DC6, DC7 |
+| C-17 | 19–21 | 13–15 | none | 11 | forced flows, impossibility, augment, prove, restricted node | DC2, DC3, DC5, DC6, DC7 |
 
 17 entries, 81 marks by printed totals. **Part marks do not add to the printed total in one entry only: C-17 (parts 9, total 11).**
 
@@ -200,7 +200,7 @@ q8, s6, no report. 4 marks = 1 + 1 + 2. DC2, DC4 (J).
 
 ## C-9 Gas pipes with lower capacities
 
-q9–10, s7–8, r17. 10 marks = 2 + 4 + 2 + 2. DC3, DC4, DC5, DC6 (J).
+q9–10, s7–8, r17. 10 marks = 2 + 4 + 2 + 2. DC2, DC3, DC4, DC5, DC6 (J).
 - **Given:** Figure 1, m³ s⁻¹, lower,upper with circled initial flow 73. SA 11,25 (f 23); SB 7,38 (f 33); SC 4,19 (f 17); DA 3,6 (f 6); AG 5,17 (f 17); AE 4,16 (f 12); DE 3,17 (f 7); EG 2,25 (f 9); EH 10,26 (f 10); BD 4,19 (f 17); BF 0,10 (f 10); BC 3,13 (f 6); DF 2,14 (f 4); CF 10,25 (f 23); FH 10,40 (f 37). Figure 2 is a blank copy for working.
 
 **(a)** (2) Add supersink T.
@@ -225,7 +225,7 @@ q9–10, s7–8, r17. 10 marks = 2 + 4 + 2 + 2. DC3, DC4, DC5, DC6 (J).
 - Steps: AG is not in the minimum cut, so the maximum stays 79; claim wrong (checked with AG unlimited).
 - Scheme: M1 AG is not currently limiting the maximum; R1 says why and concludes the claim is wrong. Typical reason: flow into A is already at its maximum.
 - Report: many argued AG could take no more even if enlarged, which is wrong since flow on AE could be redirected; better answers said AG is not in the minimum cut, or flow into A is at its maximum; the best ended by saying the claim is incorrect.
-- Note (J): "not in the minimum cut" is the cleaner reason; SA is full, but flow can also reach A through DA.
+- Note (J): in the final flow SA (25) and DA (6) are both at upper capacity, so flow into A is indeed at its maximum, 31; "not in the minimum cut" is still the more complete reason.
 
 ## C-10 Cut with lower capacities (circle)
 
@@ -324,7 +324,7 @@ q18–19, s12, no report. 4 marks = 1 + 1 + 2. DC2, DC3 (J).
 
 ## C-17 Lower and upper capacities, then a restricted node
 
-q19–21, s13–15, no report. **Printed total 11; printed part marks are 1, 1, 1, 2, 1, 1, 2 = 9.** The scheme gives (c)(ii) three marks, not the printed 1, and totals 11. DC5, DC6, DC7 (J).
+q19–21, s13–15, no report. **Printed total 11; printed part marks are 1, 1, 1, 2, 1, 1, 2 = 9.** The scheme gives (c)(ii) three marks, not the printed 1, and totals 11. DC2, DC3, DC5, DC6, DC7 (J).
 
 **First network** (litres per second): SA 3,7; SB 1,4; SC 1,3; AB 3,5; AD 4,5; DE 1,5; DT 3,4; CB 1,4; BE 0,1; BG 5,8; EF 2,8; FT 0,7; FG 2,4; CG 2,4; GT 6,10.
 
@@ -338,9 +338,11 @@ q19–21, s13–15, no report. **Printed total 11; printed part marks are 1, 1, 
 - Scheme: E1, the same maximum-in, minimum-out argument at E.
 
 **(b)** (1) Explain why a flow of 11 is impossible.
-- Steps: a cut's least possible flow: AD 4 (forced) + BE 1 (forced) + BG 5 + CG 2 = 12 > 11.
+- Steps: a cut's least possible flow: AD 4 (its lower capacity) + BE 1 (forced, from (a)(ii)) + BG 5 + CG 2 = 12 > 11.
+- The question asks only why 11 is impossible; it is the scheme's marking instruction that asks for a cut.
 - Scheme: E1, an explanation using a cut; its cut is written {S,A,B,C} / {D,E,G,T}.
-- Alternative (node argument): SA 7, SC 3 and SB ≥ 2 force at least 12; not a cut argument, and the instruction asks for a cut (J: may not score).
+- Two other valid cuts need no forced value: {S,A,B,C,D,E} / {F,G,T}, least flow DT 3 + EF 2 + BG 5 + CG 2 = 12; and {S,A,B,C,D,E,F} / {G,T}, least flow DT 3 + FT 0 + FG 2 + BG 5 + CG 2 = 12. No arc runs back across either. With bare lower capacities the scheme's cut gives only 11.
+- Alternative (node argument): SA 7, SC 3 and SB ≥ 2 force at least 12; not a cut argument, and the marking instruction asks for a cut (J: may not score).
 - **Defect:** the scheme's cut leaves out node F (s13); the sink side should be {D,E,F,G,T}.
 - Note: feasible flows are 12 to 13.
 
@@ -377,6 +379,7 @@ q19–21, s13–15, no report. **Printed total 11; printed part marks are 1, 1, 
 | C-6 | s5 | typical solution uses gallons per minute, not per second |
 | C-9 | s7 | new arcs called "GT and GH" (means GT, HT) |
 | C-11 | q12 | cut printed {S,S,B} (means {S,A,B}) |
+| C-14 | r18 | report on (b)(i) speaks of upper and lower capacities; C-14 has upper capacities only |
 | C-17 | q19–21 | part marks sum to 9, total 11; (c)(ii) shows 1, scheme gives 3 |
 | C-17 | s13 | cut in (b) omits node F |
 | C-17 | s14 | three residual values missing from the (c)(i) diagram |
@@ -385,7 +388,7 @@ q19–21, s13–15, no report. **Printed total 11; printed part marks are 1, 1, 
 ## Where this record differs from or goes beyond the scheme
 
 - C-7(b): a second cut of value 300 exists; the scheme shows one.
-- C-9(d): the scheme's typical reason (flow into A at maximum) is weaker than "AG is not in the minimum cut" (J).
+- C-9(d): the scheme's typical reason (flow into A at maximum) is less complete than "AG is not in the minimum cut" (J).
 - C-6: the network's real maximum is 54, well below both cuts in the question. C-7: 275. C-11: 50. None of these changes a marked answer.
 - All other numerical answers agree with the schemes.
 

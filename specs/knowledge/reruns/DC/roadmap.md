@@ -1,6 +1,6 @@
 # DC Network flows: roadmap
 
-Status: self-checked, audit pending, not independently approved.
+Status: built and audited by agents (audit round 1 applied; its fixes are not rechecked). Not independently approved.
 
 A readable account of the topic in the order students meet it. Sources are cited as: exam entries C-1 to C-17 ([current record](exam-record-current.md)) and L-1 to L-36 ([legacy record](exam-record-legacy.md)); textbook rows by book and page ([cases](cases.md), [book notes](books-notes.md)): C3 = Cambridge ch 3 (PDF page), H5 = Hodder ch 5, O12 = Oxford 12.7, O28 = Oxford 28.2 (printed pages). (J) marks a judgement of this folder.
 
@@ -29,8 +29,8 @@ Books start in different places (see [catalogues §1](catalogues.md)). The order
 ### 2.1 Networks and flows (DC1)
 
 - A network has nodes joined by directed arcs; each arc has a **capacity**, the most it can carry (C3 p3; O12 p392).
-- A **flow** puts an amount on each arc, between 0 (or the lower capacity, 2.7) and the capacity, such that at every node other than the source and sink the total in equals the total out (**conservation**) (C3 p3; H5 p75; O12 p392). Such a flow is **feasible**.
-- A **source** has only arcs leading out and a **sink** only arcs leading in (H5 p76; asked in C-5, C-12, C-15, L-3, L-11, L-22, L-23).
+- A **flow** puts an amount on each arc, between 0 (or the lower capacity, 2.7) and the capacity, such that at every node other than the source and sink the total in equals the total out (**conservation**) (C3 p3; H5 p76; O12 p392). Such a flow is **feasible**.
+- A **source** has only arcs leading out and a **sink** only arcs leading in (H5 p76; asked in C-5, C-12, C-15, L-3, L-11, L-18, L-22, L-23).
 - The **value** of the flow is the total leaving the source, which equals the total entering the sink (O12 p392; used to find an unknown in C-3).
 - An arc carrying its full capacity is **saturated** (C3 p5; H5 p76; O12 p393).
 - Reading a given flow: unknown flows follow from conservation (C-3, L-3, L-23, L-32; H5 p79 Q5; C3 p20–21 MP11).
@@ -50,13 +50,14 @@ Books start in different places (see [catalogues §1](catalogues.md)). The order
 - Hence a flow and a cut with the same value prove each other: the flow is maximum and the cut minimum (C3 p7 tip; C-1, C-2, C-9, L-32).
 - A flow below one particular cut proves nothing about optimality, and one cut above the flow does not give the maximum (C-3 report: many said the maximum equals 27 from one cut; L-13, L-15, L-19 reports).
 - At a maximum flow, the arcs of a minimum cut that go forwards are full and those going back are at their least (zero, or the lower capacity). C3 key point 3.6 says "all cut arcs" are saturated, which is true of the forward arcs only (books-notes warning 4).
+- Some questions ask for an argument about one arc or one delivery pattern: total what can enter and leave the nodes, which bounds an arc (L-31(c)) or shows the pattern cannot happen (L-33(e)).
 - "Some arcs are saturated, so the flow is maximum" is valid only if those saturated forward arcs, with any backward arcs at their least, form a cut separating S from T (J; books-notes warning 3).
 
 ### 2.4 Several sources or sinks (DC4)
 
 - Add a **supersource** joined by arcs to each source, and a **supersink** joined from each sink (spec DC4; C3 p8 key point 3.7; H5 p79; O12 p397).
-- Each new arc must be large enough not to restrict the flow: at least the total that can leave that source or enter that sink (C3 p8; O12 p397). Larger values are accepted by the books (H5 p79) and "at least" values by legacy schemes (L-4, L-33). "Exactly the total" is one safe choice, not a rule (books-notes warning 5).
-- A supply limit at a source becomes the capacity of its new arc (H5 p84 Ex5.2 Q1).
+- With no stated limit, each new arc must be large enough not to restrict the flow: at least the total that can leave that source or enter that sink (C3 p8; O12 p397). Larger values are accepted by the books (H5 p79) and "at least" values by legacy schemes (L-4, L-33). "Exactly the total" is one safe choice, not a rule (books-notes warning 5).
+- **Exception:** where a supply limit is given at a source (or a demand limit at a sink, J), the new arc takes the limit, even when it is below the total leaving that source (H5 p84 Ex5.2 Q1, Q4). In Q1, using the totals instead gives a maximum of 29, not 27.
 - With lower capacities the new arc from a pure sink gets the sum of the lower and of the upper capacities entering that sink (C-9: GT 7,42 and HT 20,66).
 - Adding these nodes does not change the maximum flow (C-2(c)(ii)).
 - The dummy nodes and arcs are removed when stating the answer on the original network (O28 p874).
@@ -85,7 +86,7 @@ The routes chosen and the final pattern need not be unique; the maximum value is
 - Each arc carries a pair, lower then upper, and its flow must lie between them (C3 p12 key point 3.10; H5 p86; O28 p869).
 - Forced flows: at a node, if the most that can come in equals the least that must go out, every arc involved is fixed (C-17(a)).
 - **No feasible flow**: a node whose least inflow exceeds its greatest outflow, or the reverse, proves it (L-1(b), L-27(b); C3 p15 Q4; O28 p872 Q6b). The same test applied to a group of nodes can show infeasibility that no single node shows (C3 MP9: see books-notes warning 1). Passing the node-by-node test does not prove a flow exists (books-notes warning 2).
-- A required value can be impossible because some cut forces more: the least flow across a cut is the lower capacities forwards minus the upper capacities backwards (J; checked by script, [coverage](coverage.md)). C-17(b) uses a cut in this way, with one arc's forced value.
+- A required value can be impossible because some cut forces more: the least flow across a cut is the lower capacities forwards minus the upper capacities backwards (J; checked by script, [coverage](coverage.md)). C-17(b) uses a cut in this way: the scheme's cut needs one arc's forced value, and two other cuts give 12 from the printed lower capacities alone (record C-17(b)).
 - Cut value: upper capacities forwards minus lower capacities backwards (2.2). The theorem then applies whenever a feasible flow exists (checked by script on random small networks, [coverage](coverage.md)).
 - Augmentation is the same as 2.6 with potential decrease = flow − lower. It must start from a feasible flow, not zero (C-9 report).
 - In the exam entries with lower capacities and augmentation, the starting flow is given complete or partly (C-9, C-17, L-5, L-10, L-12, L-14, L-16, L-17). Books also ask students to find one (O28 p872 Q6).
@@ -104,29 +105,33 @@ The routes chosen and the final pattern need not be unique; the maximum value is
 | A cut (sets, curve or arcs) | value: forward upper − backward lower | AS (lower capacities: A level) |
 | "What can be deduced" from a cut | maximum ≤ cut value | AS |
 | A flow and a cut with equal value | maximum by the theorem, say so by name | AS |
-| Several sources or sinks | add supersource / supersink, capacities at least the totals | AS |
+| Several sources or sinks | add supersource / supersink: upper capacities at least the totals, or the stated supply (demand, J) limit; with lower capacities (A level) each new arc's lower is the sum of the lowers | AS |
 | Small network, all-cuts table | smallest cut = maximum; then give a flow | AS |
 | A maximum flow, no start given, upper only | inspection, or augment from zero; prove with a cut | AS by inspection; augmentation A level |
 | A starting flow | label increases and decreases, augment, prove | A level |
+| Unknown flows in a part-given flow | conservation at each node | AS |
+| Show an arc is limited, or a delivery pattern is impossible | argue from what can enter and leave the nodes (L-31(c), L-33(e)) | AS (J) |
+| Forced arcs, or a value that cannot be achieved, with lower capacities | node in/out argument, or least flow across a cut (C-17(a), (b)) | A level |
 | Lower capacities | keep every arc within both bounds; augment from a feasible flow | A level |
 | Node limit | split the node, or argue the reduction and check rerouting | A level |
 
 ## 4. How it is examined
 
-Counts over all entries, by script, are in [catalogues §6](catalogues.md). Marks and alternative answers are in the records; chains are in chains.md (written after the audit).
+Counts over all entries, by script, are in [catalogues §6](catalogues.md). Marks and alternative answers are in the records; exam chains (chains.md) are not written yet.
 
 - **Current specification** (17 entries, 81 marks by printed totals). Augmentation appears in 4 entries (C-4, C-9, C-14, C-17; 39 marks). Most others are short cut, supersource and theorem questions, including tick-box and circle-the-answer items (C-1, C-5, C-10, C-11, C-12, C-13). "Judge a claim" occurs in C-2, C-4, C-6, C-9; interpretation in context in C-14(a)(ii); explaining forced or impossible flows in C-17.
-- **Legacy** (35 DC entries, 411 marks): 31 involve augmentation, 17 of them with a potential-labelling step; 18 ask to find or list a cut. Legacy styles that lie beyond AS: augmentation, lower capacities, node limits (J).
+- **Legacy** (35 DC entries, 411 marks): 31 involve augmentation, 17 of them with a potential-labelling step; 21 ask to find or list a cut; 25 ask to confirm, prove or justify the maximum and 29 ask for that or a bound. Legacy styles that lie beyond AS: augmentation, lower capacities, node limits (J).
 - No entry in either pack prints a series, year, paper or level, so no entry can be assigned to AS or A level with certainty.
 
 ## 5. How students go wrong
 
 Summarised from reports and book warning boxes; full list with sources in [catalogues §8](catalogues.md).
 
-- Cut values: counting backward arcs, using upper where lower is needed, or ignoring direction (C-2, C-6, L-5, L-10, L-12, L-14, L-19, L-25; C3 p12).
+- Cut values: counting backward arcs, using upper where lower is needed, or ignoring direction (C-2, C-6, L-5, L-10, L-12, L-19; C3 p12). The L-14 and L-25 reports say cut values were often wrong without giving a cause.
 - Theorem: not naming it, saying the maximum equals a single cut, or thinking a smaller cut still has to be ruled out after a match (C-2, C-3, C-7, C-9, L-13, L-15).
 - Augmentation: only one direction of arrows, starting from zero instead of the given flow, stopping before a backward step, unreadable crossings-out (C-9, C-14, L-4, L-6, L-8, L-9, L-11).
 - Cuts read from the final flow diagram, where every cut has the same value of flow, instead of from the capacities (L-5, L-10, L-12, L-16).
+- Working: giving only the final flow instead of showing each path or augmentation (L-20 to L-24, L-27); with several sources and sinks, augmenting from one side only (L-23).
 - Context: answering in network words without units (C-14).
 
 ## 6. AS against A level, book by book

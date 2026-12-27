@@ -90,7 +90,7 @@ Printed errors are flagged ⚠ here and listed in [books-notes.md](books-notes.m
 |---|---|---|---|---|---|
 | H5 p82–83 Example 5.2 | 6n/8a, initial flow | augment to a maximum with labels; justify | upper | worked labelling ⚠ (false sentence; final diagram arrow) | 14 |
 | H5 p84 Ex5.2 Q1 | gas network in context: three supplies with availabilities, 8n/9a | add single source and sink; maximum by inspection with pipe flows; prove | supersource arcs carry availability | supply limits as dummy-arc capacities | 27 |
-| H5 p84 Ex5.2 Q2 | Ex5.1 Q1 network | augment to a maximum; prove | — | reuse | 15 |
+| H5 p84 Ex5.2 Q2 | Ex5.1 Q1 network | augment to a maximum; prove | — | reuse | 27 |
 | H5 p84 Ex5.2 Q3 | Ex5.1 Q3 network | augment to a maximum | — | reuse | 20 |
 | H5 p84 Ex5.2 Q4 | 9n/14a, two sources with supply limits, three sinks | add supersource and supersink; maximum and amount to each sink | supply limits | split between sinks is not unique | 47 |
 | H5 p84 Ex5.2 Q5 | 6n/8a, capacities and circled flows | minimum cut; why the current flow is not maximal; an augmenting path and new flows | — | path goes backwards along one arc | cut 22; flow now 19; extra 3 |
@@ -118,7 +118,7 @@ Printed errors are flagged ⚠ here and listed in [books-notes.md](books-notes.m
 
 | Locator | Given | Asked | Conditions | What differs | Checked (mine) |
 |---|---|---|---|---|---|
-| O12 p393 Example 1 | 6n/11a with circled flow, two unknowns | unknown flows; value; saturated arcs | feasible flow | conservation | 6, 6; 15; three arcs |
+| O12 p393 Example 1 | 6n/10a with circled flow, two unknowns | unknown flows; value; saturated arcs | feasible flow | conservation | 6, 6; 15; three arcs |
 | O12 p394 Example 2 | 6n/9a, three drawn cuts | cut set, source and sink sets, capacity of each | backward arc in one | three descriptions of a cut ⚠ (one sum) | 16 and 22 correct; first sum does not match the figure |
 | O12 p395 Example 3 | 4n/5a | all cuts and capacities; maximum | — | exhaustive cuts ⚠ (one cut set) | 13 |
 | O12 p395 Example 4 | 6n/9a | minimum cut by inspection; matching flow | — | "look at the smallest capacities" heuristic (not general) | 7 |

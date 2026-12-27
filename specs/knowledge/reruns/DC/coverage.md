@@ -1,6 +1,6 @@
 # DC coverage
 
-Status: self-checked, audit pending, not independently approved.
+Status: built and audited by agents (audit round 1 applied; its fixes are not rechecked). Not independently approved.
 
 ## Sources read by the record builders
 
@@ -35,8 +35,18 @@ Limits recorded by the builders: current figures read at 95 dpi with zooms where
 
 See [catalogues §2](catalogues.md). Every clause DC1–DC7 has textbook rows and at least one exam entry; DC7 has one current entry (C-17, restricted node) and five legacy node-limit entries (L-8, 11, 18, 21, 22).
 
+## Audit round 1 (agents)
+
+| Part | Report | Result | Not checked by it |
+|---|---|---|---|
+| Current record and specification | [agent-audit/dc-a1-current.md](agent-audit/dc-a1-current.md) | no blockers, 11 discrepancies | legacy and textbook material |
+| Legacy record | [agent-audit/dc-a1-legacy.md](agent-audit/dc-a1-legacy.md) | 1 blocker, 9 discrepancies | not every number on scheme labelling diagrams or every scheme final-flow arrow |
+| Textbooks | [agent-audit/dc-a1-books.md](agent-audit/dc-a1-books.md) | 1 blocker, 5 discrepancies | exam records and claims resting on them |
+
+The findings are applied ([correction register](correction-register.md)). The fixes have not been rechecked by another agent.
+
 ## Not done
 
-- No independent audit yet.
+- No audit round 2; no check by a person.
 - chains.md and styles.md not written.
 - Entries are not dated or assigned to a level (nothing printed).

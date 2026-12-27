@@ -12,7 +12,7 @@ Every page of the four extracts was viewed as an image: C3 1–21, H5 75–89, O
 2. A node-by-node in/out check can prove a network infeasible but cannot prove it feasible. C3 MP9 passes the check at every node and is still infeasible (J). O28 p869 reads as if the node check were the only way a flow can fail to exist.
 3. "Saturated, so maximal" is true only when the saturated arcs separate S from T (J). O28 p865, p867, p874 and p875 use the short form; in each of those cases the arcs happen to form a cut.
 4. C3 key point 3.6 says every arc of a minimum cut is saturated (p6–7). This is true of forward arcs only; backward arcs carry zero (or their lower capacity). WE3.3's own minimum cut shows it (J).
-5. Supersource and supersink arcs only need to be **at least** large enough. "Exact total" is one safe choice, not a rule.
+5. With no stated limit, supersource and supersink arcs only need to be **at least** large enough; "exact total" is one safe choice, not a rule. **Exception:** where a supply limit is given (or a demand limit, J), the new arc takes the limit, even if it is below the total out of that source (H5 p84 Ex5.2 Q1: maximum 27 with the limits, 29 with totals; Q4 has limits below the totals too, though its maximum is 47 either way).
 
 ## Starting point and order, book by book
 
@@ -44,7 +44,7 @@ C3 and O28 teach lower capacities before node limits (O28 puts multiple sources 
 | Augmentation labels | potential increase / potential decrease, two arrows beside each arc (p11) | two opposite curved arcs per arc, or labels on one arc; "backflows" (p80–86) | "potential flow" / "potential backflow", arrows with old values struck through (O28 p866) |
 | Recording paths | list | table of route and flow | table of augmenting path and flow (O28 p867) |
 | Lower bounds | "lower, upper" capacity | "lower, upper" capacity | "minimum" and "maximum" capacity |
-| Dummy arcs | at least the total in or out of that node (p8) | any large value, or the exact total (p79) | "at least" (O12 p397); exact totals in O28 Example 4; dummy arcs drawn dashed |
+| Dummy arcs | at least the total in or out of that node (p8) | any large value, or the exact total (p79); a stated supply limit becomes the arc's capacity (p84) | "at least" (O12 p397); exact totals in O28 Example 4; dummy arcs drawn dashed |
 | Node limits | split into two nodes joined by an arc; limit stated in words | "nodes of restricted capacity", split B₁, B₂ | "modified network"; limit printed circled beside the node |
 
 All three agree that an arc from the sink side to the source side adds nothing to a cut with upper capacities only, and that its lower capacity is subtracted when there is one (C3 p12; H5 p86; O28 p869). O12 and O28 state the theorem with the same content; O28 p864 writes its name with a comma.
@@ -91,6 +91,7 @@ Flow patterns are usually not unique, and so are routes of augmentation; the val
 
 | Where | Problem |
 |---|---|
+| p75 Note | conservation is stated for every node with no exception for source and sink (p76 gives the exception) |
 | p77 Fig 5.5 text | a cut's value is described as a sum of "flows" where capacities are meant; one arc is named back to front |
 | p83 Example 5.2 | says every arc leaving C is at zero; one carries 7. The correct reason is the cut {S,B,C} = 14 |
 | p83 Fig 5.23 | final flow diagram draws arc CD from D to C, contradicting Fig 5.19 and conservation |
@@ -110,6 +111,7 @@ Flow patterns are usually not unique, and so are routes of augmentation; the val
 
 | Where | Problem |
 |---|---|
+| p864 | the conservation condition says inflow equals outflow at every node, with no exception for S and T |
 | p864 margin | refers back to "Ch12.8"; the earlier section supplied is 12.7 (J: may follow another numbering) |
 | p865 last diagram | arc AB is labelled with capacity 0 (left over from the spare-capacity drawings); its capacity is 3 |
 | p867 Example 2(b) | word "theorem" doubled |
@@ -123,4 +125,6 @@ Flow patterns are usually not unique, and so are routes of augmentation; the val
 - O12 12.7B Q1, Q2, Q3 are the same networks as O28 28.2B Q1, Q2, Q4, re-asked with augmentation.
 - O28 p864's network is O12 p394 Example 2 with one capacity changed.
 - O28 28.2A Q2 and Q5 reuse the shapes of O12 12.7A Q1c and Q1d with other values.
+- O28 p873 Example 4 is the O12 p397 supersource illustration with the labels C and D swapped.
+- O28 28.2A Q1 reuses the shape of O12 12.7A Q1a, and O28 28.2A Q4 that of O12 12.7A Q4.
 - C3 reuses one shape for WE3.4–WE3.6 and one network for WE3.3 and WE3.8; H5 reuses Ex5.1 and Ex5.2 networks in later exercises.

@@ -1,6 +1,6 @@
 # DC network flows: legacy exam record
 
-Status: built by one agent from the legacy packs; not yet audited.
+Status: built by one agent from the legacy packs; checked by an agent audit (round 1), corrections applied. Not independently approved.
 
 ## Sources, coverage and method
 
@@ -163,7 +163,7 @@ Givens (people per minute), sources A and G, sink X: AB 16, AC 8, CB 15, GC 7, G
 
 - **(a)** [1] Cut value 40+27+0+24 = 91 (ED runs back). B1.
 - **(b)** [3] ABDX 16, GFBX 18, GHEX 20. B1 each.
-- **(c)(i)** [5] Labelling from that flow (54) to 85. Scheme: M1 one feasible route with extra flow; A1 two more routes, total flow at least 80; A1cso all routes, total 85; M1 forward and backward values, at least 8 arcs "correct", directions clear; A1cso augmented values. Printed set: GCBX 7, ACBX 8, GHFDX 11, GHEDBX 4, GFDBX 1 (GHEDBX goes back along BD).
+- **(c)(i)** [5] Labelling from that flow (54) to 85. Scheme: M1 one feasible route with extra flow; A1 two more routes, total flow at least 80; A1cso all routes, total 85; M1 forward and backward values, at least 8 arcs "correct", directions clear; A1cso augmented values. Printed set: GCBX 7, ACBX 8, GHFDX 11, GHEDBX 4, GFDBX 1 (GHEDBX and GFDBX both go back along BD).
 - **(c)(ii)** [2] 85 (B1) and a flow (B1). Scheme flow: AB 16, AC 8, CB 15, GC 7, GF 19, GH 35, HF 11, HE 24, FB 18, FD 12, BX 38, BD 11, DX 27, ED 4, EX 20.
 - **(d)** [2] Only 45 per minute may pass through B: new maximum 81. M1 "their" AB+CB+FB minus 45 (4 fewer); A1cao 81.
 - Alternatives: four minimum cuts, source sides {A,G,H}, {A,C,G,H}, {A,F,G,H}, {A,C,F,G,H}. Own check of (d) by splitting B: 81.
@@ -326,7 +326,7 @@ Givens (people per minute): SU 17, SX 24, UV 7, UX 5, UY 9, XV 8, XY 13, YV 6, V
 - **(c)(i)** [6] Label from 22 and augment to 37: SUVWT 7, SXVZT 7, SXVWZT 1. M1 flows from (b) shown (preferably as backward); M1 A1 first new flow; m1 A1 second; A1 third. Many possibilities.
 - **(c)(ii)** [2] A flow (B1): SU 16, SX 21, UV 7, UX 0, UY 9, XV 8, XY 13, YV 0, VW 8, VZ 7, YW 9, YZ 13, WZ 1, WT 16, ZT 21; value 37 (B1).
 - **(c)(iii)** [2] A cut of 37: M1 attempt through saturated arcs; A1 UV, UY, XV, XY.
-- Report: (a) 44 "very common" (counting YV); "a number" said max flow equals the cut and scored nothing; (b) "almost all" correct; (c) show existing and spare flow as two figures, cross through lightly, setting out needs "much greater attention"; cut accepted drawn, as a list of arcs, or as the two vertex sets, each for full marks.
+- Report: (a) 44 "very common" (counting YV); "a number" said max flow equals the cut and scored nothing; (b) "almost all" correct; (c) show existing and spare flow as two figures, cross through lightly, setting out needs "much greater attention"; the maximum was usually stated but not always shown correctly on the diagram; cut accepted drawn, as a list of arcs, or as the two vertex sets, each for full marks.
 - Printed defect: the line giving the vertex-set form of the cut sits under (c)(ii) instead of (c)(iii) (p43).
 - Own check: agrees; minimum cut unique ({S,U,X}). Scheme flow checked: conserved.
 
@@ -363,7 +363,7 @@ Givens (cm³ per second): AE 10, AH 10, BE 20, BF 20, CF 30, CG 30, DG 40, DH 40
 - **(c)** [2] Value of the drawn cut: 180. M1 (20+20+10+10+40+50+30), A1.
 - **(d)(i)** [4] From zero flow augment to the maximum, 180: M1 SCA; M1 one complete flow; A1 final flow (OE): AE 10, BE 20, EI 30, AH 10, DH 40, HI 50, BF 20, CF 30, FI 50, DG 20, CG 30, GI 50.
 - **(d)(ii)** [1] Why maximal: it equals the cut in (c) (own answer; no scheme entry).
-- **(e)** [2] At most 20 through E: 170, by inspection. M1 "their" maximum minus 10; A1 CAO.
+- **(e)** [2] A blank Figure 2 is supplied. At most 20 through E: 170, by inspection. M1 "their" maximum minus 10; A1 CAO.
 - Alternatives: four minimum cuts, including AE, BE, HI, FI, GI.
 - Report: first question with multiple sources; (a), (b) "generally" well answered; "nearly all" valued the cut; (d)(i) full marks only if each augmentation was shown.
 - Printed defects: the question calls the cut X but the figure carries no X label (p46). The scheme has nothing for (d)(ii) and shows only three codes for (d) (pp46-47).
