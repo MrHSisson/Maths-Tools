@@ -283,8 +283,8 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 - **Givens:** symmetric table for A to F. AB22, AC26, AD16, AE30, AF26, BC20, BD32, BE10, BF12, CD34, CE16, CF16, DE34, DF32, EF8.
 - **(a) [4]** Minimum spanning tree: EF, BE, CE or CF (tie), AD, AB; 72. M1 Prim or Kruskal; A3 for the edges, −1 each error.
 - **(b) [6]** Deleting E and deleting F are given as 84; find the other four lower bounds: A 104, B 88, C 88, D 104. M1, M1 (method, for one and for all), A1 each; for example delete A: tree 8+10+16+32 plus 16+22.
-- **Report:** any suitable algorithm allowed in (a); candidates should then have seen that twice the tree is an immediate upper bound, and the explanation of it was poorly answered (the printed question pages show parts (a) and (b) only as recorded here (J)); the last two parts were accessible to all.
-- **Check:** agrees. Optimum 106 (J). Printed defects: "Kruskal" is misspelt in the scheme; the report describes parts that do not match this question's parts (J).
+- **Report:** any suitable algorithm allowed in (a); candidates should then have seen that twice the tree is an immediate upper bound, and the explanation of it was poorly answered; the last two parts were accessible to all.
+- **Check:** agrees. Optimum 106 (J). **Printed defects:** "Kruskal" is misspelt in the scheme; the report mentions an upper bound of twice the tree and its explanation, but the printed question has no such part, so a part seems to be missing (J).
 
 ### L2-28 · Prim from a table · 7 marks · Q24, S34–35, R66
 
@@ -313,3 +313,105 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 - **(b) [1]** Why an upper bound: it is a tour (it may be bettered). E1.
 - **Report:** the majority scored a substantial number of marks, full marks rare.
 - **Check:** agrees. Optimum 305, by A C B D A (J). **Printed defects:** the scheme gives the unit as minutes, the question as km.
+
+### L2-31 · Kruskal from a table · 5 marks · Q26, S36, R67
+
+- **Givens:** symmetric table for A to F. AB12, AC20, AD14, AE15, AF25, BC23, BD7, BE13, BF8, CD16, CE16, CF12, DE20, DF9, EF15.
+- **(a) [4]** Kruskal: BD7, BF8, (DF9 rejected), AB12, CF12, BE13. M1 BD, BF; A1 evidence of method; M1 AB, CF, BE; A1 DF avoided. **Prim or inspection:** 3 of 5.
+- **(b) [1]** Length 52. B1 follow-through.
+- **Report:** the majority scored full marks; working at each stage must be shown for full marks.
+- **Check:** agrees. Printed defects: none found.
+
+### L2-32 · route inspection, gritting and drawing without lifting the pen · 9 marks · Q26–27, S36–37, R67
+
+- **Givens:** network on A to F. AB5, AF8, BC4, BF9, BE13, CE7, CD3, DE3, FE5; total 57. Odd C and F.
+- **(a)(i) [2]** Roads driven twice: C D E F (11). M1 any C–F route, A1 the shortest.
+- **(a)(ii) [2]** A route from A, for example A B C D E F E D C E B F A. M1 route with C–F repeated, A1 follow-through.
+- **(a)(iii) [3]** BE must now be cleared once each way: add a second BE; odd B, C, E, F; repeat BC and EF (new length 79 (J)); for example A B E B C D E C B F E F A. B1 two directed BE; M1 route with BE and EB; A1 with BC and EF repeated.
+- **(b) [2]** Draw the graph without lifting the pen or repeating: exactly two odd vertices, so start at C and finish at F, or the reverse. E1, E1 for any two of: start and finish may differ; only C and F are odd; start C finish F. Alternative: write the whole trail, e.g. F A B F E B C E D C (E2).
+- **Report:** candidates worked with the odd vertices but did not consider the shortest route joining them, the same difficulty arising in (a)(iii); (b) correctly answered.
+- **Check:** agrees; the scheme's three routes are valid. Printed defects: none found.
+
+### L2-33 · four lower bounds by deleted vertex · 11 marks · Q27, S38, R67
+
+- **Givens:** Manchester, Liverpool, Sheffield, Birmingham: ML56, MS61, MB129, LS116, LB150, SB122.
+- **Ask:** delete each town in turn; give the four lower bounds and the best. Delete M: tree LS, SB = 238, plus 56+61 = 355. Delete L: 183+56+116 = 355. Delete S: 185+61+116 = 362. Delete B: 117+122+129 = 368. Best 368.
+- **Working expected:** a table of deleted town, tree, tree length, the two added links, bound.
+- **Scheme:** M1 deletes each; M1 tree of the rest; A4 all trees, −1 each error; M1 adds the two shortest links; A3 follow-through; B1 follow-through 368.
+- **Report:** the syllabus includes several methods for upper and lower bounds (it names shortcutting of spanning trees as one for lower bounds) and candidates are expected to know them all.
+- **Check:** agrees. Optimum 389 (J). **Printed defects:** the question has a typing slip ("wide visit"); the report attaches shortcutting to lower bounds although it gives upper bounds (J).
+
+### L2-34 · Prim for a cable network · 7 marks · Q27–28, S38–39, R67
+
+- **Givens:** network of villages near Accrington: AS4, AR5, AP2, SR3, SW4, RW3, RP5, RH6, WH5, PH3.
+- **(a) [1]** Edges in a minimum spanning tree on n vertices: n−1. B1.
+- **(b) [5]** Prim with a sketch at each stage: AP2, PH3, AS4, SR3, RW3. No start vertex is stated (cable laid from Accrington (J)); no ties. M1, A1 second edge, A1 third follow-through, A1 fourth follow-through, A1 cao all.
+- **(c) [1]** Length 15. B1.
+- **Report:** well answered, many full marks; those who lost marks often used Kruskal; candidates must know both algorithms, their differences and merits.
+- **Check:** agrees. **Printed defects:** Prim is printed as "Prior's???" in the scheme.
+
+### L2-35 · route inspection, gritting · 10 marks · Q29, S39–40, R67
+
+- **Givens:** network on A to G. AC2, AB1.5, CB0.5, CD4, CE3, DE0.75, DG2, EG1, EF1.5, FG2.5, BF0.75; total 19.5. Odd B, D, F, G.
+- **(a) [2]** Why each road cannot be driven once only: odd vertices, so edges must be repeated. E1, E1.
+- **(b) [2]** The pairings of B, D, F, G. M1 A1.
+- **(c) [3]** Sums of shortest distances: BD+FG = 3.25+2.25 (B F E D is 3; with F–E–G 2.5: 5.5); BF+DG = 0.75+1.75 = 2.5; BG+DF = 3.25+2.25 = 5.5. M1, A1 any correct pair, A1.
+- **(d) [3]** Route and length: repeat BF and D E G; 19.5+2.5 = 22; for example A B C D E F B F G E D G E C A. M1 route using BF and DG, A1, B1 22.
+- **Carries:** (b) and (c) into (d).
+- **Report:** (a) and (b) well answered, but candidates assumed the direct road is the shortest between odd vertices, giving numerical errors in (c); very few correct answers to (d).
+- **Check:** agrees; the scheme's route is valid. Printed defects: none found.
+
+### L2-36 · travelling salesman, ice cream changeover (directed) · 6 marks · Q30, S40, R67
+
+- **Givens:** From/To table of times for Vanilla, Lemon, Orange, Raspberry, Coffee, Mint (columns in that order). V: – 40 35 35 42 40. L: 30 – 25 26 30 45. O: 20 45 – 30 35 34. R: 35 40 30 – 40 25. C: 25 35 22 30 – 30. M: 30 40 34 25 35 –. Starts at V and R are already known to take over three hours.
+- **Ask:** find the other four nearest neighbour bounds, only one under 175. L: L O V R M C L = 175. O: O V R M C L O = 175 (the same cycle). C: C O V R M L C = 172. M: M R O V L C M = 175.
+- **Ties:** from V, O and R both 35; it affects the start at V (190 or 192) (J).
+- **Scheme:** M1 M1, then A1 for each of the four in correct order (any nearest neighbour use).
+- **Report:** printed as the first time a scheduling question had been set; very structured; those who followed the instructions scored highly; a number were unsure of nearest neighbour and found four lower bounds by deleting a flavour.
+- **Check:** agrees. Optimum 168 (J). Printed defects: none found.
+
+### L2-37 · minimum connector for passing a message · 9 marks · Q30–31, S41, no report
+
+- **Givens:** table of call costs (pence) among P to V. PQ30, PR50, PS45, PT30, PU35, PV60, QR40, QS40, QT80, QU70, QV55, RS45, RT80, RU70, RV70, ST35, SU60, SV60, TU30, TV60, UV50.
+- **(a) [5]** Prim: least cost to tell everyone: PQ30, PT30, TU30, TS35, QR40, UV50 = 215p (unique). M1 PQ, PT; A1 TU; A1 ST; A1 QR, UV; B1 215p.
+- **(b) [2]** Draw the network used. M1, A1 follow-through.
+- **(c) [2]** Q cannot pass the message on, so Q must be an end: replace QR by SR45; 220p. M1 keeps PQ but not QR; A1 follow-through.
+- **Carries:** (a) into (b) and (c).
+- **Report:** none.
+- **Check:** agrees. Printed defects: none found beyond an unexplained note "for cao: B2" beside the 215.
+
+### L2-38 · travelling salesman bounds and route inspection on the complete graph · 16 marks · Q31–32, S42–43, no report
+
+- **Givens:** symmetric table on 8 places P to W. PQ5, PR4, PS3, PT4, PU5, PV4, PW6, QR7, QS5, QT3, QU5, QV8, QW8, RS6, RT8, RU6, RV3, RW5, ST4, SU6, SV9, SW6, TU7, TV8, TW6, UV8, UW3, VW8.
+- **(a)(i) [4]** Nearest neighbour from P: P S T Q U W R V P = 30. M1 PST, A1 QUW, A1 RVP, B1 30.
+- **(a)(ii) [4]** Tree without P: QT3, RV3, UW3, TS4, QU5, RW5 = 23. M1 QT, RV, UW; A1 TS; A1 QU, RW; B1 23.
+- **(a)(iii) [3]** Lower bound and what it shows: 23+3+4 = 30, equal to (a)(i), so that tour is optimal. M1, A1, A1.
+- **(b)(i) [2]** Why at least four roads are repeated: all 8 vertices have degree 7 (odd); each repeated road repairs at most two. M1 A1.
+- **(b)(ii) [3]** Total is 160; why 172 is possible: the roads of length 3, PS, QT, RV, UW, pair all eight odd vertices, adding only 12. M1, A1, A1.
+- **Carries:** (a)(i) and (ii) into (iii).
+- **Report:** none.
+- **Check:** agrees. Printed defects: none found.
+
+### L2-39 · route inspection and a forced travelling salesman tour · 16 marks · Q33–34, S43–44, no report
+
+- **Givens:** network of paths between huts A to H: AB80, AC50, AH190, BC60, BD60, BF110, BE55, CE50, CG80, FE55, EG50, FG80, DF70, FH60, GH50; total stated 1100. Odd A, B, F, H.
+- **(a)(i) [1]** Why some paths are repeated: odd vertices. B1.
+- **(a)(ii) [4]** AB+FH = 140, AH+BF = 290, AF+BH = 310; length 1240. M1, A1 AB+FH, A1 the other two exceed 140, B1 1240.
+- **(a)(iii) [3]** A route repeating AB and FH; scheme example A H F D B A C G H F B C E G F E B A. M1 A1 A1.
+- **(b)(i) [3]** Nearest neighbour length 470: A C E G H F D B A. M1 A1, A1.
+- **(b)(ii) [1]** Why a tour using AH is longer: 190 plus seven paths of at least 50 each is at least 540. B1.
+- **(b)(iii) [2]** Without AH the tour must use AB, AC, DB, DF, HF, HG, leaving one way to finish (CE, EG). B1, B1.
+- **(b)(iv) [2]** So the shortest tour is 470. One code printed without a number, then A1.
+- **Carries:** (b)(i) to (iii) into (iv).
+- **Report:** none.
+- **Check:** agrees; 470 is the only cycle avoiding AH (J, brute force); the scheme's route is valid. **Printed defects:** an unlabelled dot sits midway along B–C (not a hut); one mark code lacks its number.
+
+### L2-40 · minimum connector from a table · 10 marks · Q34, S45, R67
+
+- **Givens:** walking times (minutes) among A to F: AB20, AC30, AD20, AE15, AF10, BC35, BD30, BE25, BF25, CD30, CE30, CF25, DE15, DF25, EF10.
+- **(a) [5]** Prim from A: AF10, FE10, ED15, AB20, FC25; 80. M1 A1 AF, A1 EF, A1 DE and AB, A1 CF.
+- **(b) [2]** Draw the tree. M1 A1 (times needed only from (c)).
+- **(c) [3]** Every point can be reached from every other in under an hour along the tree: longest paths 55 (B–A–F–E–D and B–A–F–C), others shorter. M1 finds the maximal paths, A1, A1.
+- **Carries:** tree from (a) into (b) and (c).
+- **Report:** extremely well done.
+- **Check:** agrees. Printed defects: none found.
