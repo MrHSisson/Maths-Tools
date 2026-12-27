@@ -355,7 +355,7 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 - **Givens:** network on A to G. AC2, AB1.5, CB0.5, CD4, CE3, DE0.75, DG2, EG1, EF1.5, FG2.5, BF0.75; total 19.5. Odd B, D, F, G.
 - **(a) [2]** Why each road cannot be driven once only: odd vertices, so edges must be repeated. E1, E1.
 - **(b) [2]** The pairings of B, D, F, G. M1 A1.
-- **(c) [3]** Sums of shortest distances: BD+FG = 3.25+2.25 (B F E D is 3; with F–E–G 2.5: 5.5); BF+DG = 0.75+1.75 = 2.5; BG+DF = 3.25+2.25 = 5.5. M1, A1 any correct pair, A1.
+- **(c) [3]** Sums of shortest distances: BD+FG = 3+2.5 = 5.5 (BD by B F E D; FG direct or F E G); BF+DG = 0.75+1.75 = 2.5; BG+DF = 3.25+2.25 = 5.5. M1, A1 any correct pair, A1.
 - **(d) [3]** Route and length: repeat BF and D E G; 19.5+2.5 = 22; for example A B C D E F B F G E D G E C A. M1 route using BF and DG, A1, B1 22.
 - **Carries:** (b) and (c) into (d).
 - **Report:** (a) and (b) well answered, but candidates assumed the direct road is the shortest between odd vertices, giving numerical errors in (c); very few correct answers to (d).
@@ -415,3 +415,106 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 - **Carries:** tree from (a) into (b) and (c).
 - **Report:** extremely well done.
 - **Check:** agrees. Printed defects: none found.
+
+### L2-41 · route inspection, minimum connector and a round tour · 16 marks · Q35, S46–47, no report
+
+- **Givens:** rail network on stations P to W. PQ5, QR5, PS4, PU5, SQ3, QT4, RT4, RW5, ST5, SU5, SV5, TV6, TW4, UV2, VW2; total 64. Odd P, R, S, T, U, W.
+- **(a)(i) [2]** Why at least three tracks are repeated: six odd vertices; pairing them needs at least three. B1 (odd vertices), B1.
+- **(a)(ii) [5]** A shortest inspection that repeats PS or PU: repeat PS, RT and U–V–W (4+4+4); total 76. M1 pairs the six to include PS (or PU), A1 and A1 list pairings, A1 choice with the argument that no pairing can beat 4 per pair.
+- **(b) [4]** Minimum connector: UV, VW, QS, PS, QT, RT, WT = 23, with the tree (unique). M1 A1 M1 A1.
+- **(c)(i) [2]** Home is 25 miles from every station; a round trip visiting all stations is at least 25+25+23 = 73. M1.
+- **(c)(ii) [3]** 73 is impossible because the only minimum connector is not a path; replacing QT by QR gives a path of 24, so 74: home P S Q R T W V U home. A1, B1 M1, A1 (codes as split on S47).
+- **Carries:** (b) into (c).
+- **Report:** none.
+- **Check:** agrees. **Printed defects:** one code is printed "M!" for M1; the codes for (c) do not split 2 and 3 as the question does.
+
+### L2-42 · nearest neighbour and route inspection on a two-price phone network · 10 marks · Q36, S47–48, R67
+
+- **Givens:** 8 offices, each line 1p or 2p. AB2, AD2, AE1, BC1, BE1, BF2, BG2, CF1, CD2, CG2, CH2, DG2, DH2, EF2, FG2, GH1, EH2; total 29. 1p lines: AE, BE, BC, CF, GH.
+- **(a)(i) [3]** A cycle through all 8 from A by nearest neighbour, for example A E B C F G H D A (cost 11 (J)); ties among 2p lines may be broken either way. M1, A1 A1.
+- **(a)(ii) [1]** Why cheapest: it uses all five 1p lines (so 5+3×2). B1.
+- **(b)(i) [4]** Route inspection from A: which lines are used twice. Odd A, B, C, G. Pairings: AB+CG = 4; AC+BG = 3+2 = 5; AG+BC = 4+1 = 5. Repeat AB and CG. M1, A1, A1, A1. **Valid alternative (J):** A to B costs 2 either directly or by A–E–B, so repeating AE, EB and CG is equally cheap; the scheme omits it.
+- **(b)(ii) [2]** No need to return to A: repeat BC only (1p) and end at G. B1, B1.
+- **Report:** (a) well done but, surprisingly, the majority seemed to struggle with the route inspection in (b).
+- **Check:** agrees, with the alternative above. Printed defects: none found.
+
+### L2-43 · spanning trees and isomorphism · 9 marks · Q37, S48, R67
+
+- **Givens:** graph G: a square B, C, E, D with a triangle A, B, C on top; edges AB, AC, BC, BD, CE, DE. Two spanning trees are drawn: T1 = AC, BC, CE, DE; T2 = AB, AC, BD, DE.
+- **(a) [6]** Draw three other spanning trees in which A and D have equal degree. Exactly three exist (J, by enumeration): {AB, BC, BD, CE}, {AB, BC, CE, DE}, {AC, BC, BD, CE}. M1 for subgraphs, A1 for each tree.
+- **(b) [3]** For each, isomorphic to T1, T2 or neither: in the order listed T1, T2, T1. B1 each, follow-through on sensible trees.
+- **Carries:** the trees of (a) into (b).
+- **Topic (J):** graph theory (trees, isomorphism).
+- **Report:** very good attempts at the three trees; only the best spotted the isomorphic pairs.
+- **Check:** agrees. **Printed defects:** (a) is worth 6 but the codes add to 4.
+
+### L2-44 · minimum connector from a table, then a round tour · 10 marks · Q38, S49, R67
+
+- **Givens:** path lengths (m) among A to F, dash meaning no path: AC100, AD110, AE150, AF150, BC180, BD170, BE180, BF160, CD120, DE150, DF140, EF120.
+- **(a) [5]** Least length to clear so all are linked, and which paths: AC, AD, DF, FE, FB; 630. M1, A1 AC, A1 AD and DF, A1 FE and FB, B1 630.
+- **(b) [2]** Draw the connector: M1 A1 follow-through.
+- **(c) [3]** Two more paths allowing a round tour, and its length: BC and DE give A C B F E D A = 820; BC and BE give A C B E F D A = 830. Scheme main answer BC, EB (830), or BC, DE (820) as harder to spot; notes that EC is not a path. M, A1, B1.
+- **Carries:** tree from (a) into (b) and (c).
+- **Report:** practically all made a reasonable effort at Prim on the table, most without error; drawing caused no problems; spotting the two paths was mixed, very few finding BC and DE; an easy final mark was lost by adding the two extra lengths to the connector's length instead of giving the tour's length.
+- **Check:** agrees. The question does not ask for the shortest such tour, so both answer it (J); 820 is the shorter. **Printed defects:** a code is printed "M!".
+
+### L2-45 · route inspection and a short tour of parking meters · 11 marks · Q38–39, S50, no report
+
+- **Givens:** network with numbers of meters per road: AB5, AC8, AD7, BC6, CD6, BF5, BE7, CE8, ED6, DG6, FE9, EG11, FG10; total 94. Odd A, E, F, G.
+- **(a)(i) [1]** Why some meters are passed twice: odd vertices. B1.
+- **(a)(ii) [6]** Fewest meters passed more than once, and a route: AF+EG = 10+11 = 21 (AE+FG = 22, AG+EF = 22); for example A B F G E F B A D G E B C D E C A. M1, A1 two pairings, A1 third, B1 21, M1 A1 route.
+- **(b) [4]** A route from A visiting every junction passing at most 50 meters: for example A B F G D E C A = 48 (J). Scheme example: nearest neighbour A B F E D C A, then go E–G–D to take in G, 50. M1 A1 M1 A1; any sensible route of at most 50, Hamiltonian or not.
+- **Report:** none.
+- **Check:** agrees; the scheme's route is valid. **Printed defects:** the scheme totals A B F E D C A as 41; the listed values 5+5+9+6+6+8 make 39 (and 39 − 6 + 17 gives its 50).
+
+### L2-46 · route inspection, Hamiltonian cycles and relay delays · 18 marks · Q39–40, S51–52, R67
+
+- **Givens:** network on 7 centres. PQ2, QR2, PS3, QS2, RS1, PT4, RV4, ST3, SV3, SU2, TU3, UV3, TV2; total 34. Odd P, Q, R, U.
+- **(a) [5]** Shortest closed route using every link: PQ+RU = 2+3 = 5 (PR+QU = 8, PU+QR = 7); 39. B1 odd vertices, M1, A1, A1 pairings, A1 39.
+- **(b) [4]** Nearest neighbour cycle from S: S R Q P T V U S = 16. M1 A1 A1, B1 16.
+- **(c) [4 for the three parts]** (i) why any cycle through all centres uses a link of length at least 3: two links at U must be used. B1. (ii) why it uses a length-4 link: without PT and RV the network has a bottleneck at S. B1. (iii) hence 16 is shortest: at least 4+3+1+2+2+2+2 = 16. M1 A1.
+- **(d)(i) [2]** 20 s delay at each intermediate centre, reach all centres from S: 16+6×20 = 136 s. M1, A1 follow-through (156 allowed).
+- **(d)(ii) [3]** Use every link: 39+15×20 = 339 s. M1, A1 follow-through, A1 (359 allowed).
+- **Carries:** (a) into (d)(ii); (b) and (c) into (d)(i).
+- **Report:** very well done again; good working knowledge of route inspection and nearest neighbour, and results applied correctly in the final part.
+- **Check:** agrees. Printed defects: "Eulerian" is misspelt in the scheme.
+
+### L2-47 · Prim from a table and removing an edge · 8 marks · Q40, S52–53, no report
+
+- **Givens:** symmetric table for A to F: AB23, AC17, AD19, AE18, AF22, BC20, BD24, BE23, BF21, CD24, CE19, CF23, DE20, DF24, EF24.
+- **(a) [5]** Prim from A: AC17, AE18, AD19, CB20, BF21; 95. M1/A1, A1, A1, B1 95.
+- **(b) [3]** BC cannot be used: after AC, AE, AD take BF and AF; the total rises by 2 (97). M1, A1, A1.
+- **Carries:** (a) into (b).
+- **Report:** none.
+- **Check:** agrees. Printed defects: none found.
+
+### L2-48 · minimum connector and tolled roads · 10 marks · Q41, S53–54, R68
+
+- **Givens:** symmetric table for A to G (dash where no road): AB5, AC15, AG7, BC8, BF9, BG15, CD7, CE13, CG6, DE5, DF6, DG10, EF5, FG6; total 117.
+- **(a) [5]** Minimum connector by Prim, and length: AB, AG, GC, GF, FE, ED = 34. Method implied by table working or order of choice. M1 A1 A1 A1, B1 34.
+- **(b) [2]** Greatest length that can be tolled: everything outside the connector, 117−34 = 83. M1 A1; any sensible method.
+- **(c) [3]** BG must be toll free: swap AG (7) for BG (15), connector 42, tolled 75. M1 (subtracting 15 anywhere earns it), A1, B1.
+- **Carries:** (a) into (b) and (c).
+- **Report:** most used the matrix method with very clear working on the insert; a few gave the connector as vertices in order of inclusion, which does not fix the edges; (b) very few saw it is the complement of the toll-free connector.
+- **Check:** agrees. **Printed defects:** (b) is worth 2 but three codes are printed.
+
+### L2-49 · travelling salesman bounds from a table · 11 marks · Q42, S54–55, no report
+
+- **Givens:** symmetric table on P to V: PQ5, PR4, PS3, PT4, PU5, PV4, QR7, QS3, QT4, QU5, QV8, RS6, RT8, RU6, RV7, ST4, SU6, SV9, TU7, TV8, UV8.
+- **(a) [4]** Nearest neighbour route from P: P S Q T U R V P = 34. M1 any appropriate method, A1 A1 A1.
+- **(b) [3]** Minimum spanning tree of Q to V: QS3, QT4, QU5, UR6, RV7 = 25. M1 A1, A1.
+- **(c) [4]** Deduce 32 ≤ L ≤ 34: upper from (a); lower 25 plus the two shortest links from P, 3+4. B1, M1 A1, A1.
+- **Carries:** (a) and (b) into (c).
+- **Report:** none.
+- **Check:** agrees. Optimum 33 (J). Printed defects: none found.
+
+### L2-50 · minimum connector with directed costs · 12 marks · Q43–44, S55–56, R68
+
+- **Givens:** table of costs (£) among A to H: AB12, AC8, AD9, BC6, BE10, CD10, CF10, DG12, EF11, EH20, FG18, FH18, GH14.
+- **(a) [2]** Draw the network on printed points. M1 A1.
+- **(b) [5]** Kruskal, least cost: BC6, AC8, AD9, BE10, CF10, DG12, GH14 = £69. M1, A1 BC AC AD, A1 BE and CF (either order), A1 DG GH, B1 69.
+- **(c)(i) [1]** Costs of calls made by C are halved (direction now matters): halve the four entries in C's row. B1.
+- **(c)(ii) [4]** A sends information: AC8, CB3, CD5 (instead of AD), BE10, CF5, DG12, GH14 = £57. M1 follow-through, A1 CB and CF, A1 CD for AD, B1 57.
+- **Carries:** (b) into (c).
+- **Report:** all could draw the network, helped by the printed points; a sizeable minority used Prim, not Kruskal; in (c) too many re-priced the same tree without seeing that CD now beats AD.
+- **Check:** agrees. Printed defects: none found. The table's small figures need care (F–G and F–H are both 18).
