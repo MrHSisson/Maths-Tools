@@ -1,6 +1,6 @@
 # DB Networks: catalogues
 
-Status: self-checked, audit pending, not independently approved.
+Status: audited once by agents; the round 1 findings are applied and not yet rechecked. Not independently approved.
 
 Page letters: **C** = Cambridge chapter (PDF page of the supplied file), **H** = Hodder chapter (printed page), **O** = Oxford sections (printed page). Exam entries: **C-n** current pack, **L1-n** and **L2-n** legacy packs. "C p3" is a Cambridge page; "C-3" is a current entry. (J) = judgement of this folder. How questions are marked is not covered here; it belongs in chains.md (not yet written). Entry detail is in the three exam records; textbook rows are in [cases.md](cases.md) and [cases-oxford.md](cases-oxford.md).
 
@@ -27,7 +27,7 @@ Board tags: two Cambridge mixed questions are marked as AQA 2013 and 2015 (C p25
 
 | Item | Where it appears |
 |---|---|
-| Shortest path by a named algorithm (Dijkstra) | L2-56(a)-(b), L2-57(a); no current entry; no book here teaches it |
+| Shortest path by an algorithm (the schemes use Dijkstra; neither question names one) | L2-56(a)-(b), L2-57(a); no current entry; no book here teaches it |
 | One-way (directed) travelling salesperson | L1-20, L1-28, L1-36, L1-38(b), L1-41, L2-1, L2-4, L2-36; H 2.4.3, 2.4.6, 2.4.7 |
 | Directed costs or one-way arcs elsewhere | L2-50(c), L2-58(c); C M2.10, M2.11 |
 | Tour improvement by swapping nodes | H p36 |
@@ -56,7 +56,7 @@ Directed cases are networks, so DB1 and DB5 could reach them; nothing here shows
 | Eulerian, traversable / semi-Eulerian | no / two odd nodes | H p28, O p374, p377 |
 | Travelling salesperson / salesman problem (TSP) | **two meanings**: see below | C p17, H p33, O p380 |
 | Tour | **two meanings**: see below | C p19, H p33, O p380 |
-| Hamiltonian cycle | closed route through every node exactly once | H p33, O p380 |
+| Hamiltonian cycle | closed route through every node exactly once; current mark schemes use the words (C-1, 9, 13, 17, 19, 23) | H p33, O p380 |
 | Classical / practical problem | exactly once / at least once | H p33, O p380 |
 | Upper bound / lower bound | a length the optimum cannot exceed / cannot fall below | H p34, O p384 |
 | Nearest neighbour | greedy tour building from the latest node | C p17, H p35, O p382 |
@@ -74,7 +74,7 @@ Directed cases are networks, so DB1 and DB5 could reach them; nothing here shows
 | edge(s) | 0 | 53 | 23 |
 | Chinese postman | 0 | 19 | 12 |
 | route inspection | 0 | 0 | 0 |
-| spanning tree | 2 | 78 | 26 |
+| spanning tree | 2 | 83 | 26 |
 | minimum connector | 0 | 0 | 17 |
 | Prim / Kruskal | 0 / 0 | 19 / 12 | 12 / 6 |
 
@@ -89,7 +89,7 @@ Directed cases are networks, so DB1 and DB5 could reach them; nothing here shows
 | Equal weights can give different trees with the same total | C p6, H p26 | L1-7, L1-35, L1-53 |
 | Number of odd nodes is even | H p28 | route inspection throughout |
 | Closed route length = total weight + cheapest pairing of odd nodes by shortest distances | C p13, H p29, O p375 | RI families |
-| Pairings of n odd nodes: (n − 1)(n − 3)…3 × 1 (1, 3, 15, 105 for n = 2, 4, 6, 8) | O p376; asked in H 2.4.1, C 2B.6, 2B.9 | L1-59, L2-13, L2-26, L2-52 |
+| Pairings of n odd nodes: (n − 1)(n − 3)…3 × 1 (1, 3, 15, 105 for n = 2, 4, 6, 8) | O p376; asked in H 2.4.1, C 2B.6, 2B.9 | L1-59, L2-13, L2-26, L2-38, L2-41, L2-52 |
 | A closed route passes a node (degree after repeats) ÷ 2 times | C p13, O p377 | L1-1, L1-6, L1-8, L1-14, L1-22, L1-40, L1-59 |
 | Complete network on n nodes has (n − 1)!/2 Hamiltonian cycles | O p381 | L2-16 (its scheme prints (n − 1)!) |
 | One-way: (n − 1)! cycles | not printed in these books | L1-38 (n! with n places besides the start), L2-1 |
@@ -98,6 +98,9 @@ Directed cases are networks, so DB1 and DB5 could reach them; nothing here shows
 | Lower bound = MST after deleting a node + its two least arcs | C p20, H p34, O p386 | TSP families |
 | Best upper = smallest; best lower = largest | C p19, p21; H p35-37; O p384 | TSP families |
 | lower ≤ optimum ≤ upper | C p21, H p36, O p384 | L1-47, L1-52, L1-57, L2-8 |
+| If the arcs of a deletion bound are not a tour, and no equally cheap choice for that node is one, the optimum is strictly greater than the bound (J) | in the schemes of L1-3(e), L1-12(d); O p387 states a wider form that needs every tie checked (D18) | L1-3, L1-12 |
+| With 2k odd nodes at least k arcs must be repeated | in the schemes of L2-38(b), L2-41(a) | L2-38, L2-41 |
+| A tour can be proved shortest by forced arcs or a case argument, without a deletion bound | in the schemes of L2-39(b), L2-46(c); a bound not attained because the tree is not a path, L2-41(c) | L2-39, L2-41, L2-46 |
 | A lower bound that equals a tour's length, or whose arcs form a tour, is optimal (among the routes the bound covers) | C p20, H p37, O p387 | C-19, L1-16, L1-33, L1-38, L1-49, L2-38, L2-51 |
 | Swap the middle two of four consecutive nodes if d(1,3) + d(2,4) < d(1,2) + d(3,4) | H p36 | no exam entry |
 
@@ -150,19 +153,23 @@ DB entries: 137 (1290 marks). L1-22 is counted although its diagram is missing f
 
 ### What the chains look like (J)
 
-| Family | Usual shape, with the entries that show it |
-|---|---|
-| ST-1 | run Prim or Kruskal showing the order, give the total, draw the tree; often a follow-up on one edge of the other algorithm's order (L1-2, L1-4, L1-46) or on a second tree (L1-7, L1-53) |
-| ST-2 | find the connector, then: remove or forbid a link (C-3, L2-47, L1-48); remove a member (L1-13, L1-15); add a free link (C-14); halve some costs (L2-55); give a limitation (C-5, C-16) |
-| ST-3 | keep the most valuable links, total it, estimate a cost or yield, criticise the estimate (C-7, C-12) |
-| RI-1 | odd nodes, pairings with shortest distances, total; then a conversion and decision (C-6, C-10, C-20) or visit counts (L1-1, L1-6) |
-| RI-2 | closed answer first, then free or fixed ends (C-8, C-11, L1-11, L1-17, L1-34, L1-44) or a changed network (L2-29, L2-32, L2-52) |
-| RI-3 | a given total or comparison fixes an unknown length (L1-55, L2-7, L2-17) |
-| TSP-1 | value of a given tour, nearest neighbour, delete a node, conclude (L1-47, L1-57, L2-8) |
-| TSP-2 | complete a shortest-distance table, nearest neighbour, expand to the real route (L1-18, L1-31, L1-60), sometimes bounds as well (L1-9) |
-| TSP-3 | nearest neighbour reading rows, both directions of a cycle, count tours (L1-36, L1-38, L2-1) |
-| MX-1 | connector for cabling, then a separate walk over every arc (L1-19, L1-37, L1-58) |
-| MX-2 | inspection of every arc set against a visit to every node on the same network (C-19, L2-39, L2-41) |
+Current shape first. The legacy column shows other styles that real questions used; it is not what current papers do.
+
+| Family | Current entries | Legacy entries |
+|---|---|---|
+| ST-1 | find the minimum tree with no algorithm named and no order asked: draw it, then give its total (C-2); or one unscaffolded "least cost, fully justify" part from a part-filled From/To table (C-21) | run a named Prim or Kruskal showing the order of arcs, give the length, draw the tree. Add-ons: the number of arcs for n nodes (L1-27, L1-32, L1-39, L2-34); the last edge Prim adds from another start (L1-2, 4, 10, 21, 29); particular edges in Kruskal's order (L1-2, L1-46); a second minimum tree, or how many others (L1-7, L1-35, L1-53); why Prim suits a table (L2-28) |
+| ST-2 | find the connector, then a link is ruled out or unavailable: state the effect (C-3, C-16; in both the link is not in the tree); one limitation (C-5) or why the real cost differs (C-16). C-14 runs differently: why six paths are the fewest, the fewest trees to remove, then one free new path and how to adapt | find the connector, then one of: a member removed (L1-13, L1-15) or made a leaf (L2-37); a link forced in (L1-48, L2-48) or forbidden (L2-47); some costs halved (L2-50, L2-55); the greatest length outside the connector (L2-48); a use of the tree: longest path against a time limit (L2-40), distances from one node and a swap to meet a limit (L2-53), two arcs added to make a round tour and its length (L2-44) |
+| ST-3 | keep the most valuable links (maximum tree), total them, estimate a cost or yield, say why the estimate may differ (C-7, C-12); C-12 also asks the effect of losing a link on the tree and the total | none |
+| ST-4 | none | no algorithm run on a given network: smallest and largest possible minimum tree from a list of weights, and a graph to fit a total (L1-25); arc and cycle counts in general graphs, and a graph to fit a total (L2-16); the length of a tree in a layout of rows, then a formula (L2-20); why a graph is not complete, the least its tree could be, why that may not be met, a graph to fit a total (L2-25) |
+| RI-1 | one "fully justify" part for the closed route (odd nodes and pairings not asked for separately), with a context use: enough fuel or not (C-6); a rule on lamp spacing, checked with the street total, not the walk (C-10); least time, then why the real time may differ (C-20); why some entries are starred, then least time (C-22) | often first why each arc cannot be used just once (L1-14, 40, 45, 59; L2-13, L2-35); then the length, with add-ons: write the route (L1-45, L2-13, L2-35), visit counts (L1-1, 6, 8, 14, 22, 40, 59), number of pairings (L1-59, L2-13, L2-26), extra edges to make the graph Eulerian (L2-24), classify graphs (L2-9), a shortest path by algorithm first (L2-56, L2-57) |
+| RI-2 | closed answer first, then the ends relaxed (C-8; C-11, which also asks why the closed one might be preferred) | closed, then a fixed end and free ends (L1-11, 17, 34, 44); or a changed network or rule: a new link and its largest whole-number length (L2-29), a road cleared once each way, then a drawing without lifting the pen (L2-32), roads removed and added, then count odd nodes and pairings (L2-52), which points can start, on lines with semicircles (L2-21), each road twice or once each way (L2-58) |
+| RI-3 | none | a given total, or a comparison of routes, fixes or bounds an unknown length (L1-55, L2-7, L2-17) |
+| TSP-1 | nearest neighbour from a named start for an upper bound, then a lower bound by deleting a named node (C-1, 9, 17, 23); then judge a claim (C-1, C-17, C-23) or nothing more (C-9). C-23 adds a comment on the bounds against a time taken and why the model may not apply. No current part asks the value of a given tour | value of a given tour (the same tour from another start, L1-3, L1-23); why a tour gives an upper bound; nearest neighbour; delete one node or several (L1-52, L2-27, L2-33) and take the largest, a further bound sometimes given (L1-47); an interval or a claim; sketch the bound's arcs and comment (L1-3, 12, 16, 33, 49); why a tour is optimal (L2-51); some include a minimum connector part (L2-14, L2-49, L2-54); L1-38 adds one-way times and counting |
+| TSP-2 | nearest neighbour from a named start straight on a drawn road network, no table, turned into a time with stops; then a road is closed: the effect, with a reason (C-13) | complete a table of shortest distances (L1-9, 18, 31, 60; L1-43 from flight times), justify one (L1-18), nearest neighbour on it, the real route (L1-9, 18, 31, 60), sometimes bounds and an interval (L1-9, L1-18, L1-43); some open by reading given bounds (L1-31, L1-43). Or stay on the network: minimum tree, a lower bound and why it is not attained (L2-10), nearest neighbour going back through visited places (L2-22) |
+| TSP-3 | none | values of given directed cycles, or give a cycle (L1-20, 36, 41); nearest neighbour reading along rows; why it is an upper bound; a better bound with an order forced (L1-28, L1-41, L2-4) or the other direction (L1-20, L1-36); several starts (L2-36); count tours (L2-1) |
+| TSP-4 | choose the best bounds from given pairs (C-4) | an algebraic table: inequalities from nearest neighbour choices fix a whole number x and the tour length (L1-26, L2-11) |
+| MX-1 | none | a spanning tree part, then a route inspection on the same network (L1-19, L1-37, L1-58, L2-12; L2-3 adds a shortest distance and two removed arcs) |
+| MX-2 | route inspection turned into a time, then lower and upper bounds for a walker on the same network, a comparison of the two return times and an assumption (C-19) | nearest neighbour and a lower bound that meets it, then why at least four roads must be repeated on a complete graph (L2-38); inspection, then a nearest neighbour tour proved shortest by forced arcs (L2-39); six odd nodes under a restriction, minimum connector, a round-trip bound that is not attained (L2-41); a cheapest cycle, then inspection with a free finish (L2-42); inspection, then a short route through every junction (L2-45); inspection, nearest neighbour, a forced-arc proof, delays (L2-46) |
 
 ### Demands that cut across families (J)
 
@@ -170,36 +177,40 @@ An entry can appear in several rows.
 
 | Demand | Current | Legacy | All | Entries |
 |---|---:|---:|---:|---|
-| A change to the network or the rules, with its effect asked | 7 | 25 | 32 | C-3, 8, 11, 12, 13, 14, 16; L1-11, 13, 15, 17, 20, 34, 41, 44, 48; L2-3, 21, 29, 32, 37, 39, 41, 42, 44, 47, 48, 50, 52, 53, 55, 58 |
+| A change to the network or the rules, with its effect asked | 7 | 27 | 34 | C-3, 8, 11, 12, 13, 14, 16; L1-11, 13, 15, 17, 20, 28, 34, 41, 44, 48; L2-3, 4, 21, 29, 32, 37, 39, 41, 42, 44, 47, 48, 50, 52, 53, 55, 58 |
 | Why the real value may differ, a limitation, an assumption or a reason in context | 9 | 0 | 9 | C-5, 7, 11, 12, 16, 19, 20, 22, 23 |
 | Use of bounds: best bound, interval, optimality, judging a claim | 5 | 34 | 39 | C-1, 4, 17, 19, 23; L1-3, 5, 9, 12, 16, 20, 28, 31, 33, 36, 38, 41, 43, 47, 49, 52, 54, 56, 57; L2-4, 5, 8, 10, 18, 22, 30, 33, 38, 39, 41, 46, 49, 51, 54 |
 | Conversion to time, cost, fuel or days, or comparison with a limit | 10 | 1 | 11 | C-6, 7, 8, 10, 13, 16, 19, 20, 21, 22; L2-46 |
 | Route inspection where start and finish may differ | 2 | 6 | 8 | C-8, 11; L1-11, 17, 34, 44; L2-32, 42 |
 | Write out a route-inspection route | 0 | 14 | 14 | L1-45; L2-7, 12, 13, 17, 21, 29, 32, 35, 39, 45, 52, 56, 57 |
-| Number of times a node is passed | 0 | 7 | 7 | L1-1, 6, 8, 14, 22, 40, 59 |
+| Number of times a node is passed | 0 | 8 | 8 | L1-1, 6, 8, 14, 22, 40, 59; L2-46 |
 | Count pairings, tours or spanning trees | 0 | 8 | 8 | L1-35, 38, 59; L2-1, 13, 16, 26, 52 |
 | One-way distances anywhere in the entry | 0 | 10 | 10 | L1-20, 28, 36, 38, 41; L2-1, 4, 36, 50, 58 |
 | Shortest-distance table to complete, or a shortest path on its own | 0 | 8 | 8 | L1-9, 18, 31, 43, 60; L2-3, 56, 57 |
+| Explain why arcs must be repeated, or cannot each be used just once | 0 | 12 | 12 | L1-14, 40, 45, 59; L2-7, 13, 17, 35, 38, 39, 41, 45 |
+| Sketch the arcs of a lower bound and comment | 0 | 5 | 5 | L1-3, 12, 16, 33, 49 |
+| Show an answer is shortest by another argument (forced arcs, cases, tree not a path) | 0 | 3 | 3 | L2-39, 41, 46 |
 
 ## 7. Diagrams and representations
 
 | Representation | Features that matter | Seen in |
 |---|---|---|
 | Weighted network drawing | not to scale; crossing arcs with no node; curved arcs, double arcs, a loop | C p3, H p22, O p361; C-8, C-11, C-23 |
-| Plan of a real place (roads, paths, pipes, rails, ropes) | the network has to be read from the picture; some lengths must be deduced | O 12.5B 1, 6; H 2.4.5; C 2B.5; C-19 |
+| Plan of a real place (roads, paths, pipes, rails, ropes) | the network has to be read from the picture; in some textbook items lengths must be deduced (O 12.5B 1a, 6a), come from radii (C 2B.5) or are not given (H 2.4.5); C-19 prints all its lengths | O 12.5B 1, 6; H 2.4.5; C 2B.5; C-19 |
 | Points with coordinates or spacings | arcs built from geometry, sometimes with a direction of slope | H 2.1.7 |
-| Table of weights | dash or blank for no arc; symmetric unless one-way; "from" rows | C p3, H p23, O p362; C-1, C-3, C-22 |
+| Table of weights | dash or blank for no arc; symmetric unless one-way; "from" rows; current papers also give a part-filled triangle (C-21) or asterisks for no link (C-22) | C p3, H p23, O p362; C-1, C-3, C-21, C-22 |
 | Table with algebraic entries | inequalities between entries | L1-26, L2-11 |
 | Degrees and odd-to-odd distances only | route inspection with no drawing | C 2B.8 |
-| Sorted arc list with ticks and crosses | Kruskal evidence | C p4-5, H p25 |
+| Sorted arc list with ticks and crosses | Kruskal evidence | C p3-4, H p25 |
 | Order list or table of arcs chosen | Prim evidence | C p6, H p24, O p366 |
 | Prim on a matrix | rows struck, columns arrowed or numbered, entries circled | C p6-8, O p368 |
-| Nearest neighbour table | columns struck, circled entries | C p18, O p382 |
-| Pairing table: pairing, shortest route, length, total | | C p13, H p30, O p375 |
+| Nearest neighbour table | columns struck, circled entries | C p18 |
+| Nearest neighbour results table | start node, tour, total | O p382 |
+| Pairing table: pairing, shortest route, length, total | C p13 and H p30 set the pairings out as lists | O p375, p378 |
 | Network with repeated arcs added | curved second arc | H p29, p31; O p375 |
-| Complete network of shortest distances | polygon with all diagonals | H p33-34, O p380 |
+| Complete network of shortest distances | polygon with all diagonals | H p33-34, O p381 |
 | Tree walked twice with shortcuts dashed | | O p385 (see defect D14) |
-| Drawing the answer on printed points | | L2-50; C-2 |
+| Drawing the answer on printed points | | L2-50 |
 
 ## 8. Errors and pitfalls
 
@@ -207,23 +218,31 @@ An entry can appear in several rows.
 
 | Error | Entries whose report says so |
 |---|---|
-| Order of arcs not shown, so no evidence of the method | L1-15, L1-32, L1-37, L1-48, L1-53, L2-2, L2-23, L2-28; C-21 |
-| Wrong algorithm used | L1-39, L1-42, L2-10, L2-34, L2-50 |
-| Vertex or weight named when an arc was asked | L1-2, L1-4, L1-10, L1-21 |
+| Order of arcs not shown, so no evidence of the method | L1-15, L1-32, L1-35, L1-37, L1-48, L1-53, L2-2, L2-10, L2-23, L2-28; C-21 |
+| Wrong algorithm used | L2-10, L2-15, L2-34, L2-50 |
+| Vertex or weight named, or vertices listed, when arcs were asked | L1-2, L1-4, L1-10, L1-21, L2-48 |
 | Tree left unlabelled | L1-39, L1-42, L1-46, L1-50 |
+| Mistakes in drawing the tree | L2-6 |
+| Wrong value for the largest possible minimum tree | L1-25 |
 | Minimised when the maximum was wanted | C-7 |
-| After a change: started again, re-priced the old tree, or removed too few arcs | L1-13, L1-15, L1-46, L2-50, L2-55 |
-| Direct arc taken as the shortest path between odd nodes | L1-40, L1-44, L1-59, L2-35; a near miss on one path in C-6, C-19 |
-| Pairings wrong, missing or not justified | C-8, L1-45, L1-51, L2-13, L2-52, L2-57, L2-58 |
+| After a change: started again, re-priced the old tree, or removed too few arcs | L1-13, L1-15, L2-50, L2-55 |
+| Earlier working not reused (another algorithm run from scratch) | L1-46 |
+| Direct arc taken as the shortest path between odd nodes | L1-40, L1-44, L1-59, L2-29, L2-32, L2-35; a near miss on one path in C-6, C-19 |
+| Pairings wrong, missing or not justified | C-8, L1-45, L1-51, L2-13, L2-26, L2-52, L2-57, L2-58 |
 | Visit counts wrong (several reports tie this to ignoring the repeats) | L1-1, L1-6, L1-8, L1-22, L1-40 |
-| Fixed or free ends not handled | L1-11, L1-17, L1-34, L2-32 |
-| Tour not returned to the start | C-1, L1-5, L1-23, L1-33, L1-38, L1-47, L2-4 |
-| Another method in place of nearest neighbour or in place of a tree | C-1, C-3, C-9, L1-52, L2-8, L2-14 |
+| Fixed or free ends not handled | L1-11, L1-17, L1-34, L1-44 |
+| Counting tours or pairings | L1-38, L1-59 |
+| No route written | L2-13 |
+| Tour not returned to the start | C-1, L1-5, L1-23, L1-28, L1-33, L1-38, L1-41, L1-47, L2-4 |
+| Another method in place of nearest neighbour or in place of a tree | C-1, C-3, C-9, L1-52, L2-8, L2-14, L2-18, L2-36 |
 | Lower bound: arcs not identified | L1-3, L1-5, L1-12, L1-18, L1-33 |
 | Lower bound: wrong arcs added (twice the shortest; two shortest in the whole network; included the deleted node) | L1-47, L1-49, C-19, L2-18 |
 | Lower bound: tree length alone given, or a second node deleted | L1-9 |
 | Strict inequalities in the final interval | L1-47, L1-52, L1-57, L2-8 |
-| Meaning of bounds not understood, or the weaker bound chosen | L1-43, L1-52, L1-56, L2-5 |
+| Meaning of bounds not understood, or the weaker bound chosen | L1-43, L1-52, L1-56, L2-4, L2-5, L2-27 |
+| The point missed that lower-bound arcs which are not a tour mean the optimum is larger | L1-3, L1-12 |
+| Equations written where inequalities were needed | L1-26 |
+| Substituting values treated as a proof for every x | L2-7 |
 | "Can be improved" where only "might" is true | L1-5, L1-28, L1-54, L1-57 |
 | Why a bound is not a tour: "not Eulerian" given instead | L2-10 |
 | From and To confused in one-way tables | L1-36, L1-38, L2-4 |
@@ -243,7 +262,8 @@ Reports are missing for C-11 to C-17, C-22, C-23 and for L2-37, 38, 39, 41, 45, 
 | Show every pairing, not only the best | C p13 |
 | Do not write out a route unless asked | C p12 |
 | Repeated arcs need not be travelled one after the other | H p28 |
-| Kruskal is awkward on a table because cycles are hard to check | O p366, H p26 |
+| Kruskal is awkward on a table because cycles are hard to check | O p366 |
+| Kruskal suits a computer less well than Prim, because cycles must be checked | H p26 |
 | Nearest neighbour is not Prim | C p18, H p36 |
 | Nearest neighbour need not give the best tour, and can get stuck on an incomplete network | C p18, H p36-37, O p384 |
 | A lower bound need not be attainable | H p34 |
@@ -260,11 +280,10 @@ Reports are missing for C-11 to C-17, C-22, C-23 and for L2-37, 38, 39, 41, 45, 
 | C-19 | scheme's distance list prints B-H 195 for B-E |
 | C-8 | scheme concludes 7:36 pm where 35.33 minutes rounds to 7:35; both are allowed |
 | L1-22 | the network diagram is missing from question and scheme: unsolvable |
-| L1-25(b)(c) | scheme's 60 and 53 need repeated edges; on a simple graph the largest minimum tree is 46 and 53 cannot be made (J on the wording) |
 | L1-43(b)(ii) | scheme 8⅓; the times add to 8¼ |
 | L1-57 | scheme's main lower bound 103 uses one arc twice; 104, printed beside it, is correct |
 | L1-9 | scheme matrix has 23 where the question table has 22 (tree unaffected) |
-| L1-48 | a special case reads "15 with no working" where the answer is 5 (J) |
+| L2-7(d) | scheme turns 13 < 2x − 1 into x < 7; it should be x > 7 |
 | L2-8(b), 10(b), 14(c), 18(c) | a weaker lower bound (twice the shortest arc) printed with the two-arc one |
 | L2-16(b)(ii) | (n − 1)! where the distinct cycles number (n − 1)!/2 (J) |
 | L2-9 | scheme omits the answer 9 for one graph |
@@ -274,6 +293,8 @@ Reports are missing for C-11 to C-17, C-22, C-23 and for L2-37, 38, 39, 41, 45, 
 | L2-30 | scheme gives minutes, question kilometres |
 
 Other wording and layout slips are recorded in the entries (current: C-3, C-13, C-14, C-16, C-20; the legacy lists are in their records).
+
+**A wording point, not a defect:** L1-25 asks about a "graph", so repeated edges are allowed and the scheme's 60 and 53 stand; on a simple graph the largest minimum tree would be 46 (J). A built question must say which it means.
 
 **Where an exhaustive search goes further than the scheme** (not defects): C-17 the claim of 134 miles is in fact false (true least 133); C-23(c) a 52-minute tour is in fact impossible (true least 53). Each scheme answers from the bounds alone.
 
@@ -291,10 +312,9 @@ Other wording and layout slips are recorded in the entries (current: C-3, C-13, 
 | H p25 | Kruskal asked "starting from" a town |
 | H p27 | 2.1.7 says 16 pipes; 19 downhill pairs, 16 only if three are left out (J) |
 | H p36 | says a nearest neighbour run cannot return to its start; the arc exists and gives 546 |
-| H p37 | one removed arc left out of the printed list; results right |
 | H p33-34 | a figure number used twice; wrong figure references |
 | O p362, p370 | a network with two minimum trees is asked for "the" tree (D3) |
-| O p365 | islands problem ambiguous: £354 or £432 (D4) |
+| O p365 | islands problem: the labels invite two shore nodes (£432), but the text implies one (£354, J), which makes the direct shore-to-shore crossing a loop (D4) |
 | O p371 | a Prim order list drops its second arc (D6) |
 | O p372 | "the spanning tree" after two have been found; the answer depends on which (D8) |
 | O p377 | visits rule stated without its condition (D9) |
@@ -313,12 +333,13 @@ The full lists, with smaller slips, are in [books-notes.md](books-notes.md) and 
 | Lower bound on incomplete networks | stated for complete networks (C p20, H p34), then applied to incomplete ones (C WE2.13, 2C.4, M2.5; H Ex.2.8, 2.3.1, 2.3.3; O 12.6A 8 has the same values on the shortest-distance network) |
 | Converting practical to classical | taught by Hodder and Oxford, not Cambridge |
 | Prim on a table | Cambridge and Oxford teach it; Hodder does not |
-| Number of odd nodes | a legacy report (L1-37) says at most four on that specification; O p376 says the same unless extra information; the current wording sets no limit |
+| Number of odd nodes | a legacy report (L1-37) says at most four on that specification; O p376 says the same unless extra information; legacy L2-41 and L2-38 use six and eight where the structure avoids listing every pairing; the current wording sets no limit |
+| Twice the minimum tree as an upper bound | O p384 states it without condition; the L2-27 report expects it; the L2-54(d) scheme gives it no method mark (a shorter tour had been found there). (J) On a table that breaks the triangle inequality, as L2-54's does, it bounds closed routes with revisits, not necessarily Hamiltonian cycles |
 | Counting one-way or two-way cycles | (n − 1)!/2 in O p381; L2-16's scheme takes (n − 1)! |
 
 ## 10. Limits of this folder
 
-- One reader made each exam record and each case file; no second check of transcribed weights.
+- One reader made each exam record and each case file. A round 1 audit by agents then compared them with the sources; its findings are applied and not yet rechecked.
 - No answers to textbook exercises were supplied; computed answers are this folder's own.
 - Exam packs print no series, year or level.
 - Families and demand tags are judgements; another reader could move borderline entries (for example between ST-2 and MX-2 for L2-44).
