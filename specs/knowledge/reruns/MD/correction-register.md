@@ -209,3 +209,12 @@ Every "gives" and "refuses" verdict in points.csv (520) was compared again with 
 **Blockers fixed (marking layer only).** The roadmap and catalogues gave readings as rulings. The widest gaps, stated against read: P01 5 and 27; P04 3 and 29; P05 1 and 13 (refusals); P06 5 and 17; P07 1 and 16 (refusals); P08 2 and 13; P13 12 and 18; P34 0 and 12 (full marks) with 4 and 6 (refusals). No scheme states P11 (direction of a reaction not needed), a refusal for a force left off a diagram (P27) or for a missing conclusion (P20). Every counted line now shows both kinds. No gives or refuses verdict changed direction.
 
 **Not checked.** The 628 "doesn't say" verdicts, the choice of parts for each point, the question pages, the textbooks and the maths. The line between stated and read is a judgement (J).
+
+## Codex audit (applied 27 Dec 2026, not yet rechecked)
+
+Each finding was checked against the source pages before the change. No independent recheck of these edits has been made.
+
+| ID | Result | Check and change |
+|---|---|---|
+| MD-D1 | Applied | L1 p18 Q26(a) and L1m p30 viewed: the least launch speed gives v² = ag and T = 0 at the top, and the circle is completed. Roadmap Stage 8 table row now limits the slack condition to a zero before the top. Catalogue MD-C1, C3 and C5 already state the boundary and are unchanged |
+| MD-D2 | Applied | L2m pp24–27 viewed: (b)(i) prints M1 A1 A1, the subtotal 3, then a parenthesised A1 for the printed result; the alternative has four codes. Catalogues §11 and four places in the legacy record no longer treat one mark as unaccounted for (this supersedes the L2-16 part of F-MD-2). The missing ½ stands. The MC record of the same question already gives 4 |

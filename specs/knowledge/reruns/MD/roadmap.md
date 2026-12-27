@@ -2,7 +2,7 @@
 
 A readable route through the topic as the three textbook series and the exam papers present it. Every statement points to [catalogues.md](catalogues.md) (§, MD-S = scope reading, MD-F = formula, MD-C = vertical-circle condition, E = error, F = exam family), to an exam entry (C-n, L1-n, L2-n), to a textbook page (`C4 p`, `C7 p`, `H p`, `O p`), or is marked (J) as my judgement.
 
-**Status.** Built by Claude on 22 Dec 2026, overview first; self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); **not independently approved.** It consolidates what the books and papers contain; it is not a design for any tool. **Counted evidence:** statements about marking carry a count and a point id such as [P01]; the parts and pages behind each are in [counts.md](counts.md). "Doesn't say" there means the scheme and report are silent, not that the mark is refused. Two kinds of verdict are kept apart: **stated**, where the scheme or report names the behaviour, and **read** (J), inferred from what a mark is described as being for, from bare codes or from the scheme's own working (catalogues §10).
+**Status.** Built by Claude on 22 Dec 2026, overview first; self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); **not independently approved.** Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked. It consolidates what the books and papers contain; it is not a design for any tool. **Counted evidence:** statements about marking carry a count and a point id such as [P01]; the parts and pages behind each are in [counts.md](counts.md). "Doesn't say" there means the scheme and report are silent, not that the mark is refused. Two kinds of verdict are kept apart: **stated**, where the scheme or report names the behaviour, and **read** (J), inferred from what a mark is described as being for, from bare codes or from the scheme's own working (catalogues §10).
 
 **Sources consolidated.** Cambridge chapters 4 and 7, Hodder chapters 7 and 12, Oxford chapters 9 and 24 (496 textbook rows in [cases.md](cases.md)); 90 exam entries, 243 part rows, 714 marks: 28 current (148 marks), 32 Legacy 1 (268 marks), 30 Legacy 2 (298 marks), with their schemes and examiner reports. Twelve of the Legacy 1 entries are also printed in Cambridge's mixed practice with AQA years 2006–2012 (catalogues §6.1).
 
@@ -68,7 +68,7 @@ State which object and which surface (catalogues §5):
 
 | What holds the particle | Goes right round if | Stops doing so when |
 |---|---|---|
-| string, or inside a smooth track or cylinder | u² ≥ 5gr (v² ≥ gr at the top) (MD-C1) | T or R = 0 above the centre's level |
+| string, or inside a smooth track or cylinder | u² ≥ 5gr (v² ≥ gr at the top) (MD-C1) | T or R = 0 above the centre's level before the top is reached (2gr < u² < 5gr); a zero only at the top point (u² = 5gr) still goes right round |
 | rod, bead on a wire or ring, tube | u² > 4gr (v > 0 at the top) (MD-C2) | cannot leave; it stops or swings back |
 | outside a sphere or hump | n/a | R = 0: cos θ = v²/(gr) from the upward vertical (MD-C4) |
 

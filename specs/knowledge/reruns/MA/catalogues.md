@@ -2,7 +2,7 @@
 
 Topic: Further Mechanics, dimensional analysis (AQA 7366 / 7367, section 3.3.1). This is the lookup layer. The readable layer is [roadmap.md](roadmap.md); the row-by-row evidence is [cases.md](cases.md).
 
-**Status.** Built by Claude on 22 Dec 2026, overview first: every source page was read, the case tables were completed, and then the statements here were written. Self-checked, then audited by fresh-context agents on 22 Dec 2026 (Sonnet and Opus rounds, [agent-audit](agent-audit/)), then a pre-merge pass on the marking rules on 23 Dec 2026 ([correction-register.md](correction-register.md) §F). It is not an independent approval, and it makes no claim that any generator or tool can be built from it without further work.
+**Status.** Built by Claude on 22 Dec 2026, overview first: every source page was read, the case tables were completed, and then the statements here were written. Self-checked, then audited by fresh-context agents on 22 Dec 2026 (Sonnet and Opus rounds, [agent-audit](agent-audit/)), then a pre-merge pass on the marking rules on 23 Dec 2026 ([correction-register.md](correction-register.md) §F). It is not an independent approval. Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked. It makes no claim that any generator or tool can be built from it without further work.
 
 **How every statement is marked.**
 - A page citation means the statement is printed there.
@@ -127,7 +127,7 @@ Every item is a row in [cases.md](cases.md); the table below is the index.
 | Find the dimensions of a constant from an equation | T5 | all books; exam |
 | Find the powers in a proposed formula | T6 | all books; exam |
 | Use the result: constant from data, prediction, interpretation, model choice | T7 | Cambridge, Hodder, Oxford; in exams only model choice (C-19(a)), independence of a quantity (L1-6, L1-8(a)) and what a dimension means (C-7(b)) |
-| Change units | T8 | Cambridge, Hodder, one Oxford unit question; not in the exam entries |
+| Change units | T8 | Cambridge, Hodder; Oxford's one unit item (7.3A Q12) asks only for the SI unit of I and converts nothing; not in the exam entries |
 
 Variations inside styles that are easy to miss (each is a case row):
 - the form is not written for the student (H Ex 9.5(i), H-3, H-8, H-10, O Ex 2, OB-8, OB-9, MP-10(c), L1-8);
@@ -235,14 +235,15 @@ Reports exist for C-1 to C-10, C-16 to C-18 and L1-1 to L1-13. None for C-11 to 
 - The limits of the method: P8 to P10 above (H p209).
 
 ### 7.3 How the schemes treat units in place of dimensions
-The general rule is printed in the C-7 report: in dimensional analysis questions students must use dimensions and not units, and no marks can be scored with SI units in their place. Other schemes and reports are softer, so the "no marks" part holds for C-7 and C-9 and not for every entry: the table gives what each prints. The C-17 report says units were accepted there because the question did not ask for dimensional analysis, that future questions may, and that the standard notation is advised.
+The general rule is printed in the C-7 report: in dimensional analysis questions students must use dimensions and not units, and no marks can be scored with SI units in their place. Other schemes and reports are softer, so the "no marks" part holds for C-7 and C-9(a) and not for every entry: the table gives what each prints. The C-17 report says units were accepted there because the question did not ask for dimensional analysis, that future questions may, and that the standard notation is advised.
 
 | Entry | Printed instruction |
 |---|---|
 | C-5 | the mark for [2π] condones "no units"; the first method mark "must use dimensions not units"; the next condones units |
 | C-6(b) | first method mark "must not use units"; the next condones them; the report says such students scored that second mark only |
 | C-7(a) | "use of units scores A0"; the report says no marks can be scored with SI units |
-| C-9(a), (b) | "do not condone use of units"; the report says standard units scored zero marks |
+| C-9(a) | the method mark says "do not condone use of units"; the report says standard units scored zero marks |
+| C-9(b) | the B1 says "do not condone use of units"; the M1 (two equations consistent with their expression, PI by one correct power) and the A1 print nothing about units, so no zero is established for (b), and follow-through for units is not promised either |
 | C-16 | units condoned for the method mark only; the expression must contain M, L and T; the report says at best 1 mark with standard units |
 | C-17 | units condoned; the report says the question did not ask for dimensional analysis |
 

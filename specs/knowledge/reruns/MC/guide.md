@@ -1,6 +1,6 @@
 # MC Work, energy and power: entry page (rerun)
 
-Status: **audited by Codex and by Sonnet and Opus agents, corrected, not independently approved.** Rewritten on 22 Dec 2026 after Codex's audit of the first version, then agent-audited; a pre-merge self-check on 23 Dec 2026 corrected the marking and method rules ([correction-register.md](correction-register.md) §K). No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
+Status: **audited by Codex and by Sonnet and Opus agents, corrected, not independently approved.** Fixes from a further Codex audit were applied on 27 Dec 2026 and are not yet rechecked. Rewritten on 22 Dec 2026 after Codex's audit of the first version, then agent-audited; a pre-merge self-check on 23 Dec 2026 corrected the marking and method rules ([correction-register.md](correction-register.md) §K). No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
 
 What this topic folder holds:
 

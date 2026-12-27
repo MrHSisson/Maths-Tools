@@ -2,7 +2,7 @@
 
 Topic: Further Mechanics, work, energy and power. This is the lookup layer. The readable layer is [roadmap.md](roadmap.md).
 
-**Status.** Rewritten on 22 Dec 2026 after the audit by Codex, then audited by Sonnet and Opus agents, with a pre-merge self-check on 23 Dec 2026 ([correction-register.md](correction-register.md) §K). It is not an independent approval, and it makes no claim that any generator or tool can be built from it without further work.
+**Status.** Rewritten on 22 Dec 2026 after the audit by Codex, then audited by Sonnet and Opus agents, with a pre-merge self-check on 23 Dec 2026 ([correction-register.md](correction-register.md) §K). Fixes from a further Codex audit were applied on 27 Dec 2026 and are not yet rechecked. It is not an independent approval, and it makes no claim that any generator or tool can be built from it without further work.
 
 **How every statement is marked.**
 - A page citation (book and page, or scheme / report page) means the statement is printed there.
