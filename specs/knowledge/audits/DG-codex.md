@@ -18,6 +18,19 @@ Audited against main `2af7739ed3b65cfd25acd0cc3a4d2875f9551735`. Locations are r
 4. **DISCREPANCY — Listing the elements does not require b to have period five.** `books-notes.md:131`, C8 p16 mixed Q9(a–c). The uncertainty about b is real, but the list in `cases.md:303` works even if b has period 15. Then a is b⁵ or b¹⁰, so aⁱbʲ for 0 ≤ i < 3 and 0 ≤ j < 5 still covers all 15 powers exactly once. The period matters for reducing powers and naming the order-five subgroup, which in this case is ⟨b³⟩.
 5. **DISCREPANCY — Proper subgroup qualification.** `roadmap.md:140`, `catalogues.md:137,376`. C8 p5 defines proper by exclusion of the whole group and p10 explicitly includes groups of order one. O31 p946 uses the same exclusion. Thus {e} is proper when G has more than one element. The definition already given resolves this boundary and all supplied exam examples have non-trivial G.
 
+## Targeted second pass
+
+All three blockers stand. On the two residues, squaring fixes each value, so the operation reduces to addition modulo two even though the polynomial coefficients fail the proposed test. In the integers, positive multiples of 1 omit −1 and never return to zero. C8 p13 Q4 explicitly excludes the square, leaving two reflections and two rotations including identity.
+
+### Coverage checklist
+
+- [x] Rehashed all local source PDFs against the manifest.
+- [x] Screened 44 roadmap lines and 45 catalogue lines containing all, only, never, always or level labels. Checked the range of 135 explicit numbered pack references on those lines. Counts are line and reference occurrences, including repeated citations.
+- [x] Checked level boundaries. DG1–6 at AS, including inverses despite the C7 badge. DG7–12 add group theory at A level (7366 pp23–24, 7367 pp31–32).
+- [x] Rechecked selected marking conditions and consequential source errors. Cm pp22–23 Q26 follows the candidate’s identity for inverses. With the printed identity 2 the inverse is 4 − x modulo 6. The displayed correspondence is f(x) = 3^(2 − x) modulo 14 with exponents reduced modulo 6. Since 2 − (x + y + 4) ≡ (2 − x) + (2 − y) modulo 6, the map preserves the operation. This supplies the missing reasoning without changing the three printed awards in (c).
+- [x] Checked overlap where applicable. No Mechanics overlap applies.
+- [ ] Independent proof of every screened statement and every inferred credit rule. The scan checks reference ranges, not the truth of each attribution. The source checks above identify the additional evidence reviewed.
+
 ## What I checked and did not check
 
 - Read Decision RUNBOOK §§1, 2 and 8 and the audit-criteria addendum. Used the private index in sources.json. All 33 manifest SHA-256 values matched, nine by hashing local PDFs and 24 by comparing Drive SHA-256 metadata. Sources stayed outside Git.
