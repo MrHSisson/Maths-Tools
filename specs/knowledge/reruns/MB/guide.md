@@ -1,6 +1,6 @@
 # MB Momentum and collisions: entry page (rerun)
 
-Status: **built overview first, self-checked, audited by Sonnet and Opus agents, then checked once more before merge; not independently approved.** Built on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
+Status: **built overview first, self-checked, audited by Sonnet and Opus agents, then checked once more before merge; not independently approved.** Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked. Built on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
 
 What this topic folder holds:
 

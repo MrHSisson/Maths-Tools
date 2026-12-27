@@ -4,7 +4,7 @@ The readable route through the topic (AQA Further Mechanics, section 3.3.2). Loo
 
 **Citations.** P-, S-, E-, M-, D- and F-numbers are rows in the catalogues. C-n, L1-n and L2-n are exam entries (current pack and two legacy packs). C3 and C6 are Cambridge chapter page numbers (PDF of the chapter), H and O are Hodder and Oxford printed pages. "(J)" is my judgement.
 
-**Status.** Built by Claude on 22 Dec 2026 from the completed evidence records. Self-checked, audited by Sonnet and Opus agents, and checked again before merge (correction-register.md §F); not independently approved. No generator or tool design is included.
+**Status.** Built by Claude on 22 Dec 2026 from the completed evidence records. Self-checked, audited by Sonnet and Opus agents, and checked again before merge (correction-register.md §F); not independently approved. Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked. No generator or tool design is included.
 
 **Sources consolidated.** Cambridge chapters 3 and 6, Hodder chapter 6, Oxford chapter 8 (printed p251 missing): 390 case rows. Exam evidence: 111 entries, 269 parts, 827 marks (current 34 / 84 / 216; legacy 77 / 185 / 611). The specification pages.
 
@@ -43,7 +43,7 @@ The order below is a teaching route (J) that puts the specification's simpler co
 - Average force: the constant force with the same impulse in the same time (H p122). Over a very short impact the weight's impulse is neglected (H p122).
 - Impulse belongs to the force named: the impulse of one force is not the momentum change if other forces act (J).
 
-Textbooks: T1 and T4 (50 rows: 23 Cambridge, 15 Hodder, 12 Oxford); vector forms are T2 (12 rows). Jets and mass flow are Oxford only (S11).
+Textbooks: T1 and T4 (50 rows: 23 Cambridge, 15 Hodder, 12 Oxford); vector forms are T2 (12 rows). Jet and mass-flow questions are Oxford only (S11); Cambridge only mentions a rocket's falling mass, with a variable-mass integral, in a "Did you know?" box with no exercise (C3 p9).
 Exams: impulse and momentum change on one body is the whole question in C-11 (impulse given, speed after asked), C-33 and L2-24; it is a part of many others.
 Students go wrong: signs (E1), impulse formula reversed or times for divides (E9, C-5(b)(c)), grams and units (E17).
 
@@ -61,7 +61,7 @@ Students go wrong: speeds used as velocities (C-1 scored zero for it), mass left
 ### Stage 3. Restitution: direct impact and head-on walls
 
 - Newton's experimental law: separation speed = e × approach speed, v₂ − v₁ = e(u₁ − u₂) for u₁ > u₂ with signed velocities (P7; C3 p21–22; H p132; O p242).
-- 0 ≤ e ≤ 1. e = 1 is perfectly elastic (no kinetic energy lost); e = 0 perfectly inelastic, the bodies move together (P8).
+- 0 ≤ e ≤ 1. e = 1 is perfectly elastic (no kinetic energy lost in a direct impact; in an oblique one this also needs smooth surfaces, Stage 7); e = 0 perfectly inelastic, the bodies move together (P8).
 - Fixed surface: v = eu in the opposite direction; impulse on the body mu(1 + e) (P9; C3 p26).
 - Standard solution: a momentum equation and a restitution equation, solved together; a diagram with the assumed directions. No scheme gives a mark for the diagram, but reports tie sign errors to its absence (E19).
 - Friction from the horizontal surface does not change the speeds just after the impact, because the collision is instantaneous (C-31(c)); it can change the speeds with which the bodies arrive (C-34(b)).
@@ -154,6 +154,6 @@ Signs and direction (E1, E2); mass handling (E3, E4); restitution written wrongl
 
 - **AS against A level:** the only printed difference is resolving. The packs print no level labels, so no entry is assigned to a level by print (S-table).
 - **Momentum against a wall:** not conserved for the body, because the wall is not free to move (C3 p25; O p243).
-- **Kinetic energy:** lost unless e = 1; never use conservation of energy across an impact with e < 1. One current scheme line says "conservation of energy" where momentum is meant (C-31(a)).
+- **Kinetic energy:** in a direct impact, or an oblique impact where the surfaces are smooth (the components along the surface, or across the line of centres, are unchanged), kinetic energy is lost unless e = 1. Restitution settles only the normal components: at a rough surface a fall in the along-surface component loses energy even if e = 1 (C-26(b) is a wall where that component falls; C6 p9–10 WE6.5 computes a rough-wall impulse). Never use conservation of energy across an impact with e < 1, or where the along-surface component changes. One current scheme line says "conservation of energy" where momentum is meant (C-31(a)).
 - **Do not reuse defective data** (D1–D8), in particular L2-25, whose collision cannot happen, and O 8.1B Q19, which needs e = 2.
 - **Unverified:** whether later AQA papers have set oblique sphere-to-sphere restitution; the packs supplied are not a complete set of papers, and they were not compared with published papers.

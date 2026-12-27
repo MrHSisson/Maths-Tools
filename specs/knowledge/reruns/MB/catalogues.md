@@ -2,7 +2,7 @@
 
 Topic: Further Mechanics, momentum and collisions (AQA 7366 / 7367, section 3.3.2). This is the lookup layer. The readable layer is [roadmap.md](roadmap.md); the row-by-row evidence is [cases.md](cases.md) (textbooks), [exam-record-current.md](exam-record-current.md) and [exam-record-legacy.md](exam-record-legacy.md), with book statements and defects in [books-notes.md](books-notes.md).
 
-**Status.** Built by Claude on 22 Dec 2026, overview first: the evidence tables were completed, then the statements here were written from them. Self-checked, audited by Sonnet and Opus agents, and checked again before merge (correction-register.md §F); not independently approved. It makes no claim that any generator or tool can be built from it without further work.
+**Status.** Built by Claude on 22 Dec 2026, overview first: the evidence tables were completed, then the statements here were written from them. Self-checked, audited by Sonnet and Opus agents, and checked again before merge (correction-register.md §F); not independently approved. Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked. It makes no claim that any generator or tool can be built from it without further work.
 
 **How every statement is marked.**
 - A page citation means the statement is printed there.
@@ -49,7 +49,7 @@ Scope readings. Each is judged on the wording above and on what the 34 current e
 | S8 | Impulse from a rough surface, or from a blow not normal to a surface, found as a change of momentum | within MB3 (J); restitution at a rough surface is not named | MB3 | current papers ask the effect of roughness in words (C-9(b)) and test for it with numbers (C-26(b)); none asks for a rough-wall impulse. C-26(a) applies e to the normal components at a wall that C-26(b) shows is not smooth (only the along-wall component then changes); Cambridge computes a rough-wall impulse (WE6.5) and other non-normal impulses (6B Q7–9) |
 | S9 | Variable force in two or three dimensions | outside | MB4 "one dimension only" | no entry |
 | S10 | Strings becoming taut | a use of conservation of momentum (MB1); not named | MB1 | legacy L2-18, L2-36 only; no current entry |
-| S11 | Water jets and continuous mass flow | a use of Ft = mv − mu; not named | MB3 | Oxford only (O 8.3 Eg2, 8.3A Q4–5, review Q9); no exam entry |
+| S11 | Water jets and continuous mass flow | a use of Ft = mv − mu; not named | MB3 | questions Oxford only (O 8.3 Eg2, 8.3A Q4–5, review Q9); Cambridge only mentions a rocket's falling mass, with a variable-mass integral, in a "Did you know?" box (C3 p9); no exam entry |
 | S12 | Kinetic-energy loss | belongs to MC3; asked alongside MB | MB clauses do not name it | C-21; legacy L2-29(b) |
 | S13 | "Perfectly elastic", "perfectly inelastic" | asked, though the clauses do not use the words | — | C-10, C-16(c), C-20(c) |
 | S14 | Model refinements and criticisms | asked | — | C-18(e), C-34(b), L2-13(c)(iii) |
@@ -68,7 +68,7 @@ Scope readings. Each is judged on the wording above and on what the 34 current e
 | Newton's experimental law / Newton's law of impact | the restitution law | C3 p21, O p242 / H p132 |
 | speed of approach, speed of separation | differences of the velocities along the line (H); defined as components along the line of impact (O) | H p133; O p242 |
 | direct collision | along the common line of travel | O p236 |
-| perfectly elastic | e = 1, no loss of kinetic energy | C3 p21; H p132; O p242 |
+| perfectly elastic | e = 1; no loss of kinetic energy in a direct impact or a smooth one (P8) | C3 p21; H p132; O p242 |
 | perfectly inelastic (Oxford: "inelastic") | e = 0 | C3 p21; H p132; O p242, p254 |
 | oblique impact | velocity not normal to the surface | C6 p6; H p142 |
 | impulse–momentum triangle | mu + I = mv drawn as vectors | C6 p7–8; H p140 |
@@ -85,7 +85,7 @@ Scope readings. Each is judged on the wording above and on what the 34 current e
 | P5 | the two bodies receive equal and opposite impulses | Newton's third law | C-13(b), C-20(c), C-25(c)(ii) ask it in words | C3 p12; H p127; O p236 |
 | P6 | coalescing: (m₁u₁ + m₂u₂) = (m₁ + m₂)v | as P4 | separation from rest or from a shared velocity is the reverse (C3 WE3.13; H Eg6.7) | C3 p15; H p129 |
 | P7 | v₂ − v₁ = e(u₁ − u₂) | direct impact, u₁ > u₂; signed velocities along one line | equivalently separation speed = e × approach speed; needs v₂ ≥ v₁ | C3 p21–22; H p132–133; O p242 |
-| P8 | 0 ≤ e ≤ 1 | — | e = 1 no kinetic energy lost; e = 0 bodies move together along the line of impact | C3 p21–22; H p132; O p242. Oxford's summary says "in general 0 < e < 1" (O p254) |
+| P8 | 0 ≤ e ≤ 1 | — | e = 1 no kinetic energy lost **in a direct impact, or an oblique one with smooth surfaces** (components along the surface, or across the line of centres, unchanged); at a rough surface e settles only the normal components, so a change along the surface can lose energy even with e = 1 (C-26(b); C6 p9–10 WE6.5); e = 0 bodies move together along the line of impact | C3 p21–22; H p132; O p242. Oxford's summary says "in general 0 < e < 1" (O p254) |
 | P9 | fixed surface, normal impact: rebound speed = e × impact speed (v = −eu) | the surface does not move | the particle's momentum is **not** conserved; impulse on it has size mu(1 + e), away from the surface | C3 p25–26; H p132 |
 | P10 | oblique impact on a smooth fixed surface: component along the surface unchanged; normal component reversed and multiplied by e | surface smooth, fixed | with α, β the angles **to the surface**: v cos β = u cos α, v sin β = eu sin α, tan β = e tan α; impulse (1 + e)mu sin α along the normal; KE lost ½m(1 − e²)u² sin² α. C-26(a) applies e to the normal components at a wall that is not smooth; the along-wall component then changes | C6 p6–9, p14; H p142–143; O p243 |
 | P11 | vector form: wall parallel to **i**: a**i** + b**j** → a**i** − eb**j** | as P10, wall along a base vector | wall parallel to **j** swaps the roles | C6 p6 |
@@ -284,7 +284,7 @@ Each row lists the entries whose report states the problem. Proportions are the 
 
 Reports read that name no error: C-10; L1-14; L2-18, L2-26. Means printed for C-28: 59%, 47%, 13% and 32% for (a) to (d); C-29: 51%, 69%, 36%.
 
-**Books' printed warnings.** Draw a diagram and state the positive direction; convert to kg, m, s (C3 p4). Order and signs in the experimental law (C3 p23). Momentum is not conserved against a fixed wall (C3 p25; O p243). A second collision needs the bodies approaching (C3 p29). Take "away from the wall" as positive (C6 p9). Mechanical energy is not conserved in a collision (H p122, p126; Hodder's own exception is e = 1, p132). Always draw before and after (H p126). J for impulse is not the joule (H p127). Speed of approach is the component along the line of impact (O p242). Check that no external force acts (O p239).
+**Books' printed warnings.** Draw a diagram and state the positive direction; convert to kg, m, s (C3 p4). Order and signs in the experimental law (C3 p23). Momentum is not conserved against a fixed wall (C3 p25; O p243). A second collision needs the bodies approaching (C3 p29). Take "away from the wall" as positive (C6 p9). Mechanical energy is not conserved in a collision (H p122, p126; Hodder's own exception is e = 1 in a direct impact, p132). Always draw before and after (H p126). J for impulse is not the joule (H p127). Speed of approach is the component along the line of impact (O p242). Check that no external force acts (O p239).
 
 ## 9. Marking expectations
 

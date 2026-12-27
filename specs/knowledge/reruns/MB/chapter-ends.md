@@ -13,7 +13,7 @@ Pages: Cambridge ch.3 PDF pp1, 32–37; ch.6 pp1, 14–18. Hodder ch.6 printed p
 
 ## How the chapters are summed up
 
-All three: momentum = mass × velocity and is a vector; impulse = force × time, or the integral of force for a variable force, = change in momentum (N s); total momentum is unchanged when there is no external force; e = speed of separation ÷ speed of approach, from 0 (coalesce or no bounce) to 1 (no kinetic energy lost). Oblique impact with a smooth surface: the parallel component is unchanged, the perpendicular one is reversed and multiplied by e. Hodder also sums up oblique impact between two spheres (along and across the line of centres).
+All three: momentum = mass × velocity and is a vector; impulse = force × time, or the integral of force for a variable force, = change in momentum (N s); total momentum is unchanged when there is no external force; e = speed of separation ÷ speed of approach, from 0 (coalesce or no bounce) to 1 (no kinetic energy lost, in a direct impact or a smooth one). Oblique impact with a smooth surface: the parallel component is unchanged, the perpendicular one is reversed and multiplied by e. Hodder also sums up oblique impact between two spheres (along and across the line of centres).
 
 ## Cambridge Mixed practice 3 (14 questions)
 

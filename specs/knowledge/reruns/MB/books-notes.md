@@ -47,7 +47,7 @@ momentum; impulse `I`; `u`, `v`, `m1`, `m2`; "principle of conservation of linea
 | KP3.3 | I = ∫ from t1 to t2 of F dt | variable force, t1 ≤ t ≤ t2 | C3 p8 |
 | KP3.4 | m1u1 + m2u2 = m1v1 + m2v2 | no external forces (free to move) | C3 p12 |
 | KP3.5 | (v2 − v1)/(u1 − u2) = e, 0 ≤ e ≤ 1 | direct impact | C3 p21–22 |
-| Text | e = 1 keeps total KE; coalescing gives e = 0; otherwise KE falls | — | C3 p21–22 |
+| Text | e = 1 keeps total KE; coalescing gives e = 0; otherwise KE falls | direct impact | C3 p21–22 |
 | KP3.6 | v = −eu for a fixed object struck at right angles | momentum not conserved | C3 p25–26 |
 | Text | impulse on the particle from the wall has size mu(1 + e) | direct wall impact | C3 p26 |
 | KP6.1 | wall parallel to i: ai + bj becomes ai − eb j | smooth flat surface | C6 p6 |
@@ -84,7 +84,7 @@ impulse `J`; momentum; "impulse–momentum equation"; "average force"; "explosio
 | Text | ∫0..T F dt = mV − mU ("impulse–momentum equation") | variable force | H6 p123, p139 |
 | Law | total momentum constant when there are no external influences | — | H6 p126 |
 | Law | speed of separation = e × speed of approach, 0 ≤ e ≤ 1, no units | direct impact | H6 p132 |
-| Text | e = 1 perfectly elastic (no energy loss); e = 0 perfectly inelastic (coalesce, greatest loss) | — | H6 p132 |
+| Text | e = 1 perfectly elastic (no energy loss); e = 0 perfectly inelastic (coalesce, greatest loss) | direct impact | H6 p132 |
 | Text | fixed surface: v_s = e v_a | surface normal to motion | H6 p132 |
 | Text | two bodies: v_B − v_A = e(u_A − u_B), with momentum | u_A > u_B | H6 p133 |
 | Text | final momentum = initial momentum + impulse; J = mv − mu | any number of dimensions | H6 p139–140 |
