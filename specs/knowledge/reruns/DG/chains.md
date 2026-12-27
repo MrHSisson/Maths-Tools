@@ -1,6 +1,6 @@
 # DG Binary operations: exam chains
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; the fixes for them are not yet rechecked. Not independently approved.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 

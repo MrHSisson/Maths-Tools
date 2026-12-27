@@ -1,6 +1,6 @@
 # DG Binary operations: catalogues
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; the fixes for them are not yet rechecked. Not independently approved.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are in [chains.md](chains.md), and similar parts are grouped in [styles.md](styles.md).
 
@@ -103,10 +103,10 @@ The pack prints no series, year or level. An entry is called AS when every part 
 | Modulo, residue, congruent | ≡, (mod n) | clock arithmetic (C7 p3); +ₙ, ×ₙ; least residue 0 ≤ a < n |
 | Group, axioms | Section 2.8 of the roadmap | written (G, ∗), (C, +₄), (⟨10⟩, ×₁₃), ({1, 2, 3, 4}, ×₅) |
 | Order of a group | Number of elements | n(G) (H7 p110) |
-| Period of an element | Smallest positive n with xⁿ = e | "order" of an element (H7 p112; O31 p942) |
+| Period of an element | Smallest positive n with xⁿ = e; there may be none (infinite period), as for 1 in (ℤ, +) (J) | "order" of an element (H7 p112; O31 p942) |
 | Subgroup; trivial; non-trivial; proper; improper | Roadmap section 2.10 | improper = the group itself (C8 p5) |
 | Generator, cyclic | One element produces all the others | ⟨g⟩, `<g>`, ⟨g, ∗⟩ (H7 p112) |
-| Symmetry group | Symmetries of a shape under "followed by" | Dₙ, "dihedral" (H7 p114; O31 p943); Cₙ for rotations |
+| Symmetry group | Symmetries of a shape under "followed by" | Dₙ, "dihedral", for a regular n-gon (H7 p114; O31 p943); Cₙ for its rotations |
 | Klein four-group | The non-cyclic group of order 4 | V (H7 p114) |
 | Isomorphic | Same structure | ≅ |
 | Number sets | ℕ, ℤ, ℤ⁺, ℤ⁻, ℚ, ℝ | ℕ starts at 1 (O15 p468); ℤₙ with addition (H7) |
@@ -133,12 +133,12 @@ No formula sheet is among the sources, so whether any of these is supplied in an
 | Each element once in every row and column of a group table | C8 p4; H7 p111 | necessary, not sufficient (J) |
 | Group axioms | C8 p3; H7 p110; O31 p941 | H7, O31 require a non-empty set |
 | Abelian | C8 p3; H7 p110; O31 p942 | table symmetric (O31 p942) |
-| Order of a group; period of an element | C8 pp.3-4; H7 pp.110, 112; O31 p942 | period: smallest **positive** n (C8); H7 and O31 misprint "non-negative" |
+| Order of a group; period of an element | C8 pp.3-4; H7 pp.110, 112; O31 p942 | period: smallest **positive** n (C8), and an element of an infinite group may have none (J); H7 and O31 misprint "non-negative" |
 | Subgroup test | C8 p4; O31 p946; H7 p116 | {e} is proper in C8, H7, O31 |
 | Symmetry group of a regular n-gon has order 2n | C8 p5; H7 p114; O31 p943 | rotations alone form Cₙ (C8 pp.6-7); H7 p121 omits "regular" |
 | Lagrange: a subgroup's order divides the order of a finite group | C8 p9; H7 p117; O31 p948 | converse false (H7 p117); period divides order (H7 p117; O31 p948) |
 | No proper non-trivial subgroup means cyclic of prime order | C8 p7 | for a non-trivial group |
-| Generator; cyclic group | C8 pp.6, 9; H7 p112; O31 p943 | H7: gⁿ = e and no smaller power, n the order; key point 8 (p121) drops "no smaller" |
+| Generator; cyclic group | C8 pp.6, 9; H7 p112; O31 p943 | H7: gⁿ = e and no smaller power, n the order; key point 8 (p121) drops "no smaller". These forms are for finite order; an infinite cyclic group needs all integer powers (J) |
 | Order 4: cyclic or Klein | H7 pp.114, 119; C8 p10 | |
 | Order 6: cyclic or D₃ | H7 pp.119, 121 | |
 | Every group of prime order is cyclic | C8 p10 | |

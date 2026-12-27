@@ -14,7 +14,7 @@ Pages: Cambridge ch.7 PDF pp1, 10–12; ch.8 pp1, 13–16. Hodder ch.7 printed p
 
 All three: a binary operation takes two members of a set and gives one result (closed if it is in the set); commutative and associative; identity and inverse, self-inverse; modular arithmetic; a Cayley table. Groups: closure, associativity, identity, inverses; abelian; order of a group and period of an element; cyclic and generators; subgroups (trivial, proper); Lagrange's theorem; isomorphism.
 
-Hodder adds: symmetry groups of an n-sided polygon have order 2n; the groups of order 4 and 6. Oxford adds two checklists: show a set is a group (list, table, check the four axioms) and show two groups are or are not isomorphic (self-inverses, periods, cyclic or not).
+Hodder adds: symmetry groups of a regular n-sided polygon have order 2n (its key point leaves out "regular", H7-D8); the groups of order 4 and 6. Oxford adds two checklists: show a set is a group (list, table, check the four axioms) and show two groups are or are not isomorphic (self-inverses, periods, cyclic or not).
 
 ## Cambridge Mixed practice 7, binary operations (10 questions)
 

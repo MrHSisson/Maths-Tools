@@ -1,6 +1,6 @@
 # DG Binary operations: correction register
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; the fixes for them are not yet rechecked. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the exam record). This register is for faults found **in this folder**.
 
@@ -126,3 +126,15 @@ Not changed: chain 18 does not list the values in the three wrong tables, so its
 | O-4 | The current pack prints no series, year or level |
 | O-5 | No legacy pack |
 | O-6 | The C-26(c) scheme gives full marks without saying the matching preserves the operation; the C-21 scheme and report look for more |
+
+## Codex audit
+
+Report: `specs/knowledge/audits/DG-codex.md` at commit 14f8d682. Each finding was checked against the source page or by calculation. **These fixes are not yet rechecked.**
+
+### Blockers
+
+| ID | Finding | Handling |
+|---|---|---|
+| DG-B1 | Unknown modulus: the rule required the modulus to divide every coefficient | **Applied** (roadmap 2.6 and method table). The test is now on the value of x∗e − x for every permitted x. Counterexample checked: x² + y² (mod 2) on {0, 1}. C-13 still gives 11 and k = 7 or 9. Same kind of claim: the associativity proof and method row now allow congruence, not only identical expressions |
+| DG-B2 | Generator search and subgroup finding did not end for infinite groups | **Applied**: period may not exist, integer powers defined, listing and Lagrange steps restricted to finite groups (roadmap 2.9 to 2.12 and 3.1; catalogues 3 and 4; books-notes C8-D3; styles) |
+| DG-B3 | 2n symmetries stated for any polygon | **Applied**: "regular" added (roadmap 2.13; catalogues 3; chapter-ends, which repeated Hodder's key point). C8 p13 Ex8B Q4 checked |
