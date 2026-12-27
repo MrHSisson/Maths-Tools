@@ -1,0 +1,42 @@
+# DC coverage
+
+Status: self-checked, audit pending, not independently approved.
+
+## Sources read by the record builders
+
+| Source | Pages | Read by | Unread |
+|---|---|---|---|
+| AS.pdf (7366, printed p22) and spec.pdf (7367, printed p29) | 1 + 1 | current record, synthesis | none |
+| C.pdf, Cm.pdf (current questions; schemes and reports) | 21 + 18 | current record | none |
+| L1.pdf, L1m.pdf (legacy questions; schemes and reports) | 63 + 73 | legacy record | none |
+| C3, H5, O12, O28 (textbook extracts) | 21 + 15 + 7 + 14 = 57 | books record | none; no extract has answers |
+
+Limits recorded by the builders: current figures read at 95 dpi with zooms where in doubt; not every printed label on legacy scheme labelling diagrams was checked.
+
+## What the synthesis itself viewed
+
+- Both specification pages.
+- Textbook pages, to check printed-defect claims and to take citations: C3 MP9 (p19, zoomed) and the other claimed errors, C3 pp6–7 and p13 again, H5, O12 and O28 theory and example pages. It did **not** view H5 p84, O12 p396 or O28 pp871, 872 and 877; rows from those pages rest on the books record.
+- Exam pages: C.pdf pp19–20, Cm.pdf p13, L1.pdf p61 only. All other exam content rests on the two exam records.
+
+## Checks run by script (synthesis)
+
+| Check | Result |
+|---|---|
+| Entry and mark totals from the coded list | current 17 entries, 81 marks; legacy DC 35, 411 |
+| Chain families and action incidence | catalogues §6 (the coding of each entry is judgement, taken from the records) |
+| Textbook rows in cases.md | 106: C3 39, H5 26, O12 17, O28 24; every row is in at least one style |
+| C3 MP9 | no feasible flow of any value; nodes C and E together can receive at most 5 and must send at least 7; a cut of value 8 contradicts the stated 14; each node passes a single-node test |
+| C-17 first network | feasible values 12 and 13 only, so 11 is impossible |
+| C-17 second network | maximum 22; 19 with node E limited to 9 |
+| Random small networks (3942, of which 1760 feasible, with and without lower capacities) | when feasible: maximum = least cut value (upper forwards − lower backwards), minimum = greatest of (lower forwards − upper backwards) or 0; no feasible network failed the single-node test |
+
+## By clause
+
+See [catalogues §2](catalogues.md). Every clause DC1–DC7 has textbook rows and at least one exam entry; DC7 has one current entry (C-17, restricted node) and five legacy node-limit entries (L-8, 11, 18, 21, 22).
+
+## Not done
+
+- No independent audit yet.
+- chains.md and styles.md not written.
+- Entries are not dated or assigned to a level (nothing printed).
