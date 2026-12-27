@@ -1,6 +1,6 @@
 # DA textbook cases
 
-Status: built and audited by agents, last check found no blocker; not independently approved.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers, and the fixes for its findings are not yet rechecked; not independently approved.
 
 Sources: C1 (Cambridge ch.1, 27 pages), H1 (Hodder ch.1, 21 pages), O12 (Oxford ch.12, printed pp.345-359), O28 (Oxford ch.28, printed pp.855-863). Every page of the four extracts was viewed as an image. C1 page numbers are PDF pages; the others are printed pages. No extract prints answers to its exercises: for exercise rows the last column is this pass's own result, and for worked examples it records the check of the printed solution. Defect codes are listed in books-notes.md. Textbook questions carry no marks.
 
@@ -237,7 +237,7 @@ Rows: C1 9, H1 7, O12 2, O28 2 (total 20).
 | H1 Ex1.2 Q3 p8 | Two crossed squares | Show planar and check Euler | - | Dots at the crossings (H1-D4) | With dots V 8, E 15, F 9 |
 | H1 Ex1.2 Q5 p9 | Circuit board wiring | (i) K2,3 planar; (ii) K2,4 planar; (iii) smallest case needing a crossing | - | Context | 3 and 3 |
 | O12 E3 p349 | 6-vertex graph with a multiple edge | Show Euler holds | Connected planar | - | V 6, E 8, F 4 |
-| O12 12.1A Q2 p352 | Table with one of V, E, F missing | Find it; draw a layout | Connected planar (J: question says planar) | c needs multiple edges | F = 4; E = 12; V = 4 |
+| O12 12.1A Q2 p352 | Table with one of V, E, F missing | Find it; draw a layout | Connected planar (J: question says planar) | c needs loops or multiple edges | F = 4; E = 12; V = 4 |
 | O28 28.1A Q6 p860 | K4,2 | a planar drawing; b complement | - | - | Complement is K4 plus a separate edge |
 | O28 28.1B Q3 p862 | Simple connected d-regular, n vertices | a non-Eulerian: what about n; b n = 6, which d are planar | Simple connected | d = 3 not determined (O28-D5) | a n even; b d = 2, 4 yes; 3 depends; 5 no |
 

@@ -1,6 +1,6 @@
 # DA textbook notes
 
-Status: built and audited by agents, last check found no blocker; not independently approved.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers, and the fixes for its findings are not yet rechecked; not independently approved.
 
 Sources: C1 (Cambridge ch.1, 27 pages), H1 (Hodder ch.1, 21 pages), O12 (Oxford ch.12, printed pp.345-359), O28 (Oxford ch.28, section 28.1, printed pp.855-863). Every page was viewed as an image. C1 page numbers are PDF pages; the others are printed pages. The rows behind these notes are in `cases.md`.
 
@@ -111,7 +111,7 @@ It opens with a drawing puzzle and takes vertex and edge from a town network (pp
 | Eulerian, semi-Eulerian | Defined by a trail using every edge: closed (Eulerian) or not (semi). Degree tests follow (but see H1-D2). | 5, 21 |
 | Hamiltonian cycle | Visits every vertex once and returns; also called a tour. | 5 |
 | Planar, Euler | Can be distorted so edges do not cross; F + V = E + 2 for a connected planar graph, counting the infinite face. | 6 |
-| Adjacency matrix | Number of edges between each pair; a loop gives 2; symmetric only when undirected. | 9-10 |
+| Adjacency matrix | Number of edges between each pair; a loop gives 2; the book ties symmetry to undirected graphs only (too broad: equal numbers of arcs each way are also symmetrical, catalogues F-20). | 9-10 |
 | Complete | Each pair of vertices joined exactly once, no loops. | 10, 21 |
 | Complement | Of a simple graph: complete it, then remove the original edges; also called the inverse. | 11 |
 | Subdivision | Insert a new vertex into an edge, once or more; the book counts doing it zero times. | 11 |

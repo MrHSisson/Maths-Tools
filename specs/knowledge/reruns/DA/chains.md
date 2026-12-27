@@ -1,6 +1,6 @@
 # DA Graphs: exam chains
 
-Status: built and audited by agents, last check found no blocker; not independently approved. Written by one agent from the question and scheme pages and checked once, mark by mark, by another.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers, and the fixes for its findings are not yet rechecked; not independently approved. Written by one agent from the question and scheme pages and checked once, mark by mark, by another.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 
@@ -648,9 +648,9 @@ L-34 and L-30(b)(ii) count a cycle and its reverse as two. L-59 tells students n
 - **L-31**: table with some 2s. (a)(i) [2] draw the graph. (a)(ii) [1] why it has no Eulerian cycle. (b) [1] for a table that is symmetrical with zeros on the leading diagonal, link between the total of the table and the number of edges. (c) [1] when such a table is not symmetrical: the graph is directed.
 
 **Listed edge lengths, no graph given (part networks, DB)**
-- **L-13**: a connected graph, five vertices, eight given edge lengths. (a) [2] least length of a minimum spanning tree: M1 four edges, A1 39. (b) [2] greatest: M1 for 8, 18 and two others, A1 60. (c) [3] sketch a graph whose tree has length 53: M1 connected with 5 vertices, A1 the tree, A1 the other edges. The answers 60 and 53 need multiple edges, which the question does not say are allowed.
+- **L-13**: a connected graph, five vertices, eight given edge lengths. (a) [2] least length of a minimum spanning tree: M1 four edges, A1 39. (b) [2] greatest: M1 for 8, 18 and two others, A1 60. (c) [3] sketch a graph whose tree has length 53: M1 connected with 5 vertices, A1 the tree, A1 the other edges. The question does not say whether the graph is simple. The 60 in (b) needs multiple edges and no loops (loops would allow 65); the 53 in (c) needs a graph that is not simple, with loops or multiple edges.
 - **L-22**: a connected graph, five vertices, eight given arc lengths. (a) [1] least spanning tree, (b) [1] least Hamiltonian cycle, (c) [1] least Eulerian cycle. (d) [3] sketch a graph with a tree of length 26: M1 5 vertices, M1 8 edges, A1 all correct.
-- **L-30**: (a) [1] spanning tree edges for a connected graph on four vertices. (b)(i) [1] for a complete graph on n vertices. (b)(ii) [2] number of Hamiltonian cycles in Kₙ: M1 a factorial, A1 (n − 1)!. (c) [3] a connected graph on four vertices with seven given arc lengths: sketch one with a tree of length 17. The scheme shows four codes for these 3 marks, and the graph needs repeated edges.
+- **L-30**: (a) [1] spanning tree edges for a connected graph on four vertices. (b)(i) [1] for a complete graph on n vertices. (b)(ii) [2] number of Hamiltonian cycles in Kₙ: M1 a factorial, A1 (n − 1)!. (c) [3] a connected graph on four vertices with seven given arc lengths: sketch one with a tree of length 17. The scheme shows four codes for these 3 marks. The graph cannot be simple: it needs repeated edges (as the scheme draws) or loops.
 - **L-32**: a connected graph, five vertices, nine given edge lengths. (a) [1] why a graph with these edges cannot be fully connected. (b)(i) [1] least spanning tree. (b)(ii) [1] why that might not apply. (b)(iii) [3] sketch a graph with a tree of length 34.
 
 ### Legacy questions that belong to other Decision topics
