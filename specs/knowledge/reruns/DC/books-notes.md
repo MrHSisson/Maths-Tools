@@ -28,7 +28,7 @@ C3 and O28 teach lower capacities before node limits (O28 puts multiple sources 
 ## AS against A level
 
 - Specification: AS has DC1–DC4 (directed-arc models, cut value, max flow–min cut, supersource/sink). A level adds DC5 (augmentation), DC6 (lower and upper capacities) and DC7 (refinements, including restricted nodes).
-- C3 marks augmentation, lower capacities and node limits as Year 2 (p1, p16). Its Year 2 mixed-practice items are MP6, MP9 and MP10.
+- C3 marks its second section (augmentation, lower capacities, node limits; p11–16) as Year 2; its p1 and p16 lists name augmentation and node restrictions. Its Year 2 mixed-practice items are MP6, MP9 and MP10.
 - Oxford splits the same way by book: 12.7 has no augmentation, lower capacities or node limits; 28.2 has all three.
 - H5 does not mark the split.
 
@@ -41,8 +41,8 @@ C3 and O28 teach lower capacities before node limits (O28 puts multiple sources 
 | Notation | {…}/{…} | {source nodes}/{sink nodes} | cut set list; X and Y |
 | Flow adjective | maximum | maximum | "maximal" flow (the theorem's name keeps "maximum") |
 | "Capacity of the network" | not used | not used | O28 p864: the value of the maximum flow |
-| Augmentation labels | potential increase / potential decrease, two arrows beside each arc (p11) | two opposite curved arcs per arc, or labels on one arc; "backflows" (p80–86) | "potential flow" / "potential backflow", arrows with old values struck through (O28 p866) |
-| Recording paths | list | table of route and flow | table of augmenting path and flow (O28 p867) |
+| Augmentation labels | potential increase / potential decrease, two arrows beside each arc (p11) | potential increase / potential decrease (p80); two opposite curved arcs per arc, or labels on one arc; a "backflow" is the reduction of flow along an arc (p82) | "potential flow" / "potential backflow", arrows with old values struck through (O28 p866) |
+| Recording paths | table of path and flow (p12, p13) | table of route and flow | table of augmenting path and flow (O28 p867) |
 | Lower bounds | "lower, upper" capacity | "lower, upper" capacity | "minimum" and "maximum" capacity |
 | Dummy arcs | at least the total in or out of that node (p8) | any large value, or the exact total (p79); a stated supply limit becomes the arc's capacity (p84) | "at least" (O12 p397); exact totals in O28 Example 4; dummy arcs drawn dashed |
 | Node limits | split into two nodes joined by an arc; limit stated in words | "nodes of restricted capacity", split B₁, B₂ | "modified network"; limit printed circled beside the node |
@@ -56,7 +56,7 @@ All three agree that an arc from the sink side to the source side adds nothing t
 | Directed network, one number per arc | upper capacity | arrowheads; which nodes have only outgoing or only incoming arcs |
 | Pair on each arc | lower, upper capacity | order is lower first in all three books |
 | Circled number on an arc | actual flow | must not be confused with: circled node limit (O28 p874–876) or circled cut label (O12, O28) |
-| Drawn curve across arcs (dashed or solid) | a cut | side of each node; an arc crossed twice cancels (C3 p5, p9, p14) |
+| Drawn curve across arcs (dashed or solid) | a cut | side of each node; an arc crossed an even number of times does not count, an odd number counts once in the net direction (C3 p5, p9, p14) |
 | Paired arrows / two curved arcs | spare capacity (forward) and removable flow (backward) | with lower bounds, backward = flow − lower; the two always total upper − lower |
 | Struck-through labels | history of augmentations | O28 prints the final flows in bold black |
 | Augmentation table | path and extra amount | paths may run against an arrow |

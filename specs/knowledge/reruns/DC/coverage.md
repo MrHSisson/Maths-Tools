@@ -1,6 +1,6 @@
 # DC coverage
 
-Status: built and audited by agents (audit round 1 applied; its fixes are not rechecked). Not independently approved.
+Status: built and audited by agents (audit rounds 1 and 2 applied; round 2 fixes not rechecked). Not independently approved.
 
 ## Sources read by the record builders
 
@@ -43,10 +43,20 @@ See [catalogues §2](catalogues.md). Every clause DC1–DC7 has textbook rows an
 | Legacy record | [agent-audit/dc-a1-legacy.md](agent-audit/dc-a1-legacy.md) | 1 blocker, 9 discrepancies | not every number on scheme labelling diagrams or every scheme final-flow arrow |
 | Textbooks | [agent-audit/dc-a1-books.md](agent-audit/dc-a1-books.md) | 1 blocker, 5 discrepancies | exam records and claims resting on them |
 
-The findings are applied ([correction register](correction-register.md)). The fixes have not been rechecked by another agent.
+The findings are applied ([correction register](correction-register.md)).
+
+## Audit round 2 (agents)
+
+| Part | Report | Result | Not checked by it |
+|---|---|---|---|
+| Current record and specification | [agent-audit/dc-a2-current.md](agent-audit/dc-a2-current.md) | no blockers, 10 discrepancies | legacy and textbook material |
+| Legacy record | [agent-audit/dc-a2-legacy.md](agent-audit/dc-a2-legacy.md) | no blockers, 12 discrepancies | not every number on scheme labelling diagrams |
+| Textbooks | [agent-audit/dc-a2-books.md](agent-audit/dc-a2-books.md) | no blockers, 12 discrepancies | exam entries and specification pages |
+
+The findings are applied or rejected with a reason ([correction register](correction-register.md)). The fixer viewed only the pages needed to check them. The round 2 fixes have not been rechecked by another agent.
 
 ## Not done
 
-- No audit round 2; no check by a person.
+- No check by a person.
 - chains.md and styles.md not written.
 - Entries are not dated or assigned to a level (nothing printed).

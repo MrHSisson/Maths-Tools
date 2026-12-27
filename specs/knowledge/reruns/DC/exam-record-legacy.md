@@ -1,6 +1,6 @@
 # DC network flows: legacy exam record
 
-Status: built by one agent from the legacy packs; checked by an agent audit (round 1), corrections applied. Not independently approved.
+Status: built by one agent from the legacy packs; checked by agent audits (rounds 1 and 2), corrections applied; round 2 fixes not rechecked. Not independently approved.
 
 ## Sources, coverage and method
 
@@ -69,7 +69,7 @@ Givens: (a) three separate flow/cut pairs: flow 50 and cut 50; flow 35 and cut 5
 
 - **(a)** [4] Ask: what follows about the maximum flow in each case. Answers: maximum flow 50; 35 to 50 inclusive; impossible, so a mistake has been made. Scheme: (i) E1 for "max flow 50" or "min cut 50"; (ii) E1 E1 for the range (of max flow or min cut), only one E1 if the inequalities are strict; (iii) E1 for error or contradiction (OE).
 - **(b)** [2] Ask: use one vertex to explain why no flow exists. Steps: compare the least flow in with the most flow out. F needs at least 2+2+4 = 8 in and can send at most 7 out. Scheme: M1 A1 for F with flow in at least 8 and flow out at most 7; the printed note reads "stating F and one of the flows".
-- Report: (a)(i) "answered quite well"; (a)(ii) "many" failed to give a range; (a)(iii) "some" realised there was an error; (b) fully correct answers "rarely seen", "many" chose a vertex other than F.
+- Report: (a)(i) "answered quite well"; (a)(ii) "many" failed to give a range; (a)(iii) "some" realised there was an error; (b) fully correct answers "rarely seen", "many" chose a vertex other than F, justifying it by the most that can flow in and the least that can flow out.
 - Own check: agrees.
 
 ## L-2 · Initial routes, labelling procedure, flow, cut (DC)
@@ -121,7 +121,7 @@ Givens: SA 9-13, SC 7-9, SF 14-16, CA 3-4, AB 8-10, AD 4-5, CD 10-12, FC 4-7, FD
 - **(b)(i)** [2] DE = 12, FG = 7 (conservation). B1 each.
 - **(b)(ii)** [2] Forward and backward values on Figure 2 from that flow (forward/back: SA 3/1, AB 1/1, BT 0/1, SC 0/2, CA 0/1, AD 0/1, CD 1/1, DE 1/2, BE 1/3, ET 2/3, SF 1/1, FC 1/2, FD 1/0, FG 0/1, DG 2/1, EG 1/1, GT 2/3). Scheme: M1 at least 6 pairs correct with arrows; A1 all.
 - **(b)(iii)** [4] Augment to the maximum (+3); paths in a table, diagram updated. Printed paths SABET 1, SFDGT 1, SACDGT 1 (the last goes back along CA). Scheme: M1 one correct path and flow; A1 all (triangle DEG may differ, affecting G, E, T); M1 one path augmented forward and back, only if the M1 in (b)(ii) was earned; A1 network correct.
-- **(c)(i)** [1] 37 (B1). **(c)(ii)** [2] A flow of 37 on Figure 3: B2; two slips or omissions condoned; a correct feasible flow of 36 earns SC1.
+- **(c)(i)** [1] 37 (B1). **(c)(ii)** [2] A flow of 37 on Figure 3: B2; SC1 for a flow of 37 with up to two slips or omissions, or a correct feasible flow of 36.
 - **(d)** [1] Cut of 37: AB, AD, CD, FD, FG, {S,A,C,F} (B1).
 - Alternatives: three other minimum cuts, {S,A}, {S,A,B}, {S,A,B,C,F}; the scheme prints only one.
 - Report: (a) "a large number of able candidates" could not value the cut, confusing upper and lower; (b)(i) "few" had trouble; (b)(ii) "many more" than before showed increases and decreases, those who did not lost these two marks and two in (b)(iii); (b)(iii) table and diagram helped, advice to keep the initial values readable; (c) a stated 36 with a matching flow got some credit; (d) "quite a few" read the cut off their final-flow diagram, where every cut is 37, instead of the original network.
@@ -139,7 +139,7 @@ Givens: SA 18, SB 7, SC 5, AT 12, AB 5, BT 10, BC 3, CT 8; a dashed cut. (b): SC
 - **(b)(i)** [6] With the new capacities, start from the (a)(iv) flow, label, augment: SAT 1, SCT 1, SCBAT 2 (the last uses backward flow on BC and AB). Scheme: M1 4 pairs "correct" including SC and AT (ft their flow if 0 < flow < 30); A1ft all pairs (missing zeros condoned); m1 one correct flow in the table; A1 table correct (a weaker starting flow below 29 may still score it if it reaches 33); m1 one flow updated forward and back (ft); A1 all updated values including zeros.
 - **(b)(ii)** [3] New maximum 33 (B1) and the flow: SA 18, SB 7, SC 8, AT 15, AB 3, BT 10, BC 0, CT 8 (or AB 2, AT 16, BT 9). M1 six flows read correctly from their labelling, needs M2 or M3 in (b)(i); A1 flow correct. SC: B1 if a correct flow of 33 is shown without a correct labelling procedure.
 - Report: (a)(i) "many" showed the working; (a)(ii) "far fewer" got the three values; (a)(iii) "some" wanted the maximum cut, others wrote max flow at most min cut; (a)(iv) correct when max was 29, "some" exceeded a capacity; (b) "some" did not add the 4s; "many" still do not show both forward and backward values; original values should stay readable; partial credit for correct augmentation short of 33.
-- Printed defect: the scheme prints a margin total of 2 beside the 1-mark (a)(iv) (p9). The cut table is otherwise consistent.
+- Printed defects: the scheme prints a margin total of 2 beside the 1-mark (a)(iv) (p9), and refers three times to an alternative solution on a following page, none of which is printed (pp9-11). The cut table is otherwise consistent.
 - Own check: agrees.
 
 ## L-7 · Super-source and super-sink, given routes, augment, cut (DC)
@@ -242,7 +242,7 @@ Givens (millions of litres per hour): sources P, Q; sinks U, V, W: PY 15, PX 7, 
 - **(e)** [1] Flow from Y to X at the maximum: 3 (B1). Own check: forced.
 - Alternatives: minimum cuts through original arcs PY, PX, QX, QZ, or QZ, YU, YV, XZ.
 - Report: (a) all knew the idea; very large capacities such as 100 "often caused problems", "some" wrongly used 20; 22 and 15 "usually the most successful"; (b) "quite a few" wrong, common 36; "several" said max flow equals this cut; (c) "usually" correct; (d) "most" showed both directions; do not obliterate the initial flow; (e) "some" gave the whole maximum flow, "very few" read the diagram correctly.
-- Printed defect: the blank network for (d)(i) is captioned Figure 1 though the question calls it Figure 3 (p30).
+- Printed defects: the blank network for (d)(i) is captioned Figure 1 though the question calls it Figure 3 (p30). The scheme's labelling diagram starts UT with a forward value of 8 (crossed out) although its capacity is 5 (p27).
 - Own check: agrees.
 
 ## L-14 · Lower capacities with a fixed arc: cut, feasible flow, augment (DC)
@@ -403,6 +403,7 @@ Givens: A source, J sink: AB, AC, AD 10; CB, CD 5; BE 10; CE, CG, CF 5; DF 10; E
 - **(d)(ii)** [2] Show maximal: M1 an attempted cut; A1 GH, GJ, IJ (or the C2 arcs without EH), min cut = max flow.
 - Alternatives: (d) has six minimum cuts, for example CG, CF, DF, EG.
 - Report: "far more challenging" than expected; "very few" correct in (a); "a number" scored nothing on (b)-(d); "more than one" candidate got a flow of 40.
+- Printed defect: the scheme's flow diagram for (d)(i) is not a valid flow of 25: AB, AC and AD each carry 10 (30 leaving A) and BE brings 10 into E with only EG 5 leaving; AB and BE should be 5 (p51).
 - Own check: agrees.
 
 ## L-26 · Greengrocer: super nodes, routes, augment, proof (DC)
@@ -533,7 +534,7 @@ Givens (cars per hour): SA 500, SD 400, AB 100, AC 100, AD 150, DC 200, DE 300, 
 
 - **(a)** [6] From zero, augment to 650; working on Figure 1, full flow on Figure 2. M1, A1 A1, A1 A1, B1 650; maximum of 3 marks for a final flow only.
 - **(b)** [2] Cut DE, CE, CB, AB = 650 (M1 A1). Own check: unique.
-- **(c)** [3] With the underpass C to T (no capacity given), show how to augment by 50 and that no more is possible: B1 the augmentation (printed SDCT); M1 A1 cut AB, AC, DC, DE = 700. SDCT is available only if the candidate's flow in (a) leaves 50 spare on SD; with SD full, SADCT does the same (own).
-- Report: "most" got (a), (b) and the extra 50; "very few" saw that a cut of 700 is the neatest proof.
+- **(c)** [3] With the underpass C to T (no capacity given), show how to augment by 50 and that no more is possible: B1 the augmentation (printed SDCT); M1 A1 cut AB, AC, DC, DE = 700. SDCT needs 50 spare on SD and DC in the candidate's flow from (a); otherwise SADCT (spare on SA, AD, DC) or SACT (spare on SA, AC) may serve (own).
+- Report: "most" got (a), (b) and the extra 50; "few" saw that a cut of 700 is the neatest proof.
 - Printed defects (p63): the (a) route list is broken. One line has only "300" with no route; the four named routes add to 300, so even with it the total is 600, not the printed 650; and they put 200 through AD (capacity 150). Do not use it as a model solution. A valid set (own, script-checked): SDET 300, SABT 100, SDCBT 50, SDCEBT 50, SACBT 100, SADCEBT 50 = 650.
 - Own check: agrees on 650 and 700.

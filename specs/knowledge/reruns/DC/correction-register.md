@@ -1,6 +1,6 @@
 # DC correction register
 
-Status: built and audited by agents (audit round 1 applied; its fixes are not rechecked). Not independently approved.
+Status: built and audited by agents (audit rounds 1 and 2 applied; round 2 fixes not rechecked). Not independently approved.
 
 Source errors and disagreements that affect how this topic is used. Full lists: [current record](exam-record-current.md), [legacy record](exam-record-legacy.md), [book notes](books-notes.md).
 
@@ -26,6 +26,7 @@ Source errors and disagreements that affect how this topic is used. Full lists: 
 | S16 | H5 p87 Ex5.3 Q2 | direction of the new pipe not stated | 27 one way, 30 the other or two-way (books record) |
 | S17 | O28 p865 | arc AB labelled capacity 0 | capacity 3 |
 | S18 | O28 p869 | condition for "no flow exists" is stated for single nodes | sufficient to show none exists, not necessary (S1 passes it) |
+| S19 | L-25 scheme flow diagram for (d)(i) | not a valid flow of 25 | AB and BE carry 5, not 10 |
 
 ## Values not to quote as a network's maximum
 
@@ -55,4 +56,17 @@ Round 1 (three agent reports in [agent-audit/](agent-audit/)). Findings were che
 | Books D1, D2 | H5 Ex5.2 Q2 maximum 15 to 27; O12 p393 Example 1 has 10 arcs | cases.md |
 | Books D3 to D5 | repeated networks; conservation stated with no exception (O28 p864, H5 p75); O28 augmentation rows | books-notes, roadmap, catalogues |
 
-No finding was rejected.
+No round 1 finding was rejected.
+
+Round 2 (reports dc-a2-current, dc-a2-legacy, dc-a2-books; no blockers). Fixes not rechecked.
+
+| ID | Finding | Done |
+|---|---|---|
+| Current 1 to 4, 8 | supernode condition; C-15 "at least"; changed-arc method row and which arc to enlarge (C-14 cut values rerun by script); lower-capacity qualifier | roadmap §2.4, §2.8, §3 |
+| Current 5 to 7, 9 | C-14 long chain; DC3 tag for C-4 (count 11 to 12); DC7 reading; units | catalogues §2, §6, §8; current record |
+| Current 10 | example arcs, drawn-cut row, second minimum cuts of C-11 and C-15 | catalogues §7; current record |
+| Current 10, clipped labels | C-2 (I, G), C-5 (G), C-6 (F), C-8 (D) | rejected: the page images show the labels readable and, at 200 dpi for C-2, C-5 and C-6, whole; no answer depends on them |
+| Legacy 1, 6 to 9 | FP for L-28, 34, 36 (18 to 21); cut-value error rows split; missing error rows; family B start; capacity wording and L-23 representation | catalogues §3, §6 to §8; roadmap §5 |
+| Legacy 2 to 5, 10 to 12 | L-36(c) spare arcs and report quotation; L-25, L-6, L-13 defects; L-5(c)(ii) SC1; L-1 report | legacy record; catalogues §9; row S19. L-26 keeps its FP code (the scheme gives a mark for the final flow) |
+| Books 1 to 12 | cases.md rows; C3 Year 2 pages; H5 label names and backflow; Oxford terms; citations; style lists; section ranges; crossing parity; supernode condition | cases, books-notes, roadmap, catalogues |
+| Books, optional notes | O12 p397 arrowheads; new potentials on FT in C3 3B Q9 | not added: not errors in the folder |

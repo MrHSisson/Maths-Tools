@@ -22,7 +22,7 @@ Printed errors are flagged ⚠ here and listed in [books-notes.md](books-notes.m
 | C3 p1–2 Before you start Q1 | directed network 4n/5a | longest route two ways (directed; undirected without repeating an arc) | prerequisite from ch 2, not a flow question | route length, not flow | 8; 11 |
 | C3 p3–4 WE3.1 | 6n/8a, upper; only source and sink arcs have arrows | which arcs must be directed; why one source arc's flow is limited; show a path-by-path flow is feasible | undirected middle arcs | builds arc-flow table and node in/out table | flow 21 feasible |
 | C3 p4 WE3.2 | WE3.1 network | find a flow of a stated larger value | as WE3.1 | flow given as four paths with amounts | 23 is in fact the maximum (cut 23); the book leaves that open |
-| C3 p5–6 WE3.3 | directed 6n/9a, upper | list every cut and its value | all arcs directed | 16 cuts; some have backward arcs, one arc crossed twice | all 16 values correct; minimum 30 |
+| C3 p5–6 WE3.3 | directed 6n/9a, upper | list every cut and its value | all arcs directed | 16 cuts; some have backward arcs | all 16 values correct; minimum 30 |
 | C3 p7–8 WE3.4 | pipe network 8n/12a, upper, litres per second | route capacities, combined routes, cut values, bounds they imply, maximum with a cut | context; all directed | multi-part build from single routes to theorem ⚠ | 28 |
 | C3 p8 3A Q1 | 6n/9a, upper | multiple choice: possible flow along one long route | single route | two options fit ⚠(J) | route limit 5 |
 | C3 p8 3A Q2 | Q1 network | value of the cut separating {S,A,B} from the rest | cut given as node sets in words | partition form | 30 |
@@ -40,7 +40,7 @@ Printed errors are flagged ⚠ here and listed in [books-notes.md](books-notes.m
 | Locator | Given | Asked | Conditions | What differs | Checked (mine) |
 |---|---|---|---|---|---|
 | C3 p11 WE3.5 | WE3.4 shape with one capacity changed; circled initial flow | mark potential increase and decrease on every arc | upper only | builds the labelled diagram | labels correct; value 15 |
-| C3 p11–12 WE3.6 | WE3.5 labels | augment to a maximum, listing routes; confirm with a cut | one route runs backwards along an arc | labelling procedure with backflow | 25 |
+| C3 p11–12 WE3.6 | WE3.5 labels | augment to a maximum, listing routes; confirm with a cut | three routes run backwards along an arc | labelling procedure with backflow | 25 |
 | C3 p12–13 WE3.7 | 7n/9a, low,up | flow in one arc; flow in another; value of a cut with backward arcs; potentials at a given flow; a flow of a stated value | lower capacities | cut = forward upper − backward lower | 3; 1; 20; +3/−4; 12 is the only feasible total |
 | C3 p13–14 WE3.8 | WE3.3 network, one node limited | redraw for the node limit; maximum flow and matching cut | node capacity | split node into in and out; cut crosses an arc twice | 28 |
 | C3 p14 3B Q1 | 7n/10a, low,up | multiple choice: largest flow in one arc | lower capacities | arc bound set by the other arcs | 4 |

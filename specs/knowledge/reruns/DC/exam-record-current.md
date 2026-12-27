@@ -1,6 +1,6 @@
 # DC Network flows: current-specification exam record (C-1 to C-17)
 
-Built by one agent from C.pdf (21 pages), Cm.pdf (18 pages), AS.pdf and spec.pdf, judged from page images. Every part was solved (by hand, then by a cut and flow script) before the scheme was read. Checked by an agent audit (round 1), corrections applied; not independently approved.
+Built by one agent from C.pdf (21 pages), Cm.pdf (18 pages), AS.pdf and spec.pdf, judged from page images. Every part was solved (by hand, then by a cut and flow script) before the scheme was read. Checked by agent audits (rounds 1 and 2), corrections applied; round 2 fixes not rechecked; not independently approved.
 
 ## Specification wording (read from the two specification pages)
 
@@ -33,7 +33,7 @@ So augmentation, lower capacities and restricted nodes are A level only; cuts, t
 | C-1 | 1 | 2 | 16 | 1 | flow equals cut: conclude | DC3 |
 | C-2 | 2 | 2 | 16 | 6 | supersource/sink nodes, cut with lower capacities, max flow claim | DC2, DC3, DC4, DC6 |
 | C-3 | 3 | 3 | 16 | 7 | missing flows, upper bound from a cut | DC1, DC2, DC3 |
-| C-4 | 4–5 | 4–5 | 16 | 8 | supersource/sink, augment, remove a pipe | DC4, DC5 |
+| C-4 | 4–5 | 4–5 | 16 | 8 | supersource/sink, augment, remove a pipe | DC3, DC4, DC5 |
 | C-5 | 6 | 5 | 16 | 1 | identify sources | DC4 |
 | C-6 | 7 | 5 | 16–17 | 5 | supersink in words, cut, judge claim | DC2, DC3, DC4, DC6 |
 | C-7 | 8 | 6 | 17 | 4 | cut value, find a cut, deduce bound | DC2, DC3 |
@@ -111,7 +111,7 @@ q3, s3, r16. 7 marks = 3 + 1 + 1 + 2. DC1, DC2, DC3 (J).
 
 ## C-4 Water pipes: supersource, augmentation, leak
 
-q4–5, s4–5, r16. 8 marks = 2 + 4 + 2. DC4, DC5 (J).
+q4–5, s4–5, r16. 8 marks = 2 + 4 + 2. DC3, DC4, DC5 (J).
 - **Given:** Figure 1, litres per second, upper capacities and circled initial flow of 103. AD 25 (f 17); AC 18 (f 16); BC 28 (f 27); BE 35 (f 35); BG 10 (f 8); CD 29 (f 19); CE 26 (f 24); ED 39 (f 29); EG 31 (f 30); DF 33 (f 29); DG 36 (f 36). Figure 2 is the same network with no arrows or numbers, offered for working.
 
 **(a)** (2) Add supersource S and supersink T on Figure 1.
@@ -243,7 +243,7 @@ q12, s8, no report. 1 mark. DC2, DC3 (J).
 - **Ask:** maximum flow M; circle M < 60, M ≤ 60, M ≥ 60 or M > 60.
 - **Scheme:** B1, M ≤ 60.
 - **Defect:** the cut is printed as {S, S, B} {C,D,E,F,T}; it should be {S, A, B} (q12).
-- Note: the actual maximum is 50 (cut {S,A,B,C} {D,E,F,T}).
+- Note: the actual maximum is 50 (cuts {S,A,B,C} {D,E,F,T} and {S,A,B,C,D} {E,F,T}).
 
 ## C-12 Supersource and supersink (tick)
 
@@ -296,7 +296,7 @@ q17, s11, r18. 6 marks = six parts of 1. DC2, DC3, DC4 (J).
 
 | Part | Ask | Answer | Scheme (B1 each) |
 |---|---|---|---|
-| (a)(i) | value of {A,B,C,D,F,J} {E,G,H} | CE 22 + FE 2 + JG 9 + JH 4 = 37 | 37 |
+| (a)(i) | value of {A,B,C,D,F,J} {E,G,H} | CE 22 + FE 2 + JG 9 + JH 4 = 37; {A,D,J} against the rest is also 37 (not asked) | 37 |
 | (a)(ii) | deduction about maximum flow | maximum ≤ 37 | B1F, must show ≤ their cut value |
 | (b)(i) | list the sources | D, J | both, exactly |
 | (b)(ii) | add supersource S | SD ≥ 28, SJ ≥ 14 | directed arcs with at least those weights |

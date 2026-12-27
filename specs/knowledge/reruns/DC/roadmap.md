@@ -1,6 +1,6 @@
 # DC Network flows: roadmap
 
-Status: built and audited by agents (audit round 1 applied; its fixes are not rechecked). Not independently approved.
+Status: built and audited by agents (audit rounds 1 and 2 applied; round 2 fixes not rechecked). Not independently approved.
 
 A readable account of the topic in the order students meet it. Sources are cited as: exam entries C-1 to C-17 ([current record](exam-record-current.md)) and L-1 to L-36 ([legacy record](exam-record-legacy.md)); textbook rows by book and page ([cases](cases.md), [book notes](books-notes.md)): C3 = Cambridge ch 3 (PDF page), H5 = Hodder ch 5, O12 = Oxford 12.7, O28 = Oxford 28.2 (printed pages). (J) marks a judgement of this folder.
 
@@ -40,7 +40,7 @@ Books start in different places (see [catalogues §1](catalogues.md)). The order
 - A **cut** separates the source from the sink: the nodes split into a source side and a sink side (C3 p5). The books also draw it as a line (H5 p77) or give it as the set of arcs whose removal disconnects S from T (O12 p394). Exam questions give it as two node sets, a drawn curve, or a list of arcs (C-2, C-8, L-2).
 - **Value of a cut** (upper capacities only): add the capacities of the arcs that go from the source side to the sink side. Arcs going the other way add nothing (C3 p5; C-13, L-21).
 - It is a sum of capacities, not of the flows currently on those arcs (C3 p5, common-error box).
-- An arc crossed twice by a drawn curve has both ends on the same side and does not count (C3 p5, p9).
+- An arc crossed an even number of times by a drawn curve has both ends on the same side and does not count; one crossed an odd number of times counts once, in its net direction (C3 p5, p9).
 - With lower capacities: subtract the **lower** capacity of each arc going back (C3 p12; H5 p86; O28 p869; C-6, C-10, L-5).
 
 ### 2.3 Bounds and the theorem (DC3)
@@ -56,10 +56,10 @@ Books start in different places (see [catalogues §1](catalogues.md)). The order
 ### 2.4 Several sources or sinks (DC4)
 
 - Add a **supersource** joined by arcs to each source, and a **supersink** joined from each sink (spec DC4; C3 p8 key point 3.7; H5 p79; O12 p397).
-- With no stated limit, each new arc must be large enough not to restrict the flow: at least the total that can leave that source or enter that sink (C3 p8; O12 p397). Larger values are accepted by the books (H5 p79) and "at least" values by legacy schemes (L-4, L-33). "Exactly the total" is one safe choice, not a rule (books-notes warning 5).
+- With no stated limit, each new arc must be large enough not to restrict the flow: at least the total that can leave that source or enter that sink (C3 p8; O12 p397). Larger values are accepted by the books (H5 p79) and "at least" values by the current scheme (C-15(b)(ii), (c)(ii)) and legacy schemes (L-4, L-33). "Exactly the total" is one safe choice, not a rule (books-notes warning 5).
 - **Exception:** where a supply limit is given at a source (or a demand limit at a sink, J), the new arc takes the limit, even when it is below the total leaving that source (H5 p84 Ex5.2 Q1, Q4). In Q1, using the totals instead gives a maximum of 29, not 27.
 - With lower capacities the new arc from a pure sink gets the sum of the lower and of the upper capacities entering that sink (C-9: GT 7,42 and HT 20,66).
-- Adding these nodes does not change the maximum flow (C-2(c)(ii)).
+- Adding these nodes does not change the maximum flow when the new arcs do not restrict the flow (C-2(c)(ii)). A supply or demand limit (above) or a new arc that is too small (C-4 report) does change it.
 - The dummy nodes and arcs are removed when stating the answer on the original network (O28 p874).
 
 ### 2.5 Finding a maximum flow without augmentation (AS methods)
@@ -74,7 +74,7 @@ Books start in different places (see [catalogues §1](catalogues.md)). The order
 2. On each arc record two numbers: the **potential increase** (capacity − flow) along the arrow, and the **potential decrease** (flow − lower capacity) against it (C3 p11 key point 3.8, p12; C-14, C-17).
 3. Find a route from S to T. A step along an arrow uses that arc's increase; a step against an arrow uses its decrease. The route's extra flow is the smallest number used.
 4. Reduce the numbers used by that amount and add it to the opposite number on each arc.
-5. Repeat until no route with positive numbers exists; the flow is then maximum (C3 p11 key point 3.9; H5 p80–81; O28 p866).
+5. Repeat until no route with positive numbers exists; the flow is then maximum (C3 p11 key point 3.9; H5 p80–81; O28 p868, p872).
 6. State the value, give the flow on each arc if asked, and prove it with a cut of the same value (L-15, C-9, C-17).
 
 A route that goes against an arrow reduces the flow already on that arc; it is sometimes the only way to reach the maximum (L-8, L-11, L-32; O28 p866 Example 1; O28 p871 Q3). Legacy reports say this step is where many stopped short (L-8, L-11).
@@ -96,7 +96,8 @@ The routes chosen and the final pattern need not be unique; the maximum value is
 - A limit on the flow through a node: split the node into an entry copy and an exit copy, join them with an arc whose capacity is the limit, send all arcs in to the first and all arcs out from the second (C3 p13 key point 3.11; H5 p85; O28 p874). A node can also have a minimum (C3 p15–16 Q8).
 - The six entries with a node limit ask only for the new maximum or the effect on it, argued from the flow currently through the node (L-8(d), L-11(e), L-18(e), L-21(c), L-22(e), C-17(c)(iv)). The reduction equals (flow through node − limit) only if none of that flow can be sent another way; check by splitting the node or by finding a matching cut (J).
 - Other changes asked: an arc removed or blocked (C-4(c), L-25), an arc raised (C-9(d), L-30(d)), which arc to enlarge (C-14(c)), extra arcs added (L-9(b), L-20(c), L-36(c)), capacities raised (L-6(b)). These are not tied to one clause (J).
-- Why they work (upper capacities only): raising one arc's capacity cannot raise the maximum if some minimum cut does not cross it forwards (C-9(d)); to reach a target, the arc must cross forwards every cut below the target (L-30(d)); removing a forward arc of a minimum cut lowers the maximum by exactly its capacity (C-4(c): 110 − 31 = 79).
+- Why they work: raising one arc's capacity cannot raise the maximum if some minimum cut does not cross it forwards (C-9(d)); to reach a target, the arc must cross forwards every cut below the target (L-30(d)). Both hold with or without lower capacities. With upper capacities only, removing a forward arc of a minimum cut lowers the maximum by exactly its capacity (C-4(c): 110 − 31 = 79).
+- Choosing which arc to enlarge: being in a minimum cut is not enough. With one arc made large enough, the new maximum is the smallest cut that does not cross that arc forwards. In C-14, AD, BF, BH and CH are all in the only minimum cut (44), but enlarging AD, BH or CH gives only 45, and BF gives 46.
 
 ## 3. Choosing a method
 
@@ -114,6 +115,7 @@ The routes chosen and the final pattern need not be unique; the maximum value is
 | Forced arcs, or a value that cannot be achieved, with lower capacities | node in/out argument, or least flow across a cut (C-17(a), (b)) | A level |
 | Lower capacities | keep every arc within both bounds; augment from a feasible flow | A level |
 | Node limit | split the node, or argue the reduction and check rerouting | A level |
+| An arc removed, raised or chosen for upgrade (C-4(c), C-9(d), C-14(c)) | compare the arc with the minimum cuts (§2.8) | with the method used (J) |
 
 ## 4. How it is examined
 
@@ -127,7 +129,7 @@ Counts over all entries, by script, are in [catalogues §6](catalogues.md). Mark
 
 Summarised from reports and book warning boxes; full list with sources in [catalogues §8](catalogues.md).
 
-- Cut values: counting backward arcs, using upper where lower is needed, or ignoring direction (C-2, C-6, L-5, L-10, L-12, L-19; C3 p12). The L-14 and L-25 reports say cut values were often wrong without giving a cause.
+- Cut values: adding a backward arc (L-11, L-19); subtracting a backward arc that has no lower capacity instead of adding 0 (L-8 report; L-11, 13, 15 by arithmetic, J); using the wrong lower or upper capacity, or ignoring direction (C-2, C-6, L-5, L-10, L-12; C3 p12). The L-14 and L-25 reports say cut values were often wrong without giving a cause.
 - Theorem: not naming it, saying the maximum equals a single cut, or thinking a smaller cut still has to be ruled out after a match (C-2, C-3, C-7, C-9, L-13, L-15).
 - Augmentation: only one direction of arrows, starting from zero instead of the given flow, stopping before a backward step, unreadable crossings-out (C-9, C-14, L-4, L-6, L-8, L-9, L-11).
 - Cuts read from the final flow diagram, where every cut has the same value of flow, instead of from the capacities (L-5, L-10, L-12, L-16).
@@ -136,4 +138,4 @@ Summarised from reports and book warning boxes; full list with sources in [catal
 
 ## 6. AS against A level, book by book
 
-C3 marks augmentation, lower capacities and node limits as Year 2 (p1, p16); Oxford splits them into 28.2 (O12 has none of the three); H5 does not mark the split. The specification pages above are the authority.
+C3 marks its whole second section, augmentation, lower capacities and node limits, as Year 2 (p11–16; its p1 and p16 lists name augmentation and node restrictions); Oxford splits them into 28.2 (O12 has none of the three); H5 does not mark the split. The specification pages above are the authority.
