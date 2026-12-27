@@ -124,7 +124,7 @@ Derived in this folder (J; checked by script on random small networks, not print
 | Whole travelling salesperson chain with a conclusion | C M2.8, M2.12; O 12.6 Ex5, 12.6B 3 |
 | Path in a tree, centre of a tree, bottleneck | O 12.4B 2c, 3c, 5 |
 
-Exam styles with no matching textbook row (J, from the rows in both case files): route inspection with an unknown length (L1-55, L2-7, L2-17); nearest neighbour on an algebraic table (L1-26, L2-11).
+Exam styles with no matching textbook row (J, from the rows in both case files): route inspection with an unknown length (L1-55, L2-7, L2-17, L2-29(b)(ii)); nearest neighbour on an algebraic table (L1-26, L2-11).
 
 ## 6. Exam chains, every entry counted
 

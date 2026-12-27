@@ -1,6 +1,6 @@
 # DB Networks: coverage
 
-Status: self-checked, audit pending, not independently approved.
+Status: audited once by agents; the round 1 findings are applied and not yet rechecked. Not independently approved.
 
 ## Specification
 
@@ -47,10 +47,23 @@ Case files: [cases.md](cases.md) (Cambridge and Hodder), [cases-oxford.md](cases
 - Pages viewed again by the synthesis: both specification files; all of C.pdf; Cm.pdf p8 and p22-24; all of C2.pdf; all of the Hodder chapter; Oxford printed pp360-361, 368-369, 372-377, 380-387.
 - Word counts in catalogues section 3 are from PDF text layers and are approximate.
 
+## Round 1 audit
+
+Four auditors, each with a fresh context. Reports are in [agent-audit/](agent-audit/round1-current.md); each states its own coverage and limits.
+
+| Part | Read as images | Found |
+|---|---|---|
+| [Current](agent-audit/round1-current.md) | spec.pdf, AS.pdf, C.pdf, Cm.pdf, all pages | 1 blocker, 15 discrepancies |
+| [Legacy 1](agent-audit/round1-legacy1.md) | L1.pdf, L1m.pdf, all pages | 2 blockers, 10 discrepancies |
+| [Legacy 2](agent-audit/round1-legacy2.md) | L2.pdf, L2m.pdf, all pages | 3 blockers, 14 discrepancies |
+| [Textbooks](agent-audit/round1-books.md) | C2.pdf, H2a.pdf, H2b.pdf, O12.pdf, all pages | 1 blocker, 10 discrepancies |
+
+The fixes were applied by one further agent, which opened the source pages for the findings it changed. That agent did not reread any pack or book in full.
+
 ## Not read or not done
 
 - The synthesis did not reopen L1.pdf, L1m.pdf, L2.pdf or L2m.pdf, the other Cm.pdf pages, or Oxford pp362-367, 370-371, 378-379, 388-391. Statements about those rest on the records and case files, each made by one reader.
-- Transcribed weights and table entries have had no second reader.
+- Transcribed weights and table entries: the auditors compared them with the pages, with the limits each report states. The current-against-legacy contrasts and textbook question styles were not all checked example by example.
 - The HTML and text exports and inventories listed in manifest.json were not among the supplied sources and were not used.
 - chains.md and styles.md are not written.
-- No audit of these files has been made yet.
+- The passages changed by the round 1 fixes have not been rechecked.
