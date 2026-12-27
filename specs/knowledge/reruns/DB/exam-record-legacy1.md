@@ -1,23 +1,101 @@
 # DB networks: exam record, legacy pack 1
 
-Status: in progress (builder build-legacy1). Not audited, not approved.
+Status: complete for all 60 entries (builder build-legacy1). Not audited, not approved.
 
 ## Sources and conventions
 
 | Item | Value |
 |---|---|
-| Questions | L1.pdf, 60 pages. |
-| Schemes and reports | L1m.pdf, 96 pages. p1 blank; schemes pp2-86; examiner reports pp87-96. |
+| Questions | L1.pdf, 60 pages, all viewed as page images. |
+| Schemes and reports | L1m.pdf, 96 pages, all viewed as page images. p1 blank; schemes pp2-86; examiner reports pp87-96. |
+| Count | 60 entries, 608 marks (question-page totals). |
 | Entry ids | L1-n, where n is the printed question number (pack order). |
 | Series, year, level, paper code | None printed on any question, scheme or report page. No entry can be dated or assigned to AS or A level. |
 | Mark-code key | None printed. M, m, A, B, E, F/ft, CSO, CAO, PI, SC, SCA, AG, OE, ISW, EE and MR appear and are recorded as printed. |
-| Working order | Every part solved from the question and figure (with scripts) before the scheme was opened. "Own check" says whether it agreed. |
+| Working order | Every solvable part (all but L1-22) solved from the question and figure before the scheme was opened. "Own check" says whether it agreed. |
 
 Page references: "Q p" = L1.pdf page, "S p" = L1m.pdf scheme page, "R p" = L1m.pdf report page.
 
-"No working" lines give what the scheme says an unsupported right answer earns. Where the scheme says nothing, the line says so; any inference is marked (J).
+"No working", "unsupported" and "SC" notes give what the scheme says an unsupported right answer earns. Where an entry has no such note, the scheme prints no rule for it; any inference is marked (J).
 
 Topic labels are judgement (J) from what is asked: DB1 language of networks and tables of shortest distances; DB2 spanning trees; DB3 route inspection; DB4 travelling salesperson bounds; DB5 modifying a model.
+
+## Disagreements and printed defects
+
+Disagreements with the scheme:
+- L1-25 (b), (c): the scheme's 60 and 53 need repeated edges; for a simple graph the largest minimum spanning tree is 46.
+- L1-43 (b)(ii): the scheme prints 8⅓; the route totals 8¼.
+- L1-57 (b), (c): the scheme's main line 103 doubles an edge; 104 (printed beside it) is correct.
+
+Cannot be checked:
+- L1-22: the network diagram is missing from both the question and the scheme.
+
+Printed defects (details in the entry): L1-1, L1-6, L1-7 (report part letter), L1-9, L1-19, L1-24 (report part letter), L1-29, L1-39, L1-40, L1-42, L1-43, L1-46, L1-47, L1-48, L1-51, L1-54 (note), L1-56, L1-58.
+
+## Index
+
+| Id | Subject | Label (J) | Marks | Q p | S pp | R p |
+|---|---|---|---|---|---|---|
+| L1-1 | route inspection on a 3×3 village grid | DB3 | 7 | 1 | 2 | 87 |
+| L1-2 | Prim and Kruskal on the same grid | DB2 | 11 | 2 | 3-4 | 87 |
+| L1-3 | table of five offices, upper and lower bounds | DB4 | 12 | 3 | 4-6 | 87 |
+| L1-4 | Kruskal on a triangulated network of ten villages | DB2 | 9 | 4 | 6-7 | 87 |
+| L1-5 | table of six appointments, upper and lower bounds | DB4 | 12 | 5 | 7-8 | 87 |
+| L1-6 | police route inspection, twelve places | DB3 | 7 | 6 | 9 | 88 |
+| L1-7 | Kruskal with two minimum spanning trees | DB2 | 9 | 7 | 9-11 | 88 |
+| L1-8 | police beat route inspection | DB3 | 6 | 8 | 11 | 88 |
+| L1-9 | school visits: table completion, both bounds, interval | DB4 (with DB1, DB2) | 19 | 9-10 | 12-14 | 88 |
+| L1-10 | Prim on two clusters joined by one road | DB2 | 9 | 11 | 14-15 | 88 |
+| L1-11 | route inspection, then open routes | DB3 | 8 | 12 | 15-16 | 88 |
+| L1-12 | table of six shops, both bounds and the lower-bound diagram | DB4 | 11 | 13 | 16-18 | 89 |
+| L1-13 | Prim on nine villages, then one village cut off | DB2 (DB5) | 9 | 14 | 18-19 | 89 |
+| L1-14 | newspaper round, route inspection with appearances | DB3 | 8 | 15 | 19-20 | 89 |
+| L1-15 | message costs, Prim on a table, then one member leaves | DB2 (DB5) | 9 | 16 | 21-22 | 89 |
+| L1-16 | bread deliveries, bounds that meet | DB4 | 10 | 17 | 22-23 | 90 |
+| L1-17 | gritting with parallel roads; three kinds of route | DB3 | 10 | 18 | 23-24 | 90 |
+| L1-18 | six locations: shortest times, both bounds | DB4 (DB1) | 15 | 19-20 | 24-26 | 90 |
+| L1-19 | park cabling and guard's route | DB2 and DB3 | 14 | 20 | 27-28 | 90 |
+| L1-20 | one-way system, asymmetric table and its reversal | DB4 (DB5) | 10 | 21 | 29 | 90 |
+| L1-21 | Kruskal on ten towns | DB2 | 11 | 22 | 30-31 | 91 |
+| L1-22 | route inspection (network diagram missing) | DB3 | 7 | 23 | 32 | 91 |
+| L1-23 | table of six shops, both bounds | DB4 | 10 | 23 | 33-34 | 91 |
+| L1-24 | Prim on eleven villages | DB2 | 10 | 24 | 35-36 | 91 |
+| L1-25 | five-vertex network with eight given weights | DB2 (DB1) | 7 | 24 | 36-37 | 91 |
+| L1-26 | table with algebraic entries | DB4 (DB1) | 13 | 25 | 37-39 | 92 |
+| L1-27 | spanning tree facts and Kruskal on ten vertices | DB2 (DB1) | 10 | 25-26 | 39-41 | 92 |
+| L1-28 | asymmetric table, what a tour is, two nearest-neighbour tours | DB4 | 10 | 27 | 41-42 | 92 |
+| L1-29 | fibre cable between bus stops | DB2 | 10 | 28 | 43-44 | 92 |
+| L1-30 | route inspection on eleven towns | DB3 | 5 | 29-30 | 44 | 92 |
+| L1-31 | reading bounds, then a four-town problem | DB4 (DB1, DB5) | 10 | 30-31 | 44-45 | 92 |
+| L1-32 | spanning tree facts and Prim on eleven vertices | DB2 (DB1) | 10 | 31-32 | 45-47 | 92 |
+| L1-33 | five sights in Rome | DB4 | 16 | 33 | 47-50 | 93 |
+| L1-34 | estate roads inside a circular road | DB3 | 11 | 34 | 50-51 | 93 |
+| L1-35 | Prim with a three-way choice of last branch | DB2 | 10 | 35 | 52-53 | 93 |
+| L1-36 | one-way times between four places | DB4 | 8 | 35-36 | 53-54 | 93 |
+| L1-37 | ski runs: floodlight cabling and route inspection | DB2 and DB3 | 17 | 36-37 | 55-57 | 93 |
+| L1-38 | sights in Oslo, symmetric then one-way | DB4 | 14 | 37-38 | 57-59 | 94 |
+| L1-39 | spanning tree facts and Kruskal on ten vertices | DB2 (DB1) | 10 | 38-39 | 59-61 | 94 |
+| L1-40 | route inspection in Tijuana | DB3 | 8 | 40 | 61-62 | 94 |
+| L1-41 | one-way times in Barcelona | DB4 (DB1) | 11 | 41 | 62-63 | 94 |
+| L1-42 | Prim on a nine-vertex network | DB2 | 6 | 42 | 63-64 | 94 |
+| L1-43 | reading bounds, then a flight network | DB4 (DB1, DB5) | 14 | 42-44 | 64-65 | 94 |
+| L1-44 | roads with doubled edges, three kinds of route | DB3 | 11 | 44 | 66 | 94 |
+| L1-45 | gritting a grid of roads, route required | DB3 | 7 | 45 | 67 | 95 |
+| L1-46 | Prim, then Kruskal positions from the same tree | DB2 | 10 | 46 | 68-69 | 95 |
+| L1-47 | table of six places, both bounds and the interval | DB4 | 14 | 47 | 69-71 | 95 |
+| L1-48 | theme park paths, then a changed edge | DB2 (DB5) | 11 | 48 | 71-72 | 95 |
+| L1-49 | five places in Venice, both bounds | DB4 | 13 | 49 | 72-74 | 95 |
+| L1-50 | Kruskal on nine vertices | DB2 | 6 | 50 | 74-75 | 95 |
+| L1-51 | walking every path of a village | DB3 | 4 | 51 | 75 | 95 |
+| L1-52 | five villages, two lower bounds and the interval | DB4 | 13 | 52 | 75-77 | 95 |
+| L1-53 | Kruskal with two minimum trees | DB2 | 7 | 53 | 77-78 | 95 |
+| L1-54 | five film sets, both bounds and a claim | DB4 | 12 | 54 | 78-79 | 96 |
+| L1-55 | route inspection with an unknown length | DB3 | 4 | 55 | 79 | 96 |
+| L1-56 | five American cities, both bounds | DB4 | 10 | 56 | 80 | 96 |
+| L1-57 | six appointments, both bounds | DB4 | 13 | 57 | 81-82 | 96 |
+| L1-58 | tree lights: cabling and route inspection | DB2 and DB3 | 11 | 58 | 83-84 | 96 |
+| L1-59 | fish van: route inspection and counting pairings | DB3 | 10 | 59 | 85 | 96 |
+| L1-60 | Sicilian towns: shortest distances, upper bound, actual route | DB4 (DB1, DB5) | 9 | 60 | 85-86 | 96 |
 
 ## Entries
 
