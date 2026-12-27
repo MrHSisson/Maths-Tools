@@ -118,7 +118,7 @@ All 52 DC entries (17 current, 35 legacy; L-29 excluded as DA) are each placed i
 
 **Typical shapes** (from the sequences below):
 
-- Legacy labelling chain: value a cut (often with a deduced bound) → complete or build a starting flow → label potential values → augment → state flow → name or check a cut. 17 of the 35 legacy entries have a potential-labelling step and 31 augment.
+- Legacy labelling chain: value a cut (5 entries also deduce a bound) → complete or build a starting flow → label potential values → augment → state flow → name or check a cut. 17 of the 35 legacy entries have a potential-labelling step and 31 augment.
 - Current long chain: set up (supernodes, or a cut with its meaning) → augment → prove or judge (C-4, C-9, C-14, C-17).
 - Current short chain: cut value → what it shows about the maximum (C-6, C-7, C-14(a), C-15(a)); or identify sources and sinks, sometimes adding super nodes (C-5, C-8, C-12, C-15).
 

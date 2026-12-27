@@ -78,7 +78,7 @@ Books start in different places (see [catalogues §1](catalogues.md)). The order
 
 A route that goes against an arrow reduces the flow already on that arc; it is sometimes the only way to reach the maximum (L-8, L-11, L-32; O28 p866 Example 1; O28 p871 Q3). Legacy reports say this step is where many stopped short (L-8, L-11).
 
-The routes chosen and the final pattern are usually not unique; the maximum value is (books-notes "Alternative answers"; C-4, C-9, C-14, C-17 alternatives).
+The routes chosen and the final pattern need not be unique; the maximum value is (books-notes "Alternative answers"; C-4, C-9, C-14, C-17 alternatives).
 
 ### 2.7 Lower and upper capacities (DC6, A level)
 
@@ -93,7 +93,7 @@ The routes chosen and the final pattern are usually not unique; the maximum valu
 ### 2.8 Restricted nodes and changes to a network (DC7, A level)
 
 - A limit on the flow through a node: split the node into an entry copy and an exit copy, join them with an arc whose capacity is the limit, send all arcs in to the first and all arcs out from the second (C3 p13 key point 3.11; H5 p85; O28 p874). A node can also have a minimum (C3 p15–16 Q8).
-- Exam questions have usually asked only for the new maximum, argued from the flow currently through the node (L-8(d), L-11(e), L-18(e), L-21(c), L-22(e), C-17(c)(iv)). The reduction equals (flow through node − limit) only if none of that flow can be sent another way; check by splitting the node or by finding a matching cut (J).
+- The six entries with a node limit ask only for the new maximum or the effect on it, argued from the flow currently through the node (L-8(d), L-11(e), L-18(e), L-21(c), L-22(e), C-17(c)(iv)). The reduction equals (flow through node − limit) only if none of that flow can be sent another way; check by splitting the node or by finding a matching cut (J).
 - Other changes asked: an arc removed or blocked (C-4(c), L-25), an arc raised (C-9(d), L-30(d)), which arc to enlarge (C-14(c)), extra arcs added (L-9(b), L-20(c), L-36(c)), capacities raised (L-6(b)). These are not tied to one clause (J).
 - Why they work (upper capacities only): raising one arc's capacity cannot raise the maximum if some minimum cut does not cross it forwards (C-9(d)); to reach a target, the arc must cross forwards every cut below the target (L-30(d)); removing a forward arc of a minimum cut lowers the maximum by exactly its capacity (C-4(c): 110 − 31 = 79).
 
@@ -116,7 +116,7 @@ The routes chosen and the final pattern are usually not unique; the maximum valu
 Counts over all entries, by script, are in [catalogues §6](catalogues.md). Marks and alternative answers are in the records; chains are in chains.md (written after the audit).
 
 - **Current specification** (17 entries, 81 marks by printed totals). Augmentation appears in 4 entries (C-4, C-9, C-14, C-17; 39 marks). Most others are short cut, supersource and theorem questions, including tick-box and circle-the-answer items (C-1, C-5, C-10, C-11, C-12, C-13). "Judge a claim" occurs in C-2, C-4, C-6, C-9; interpretation in context in C-14(a)(ii); explaining forced or impossible flows in C-17.
-- **Legacy** (35 DC entries, 411 marks): 31 involve augmentation, usually on a printed blank network with a route/flow table; several ask for the arcs of a minimum cut. Legacy styles that lie beyond AS: augmentation, lower capacities, node limits (J).
+- **Legacy** (35 DC entries, 411 marks): 31 involve augmentation, 17 of them with a potential-labelling step; 18 ask to find or list a cut. Legacy styles that lie beyond AS: augmentation, lower capacities, node limits (J).
 - No entry in either pack prints a series, year, paper or level, so no entry can be assigned to AS or A level with certainty.
 
 ## 5. How students go wrong
