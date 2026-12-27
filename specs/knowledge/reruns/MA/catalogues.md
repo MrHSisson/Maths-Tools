@@ -2,7 +2,7 @@
 
 Topic: Further Mechanics, dimensional analysis (AQA 7366 / 7367, section 3.3.1). This is the lookup layer. The readable layer is [roadmap.md](roadmap.md); the row-by-row evidence is [cases.md](cases.md).
 
-**Status.** Built by Claude on 22 Dec 2026, overview first: every source page was read, the case tables were completed, and then the statements here were written. Self-checked, then audited by fresh-context agents on 22 Dec 2026 (Sonnet and Opus rounds, [agent-audit](agent-audit/)), then a pre-merge pass on the marking rules on 23 Dec 2026 ([correction-register.md](correction-register.md) §F). It is not an independent approval. Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked. It makes no claim that any generator or tool can be built from it without further work.
+**Status.** Built by Claude on 22 Dec 2026, overview first: every source page was read, the case tables were completed, and then the statements here were written. Self-checked, then audited by fresh-context agents on 22 Dec 2026 (Sonnet and Opus rounds, [agent-audit](agent-audit/)), then a pre-merge pass on the marking rules on 23 Dec 2026 ([correction-register.md](correction-register.md) §F). It is not an independent approval. Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. It makes no claim that any generator or tool can be built from it without further work.
 
 **How every statement is marked.**
 - A page citation means the statement is printed there.

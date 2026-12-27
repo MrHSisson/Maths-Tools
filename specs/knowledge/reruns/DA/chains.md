@@ -1,6 +1,6 @@
 # DA Graphs: exam chains
 
-Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers, and the fixes for its findings are not yet rechecked; not independently approved. Written by one agent from the question and scheme pages and checked once, mark by mark, by another.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers; its fixes were checked by a fresh agent with no blocker left; not independently approved. Written by one agent from the question and scheme pages and checked once, mark by mark, by another.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 
@@ -626,7 +626,7 @@ L-34 and L-30(b)(ii) count a cycle and its reverse as two. L-59 tells students n
 - **L-42**: two linked "houses". (a) [2] a Hamiltonian cycle with a given start. (b) [2] Eulerian, semi-Eulerian or neither: B1 neither, B1 more than two odd vertices. (c)(i) [1] the edge removed to make it semi-Eulerian. (c)(ii) [2] why the new graph is not Hamiltonian: M1 only one edge joins the two halves, A1 so you cannot return.
 
 **Build a graph from a rule or a situation, then test it**
-- **L-41**: labels 1 to n, joined when their sum is odd. (a) [2] draw the graph for 6. (b)(i) [2] a Hamiltonian cycle. (b)(ii) [2] for which n it is Hamiltonian: even n greater than 2, B2,1 with B1 for only 4 and 6. The scheme does not expect "greater than 2" and the report did not penalise it, but G₂ has no Hamiltonian cycle. (c) [1] the degree when n is even. (d) [3] for which n it is Eulerian: M1 A1 for n even, B1 for n odd. The scheme's drawing is missing one edge.
+- **L-41**: labels 1 to n, joined when their sum is odd. (a) [2] draw the graph for 6. (b)(i) [2] a Hamiltonian cycle. (b)(ii) [2] for which n it is Hamiltonian: even n greater than 2, B2,1 with B1 for only 4 and 6. The scheme does not expect "greater than 2" and the report did not penalise it, but G₂ has no Hamiltonian cycle. (c) [1] the degree when n is even. (d) [3] for which n it is Eulerian: exactly when n is a multiple of 4. M1 the even case, A1 n/2 must be even, B1 n odd never works. The scheme's drawing is missing one edge.
 - **L-48**: vertices 51, 52, 53, 61 to 64, joined when the two labels use four different digits. (a) [2] draw: M1 A1; a correctly labelled drawing in the scheme's two-row layout can earn the marks for (a) and (b). (b) [1] why it is neither Eulerian nor semi-Eulerian. (c) [4] a path of three edges from 51 to 61, the number of paths from 51 to 61 with an even number of edges, and why every cycle is even: B1 B1 M1 A1. (d) [2] deduce that it is not Hamiltonian.
 - **L-49**: museum rooms and doors. (a) [3] draw. (b) [2] Eulerian status with a reason. (c) [2] a Hamiltonian cycle. (b) and (c) follow through the student's graph. (d) [2] which property suits a museum: M1 A1 for Hamiltonian with a reason, or any sensible alternative. The scheme's graph has a door that is not on the plan, so its answers to (b) and (c) do not fit the plan.
 - **L-52**: two floors of a building. (a) [2] and (b) [2] draw each graph. (c) [3] show one is Eulerian and the other semi-Eulerian, and say what each means: B1 B1 B1.
@@ -649,7 +649,7 @@ L-34 and L-30(b)(ii) count a cycle and its reverse as two. L-59 tells students n
 
 **Listed edge lengths, no graph given (part networks, DB)**
 - **L-13**: a connected graph, five vertices, eight given edge lengths. (a) [2] least length of a minimum spanning tree: M1 four edges, A1 39. (b) [2] greatest: M1 for 8, 18 and two others, A1 60. (c) [3] sketch a graph whose tree has length 53: M1 connected with 5 vertices, A1 the tree, A1 the other edges. The question does not say whether the graph is simple. The 60 in (b) needs multiple edges and no loops (loops would allow 65); the 53 in (c) needs a graph that is not simple, with loops or multiple edges.
-- **L-22**: a connected graph, five vertices, eight given arc lengths. (a) [1] least spanning tree, (b) [1] least Hamiltonian cycle, (c) [1] least Eulerian cycle. (d) [3] sketch a graph with a tree of length 26: M1 5 vertices, M1 8 edges, A1 all correct.
+- **L-22**: a connected graph, five vertices, eight given arc lengths. (a) [1] least spanning tree, (b) [1] least Hamiltonian cycle, (c) [1] least Eulerian cycle. (d) [3] sketch a graph with a tree of length 26: M1 5 vertices, m1 (dependent) 8 edges, A1 all correct.
 - **L-30**: (a) [1] spanning tree edges for a connected graph on four vertices. (b)(i) [1] for a complete graph on n vertices. (b)(ii) [2] number of Hamiltonian cycles in Kₙ: M1 a factorial, A1 (n − 1)!. (c) [3] a connected graph on four vertices with seven given arc lengths: sketch one with a tree of length 17. The scheme shows four codes for these 3 marks. The graph cannot be simple: it needs repeated edges (as the scheme draws) or loops.
 - **L-32**: a connected graph, five vertices, nine given edge lengths. (a) [1] why a graph with these edges cannot be fully connected. (b)(i) [1] least spanning tree. (b)(ii) [1] why that might not apply. (b)(iii) [3] sketch a graph with a tree of length 34.
 

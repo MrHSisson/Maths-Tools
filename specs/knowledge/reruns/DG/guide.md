@@ -1,6 +1,6 @@
 # DG Binary operations: entry page
 
-Status: **two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; the fixes for them are not yet rechecked. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; a fresh agent checked those fixes with no blocker left. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commutativity, associativity, Cayley tables, identity, inverses). A level adds DG7 to DG12 (groups, subgroups, Lagrange, generators, isomorphism of finite groups).
 
@@ -34,7 +34,7 @@ AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commu
 
 ## Before relying on it
 
-- One agent built the exam record, one the textbook rows and notes, and one the combined files. Agents then audited them in two rounds and found no blocker. A further agent wrote the chains and styles, and a fresh one checked them and found no blocker. A last agent checked the lines changed by the round 2 and chain fixes and found no blocker. Its four small fixes were not rechecked. A later Codex audit then found three blockers and five discrepancies ([correction-register.md](correction-register.md)); those fixes are not yet rechecked. No person has approved any of it.
+- One agent built the exam record, one the textbook rows and notes, and one the combined files. Agents then audited them in two rounds and found no blocker. A further agent wrote the chains and styles, and a fresh one checked them and found no blocker. A last agent checked the lines changed by the round 2 and chain fixes and found no blocker. Its four small fixes were not rechecked. A later Codex audit then found three blockers and five discrepancies ([correction-register.md](correction-register.md)); a fresh agent checked those fixes and found no blocker; the two small changes made after that are not rechecked. No person has approved any of it.
 - Several printed statements in the textbooks are wrong, including a definition of period, a false task, a false answer, an ambiguous task and a test for non-isomorphism stated too strongly. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - The books disagree on two things that change answers: whether closure is part of "binary operation", and which of two composed transformations a table does first.
 - The current exam pack prints no series, year or level, and has no examiner report for nine entries.

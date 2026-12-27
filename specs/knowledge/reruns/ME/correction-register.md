@@ -2,7 +2,7 @@
 
 What this rerun did with each earlier finding (F-ME-1 to F-ME-20 and the brief's ME instructions), and what it found wrong in the older records and in its own first-reading files. The older records in `specs/knowledge/mechanics/ME-centres-of-mass-and-moments/` were left unchanged; do not reuse them.
 
-Status: **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked.
+Status: **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left.
 
 ## Earlier findings
 
@@ -266,7 +266,7 @@ The 635 silent rows keep their verdicts and were not reopened. No verdict change
 
 **Not checked.** Silent rows; parts.csv; the exam record rows; every textbook claim. Scheme text was read in full; pages were viewed as images only where the guidance is printed as a formula or diagram that decides the label.
 
-## Codex audit (applied 27 Dec 2026, not yet rechecked)
+## Codex audit (applied 27 Dec 2026; rechecked, no blocker)
 
 Each finding was checked against the source pages before the change. No independent recheck of these edits has been made.
 

@@ -1,6 +1,6 @@
 # DG textbook notes
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; the fixes for them are not yet rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; a fresh agent checked those fixes with no blocker left. Not independently approved.
 
 Sources: C7 (Cambridge ch.7, 12 pages), C8 (Cambridge ch.8, 16 pages), H7 (Hodder ch.7, printed pp.106-121), O15 (Oxford ch.15, printed pp.467-482), O31 (Oxford ch.31, printed pp.939-960). All 82 pages were viewed as images. C7 and C8 page numbers are PDF pages; the others are printed pages. The rows behind these notes are in `cases.md`.
 

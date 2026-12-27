@@ -1,6 +1,6 @@
 # DG Binary operations: the combined textbook
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; the fixes for them are not yet rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; a fresh agent checked those fixes with no blocker left. Not independently approved.
 
 This is the readable account of the topic, put together from the specification, five textbook extracts and the current exam pack. There is no legacy exam pack for DG. Lookup tables, counts and printed defects are in [catalogues.md](catalogues.md). Source codes (`C7`, `C8`, `H7`, `O15`, `O31`, `C-n`) are explained there. **(J)** marks a judgement, grouping or reasoning made here rather than printed in a source.
 
@@ -89,7 +89,7 @@ To show closure: show that a general result has the required form (a matrix of t
 - **Show a given element is the identity**: combine it with a general element on each side (or one side and quote commutativity), get the element back, conclude (C-2(a), C-4(a), C-16(c)).
 - **Find it from a formula**: solve a∗e = a; the answer must not depend on a, must be in S, and must work on the other side too (C-26(a); C7 Ex7B Q1).
 - **Find it from a table**: the element whose row repeats the column headings and whose column repeats the row headings (C-5(b), C-11(b), C-17(a)(i); O15 p471).
-- **Find an unknown modulus, given the identity** (C-13(b)): x∗e ≡ x for every x in the set means the modulus divides the value of x∗e − x for **every permitted x**. When that value is a constant (as in x + y + c), the modulus **divides the constant**. In C-13 it divides 11, and (k − 8)² + 10 ≥ 10 rules out 1, leaving 11. When x is still in it, test the values, not the coefficients: the modulus need not divide each coefficient. For example, x∗y = x² + y² (mod 2) on {0, 1} has identity 0, because x² − x is even for every x, although 2 divides neither coefficient of x² − x (J). "Modulus = the constant" is not a general rule: a left-over constant of 12 would give several divisors to test.
+- **Find an unknown modulus, given the identity** (C-13(b)): x∗e ≡ x for every x in the set means the modulus divides the value of x∗e − x for **every permitted x**. When that value is a constant (as in x + y + c), the modulus **divides the constant**. In C-13 it divides 11, and (k − 8)² + 10 ≥ 10 rules out 1, leaving 11. When x is still in it, test the values, not the coefficients: the modulus need not divide each coefficient. If ∗ is not commutative, test e∗x − x as well (J). For example, x∗y = x² + y² (mod 2) on {0, 1} has identity 0, because x² − x is even for every x, although 2 divides neither coefficient of x² − x (J). "Modulus = the constant" is not a general rule: a left-over constant of 12 would give several divisors to test.
 - **Show there is none**: the only candidate is not in the set (C7 WE7.9b); e would have to change with a, or works on one side only (H7 E7.3, Ex7.1 Q10; O15 assessment Q7); no row and column repeat the headings (C7 Ex7B Q5).
 
 ### 2.7 Inverses (AS)
@@ -204,7 +204,7 @@ A **regular** n-gon's full symmetry group has order 2n, so "symmetries of a squa
 | A table | identity | the row and column that repeat the headings |
 | A partly filled table | complete it | the rule or relations, if given; then commutativity (mirror cells), the Latin property in a group, or associativity on a known triple |
 | An element or a group | a generator, whether cyclic, or the order of ⟨g⟩ | finite group: successive powers until the identity appears. Infinite group: the powers may never return to e, so argue with a general integer power |
-| The identity and an unknown modulus | find the modulus | x∗e ≡ x: the modulus divides the value of x∗e − x for every permitted x (if that is a constant, it divides the constant) |
+| The identity and an unknown modulus | find the modulus | x∗e ≡ x: the modulus divides the value of x∗e − x for every permitted x (if that is a constant, it divides the constant); if ∗ is not commutative, test e∗x − x too |
 | "Group?" | show | all four axioms and a conclusion |
 | "Group?" | disprove | the quickest axiom to break (closure, then identity, then inverses, then associativity) |
 | A finite group | possible subgroup orders | Lagrange |

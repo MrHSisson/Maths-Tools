@@ -1,6 +1,6 @@
 # DD Linear programming: correction register
 
-Status: built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Fixes from a later Codex audit are not yet rechecked. Not independently approved.
+Status: built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Fixes from a later Codex audit were checked by a fresh agent, with no blocker left. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), [books-notes-oxford.md](books-notes-oxford.md) and the exam records). This register is for faults found **in this folder**.
 
@@ -111,3 +111,5 @@ A later audit by another model (2 blockers, 3 discrepancies). Each was checked a
 | DD-D1 | A limiting objective coefficient was said always to tie with a neighbouring vertex | H3 p46 WE3.4, by calculation | **Applied**: the optimal edge may be a ray with no second vertex; roadmap 2.6 and 3, catalogues 4 |
 | DD-D2 | L-45: part (a) was described as wrong in itself | `L1.pdf` p49, `L1m.pdf` p87; part (b) re-solved by hand | **Applied**: catalogues 9, L-45 record. The chains.md note was already right |
 | DD-D3 | The C-11 chain did not record the three-way pivot tie | `C.pdf` pp12-13, `Cm.pdf` pp9-10 | **Applied**: chains 17 |
+
+After the fresh check of the Codex fixes (27 Dec 2026), its optional wording suggestions were applied; these small edits are not rechecked.

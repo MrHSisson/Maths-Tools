@@ -2,7 +2,7 @@
 
 A readable route through the topic as the three textbook series and the exam papers present it. Every statement points to an entry in [catalogues.md](catalogues.md) (P = statement of the method, E = error, F = exam chain family, X = conflict, § = section), to a row in [cases.md](cases.md), or to a page, or is marked (J) as my judgement.
 
-**Status.** Built by Claude on 22 Dec 2026, overview first. Self-checked, then audited by fresh-context agents (Sonnet and Opus rounds, 22 Dec 2026), then a pre-merge pass on the marking rules (23 Dec 2026). It is not an independent approval. Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked. It is a consolidation of what the books and papers contain, not a design for any tool.
+**Status.** Built by Claude on 22 Dec 2026, overview first. Self-checked, then audited by fresh-context agents (Sonnet and Opus rounds, 22 Dec 2026), then a pre-merge pass on the marking rules (23 Dec 2026). It is not an independent approval. Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. It is a consolidation of what the books and papers contain, not a design for any tool.
 
 **Sources consolidated.** Cambridge 2 chapter 2, Hodder chapter 9 and Oxford 7.3 (87 numbered exercise questions); 33 exam entries, 138 marks: 20 current (C-1 to C-20) and 13 Legacy 1 (L1-1 to L1-13), with their schemes and the 26 numbered examiner reports.
 

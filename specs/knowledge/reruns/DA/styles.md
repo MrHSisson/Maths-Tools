@@ -1,6 +1,6 @@
 # DA Graphs: question styles
 
-Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers, and the fixes for its findings are not yet rechecked; not independently approved. Written by one agent alongside [chains.md](chains.md).
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers; its fixes were checked by a fresh agent with no blocker left; not independently approved. Written by one agent alongside [chains.md](chains.md).
 
 This is a loose layer on top of the chains, for finding related questions. It is a judgement, not a rule, and it changes nothing in the chains. The first table groups whole chains that look alike. The sections after it gather single parts that keep coming back in different chains, with each part's own marks in square brackets. Marks differ from question to question, so take them from the chain you are building from.
 

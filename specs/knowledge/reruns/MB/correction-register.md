@@ -161,7 +161,7 @@ A blocker here is a general statement that is categorically wrong, so that quest
 
 **Not checked here.** The other scheme pages were not re-opened as images (current p2; Legacy 1 pp2–6, 9–12, 19–22, 25–28, 31–32, 35–41; Legacy 2 pp13–20, 25–28, 33–34); for those the method rests on the record rows and the pre-merge reading in §F. Marking statements (catalogues §9), textbook statements and the mathematics of the formulas were left to the other audits. Whether later AQA papers have set oblique sphere-to-sphere restitution is still open.
 
-## Codex audit (applied 27 Dec 2026, not yet rechecked)
+## Codex audit (applied 27 Dec 2026; rechecked, no blocker)
 
 Each finding was checked against the source pages before the change. No independent recheck of these edits has been made.
 
@@ -169,3 +169,5 @@ Each finding was checked against the source pages before the change. No independ
 |---|---|---|
 | MB-B1 (blocker) | Applied | C p4, p14, Cm p8, p24 and C6 p9–10 viewed. With Q26's incident components and along-wall change but e = 1, the normal speed is restored and about 4.28 J per kg is still lost (½(7² cos² 40° − 5² cos² 26°)), so e = 1 alone does not give zero loss. The no-loss statement is limited to direct and smooth impacts in roadmap Stage 3 and §6, catalogues vocabulary, P8 and the books' warnings, chapter-ends, and the two books-notes rows. No question or chain changes |
 | MB-D1 | Applied | C3 p9 viewed: a "Did you know?" box on rockets with a variable-mass integral, no exercise. Roadmap stage 1 note and catalogues S11 now say the questions are Oxford only |
+
+After the fresh check of the Codex fixes (27 Dec 2026), its optional wording suggestions were applied; these small edits are not rechecked.

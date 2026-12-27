@@ -4,7 +4,7 @@ The readable route through the topic (AQA Further Mechanics, section 3.3.2). Loo
 
 **Citations.** P-, S-, E-, M-, D- and F-numbers are rows in the catalogues. C-n, L1-n and L2-n are exam entries (current pack and two legacy packs). C3 and C6 are Cambridge chapter page numbers (PDF of the chapter), H and O are Hodder and Oxford printed pages. "(J)" is my judgement.
 
-**Status.** Built by Claude on 22 Dec 2026 from the completed evidence records. Self-checked, audited by Sonnet and Opus agents, and checked again before merge (correction-register.md §F); not independently approved. Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked. No generator or tool design is included.
+**Status.** Built by Claude on 22 Dec 2026 from the completed evidence records. Self-checked, audited by Sonnet and Opus agents, and checked again before merge (correction-register.md §F); not independently approved. Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. No generator or tool design is included.
 
 **Sources consolidated.** Cambridge chapters 3 and 6, Hodder chapter 6, Oxford chapter 8 (printed p251 missing): 390 case rows. Exam evidence: 111 entries, 269 parts, 827 marks (current 34 / 84 / 216; legacy 77 / 185 / 611). The specification pages.
 

@@ -222,10 +222,12 @@ A blocker here is a general statement that is categorically wrong, so that quest
 
 **Not checked here.** The examiner report pages were not read again. Marking statements, textbook statements and the mathematics of the formulas were left to the other audits.
 
-## Codex audit (applied 27 Dec 2026, not yet rechecked)
+## Codex audit (applied 27 Dec 2026; rechecked, no blocker)
 
 The audit of the Decision and Mechanics folders against main 2af7739e. Each finding was checked against the source pages before the change. No independent recheck of these edits has been made.
 
 | ID | Result | Check and change |
 |---|---|---|
 | MC-D1 | Applied | Cm pp7, 14, 23, 27 viewed (C-10, C-21, C-35, C-41). C-10 and C-21 accept zero acceleration or drive = resistance; C-35 asks for maximum power at maximum speed with balanced forces, or equivalent; C-41 asks for drive = resistance at maximum speed or zero acceleration. The chain 15 note and roadmap stage 6 now say so |
+
+After the fresh check of the Codex fixes (27 Dec 2026), its optional wording suggestions were applied; these small edits are not rechecked.

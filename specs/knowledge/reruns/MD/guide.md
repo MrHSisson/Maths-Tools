@@ -1,6 +1,6 @@
 # MD Circular motion: entry page (rerun)
 
-Status: **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked. Built overview first on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
+Status: **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. Built overview first on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
 
 What this topic folder holds:
 

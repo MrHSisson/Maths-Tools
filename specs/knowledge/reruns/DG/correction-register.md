@@ -1,6 +1,6 @@
 # DG Binary operations: correction register
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; the fixes for them are not yet rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; a fresh agent checked those fixes with no blocker left. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the exam record). This register is for faults found **in this folder**.
 
@@ -129,7 +129,7 @@ Not changed: chain 18 does not list the values in the three wrong tables, so its
 
 ## Codex audit
 
-Report: `specs/knowledge/audits/DG-codex.md` at commit 14f8d682. Each finding was checked against the source page or by calculation. **These fixes are not yet rechecked.**
+Report: `specs/knowledge/audits/DG-codex.md` at commit 14f8d682. Each finding was checked against the source page or by calculation. **A fresh agent checked these fixes and found no blocker.**
 
 ### Blockers
 
@@ -152,3 +152,5 @@ Report: `specs/knowledge/audits/DG-codex.md` at commit 14f8d682. Each finding wa
 Rejected: none. Already fixed: none. Unresolved: none.
 
 Outside this folder: the DG status line in `api/_knowledgeTopics.ts` was not changed here and does not yet mention the Codex audit.
+
+After the fresh check of the Codex fixes (27 Dec 2026), its optional wording suggestions were applied; these small edits are not rechecked.

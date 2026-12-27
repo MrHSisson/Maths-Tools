@@ -210,7 +210,7 @@ Every "gives" and "refuses" verdict in points.csv (520) was compared again with 
 
 **Not checked.** The 628 "doesn't say" verdicts, the choice of parts for each point, the question pages, the textbooks and the maths. The line between stated and read is a judgement (J).
 
-## Codex audit (applied 27 Dec 2026, not yet rechecked)
+## Codex audit (applied 27 Dec 2026; rechecked, no blocker)
 
 Each finding was checked against the source pages before the change. No independent recheck of these edits has been made.
 

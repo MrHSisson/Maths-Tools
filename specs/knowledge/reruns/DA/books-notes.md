@@ -1,6 +1,6 @@
 # DA textbook notes
 
-Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers, and the fixes for its findings are not yet rechecked; not independently approved.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers; its fixes were checked by a fresh agent with no blocker left; not independently approved.
 
 Sources: C1 (Cambridge ch.1, 27 pages), H1 (Hodder ch.1, 21 pages), O12 (Oxford ch.12, printed pp.345-359), O28 (Oxford ch.28, section 28.1, printed pp.855-863). Every page was viewed as an image. C1 page numbers are PDF pages; the others are printed pages. The rows behind these notes are in `cases.md`.
 

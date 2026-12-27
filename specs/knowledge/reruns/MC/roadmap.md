@@ -2,7 +2,7 @@
 
 A readable route through the topic as the three textbook series and the exam papers present it. Every statement points to an entry in [catalogues.md](catalogues.md) (FM = formula, E = error, F = exam chain family, section numbers) or to a page, or is marked (J) as my judgement. If the catalogues cannot support a sentence, it is not here.
 
-**Status.** Audited by Codex and by Sonnet and Opus agents on 22 Dec 2026, corrected, and self-checked again on 23 Dec 2026 ([correction-register.md](correction-register.md)). It is not independently approved. Fixes from a further Codex audit were applied on 27 Dec 2026 and are not yet rechecked. It is a consolidation of what the books and papers contain, not a design for any tool.
+**Status.** Audited by Codex and by Sonnet and Opus agents on 22 Dec 2026, corrected, and self-checked again on 23 Dec 2026 ([correction-register.md](correction-register.md)). It is not independently approved. Fixes from a further Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. It is a consolidation of what the books and papers contain, not a design for any tool.
 
 **Sources consolidated.** Cambridge 1 and 5, Hodder 5 and 8, Oxford 7.1–7.2 (267 exercise questions); 138 exam entries: 54 current (C-1 to C-54), 44 Legacy 1 (L1-1 to L1-44), 40 Legacy 2 (L2-1 to L2-40), with their schemes and the examiner reports for the legacy papers and for C-1 to C-25 and C-40 to C-48.
 

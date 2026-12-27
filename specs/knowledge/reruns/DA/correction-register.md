@@ -1,6 +1,6 @@
 # DA Graphs: correction register
 
-Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers, and the fixes for its findings are not yet rechecked; not independently approved.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers; its fixes were checked by a fresh agent with no blocker left; not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the two exam records). This register is for faults found **in this folder**.
 
@@ -181,3 +181,5 @@ Same kind of claim elsewhere: cases.md O12 12.1A Q2(c) also said multiple edges 
 | DA-D14 | L-35(a)(iii), L-47(a), (b), (d), L-56(a) asks | Applied: chains legacy |
 | DA-D15 | H1 names route inspection; shortest-path list incomplete | Applied: catalogues 2.2 and section 3 |
 | DA-D16 | Three layout details | Applied: catalogues section 7; cases H1 Ex1.3 Q7 and Ex1.5 Q6. The audit's colouring of the lecture graph (1,2,1,1,2,3) is **rejected**: a and d are joined (H1 p20), so it is not a proper colouring. First-fit in alphabetical order gives 1,2,1,2,3,4 (by script) |
+
+After the fresh check of the Codex fixes (27 Dec 2026), its optional wording suggestions were applied; these small edits are not rechecked.

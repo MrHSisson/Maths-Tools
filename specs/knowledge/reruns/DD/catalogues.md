@@ -1,6 +1,6 @@
 # DD Linear programming (including the Simplex algorithm): catalogues
 
-Status: built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Fixes from a later Codex audit are not yet rechecked. Not independently approved. No tool, generator or lesson is designed here.
+Status: built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Fixes from a later Codex audit were checked by a fresh agent, with no blocker left. Not independently approved. No tool, generator or lesson is designed here.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark exam chains are in [chains.md](chains.md), and parts that recur across them in [styles.md](styles.md).
 
@@ -105,7 +105,7 @@ A level: C-2, C-5, C-8, C-11, C-15, C-18; L-3, L-5, L-7, L-9, L-11, L-13, L-16, 
 | ≥ with zero or negative constant: multiply by −1 | C4 pp15-16; H3 p51 (WE3.7); O30 p915 | otherwise not standard (O30 p917, H3 p51) |
 | A percentage "of the total" is of the total the wording names | used in C4 pp5-7, O14 pp441-442 | may cover only some variables, or weight them by what each one contains (roadmap §2.2) |
 | Initial tableau read backwards: constraint rows give the inequalities; the objective row gives P = its value − (entries × variables), so signs change back and a non-zero value is a constant in P | asked in C4 p27 (MP4 Q8a); H3 pp54, 56; O30 pp913, 918-919 | exam: L-13, L-22, L-25, L-30, L-36, L-39, L-56, M-26, M-17 |
-| Rise in price (or fall in cost) needed for an unmade product: its objective-row entry at the final tableau, **when the smallest ratio in its column is positive** (J; script) | asked in H3 pp54, 56, not stated | then strictly more than the entry is needed and equal gives a tie. With a smallest ratio of 0 the threshold can be higher than the entry: pivot and continue Simplex (roadmap §2.6). Textbook only |
+| Rise in price (or fall in cost) needed for an unmade product: its objective-row entry at the final tableau, **when the smallest ratio in its column is positive, or the column has no positive entry** (J; script) | asked in H3 pp54, 56, not stated | then strictly more than the entry is needed and equal gives a tie. With a smallest ratio of 0 the threshold can be higher than the entry: pivot and continue Simplex (roadmap §2.6). Textbook only |
 
 No formulae booklet is among the sources, so whether one prints any of these was not checked.
 

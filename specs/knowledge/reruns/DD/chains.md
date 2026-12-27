@@ -1,6 +1,6 @@
 # DD Linear programming: exam chains
 
-Status: written by one agent from the question and mark scheme pages; checked once by agents and the fixes then rechecked, with no blocker found. A later Codex audit fix is not yet rechecked. Not independently approved.
+Status: written by one agent from the question and mark scheme pages; checked once by agents and the fixes then rechecked, with no blocker found. A later Codex audit fix was checked by a fresh agent, with no blocker. Not independently approved.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 

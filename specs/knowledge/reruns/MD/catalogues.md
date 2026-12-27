@@ -1,6 +1,6 @@
 # MD circular motion: catalogues
 
-Status: built overview first by Claude (agent `md-synth`, Sonnet 5.6) on 22 Dec 2026 from the evidence records in this folder, self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); **not independently approved.** Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked. Lookup layer only: start at [roadmap.md](roadmap.md). Evidence: [exam-record-current.md](exam-record-current.md) (C-1 to C-28), [exam-record-legacy.md](exam-record-legacy.md) (L1-1 to L1-32, L2-1 to L2-30), [books-notes.md](books-notes.md) and [cases.md](cases.md) (496 textbook rows).
+Status: built overview first by Claude (agent `md-synth`, Sonnet 5.6) on 22 Dec 2026 from the evidence records in this folder, self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); **not independently approved.** Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. Lookup layer only: start at [roadmap.md](roadmap.md). Evidence: [exam-record-current.md](exam-record-current.md) (C-1 to C-28), [exam-record-legacy.md](exam-record-legacy.md) (L1-1 to L1-32, L2-1 to L2-30), [books-notes.md](books-notes.md) and [cases.md](cases.md) (496 textbook rows).
 
 **Locators.** C-n, L1-n, L2-n = exam entry, with part. `C4 p` / `C7 p` = page of the Cambridge chapter PDF; `H p` = Hodder printed page (chapters 7 and 12); `O p` = Oxford printed page (chapters 9 and 24). MD-S, MD-F, MD-C = IDs in this file. (J) = my judgement or grouping. `C#n` = numbered report error n in the current record §8.
 
@@ -338,7 +338,7 @@ Full lists: current record §9, legacy record "Printed defects", books-notes def
 
 ## 12. Limits
 
-- Self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved. Fixes from the Codex audit were applied on 27 Dec 2026 and are not yet rechecked. Families and shapes are my grouping (J).
+- Self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved. Fixes from the Codex audit were applied on 27 Dec 2026 and checked by a fresh agent, with no blocker left. Families and shapes are my grouping (J).
 - Counted evidence: every scheme and report page was read again for the tables. Which parts a point "could arise in", and the labels in parts.csv, are my grouping (J), so the totals M can shift by a few; the stated verdicts are the firmest, then the readings (J), which no script or examiner has confirmed. A method credited only because it is the scheme's own route is counted as a reading.
 - The paper identities, years and levels of the 90 entries are unconfirmed; no frequency is claimed beyond these 90 entries, and they are a collection, not a balanced sample of papers.
 - Textbook answers have no publisher check (books-notes); the formula table states conditions from the books and from my own derivation, marked (J) where not printed.

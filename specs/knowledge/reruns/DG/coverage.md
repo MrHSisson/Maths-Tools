@@ -1,6 +1,6 @@
 # DG Binary operations: coverage
 
-Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; the fixes for them are not yet rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker (its four small fixes were not rechecked). A later Codex audit found three blockers and five discrepancies; a fresh agent checked those fixes with no blocker left. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 

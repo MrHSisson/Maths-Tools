@@ -41,7 +41,15 @@ Keep the split even when a session only touches one.
 Branch: `claude/kind-bohr-57dzai`. Files: `specs/knowledge/reruns/DB/`, `api/_knowledgeTopics.ts`.
 
 Agent: Claude Code
-Notes: no planner Build Log block written yet.
+Notes: Build Log block b_my5iy090b5e58f94.
+
+## 2026-12-27 — Codex audit findings fixed (DA, DD, DG and Mechanics)
+
+- Fixed all 9 serious findings and the 31 minor entries in Graphs, Linear programming, Binary operations and groups, and the five Mechanics topics. One detail of the report (a graph colouring) was wrong and was not used.
+- Fresh agents checked the fixes and found no serious error. Their small wording suggestions were applied and are not rechecked. No topic is independently approved.
+
+Agent: Claude Code
+Notes: Build Log block b_my5ydcbcbf649938. Each topic's correction register has a "Codex audit" section by finding number.
 
 ## 2026-12-26 — Bigger screen preview, with Flag
 - New page `/preview` (landing menu when logged in): the site at laptop, large screen or tablet size, shrunk to fit a phone, with zoom, a tool picker, Home, Back and Reload.

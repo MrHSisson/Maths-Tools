@@ -1,6 +1,6 @@
 # DA Graphs: catalogues
 
-Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers, and the fixes for its findings are not yet rechecked; not independently approved.
+Status: built and audited by agents; a later Codex audit (27 Dec 2026) found two blockers; its fixes were checked by a fresh agent with no blocker left; not independently approved.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are in [chains.md](chains.md) and loose question styles in [styles.md](styles.md).
 
@@ -378,4 +378,4 @@ Full lists: books C1 (11 items), H1 (12), O12 (6) and O28 (8) in [books-notes.md
 - Exams: the current pack prints no series, year or level, so no entry is assigned to AS or A level from the source, and counts by year or paper are not possible.
 - The legacy pack shows an earlier specification's styles. It is not evidence of what the current specification includes.
 - Families and demand tags are one classifier's judgement (J).
-- Built and audited by agents (two full rounds on the current pack and specification, legacy pack and textbooks, then a focused check and a chain check); then a later Codex audit (27 Dec 2026) that found two blockers, whose fixes are not yet rechecked; not independently approved. See [correction-register.md](correction-register.md).
+- Built and audited by agents (two full rounds on the current pack and specification, legacy pack and textbooks, then a focused check and a chain check); then a later Codex audit (27 Dec 2026) that found two blockers, whose fixes a fresh agent checked with no blocker left; not independently approved. See [correction-register.md](correction-register.md).

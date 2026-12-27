@@ -105,7 +105,7 @@ One agent, working from page images. Marking was out of scope. It is not indepen
 
 **Not checked.** What earns or loses marks; the recomputed answers to the textbook exercises and the wording of textbook claims beyond question style and method (a second auditor's ground); C2 pp1-2, read from the text layer only; the coverage.md exercise map.
 
-## Codex audit (applied 27 Dec 2026, not yet rechecked)
+## Codex audit (applied 27 Dec 2026; rechecked, no blocker)
 
 Each finding was checked against the source pages before the change. No independent recheck of these edits has been made.
 
