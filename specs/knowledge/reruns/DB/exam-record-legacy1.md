@@ -578,3 +578,138 @@ Givens: metres. AC 150 (arc), AB 100, BC 120, AD 200, BE 250, CF 200, DE 100, EF
 Report: "majority" right on (a); (b) pairing understood but "many" missed the minimum pairing, shortest distances must be used, and many with AI + BC did not reach the right pair total of 500; (c) "poorly answered": adding the repeated edges makes the visit counts apparent.
 Own check: agrees. Note: the report calls 500 "the correct answer"; it is the repeated distance, the route being 2590.
 Printed defect: S p61 lists the odd vertices as "4: B, C, I", omitting A.
+
+### L1-41: one-way times in Barcelona
+DB4 (DB1). 11 marks. Q p41; S pp62-63; R p94.
+
+Givens: places L, N, O, P, R, S; From row To column. L: N 35, O 30, P 30, R 37, S 35. N: L 25, O 20, P 21, R 25, S 40. O: L 15, N 40, P 25, R 30, S 29. P: L 30, N 35, O 25, R 35, S 20. R: L 20, N 30, O 17, P 25, S 25. S: L 25, N 35, O 29, P 20, R 30.
+
+**(a) 1 + 1 marks.** Times of LNOL (70) and LONL (95). B1 each.
+**(b) 1 mark.** Give a Hamiltonian cycle in context: any cycle visiting all six once. B1.
+**(c)(i) 3 marks.** Show that nearest neighbour from S gives 145: S P O L N R S. M1; M1; A1.
+**(c)(ii) 2 marks.** Why it is an upper bound: E1 it is a tour; E1 it may be improved.
+**(c)(iii) 3 marks.** Starting S then R, with N before P, a better bound: S R O L N P S = 138. M1 (S to R, N before P); A1; B1.
+
+Report: discriminated; a "significant number" could not handle a directed network in (a); (b) beyond "the majority", who quoted the definition; (c)(i) well answered, some not returning to S; (c)(ii) "poorly answered" although bookwork; "only the most able" got (c)(iii).
+Own check: agrees. 138 is the true minimum.
+
+### L1-42: Prim on a nine-vertex network
+DB2. 6 marks. Q p42; S pp63-64; R p94.
+
+Givens: BE 7, EH 19, AB 5, BD 3, DE 4, EG 8, GH 11, HJ 13, AD 9, DG 13, GJ 25, AC 6, CD 1, DF 5, FG 6, GI 10, CF 7, FI 18.
+
+**(a) 5 marks.** Prim from A: AB, BD, DC, DE, DF, FG, GI, GH, HJ. M1 SCA; B1 9 edges; A1 DC third; A1 DE fourth; B1 all.
+**(b) 1 mark.** 58. B1.
+
+Report: good source of marks, "few" used the wrong algorithm; a "significant number" drew only the tree with no working and did not get full marks; "all" working must be shown; some trees unlabelled.
+Own check: agrees; unique tree.
+Printed defect: the stem says a figure (Figure 1) is provided for part (b); the figure belongs to the next question (L1-43).
+
+### L1-43: reading bounds, then a flight network
+DB4 (DB1, DB5). 14 marks. Q pp42-44; S pp64-65; R p94.
+
+**(a) 1 + 1 marks.** Best of the upper bounds 7½, 8, 7, 7½, 8½: 7. Best of the lower bounds 6½, 7, 6½, 5, 7: 7.
+**(b)** Direct flights (hours): PO 1, PM 1, MO 1¾, OF 2¼, MF 2, PT 2¼, MT 1½, TF 1¼. Cities M, P, O, T, F; start and finish F.
+- (i) 2 marks. Complete the table of shortest times: PF 3, OT 3¼. B1 any two entries; B1 the other two.
+- (ii) 1 mark. Upper bound from FTPOMF: 1¼ + 2¼ + 1 + 1¾ + 2 = 8¼.
+- (iii) 4 marks. Nearest neighbour from F: F T M P O F = 7. M1; M1; A1; B1.
+- (iv) 5 marks. Delete F: MP 1, PO 1, MT 1½ = 3½; add FT 1¼ and FM 2. Bound 6¾. M1 tree (letters or numbers); A1 3 edges; A1; m1 two edges from F; A1. SC: 6¾ with no working 2/5.
+
+**Disagreement (scheme error).** S p64 gives 8⅓ (ISW) for (b)(ii); the five times add to 8¼ (checked on a zoomed image).
+Printed defect: S p65 writes the two added edges as 1 2/4 + 2; it should be 1¼ + 2 (the total 6¾ is right).
+Report: (a) "poorly answered", general lack of understanding of bounds; a "surprising number" filled (b)(i) wrongly; rest well answered by the majority.
+Own check: agrees except (b)(ii). The best lower bound in (a) is for a different set of figures; it is not the bound in (b).
+
+### L1-44: roads with doubled edges, three kinds of route
+DB3. 11 marks. Q p44; S p66; R p94.
+
+Givens: miles. AB 9, BC 9, two roads AF (12, 20), two roads BE (12, 20), two roads CD (30, 30), FE 11, ED 11. Total 164 stated.
+
+**(a) 6 marks.** Round trip from A. Odd A, C, D, F: AC 18 + DF 22 = 40; AD 32 + CF 30 = 62; AF 12 + CD 30 = 42. Length 204. B1 odd nodes; M1; A2,1,0; B1 repeat AC and DF (may be implied); B1.
+**(b) 2 marks.** A to C: repeat DF: 186. B1 (or "subtract AC"), B1.
+**(c)(i) 2 marks.** Any start and finish: repeat AF: 176. B1, B1.
+**(c)(ii) 1 mark.** C or D. B1.
+
+Report: good discriminator; "many" missed the minimum pairing, shortest distances must be used; (b), (c) "poorly answered", with what looked like random numbers.
+Own check: agrees.
+
+### L1-45: gritting a grid of roads, route required
+DB3. 7 marks. Q p45; S p67; R p95.
+
+Givens: miles. BD 7, DG 10, AB 8, DE 8, GI 4, AE 6, EI 5, AC 7, EF 9, IH 10, CF 7, FH 6. Total 87 stated.
+
+**(a) 1 mark.** Why no closed route uses each road once: odd vertices A, D, F, I. E1.
+**(b) 6 marks.** Find an optimal route from A and state its length. AD 14 + FI 14 = 28; AF 14 + DI 13 = 27; AI 11 + DF 17 = 28. Length 114. M1; A2,1,0; E1 choose the repeat; B1 114; B1 a route (A appears 3 times, B 1, C 2, D 2, E 3, F 2, G 1, H 1, I 2).
+Alternative: many routes are valid; repeated edges are those of the A-F and D-I shortest paths.
+
+Report: (a) "nearly all" right; (b) all three pairings must be shown and the choice justified; some thought all three sums were equal; some who chose correctly could not trace a route; listing vertex orders after the repeats is advised.
+Own check: agrees.
+
+### L1-46: Prim, then Kruskal positions from the same tree
+DB2. 10 marks. Q p46; S pp68-69; R p95.
+
+Givens: miles. AB 3, BE 13, BC 6, CE 16, EF 5, AC 9, CF 19, AD 18, CD 20, DF 10, FG 32, GH 8, HI 12, HK 4, GI 14, IK 16, GJ 7, IJ 15, JK 11.
+
+**(a) 4 marks.** Prim from A: AB, BC, BE, EF, FD, FG, GJ, GH, HK, HI.
+**(b) 1 mark.** 100. B1.
+**(c) 3 marks.** Draw. M1 10 edges; A2 (minus one for each error).
+**(d) 2 marks.** Without reworking: the 7th and 8th edges Kruskal would add: DF, HI. B1, B1.
+Scheme for (a): prints "M1, B1 (BE third), B1, A1, M1 A2, B1 10 edges, A1 all" with stray part letters. SCA means Kruskal or no method is not accepted.
+Printed defect: the (a) mark column on S pp68-69 is garbled and lists more marks than the four available; a stray "or" beside FD.
+
+Report: good source of marks; some trees unlabelled; in (d) a "large number" started again with Kruskal instead of using earlier work.
+Own check: agrees; unique tree. The uneven line weights in the figure look like rendering, not marking (J).
+
+### L1-47: table of six places, both bounds and the interval
+DB4. 14 marks. Q p47; S pp69-71; R p95.
+
+Givens: symmetric. AB 8, AC 6, AD 9, AE 12, AF 7, BC 10, BD 14, BE 13, BF 8, CD 7, CE 16, CF 10, DE 15, DF 5, EF 11.
+
+**(a)(i) 2 marks.** Length of a given tour: 58. M1 six values; A1.
+**(a)(ii) 4 marks.** Nearest neighbour from A: A C D F B E A = 51. M1 tour from and to A; M1 all visited; A1 order; B1 51.
+**(b) 5 marks.** Delete A: tree BF 8, FE 11, FD 5, DC 7 = 31; add AC 6 and AF 7. Bound 44. M1 delete A; M1 4 edges not using A (SCA: tree plus 2 edges); M1 adds 6 and 7; A1 44.
+**(c) 3 marks.** 44 ≤ T ≤ 51. M1 inequalities; A1F 44; A1F 51 (follow through their (a) and (b)).
+Own working: the true minimum is 50.
+
+Report: (a) scored well, "a small number" not returning to the start; (b) discriminated: the bound is tree plus the two shortest edges, not twice the shortest; a "significant number" lost the (c) mark by writing strict inequalities.
+Own check: agrees.
+Printed defect: (b) is worth 5 marks but S p70 shows only four codes (M1, M1, M1, A1).
+
+### L1-48: theme park paths, then a changed edge
+DB2 (DB5). 11 marks. Q p48; S pp71-72; R p95.
+
+Givens: metres. AB 20, BD 30, DF 50, BF 50, FI 35, BE 40, EF 40, FH 40, IH 30, IK 35, AE 40, EH 45, HK 40, AC 25, CE 35, EG 45, GH 40, HJ 45, JK 50.
+
+**(a) 5 marks.** Prim from A: AB, AC, BD, CE, EF, FI, IH, IK, HG, HJ. M1 SCA; B1 10 edges; A1 BD third; A1 CE fourth; A1.
+**(b) 1 mark.** 335. B1.
+**(c) 3 marks.** B1; M1; A1 the tree.
+**(d) 2 marks.** AE must be included: add AE (40), drop CE (35): extra 5 m. M1, A1.
+
+Report: "many" did not show Prim was used; order of edges must be listed; a "significant number" did not finish.
+Own check: agrees. Ties at 30, 35, 40 change the order but not the minimum length.
+Printed defects: the first line of the scheme's edge list reads "AB or 20"; the special-case note in (d) reads "15 with no working (M1, A0)" where the answer is 5 (likely a misprint, J).
+
+### L1-49: five places in Venice, both bounds
+DB4. 13 marks. Q p49; S pp72-74; R p95.
+
+Givens: places R, S, M, B, L, symmetric: RS 15, RM 55, RB 75, RL 25, SM 90, SB 60, SL 20, MB 25, ML 80, BL 50.
+
+**(a)(i) 2 marks.** Time of SRMBLS: 165. M1 five numbers; A1.
+**(a)(ii) 4 marks.** Nearest neighbour from S: S R L B M S = 205. M1; M1; A1; B1.
+**(b) 5 marks.** Delete B: tree RS 15, SL 20, RM 55 = 90; add the two shortest at B, 25 and 50. Bound 165. M1; m1; A1; m1; A1.
+**(c) 2 marks.** Sketch the edges and comment: they form a tour, so it is optimal. B1F "(optimal) tour" (follow through needs M1 in (b)); E1.
+
+Report: scored well on (a); (b) reasonably, "candidates must realise" the two shortest edges are added, not twice the shortest; (c) showed a lack of understanding of lower bounds.
+Own check: agrees. Bounds meet at 165, so (a)(ii) is not the best upper bound.
+
+### L1-50: Kruskal on nine vertices
+DB2. 6 marks. Q p50; S pp74-75; R p95.
+
+Givens: CD 10, DI 20, BC 14, DE 16, IH 9, BE 13, EH 24, AB 8, EF 11, HG 22, AF 15, FG 23.
+
+**(a) 4 marks.** Kruskal: AB, IH, CD, EF, BE, BC, (AF and DE rejected), DI, HG. M1 SCA; A1 IH second; A1 (may be implied); A1. SC: Prim gives at most 3/6 (B1 8 edges, B1 107, B1 tree).
+**(b) 1 mark.** 107. B1.
+**(c) 1 mark.** Draw; must have 8 edges. B1F.
+
+Report: good source of marks; some drawings unlabelled.
+Own check: agrees; unique tree.
