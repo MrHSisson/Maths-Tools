@@ -13,6 +13,19 @@
 2. **DISCREPANCY — L-45(a) is independently answerable.** `catalogues.md:300`, `exam-record-legacy1b.md:527`. L1 p49 does not say the two parts describe the same problem. The slack entries disagree with a correct calculation for (b), and L1m p87 does contain the elimination error. The qualification at `chains.md:587` is accurate.
 3. **DISCREPANCY — C-11 has the same pivot choice as C-5.** `chains.md:338–344`. C pp12–13, Cm pp9–10. All three payoff rows tie at zero for v. Any of the three works. The global rule at roadmap line 157 covers this, but the chain's own notes only identify the probability misprint.
 
+## Targeted second pass
+
+Both blockers stand. For a literal new product in L-41, let z consume one unit of resource two and none of the others. Then 0 ≤ z ≤ t in the original slack notation. At price 5/4 the second certificate bounds profit by 100/3 − s/3 − t/12, strictly below the old optimum whenever z > 0. For M-5(d) I enumerated all 417 feasible integer pairs using 6x + 7y ≤ 420, 3x + y ≤ 90, 3x + 4y ≥ 120, x ≥ 5 and y ≥ 20. The two best payoffs are £233.50 at (7,54) and £232.50 at (5,55). L2m p13 misses the winner.
+
+### Coverage checklist
+
+- [x] Rehashed all local source PDFs against the manifest.
+- [x] Screened 36 roadmap lines and 35 catalogue lines containing all, only, never, always or level labels. Checked the range of 268 explicit numbered pack references on those lines. Counts are line and reference occurrences, including repeated citations.
+- [x] Checked level boundaries. DD1–2 at AS, DD3–4 added at A level (7366 p22 and 7367 p29). Context alone does not make a graphical problem a Simplex task.
+- [x] Rechecked selected marking conditions and consequential source errors. C-18 (Cm p21) follows the modified tableau for the second pivot but requires a non-negative objective row for the contextual E1. M-23 (L2 p23) has only three distinct unit columns for four constraint rows. The repeated 1 in u matters because there is no replacement fourth basic column.
+- [x] Checked overlap where applicable. No Mechanics overlap applies.
+- [ ] Independent proof of every screened statement and every inferred credit rule. The scan checks reference ranges, not the truth of each attribution. The source checks above identify the additional evidence reviewed.
+
 ## What I checked and did not check
 
 - Read RUNBOOK §§1, 2, 8 and the severity addendum. All 46 hashes matched, 12 PDFs by local SHA-256 and 34 index or companion files by Drive SHA-256 metadata.
