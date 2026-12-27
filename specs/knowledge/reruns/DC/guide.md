@@ -1,6 +1,6 @@
 # DC Network flows
 
-Status: built and audited by agents (audit rounds 1 and 2 applied; round 2 fixes not rechecked). Not independently approved.
+Status: built and audited by agents (audit rounds 1 and 2 applied; chain check found no blocker). Not independently approved.
 
 AQA Discrete clauses DC1–DC4 (AS 7366) and DC1–DC7 (A level 7367): directed flow networks, cuts, the maximum flow-minimum cut theorem, supersources and supersinks; at A level also augmentation, lower and upper capacities and restricted nodes.
 
@@ -15,8 +15,8 @@ AQA Discrete clauses DC1–DC4 (AS 7366) and DC1–DC7 (A level 7367): directed 
 | [exam-record-current.md](exam-record-current.md) | 17 current-specification entries, C-1 to C-17 |
 | [exam-record-legacy.md](exam-record-legacy.md) | 36 legacy entries, L-1 to L-36 (35 DC; L-29 is DA) |
 | [cases.md](cases.md), [books-notes.md](books-notes.md) | every textbook worked example and exercise question; book order, differences and printed defects |
-| [chains.md](chains.md) | Exam chains: parts, order and guide marks of real questions (written, not yet checked) |
-| [styles.md](styles.md) | Loose grouping of similar chains and parts (written, not yet checked) |
+| [chains.md](chains.md) | Exam chains: parts, order and guide marks of real questions (checked against the pages) |
+| [styles.md](styles.md) | Loose grouping of similar chains and parts (checked against the pages) |
 
 ## Five quick answers
 

@@ -1,6 +1,6 @@
 # DC correction register
 
-Status: built and audited by agents (audit rounds 1 and 2 applied; round 2 fixes not rechecked). Not independently approved.
+Status: built and audited by agents (audit rounds 1 and 2 applied; chain check found no blocker). Not independently approved.
 
 Source errors and disagreements that affect how this topic is used. Full lists: [current record](exam-record-current.md), [legacy record](exam-record-legacy.md), [book notes](books-notes.md).
 
@@ -58,7 +58,7 @@ Round 1 (three agent reports in [agent-audit/](agent-audit/)). Findings were che
 
 No round 1 finding was rejected.
 
-Round 2 (reports dc-a2-current, dc-a2-legacy, dc-a2-books; no blockers). Fixes not rechecked.
+Round 2 (reports dc-a2-current, dc-a2-legacy, dc-a2-books; no blockers). Changed lines rechecked in the chain check.
 
 | ID | Finding | Done |
 |---|---|---|
@@ -70,3 +70,7 @@ Round 2 (reports dc-a2-current, dc-a2-legacy, dc-a2-books; no blockers). Fixes n
 | Legacy 2 to 5, 10 to 12 | L-36(c) spare arcs and report quotation; L-25, L-6, L-13 defects; L-5(c)(ii) SC1; L-1 report | legacy record; catalogues §9; row S19. L-26 keeps its FP code (the scheme gives a mark for the final flow) |
 | Books 1 to 12 | cases.md rows; C3 Year 2 pages; H5 label names and backflow; Oxford terms; citations; style lists; section ranges; crossing parity; supernode condition | cases, books-notes, roadmap, catalogues |
 | Books, optional notes | O12 p397 arrowheads; new potentials on FT in C3 3B Q9 | not added: not errors in the folder |
+
+## Chain check (report round-chains)
+
+No blockers. All nine points applied: two over-general lines in styles.md, legacy notes in chains 4, 10 and 16 and at L-34, the legacy list for proving a maximum, one more "to settle" row, and the round 2 lines confirmed. The C-15(a)(ii) "OE" is noted here only. These fixes are not rechecked.

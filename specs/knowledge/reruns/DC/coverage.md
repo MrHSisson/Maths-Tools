@@ -1,6 +1,6 @@
 # DC coverage
 
-Status: built and audited by agents (audit rounds 1 and 2 applied; round 2 fixes not rechecked). Not independently approved.
+Status: built and audited by agents (audit rounds 1 and 2 applied; chain check found no blocker). Not independently approved.
 
 ## Sources read by the record builders
 
@@ -53,10 +53,10 @@ The findings are applied ([correction register](correction-register.md)).
 | Legacy record | [agent-audit/dc-a2-legacy.md](agent-audit/dc-a2-legacy.md) | no blockers, 12 discrepancies | not every number on scheme labelling diagrams |
 | Textbooks | [agent-audit/dc-a2-books.md](agent-audit/dc-a2-books.md) | no blockers, 12 discrepancies | exam entries and specification pages |
 
-The findings are applied or rejected with a reason ([correction register](correction-register.md)). The fixer viewed only the pages needed to check them. The round 2 fixes have not been rechecked by another agent.
+The findings are applied or rejected with a reason ([correction register](correction-register.md)). The fixer viewed only the pages needed to check them. The chain check rechecked the round 2 changes to the roadmap, catalogues, notes and records and found no blocker.
 
 ## Not done
 
 - No check by a person.
-- chains.md and styles.md not written.
+- chains.md and styles.md were checked against their pages ([report](agent-audit/round-chains.md)). The small fixes made after that check are not rechecked.
 - Entries are not dated or assigned to a level (nothing printed).

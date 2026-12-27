@@ -101,7 +101,7 @@ A chain is a set of asks that a real exam question put in a set order. Use these
 - C-10: FD has the same lower and upper capacity, so this question does not test which of the two is used on the arc that runs back.
 - There is no examiner report for C-10 in our copy.
 
-**Other current forms.** None. **Legacy variations.** None as a whole question. L-5, L-10 and L-12 open with the same ask for 2 marks, from a drawn line (see Legacy-only styles).
+**Other current forms.** None. **Legacy variations.** None as a whole question. L-5, L-10 and L-12 open with the same ask for 2 marks, from a drawn line; L-14(a)(i) and L-17(a)(i) ask it for 1 mark with lower capacities (see Legacy-only styles).
 
 ## 5. Which nodes join the supersource?
 
@@ -227,7 +227,7 @@ A chain is a set of asks that a real exam question put in a set order. Use these
 - C-15(a)(i): GF runs back and adds nothing.
 - C-15(b)(ii), (c)(ii): larger weights are accepted. The report gives missing arrows and wrong capacities as the common mistakes.
 
-**Other current forms.** None. **Legacy variations.** None with these asks.
+**Other current forms.** None. **Legacy variations.** None as a whole question. L-23(a)(i), (ii) ask for the sources and the sinks; L-13(b)(i), (ii), L-14(a) and L-17(a) ask for a cut value and what follows.
 
 ## 11. Missing flows, then prove an upper limit
 
@@ -362,7 +362,7 @@ A chain is a set of asks that a real exam question put in a set order. Use these
 
 **Other current forms.** None.
 
-**Legacy variations.** None with these asks. L-13, L-15 and L-19 also open with a cut and what follows from it, then build the starting flow from named routes (see Legacy-only styles).
+**Legacy variations.** None with these asks. L-15 and L-19 also open with a cut and what follows from it (in L-13 it is part (b)), then build the starting flow from named routes (see Legacy-only styles).
 
 ## 17. Forced flows, an impossible flow, then augment, prove, restrict a node
 
@@ -443,7 +443,7 @@ No current question in our collection asks these in the same way. The number in 
 - **L-28**: one-way roads, cars per hour. (a) [6] augment from zero and show the final flow: M1 AB or AC started, A1 both correct, A1 BE and CG, A1 GH and EH, A1 all, B1 the final flow. (b) [2] a minimum cut of the same value: M1 A1 700. The scheme's final diagram breaks the flow rule at E and F, so do not copy it.
 - **L-31**: (a) [5] augment from zero: only four A1 codes are printed, for paths adding to 14. (b) [2] a cut that confirms it: M1 A1. (c)(i) [1] show at most 6 can flow in SE: B1 from the most that can leave E. (c)(ii) [2] show that if AC is full, at most 1 can flow in SC: M1 at most 5 can pass through C, A1 so at most 1. (c)(iii) [2] deduce that AC is not full in any maximum flow: M1 A1 at most 13 could leave S, less than 14.
 - **L-33**: two factories, three supermarkets, lorry loads per day. (a) [2] add a supersource and supersink with capacities: M1 the vertices, A1 the arcs. (b)(i) [1] value of a drawn cut: B1 31. (b)(ii) [2] find a lower cut: M1 A1 30. (c) [6] augment from zero to a flow of 30: M1 A1 the first path, A1 A1 A1 A1 the rest. (d) [2] how can you be sure it is the maximum: M1 all flows are at most all cuts, A1 so at most 30. (e) [3] show the supermarkets cannot each get 10: M1 BT1 must carry 10, A1 so BT2 carries nothing, A1 so at most 9 reaches T2. The scheme's last path in (c) starts from the wrong factory.
-- **L-34**: two sources. (a) [2] add a super-source with capacities: M1 S and two arcs, A1 at least 10 and 11. (b) [5] augment to a flow of 20: M1 A1 A1 A1 A1 beside five paths. (c) [3] use a cut to explain why 20 is the maximum: M1 the cut, A1 its value is 20, A1 so no flow is more than 20.
+- **L-34** (the question does not say where to start): two sources. (a) [2] add a super-source with capacities: M1 S and two arcs, A1 at least 10 and 11. (b) [5] augment to a flow of 20: M1 A1 A1 A1 A1 beside five paths. (c) [3] use a cut to explain why 20 is the maximum: M1 the cut, A1 its value is 20, A1 so no flow is more than 20.
 - **L-35**: (a) [4] augment from zero: M1 A1 A1 A1 beside four paths, giving 7. (b) [2] a cut that proves it is the maximum: M1 a cut of 7, A1 so the flow is the maximum.
 - **L-36**: one-way roads, cars per hour. (a) [6] augment from zero and show the flow: M1 A1 A1 A1 A1 beside the paths, B1 650, with at most 3 for the final flow alone. (b) [2] a cut of the same value: M1 A1. (c) [3] a new underpass from C to T; augment by 50 and show no more is possible: B1 a path, M1 A1 a cut of 700. The scheme's paths in (a) do not add to 650, so do not copy them.
 
@@ -477,5 +477,6 @@ These are places where current questions differ and no earlier part explains it.
 | 6 | 7 and 10, "less than" instead of "less than or equal to" | C-7 condones it for the first mark but not the second. C-15 does not allow it | Need "less than or equal to" (C-15). It is the point being tested |
 | 7 | 16 and 17, the first mark for potential increases and decreases | Both need five named arcs correct. C-14 condones the two numbers being reversed. C-17 does not mention it and needs a value on every arrow | Five arcs correct, with reversed numbers condoned (C-14) |
 | 8 | 7, a cut with value 300 | The scheme shows one cut, but two are right | Accept both |
+| 9 | 7, 15, 17 and C-2, citing the theorem | C-2(c)(i) and C-7(c) need a reference to it, C-9(c) accepts naming or explaining it, C-17(c)(iii) concludes by it | Name it and say why it applies |
 
 Pages viewed for this file: every page of the current questions, schemes and reports, every page of the legacy questions, and every legacy scheme page. The legacy examiner reports were not opened, so nothing here rests on them.

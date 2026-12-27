@@ -73,7 +73,7 @@ Legacy: L-13(b)(ii), L-14(a)(ii), L-15(a)(ii), L-17(a)(ii), L-19(a)(ii).
 - Smallest of every cut in a table: C-16(b) [1].
 - Cut to be found: C-9(c) [2], C-17(c)(iii) [1].
 
-Legacy: L-1(a)(i), L-6(a)(iii), L-9(a)(iii), L-15(c)(iii), L-25(d)(ii), L-26(c)(ii), L-27(a)(i), L-30(c), L-32(d), L-33(d), L-34(c), L-35(b).
+Legacy, for example: L-1(a)(i), L-2(c), L-4(c), L-18(d)(iii), L-20(b), L-22(d)(ii), L-27(c)(ii), L-28(b), L-31(b), L-36(b), L-6(a)(iii), L-9(a)(iii), L-15(c)(iii), L-25(d)(ii), L-26(c)(ii), L-27(a)(i), L-30(c), L-32(d), L-33(d), L-34(c), L-35(b).
 
 ### Supersource and supersink
 
@@ -138,7 +138,7 @@ Legacy: a regular part after augmentation, for example L-2(b)(ii), L-5(c)(ii), L
 
 ### Judge a claim
 
-**Shared:** Someone in the context makes a statement about the maximum. The answer has to end by saying whether it is right.
+**Shared:** Someone in the context makes a statement about the maximum, to be judged or explained.
 
 **Differences:** Two of the claims are right (C-2(c)(i), C-4(c)). The others are wrong.
 
@@ -152,7 +152,7 @@ Legacy: none.
 
 ### Change the network
 
-**Shared:** Something changes after the maximum has been found. The minimum cut says what happens.
+**Shared:** Something changes after the maximum has been found. The minimum cut often helps, but being in a minimum cut is not enough on its own ([roadmap §2.8](roadmap.md)).
 
 - A pipe is shut: C-4(c) [2].
 - A pipe is enlarged: C-9(d) [2], and which one to enlarge in C-14(c) [2].
