@@ -1,6 +1,6 @@
 # DB Networks: coverage
 
-Status: audited twice by agents; the second-round fixes are applied and not yet rechecked. Not independently approved.
+Status: audited twice by agents; the second-round changes were then checked once, and the fixes from that check are not yet rechecked. Exam chains and question styles are written, not yet checked. Not independently approved.
 
 ## Specification
 
@@ -73,10 +73,16 @@ A second audit, by agents, of the folder after the round 1 fixes. Each report st
 
 The fixes were applied by one further agent, which checked each finding against the source pages it needed, or by script. It did not reread any pack or book in full.
 
+## Check of the round 2 changes
+
+One further agent checked every line changed by the round 2 fixes, apart from the reports, and the reader status line: [lines1](agent-audit/lines1.md). It found 2 blockers and 7 discrepancies. Its report lists the pages it viewed as images and those it read from the text layer only.
+
+The fixes were applied by one further agent. It viewed the question pages of every current DB entry, to compare their givens with the current chain rows in catalogues section 6, the scheme pages for C-7 and C-19, and the pages behind the other findings. It did not check the givens in the legacy column beyond the entries named in the findings. These latest fixes are not yet rechecked.
+
 ## Not read or not done
 
 - The synthesis did not reopen L1.pdf, L1m.pdf, L2.pdf or L2m.pdf, the other Cm.pdf pages, or Oxford pp362-367, 370-371, 378-379, 388-391. Statements about those rest on the records and case files, each made by one reader.
 - Transcribed weights and table entries: the auditors compared them with the pages, with the limits each report states. The current-against-legacy contrasts and textbook question styles were not all checked example by example.
 - The HTML and text exports and inventories listed in manifest.json were not among the supplied sources and were not used.
-- chains.md and styles.md are not written.
-- The passages changed by the round 2 fixes have not been rechecked.
+- chains.md and styles.md are written, not yet checked.
+- The passages changed to apply the lines1 findings have not been rechecked.

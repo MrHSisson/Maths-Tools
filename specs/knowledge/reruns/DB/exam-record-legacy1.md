@@ -1,6 +1,6 @@
 # DB networks: exam record, legacy pack 1
 
-Status: complete for all 60 entries. Audited twice by agents; the second-round fixes are applied and not yet rechecked. Not independently approved.
+Status: complete for all 60 entries. Audited twice by agents; the second-round changes were checked once. The L1-42 title was corrected afterwards and is not rechecked. Not independently approved.
 
 ## Sources and conventions
 
@@ -76,7 +76,7 @@ Printed defects (details in the entry): L1-1, L1-6, L1-7 (report part letter), L
 | L1-39 | spanning tree facts and Kruskal on ten vertices | DB2 (DB1) | 10 | 38-39 | 59-61 | 94 |
 | L1-40 | route inspection in Tijuana | DB3 | 8 | 40 | 61-62 | 94 |
 | L1-41 | one-way times in Barcelona | DB4 (DB1) | 11 | 41 | 62-63 | 94 |
-| L1-42 | Prim on a nine-vertex network | DB2 | 6 | 42 | 63-64 | 94 |
+| L1-42 | Prim on a ten-vertex network | DB2 | 6 | 42 | 63-64 | 94 |
 | L1-43 | reading bounds, then a flight network | DB4 (DB1, DB5) | 14 | 42-44 | 64-65 | 94 |
 | L1-44 | roads with doubled edges, three kinds of route | DB3 | 11 | 44 | 66 | 94 |
 | L1-45 | gritting a grid of roads, route required | DB3 | 7 | 45 | 67 | 95 |
@@ -672,7 +672,7 @@ Report: discriminated; a "significant number" could not handle a directed networ
 Own check: agrees. 138 is the true minimum.
 Printed defect: the scheme (S p62) prints the legs of LONL as 35, 40, 25 beside the total 95; they add to 100. L to O is 30.
 
-### L1-42: Prim on a nine-vertex network
+### L1-42: Prim on a ten-vertex network
 DB2. 6 marks. Q p42; S pp63-64; R p94.
 
 Givens: BE 7, EH 19, AB 5, BD 3, DE 4, EG 8, GH 11, HJ 13, AD 9, DG 13, GJ 25, AC 6, CD 1, DF 5, FG 6, GI 10, CF 7, FI 18.

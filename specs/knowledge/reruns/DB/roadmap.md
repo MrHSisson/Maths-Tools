@@ -1,6 +1,6 @@
 # DB Networks: roadmap
 
-Status: audited twice by agents; the second-round fixes are applied and not yet rechecked. Exam chains are not yet written. Not independently approved.
+Status: audited twice by agents; the second-round changes were then checked once (2 blockers, fixed), and those latest fixes are not yet rechecked. Exam chains and question styles are written, not yet checked. Not independently approved.
 
 A combined textbook view of the topic, in the order students meet the ideas. Page letters: **C** = Cambridge chapter (PDF page of the supplied file), **H** = Hodder chapter (printed page), **O** = Oxford sections (printed page). Exam entries are **C-n** (current pack), **L1-n** and **L2-n** (two legacy packs). Note that "C p3" is a Cambridge page and "C-3" is a current exam entry. (J) marks a judgement made in this folder. Counts and families are in [catalogues.md](catalogues.md); how questions are built and marked will be in chains.md (not yet written).
 
@@ -131,7 +131,7 @@ DB5 rarely stands alone; it rides on the other clauses (J).
 - Say why the real answer may differ: traffic, terrain, stopping time, unequal speeds, data that are estimates (C-7, C-12, C-16, C-20, C-23).
 - State a limitation of the network built: one failed connection cuts off everything fed through it (C-5).
 - State an assumption (C-19).
-- Turn a length into a time, cost or amount of fuel (C-6, C-7, C-8, C-13, C-16, C-19, C-20, C-21, C-22), and then perhaps judge a claim or limit (C-6, C-19). C-10 instead checks a mean spacing against a regulation.
+- Turn a length into a time, cost or amount of fuel (C-6, C-7, C-8, C-13, C-16, C-19, C-20, C-21, C-22), and then perhaps judge a limit (C-6) or show that two times are close (C-19). C-10 instead checks a mean spacing against a regulation.
 
 ## 3. Choosing a method (J)
 

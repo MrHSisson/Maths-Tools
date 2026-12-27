@@ -2,7 +2,7 @@
 
 Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and its mark schemes and reports (L2m.pdf, 68 pages). The pages are private and are not copied here; everything below is in this record's own words.
 
-Status: audited twice by agents; the second-round fixes are applied and not yet rechecked. Not independently approved.
+Status: audited twice by agents; the second-round changes were checked once. One sentence in L2-16(c) was corrected afterwards and is not rechecked. Not independently approved.
 
 ## How to read this record
 
@@ -169,7 +169,7 @@ Status: audited twice by agents; the second-round fixes are applied and not yet 
 - **(a) [1]** Edges in a minimum spanning tree of a 4-vertex graph: 3. B1.
 - **(b)(i) [1]** For the complete graph on n vertices: n−1. B1.
 - **(b)(ii) [2]** Number of Hamiltonian cycles in the complete graph: (n−1)!/2 distinct cycles (J). Scheme: M1 A1 for (n−1)!.
-- **(c) [3]** Sketch a connected 4-vertex graph with arc lengths 4, 4.5, 5, 6.5, 7, 8, 9 whose minimum spanning tree is 17. The only three of these totalling 17 with a tree are 4, 5, 8 (J), so 4.5 must close a cycle with 4 alone: two parallel arcs, or else be a loop (J). The arcs lighter than 8 must all lie on the three vertices that 4 and 5 join, so at least one of 6.5 and 7 is also a parallel arc or a loop (J). Seven arcs on four vertices cannot be a simple graph (at most six). Scheme codes: M1, M1 connected, A1 tree 17, A1 other arcs; the drawing has two parallel pairs, 4 with 4.5 and 5 with 6.5, then 7, 8, 9.
+- **(c) [3]** Sketch a connected 4-vertex graph with arc lengths 4, 4.5, 5, 6.5, 7, 8, 9 whose minimum spanning tree is 17. The only three of these totalling 17 with a tree are 4, 5, 8 (J), so 4.5 must close a cycle with 4 alone: two parallel arcs, or else be a loop (J). Each arc lighter than 8 must join vertices already joined by 4 and 5, so at least one of 6.5 and 7 is also a parallel arc or a loop (J). Seven arcs on four vertices cannot be a simple graph (at most six). Scheme codes: M1, M1 connected, A1 tree 17, A1 other arcs; the drawing has two parallel pairs, 4 with 4.5 and 5 with 6.5, then 7, 8, 9.
 - **Carries:** (a) to (b)(i).
 - **Report:** most made a reasonable attempt, very few scored full marks; many did not link (a) and (b)(i); in (c) many drew a correct tree but very few added the other arcs successfully.
 - **Check:** disagrees on (b)(ii) if a cycle is counted once regardless of direction: (n−1)!/2 (J).

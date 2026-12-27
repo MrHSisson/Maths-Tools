@@ -1,6 +1,6 @@
 # DB Networks: correction register
 
-Status: round 1 and round 2 audit findings applied; the round 2 fixes are not yet rechecked. Not independently approved.
+Status: round 1 and round 2 audit findings applied; the round 2 changes were checked once and the findings of that check applied. The latest fixes are not yet rechecked. Not independently approved.
 
 Defects printed in the sources are listed in [catalogues.md](catalogues.md) section 9; this register is for faults found in this folder.
 
@@ -103,13 +103,13 @@ Round 1 (reports in agent-audit/). All 7 blockers and 49 discrepancies were acce
 
 ## Round 2 audit findings
 
-Round 2 (reports agent-audit/round2-*.md): 2 blockers and 53 discrepancies. Each was checked against its source page, or by script, before it was applied. All were applied; one is applied in a different row from the one suggested (textbooks D11). State of every row: fixed, not yet rechecked.
+Round 2 (reports agent-audit/round2-*.md): 2 blockers and 53 discrepancies. Each was checked against its source page, or by script, before it was applied. All were applied; one is applied in a different row from the one suggested (textbooks D11). State of every row: fixed, then checked once by the check of the changed lines below, which found the faults listed there.
 
 ### Current pack
 
 | # | Fault | Fix, and where |
 |---|---|---|
-| B1 | MX-2 current chain did not say the minimum connector for the walker's lower bound is printed (C-19) | catalogues 6; roadmap 2.4. The other current chain rows were checked for printed values that change what is asked: network totals in RI-1 and RI-2, the total of all links in C-7 |
+| B1 | MX-2 current chain did not say the minimum connector for the walker's lower bound is printed (C-19) | catalogues 6; roadmap 2.4. The other current chain rows were checked for printed values that change what is asked: network totals in RI-1 and RI-2, the total of all links in C-7. That check missed C-7's printed cost and C-19's own network total (lines1 B1, B2) |
 | D1 | removal rule needs the network to stay connected | roadmap 2.2 |
 | D2 | rule for a new cheap or free arc missing | roadmap 2.2 |
 | D3 | C-21 missing links described as dashes | roadmap 2.1 |
@@ -177,3 +177,25 @@ Round 2 (reports agent-audit/round2-*.md): 2 blockers and 53 discrepancies. Each
 | D9 | Oxford p381 omits "complete" (now D19) | books-notes-oxford; catalogues 9.2 |
 | D10 | twice the tree in Oxford | catalogues 4 |
 | D11 | textbook style examples | catalogues 5. C 2C.6c-d is listed under "change the network", not "reverse": the parts add an arc and ask again (C p22) |
+
+## Check of the round 2 changes (lines1)
+
+Report agent-audit/lines1.md: 2 blockers and 7 discrepancies. Each was checked against its source page, or by script, before it was applied. All were applied; none was rejected. State of every row: fixed, not yet rechecked.
+
+| # | Fault | Fix, and where |
+|---|---|---|
+| B1 | MX-2 current chain did not say C-19 prints the network total, or the time spent at each place visited | catalogues 6 |
+| B2 | ST-3 current chain did not say C-7 prints the cost of removing all the links, with no rate | catalogues 6. Family check: every current chain row was compared with the question pages; a general note on printed speeds, prices and rates now stands above the table |
+| D1 | round 2 row for current B1 overstated what had been checked | round 2 table above |
+| D2 | C-10 number of lamps given | catalogues 6 |
+| D3 | L2-7 prints x > 0.5 | catalogues 6 |
+| D4 | L1-55 printed upper limit on the unknown | catalogues 6 |
+| D5 | L2-16(c): arcs 4 and 5 need not share a vertex | legacy 2 record |
+| D6 | L2-36 and L2-54 missing from the conversion or limit demand row | catalogues 6 |
+| D7 | C-19(c)(i) is not a claim or limit to judge | roadmap 2.5 |
+
+## Fault found outside the reports
+
+| Fault | Fix, and where |
+|---|---|
+| L1-42 titled a nine-vertex network; the page shows ten vertices A to J (nine is the number of tree arcs) | legacy 1 record, index and entry heading |
