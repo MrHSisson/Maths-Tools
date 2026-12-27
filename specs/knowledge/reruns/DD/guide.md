@@ -1,6 +1,6 @@
 # DD Linear programming (including the Simplex algorithm): entry page
 
-Status: **built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Fixes from a later Codex audit are not yet rechecked. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DD. AS covers DD1 and DD2 (formulating; solving graphically). A level adds DD3 and DD4 (the Simplex algorithm, slack variables, interpreting tableaux). Games solved as linear programmes (DF6) appear here only from the Simplex side.
 

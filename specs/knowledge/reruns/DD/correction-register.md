@@ -1,6 +1,6 @@
 # DD Linear programming: correction register
 
-Status: built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Not independently approved.
+Status: built and audited twice by agents; exam chains checked; the last check of the fixes found no blocker. Fixes from a later Codex audit are not yet rechecked. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), [books-notes-oxford.md](books-notes-oxford.md) and the exam records). This register is for faults found **in this folder**.
 
@@ -99,3 +99,15 @@ Reports: [current](agent-audit/round-chains-current.md), [legacy set 1](agent-au
 | X-L3 | L-51 line lacked both printed tableaux and the probability conditions | `L1.pdf` pp54-55 | **Fixed**: chains |
 | X-L4, L5 | two shared lines in styles failed for L-45(a)(ii) and L-1(b)(i) | `L1.pdf` pp1, 49 | **Fixed**: styles |
 | X-M1 | M-26(b) listed as matching tableaux to a region; it has none | `L2.pdf` p28; `L2m.pdf` p44 | **Fixed**: styles |
+
+## Codex audit
+
+A later audit by another model (2 blockers, 3 discrepancies). Each was checked against the page images and by script before applying; none was rejected. **These fixes have not been rechecked.**
+
+| ID | Fault | Checked against | Handling |
+|---|---|---|---|
+| DD-B1 | The price-rise rule read the objective-row entry as the threshold even when the product cannot yet enter (a zero ratio) | H3 pp54, 56; `L1.pdf` p45, `L1m.pdf` pp79-80 (L-41); script: with a new product on the second resource, P stays 100/3 up to 4/3 and rises above it | **Applied**: positive-ratio condition, and continue Simplex when the ratio is 0; roadmap 2.6, catalogues 4. Both H3 answers stand (no zero ratio) |
+| DD-B2 | The integer method stopped at nearby points | `L2.pdf` pp4-5, `L2m.pdf` p13 (M-5), H3 p45; exhaustive search: (7, 54), £233.50 is the only maximum | **Applied**: nearby points give a candidate and better ones must be ruled out; roadmap 2.5 and 3, catalogues 4, chapter-ends. Also searched exhaustively: the integer answers of L-26, L-46, L-57, M-5(c), M-6, M-12, M-22, M-24, M-32 and the textbook rows C4 WE4.8, Ex4B Q9, Q10, MP4 Q9, H3 WE3.3, Ex3.1 Q4, Q5, Q9, O14 Ex14.1B Q1, Q5 agree (L-42 keeps its recorded wording issue) |
+| DD-D1 | A limiting objective coefficient was said always to tie with a neighbouring vertex | H3 p46 WE3.4, by calculation | **Applied**: the optimal edge may be a ray with no second vertex; roadmap 2.6 and 3, catalogues 4 |
+| DD-D2 | L-45: part (a) was described as wrong in itself | `L1.pdf` p49, `L1m.pdf` p87; part (b) re-solved by hand | **Applied**: catalogues 9, L-45 record. The chains.md note was already right |
+| DD-D3 | The C-11 chain did not record the three-way pivot tie | `C.pdf` pp12-13, `Cm.pdf` pp9-10 | **Applied**: chains 17 |
