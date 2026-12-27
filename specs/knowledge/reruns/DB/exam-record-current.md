@@ -1,6 +1,6 @@
 # DB Networks: current exam record and specification
 
-Status: built by one agent; not audited.
+Status: audited once by agents; the round 1 findings are applied and not yet rechecked. Not independently approved.
 
 Sources: `spec.pdf` (A level, one page, printed page 28; 7367 PDF page 27), `AS.pdf` (AS Further Mathematics 7366, version 1.2, 11 January 2018, printed pages 21-22), `C.pdf` (questions, 22 pages), `Cm.pdf` (mark schemes and examiner reports, 24 pages). Page numbers below are PDF page numbers unless marked printed: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report.
 
@@ -8,7 +8,7 @@ Every entry was solved from the question pages before any scheme page was opened
 
 **Series, year and level:** neither `C.pdf` nor `Cm.pdf` prints a series, year or paper level on any page. No entry can be dated, or assigned to an AS or A level paper, from the pack. Weak clue, not a date (J): some schemes print assessment objective codes as `1.1b` (S p2-14) and others as `AO1.1b` (S p14-21).
 
-**Scheme conventions:** `Cm.pdf` prints no general marking guidance and no key to its codes (M1, A1, B1, A1F, B1F, E1, E1F, R1, PI, CAO, CSO, FT, NB). Where an entry says "scheme silent", the page says nothing on that point. In particular no page states what a correct answer with no working earns, unless an entry says so.
+**Scheme conventions:** `Cm.pdf` prints no general marking guidance and no key to its codes (M1, A1, B1, A1F, B1F, E1, E1F, R1, PI, CAO, CSO, FT). Where an entry says "scheme silent", the page says nothing on that point. In particular no page states what a correct answer with no working earns, unless an entry says so.
 
 ## Scope of DB1-DB5
 
@@ -153,7 +153,7 @@ Q p4-5; S p4; R p22.
 **(a)(i) 2 marks. Ask:** which connections to install.
 - Kruskal: FI 45, BE 65, AD 75, GH 75, DG 95, EI 95, DE 100, XA 100, (EG 105, HI 105, AE 115 rejected), CE 125. XB 125 is also rejected (X and B are already joined).
 - Prim from X: XA, AD, DG, GH, DE, EB, EI, IF, EC.
-- Equal weights occur (75, 95, 100) but all are used, so the tree is unique (script).
+- Equal weights occur and the tree is still unique (script): the pairs at 75, 95 and 100 are all used; the pairs at 105, 135 and 145 are all rejected; at 125, CE is used and XB would close a cycle.
 - Scheme (S p4): M1 sets up a minimum spanning tree with 9 arcs, at least 5 correct; A1 the correct tree (given as an arc list).
 
 **(a)(ii) 1 mark. Ask:** minimum total time.
@@ -298,7 +298,7 @@ Q p9; S p8-9; R p23.
 
 Q p10; S p9. No report.
 
-**Givens.** Drawn design with nodes A to I, lengths in mm, curved arcs with multiple edges and a loop: loop at B 8; AB 15, BC 15, AD 15, DC 15, AE 10, CF 10, DE 18, DF 18, EG 12, FI 12, EH 20, FH 20, GH 13, HI 13, GI 26. Sum 240 mm (checked). The wire is one uncut strand, so some sections are doubled.
+**Givens.** Drawn design with nodes A to I, lengths in mm, curved arcs and a loop (no pair of nodes is joined twice): loop at B 8; AB 15, BC 15, AD 15, DC 15, AE 10, CF 10, DE 18, DF 18, EG 12, FI 12, EH 20, FH 20, GH 13, HI 13, GI 26. Sum 240 mm (checked). The wire is one uncut strand, so some sections are doubled.
 
 **(a) 4 marks. Ask:** least wire when starting and finishing at B, fully justified.
 - Odd nodes A, C, G, I (all degree 3). The loop adds 2 to B.

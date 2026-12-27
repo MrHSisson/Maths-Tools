@@ -2,6 +2,8 @@
 
 Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and its mark schemes and reports (L2m.pdf, 68 pages). The pages are private and are not copied here; everything below is in this record's own words.
 
+Status: audited once by agents; the round 1 findings are applied and not yet rechecked. Not independently approved.
+
 ## How to read this record
 
 - Page references: **Q** = page of L2.pdf; **S** = page of L2m.pdf holding the scheme; **R** = page of L2m.pdf holding the report comment.
@@ -44,7 +46,6 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 - **(b)(ii) [1]** Edges used twice: AE, EL, LP. B1. Carries to (iii).
 - **(b)(iii) [2]** AE and LP removed: odd vertices become E and L, one edge apart; 31+1 = 32. M1, A1 follow-through (their length − 2 + 1).
 - **Report:** (a) well answered; (b)(i) good attempts although a significant number used 16+2 or 3; (b)(ii) common mistake was leaving out EL; (b)(iii) a good discriminator, candidates not seeing that E and L become the odd vertices.
-- **Valid alternatives (J):** other shortest paths and repeat sets of the same length exist on the lattice; the question's (b)(ii) wording expects AE, EL, LP.
 - **Check:** agrees. Printed defects: none found.
 
 ### L2-4 · travelling salesman, cleaning times (directed) · 14 marks · Q4, S5–6, R64
@@ -85,7 +86,7 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 - **(d) [5]** Show which route is never used: BCDE. Compare: x+11 < 2x−1 needs x > 12, x+11 < 13 needs x < 2; these cannot both hold. Scheme: M1 M1 inequalities (x<7 and x<12; x<7 and x>2; x>12 and x<2), A1, E1 not BCDE. Alternatives: M1 A1 that x ≤ 2 gives BE < BCDE, M1 A1 that x > 2 gives BAE < BCDE, E1; a full table of x = 1 to 11 earns M2 A2 E1; substituting only values such as 1 and 5 without explanation is covered by a special case.
 - **Carries:** (b)'s three expressions into (c) and (d).
 - **Report:** a good discriminator; in (c) wrong choice of repeated route after substituting x = 10; (d) answered well only by the best; full marks needed an argument for every x, and a significant number substituted random values and thought that was a proof.
-- **Check:** agrees. Printed defects: none found.
+- **Check:** agrees. **Printed defects:** the scheme's line for BAE < BE turns 13 < 2x − 1 into x < 7; it should be x > 7 (S11). The conclusion is unaffected.
 
 ### L2-8 · travelling salesman, bounds · 10 marks · Q7, S11–12, R64
 
@@ -137,7 +138,7 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 ### L2-13 · route inspection and counting pairings · 10 marks · Q12, S18–19, R65
 
 - **Givens:** gritting network. AB5, AC7, BC6, BD14, BE9, BF12.5, FE16, CD4.5, DE8; total 82.
-- **(a)(i) [1]** Why each road cannot be travelled once only: there are odd vertices. E1.
+- **(a)(i) [1]** Why each road cannot be travelled once only: there are odd vertices. E1; the scheme says that "Eulerian" alone is not enough.
 - **(a)(ii) [6]** Odd vertices B, C, D, E. BC+DE = 14; BD+CE = 10.5+12.5 = 23; BE+CD = 13.5. Length 95.5; for example A B C D E F B E B D C A. M1 considering odd vertices; A2,1,0 three pairings; M1 82 plus their least; A1 follow-through 95.5; B1 route.
 - **(b)(i) [1]** Pairings of 6 odd vertices: 15. B1.
 - **(b)(ii) [2]** n odd vertices: (n−1)(n−3)…×3×1. M1 A1.
@@ -168,7 +169,7 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 - **(a) [1]** Edges in a minimum spanning tree of a 4-vertex graph: 3. B1.
 - **(b)(i) [1]** For the complete graph on n vertices: n−1. B1.
 - **(b)(ii) [2]** Number of Hamiltonian cycles in the complete graph: (n−1)!/2 distinct cycles (J). Scheme: M1 A1 for (n−1)!.
-- **(c) [3]** Sketch a connected 4-vertex graph with arc lengths 4, 4.5, 5, 6.5, 7, 8, 9 whose minimum spanning tree is 17. The only three of these totalling 17 with a tree are 4, 5, 8 (J), so 4.5 must close a cycle with 4 alone: two parallel arcs. Seven arcs on four vertices cannot be a simple graph (at most six). Scheme codes: M1, M1 connected, A1 tree 17, A1 other arcs; the drawing has two arcs 4 and 4.5 sharing ends, then 5, 6.5, 7, 8, 9.
+- **(c) [3]** Sketch a connected 4-vertex graph with arc lengths 4, 4.5, 5, 6.5, 7, 8, 9 whose minimum spanning tree is 17. The only three of these totalling 17 with a tree are 4, 5, 8 (J), so 4.5 must close a cycle with 4 alone: two parallel arcs, or else be a loop (J). Seven arcs on four vertices cannot be a simple graph (at most six). Scheme codes: M1, M1 connected, A1 tree 17, A1 other arcs; the drawing has two arcs 4 and 4.5 sharing ends, then 5, 6.5, 7, 8, 9.
 - **Carries:** (a) to (b)(i).
 - **Report:** most made a reasonable attempt, very few scored full marks; many did not link (a) and (b)(i); in (c) many drew a correct tree but very few added the other arcs successfully.
 - **Check:** disagrees on (b)(ii) if a cycle is counted once regardless of direction: (n−1)!/2 (J).
@@ -246,7 +247,7 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 - **Working expected:** a sketch at each stage (the scheme draws five).
 - **Scheme:** M1 correct algorithm, starting Ha–Hu; A1 Ha–Hu first; A1 Le–Wa next rather than a Huddersfield edge; A1 cao final tree. (b) B1 62.
 - **Report:** not as well answered as corresponding questions in earlier years; working not shown was penalised; candidates must know the chosen edge need not join the tree so far; some had trees with only four edges.
-- **Check:** agrees. Printed defects: none found.
+- **Check:** agrees. **Printed defects:** the scheme's last sketch has no label on the Leeds node (S30).
 
 ### L2-24 · route inspection with four odd vertices · 6 marks · Q21–22, S31, R66
 
@@ -365,10 +366,10 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 
 - **Givens:** From/To table of times for Vanilla, Lemon, Orange, Raspberry, Coffee, Mint (columns in that order). V: – 40 35 35 42 40. L: 30 – 25 26 30 45. O: 20 45 – 30 35 34. R: 35 40 30 – 40 25. C: 25 35 22 30 – 30. M: 30 40 34 25 35 –. Starts at V and R are already known to take over three hours.
 - **Ask:** find the other four nearest neighbour bounds, only one under 175. L: L O V R M C L = 175. O: O V R M C L O = 175 (the same cycle). C: C O V R M L C = 172. M: M R O V L C M = 175.
-- **Ties:** from V, O and R both 35; it affects the start at V (190 or 192) (J).
+- **Ties:** from V, O and R both 35; it affects the start at V (190 or 194) (J).
 - **Scheme:** M1 M1, then A1 for each of the four in correct order (any nearest neighbour use).
 - **Report:** printed as the first time a scheduling question had been set; very structured; those who followed the instructions scored highly; a number were unsure of nearest neighbour and found four lower bounds by deleting a flavour.
-- **Check:** agrees. Optimum 168 (J). Printed defects: none found.
+- **Check:** agrees. Optimum 168 (J). **Printed defects:** the report says "colours" where the question has flavours.
 
 ### L2-37 · minimum connector for passing a message · 9 marks · Q30–31, S41, no report
 
@@ -431,7 +432,7 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 ### L2-42 · nearest neighbour and route inspection on a two-price phone network · 10 marks · Q36, S47–48, R67
 
 - **Givens:** 8 offices, each line 1p or 2p. AB2, AD2, AE1, BC1, BE1, BF2, BG2, CF1, CD2, CG2, CH2, DG2, DH2, EF2, FG2, GH1, EH2; total 29. 1p lines: AE, BE, BC, CF, GH.
-- **(a)(i) [3]** A cycle through all 8 from A by nearest neighbour, for example A E B C F G H D A (cost 11 (J)); ties among 2p lines may be broken either way. M1, A1 A1.
+- **(a)(i) [3]** A cycle through all 8 from A by nearest neighbour, here A E B C F G H D A (cost 11 (J)), with no tie at any step. M1, A1 A1.
 - **(a)(ii) [1]** Why cheapest: it uses all five 1p lines (so 5+3×2). B1.
 - **(b)(i) [4]** Route inspection from A: which lines are used twice. Odd A, B, C, G. Pairings: AB+CG = 4; AC+BG = 3+2 = 5; AG+BC = 4+1 = 5. Repeat AB and CG. M1, A1, A1, A1. **Valid alternative (J):** A to B costs 2 either directly or by A–E–B, so repeating AE, EB and CG is equally cheap; the scheme omits it.
 - **(b)(ii) [2]** No need to return to A: repeat BC only (1p) and end at G. B1, B1.
@@ -551,7 +552,7 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 
 - **Givens:** symmetric table for A to E: AB45, AC60, AD50, AE90, BC67, BD25, BE80, CD50, CE70, DE35.
 - **(a) [4]** Least cable to link all: AB, BD, CD, DE = 155. M1, A2, B1.
-- **(b) [4]** A tour from A shorter than 270: for example nearest neighbour A B D E C A = 235. M1 A2, A1.
+- **(b) [4]** The question defines a tour: start at a location, visit each other location once and only once, and return. A tour from A shorter than 270: for example nearest neighbour A B D E C A = 235. M1 A2, A1.
 - **(c) [4]** Lower bound deleting E: tree of the rest 45+25+50 = 120, plus 35+70; 225. M1, A1 tree, M1, A1 the two links (2×35 allowed).
 - **(d) [2]** Upper bound and why: any tour is one, 235. M1 A1; twice the connector earns M0.
 - **Carries:** (b) into (d).
@@ -571,11 +572,11 @@ Built by build-legacy2. Sources: legacy pack 2 questions (L2.pdf, 50 pages) and 
 
 - **Givens:** network AB4, AD5, AE6, BC5, BE1, BF4, CE5, CF2, DE2, DF2, EF1; total 37. Odd A, C, D, E.
 - **Topic (J):** (a) and (b) shortest path; (c) route inspection.
-- **(a) [7]** Shortest A to C by a named algorithm, with working and a description: A B E F C = 8. Dijkstra: permanent order A 0, B 4, E 5 and D 5 (tie, either first), F 6, C 8; working values E 6 then 5, F 8 then 6, C 9 then 8. Scheme: M1 Dijkstra, A1 working values at E, A1 working values, A1 labels, B1 describes repeating and tracing back, B1 route, B1 length.
+- **(a) [7]** Shortest A to C by an "appropriate algorithm", not complete enumeration (none named; the scheme uses Dijkstra), with working and a short description of its steps: A B E F C = 8. Dijkstra: permanent order A 0, B 4, E 5 and D 5 (tie, either first), F 6, C 8; working values E 6 then 5, F 8 then 6, C 9 then 8. Scheme: M1 Dijkstra, A1 working values at E, A1 working values, A1 labels, B1 describes repeating and tracing back, B1 route, B1 length.
 - **Working expected:** order box, final value box and crossed-out working values at each vertex.
 - **(b) [3]** Shortest routes from A to the others: AB 4, AD 5, ABE 5, ABEF 6. M1 uses (a), A1, A1; alternative B1 B1 B1 for the routes to E and F and their lengths.
-- **(c) [4]** Route inspection from A: AD+CE = 5+3 = 8 (AC+DE = 10, AE+CD = 9); 45; for example A D A B C F E C F B E F D E A. M1, A1 AD repeated, A1 pairings, A1 length.
-- **Carries:** (a) into (b).
+- **(c) [4]** Route inspection from A, with working and a short description of the steps: AD+CE = 5+3 = 8 (AC+DE = 10, AE+CD = 9); 45; for example A D A B C F E C F B E F D E A. M1, A1 AD repeated, A1 pairings, A1 length.
+- **Carries:** (a) into (b), and into (c): distances from A come from (a); the question lets the others be found by inspection.
 - **Report:** none.
 - **Check:** agrees; the scheme's route is valid. Printed defects: none found.
 

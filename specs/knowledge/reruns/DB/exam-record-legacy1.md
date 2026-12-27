@@ -1,6 +1,6 @@
 # DB networks: exam record, legacy pack 1
 
-Status: complete for all 60 entries (builder build-legacy1). Not audited, not approved.
+Status: complete for all 60 entries. Audited once by agents; the round 1 findings are applied and not yet rechecked. Not independently approved.
 
 ## Sources and conventions
 
@@ -23,7 +23,6 @@ Topic labels are judgement (J) from what is asked: DB1 language of networks and 
 ## Disagreements and printed defects
 
 Disagreements with the scheme:
-- L1-25 (b), (c): the scheme's 60 and 53 need repeated edges; for a simple graph the largest minimum spanning tree is 46.
 - L1-43 (b)(ii): the scheme prints 8⅓; the route totals 8¼.
 - L1-57 (b), (c): the scheme's main line 103 doubles an edge; 104 (printed beside it) is correct.
 
@@ -393,7 +392,7 @@ Own check: agrees. Own search: true minimum 10.7.
 ### L1-21: Kruskal on ten towns
 DB2. 11 marks. Q p22; S pp30-31; R p91.
 
-Givens: miles. AB 12, BC 27, AD 21, AE 22, BE 17, BF 16, CF 21, CG 14, DE 8, EF 18, FG 22, DH 20, EH 20, FI 19, GI 11, HI 6, DJ 25, HJ 10, IJ 9, GJ 26.
+Givens: minutes. AB 12, BC 27, AD 21, AE 22, BE 17, BF 16, CF 21, CG 14, DE 8, EF 18, FG 22, DH 20, EH 20, FI 19, GI 11, HI 6, DJ 25, HJ 10, IJ 9, GJ 26.
 
 **(a) 6 marks.** Kruskal showing order: HI, DE, IJ, IG, AB, CG, BF, BE, FI. Rejected: HJ (10), EF (18). Every weight up to the last one chosen (19) is different, so the tree is unique.
 Scheme: M1 6+ edges in ascending order (one slip condoned); B1 9 edges; A1 IJ third; A1 AB fifth; A1 BF seventh; A1 all.
@@ -418,7 +417,7 @@ Own check: none possible. Arithmetic only: 384 + 70 = 454.
 ### L1-23: table of six shops, both bounds
 DB4. 10 marks. Q p23; S pp33-34; R p91.
 
-Givens: metres, symmetric, shops G, I, N, R, S, T. GI 81, GN 82, GR 86, GS 72, GT 76, IN 80, IR 82, IS 68, IT 73, NR 84, NS 70, NT 74, RS 74, RT 70, ST 64.
+Givens: seconds, symmetric, shops G, I, N, R, S, T. GI 81, GN 82, GR 86, GS 72, GT 76, IN 80, IR 82, IS 68, IT 73, NR 84, NS 70, NT 74, RS 74, RT 70, ST 64.
 
 **(a) 4 marks.** Nearest neighbour from S: S T R I N G S = 64 + 70 + 82 + 80 + 82 + 72 = 450. M1 a tour from any vertex visiting all; m1 visits all; A1 order (a matrix answer needs the order shown); B1 450.
 **(b) 1 mark.** Tour of the same length starting at N: N G S T R I N or its reverse. B1F (needs both M marks).
@@ -449,9 +448,9 @@ Givens: a connected graph with 5 vertices and 8 edges, weights 8, 10, 10, 11, 13
 **(b) 2 marks.** Largest possible length of the minimum spanning tree. Scheme: 60 = 8 + 17 + 17 + 18. M1 8 + 18 + two others; A1 60.
 **(c) 3 marks.** Draw a network whose minimum spanning tree is 53. Scheme: M1 connected 5-vertex graph with every edge numbered; A1 tree of 53 (8, 11, 17, 17 or 8, 10, 17, 18); A1 the remaining edges placed without changing it.
 
-**Disagreement.** The scheme's (b) and (c) rely on repeated edges between a pair of vertices (its drawing has three edges between one pair). For a simple graph, exhaustive search over every placing of the eight weights on 8 of the 10 possible edges gives a largest minimum spanning tree of 46, and 53 cannot be made. As worded, "graph" does not rule out multiple edges, so the scheme's answers are only right on that reading (J).
+**Note.** The scheme's (b) and (c) use repeated edges between a pair of vertices (its drawing has three edges between one pair). The question says "graph", not "simple graph", so this is allowed and 60 and 53 stand (J). For a simple graph, exhaustive search over every placing of the eight weights on 8 of the 10 possible edges gives a largest minimum spanning tree of 46, and 53 cannot be made. A built version must say whether repeated edges are allowed.
 Report: usual score 4 of 7, "very few" getting (b) or the last mark of (c). (a) "usually correct". (b) "usually incorrect", with 65 (13 + 17 + 17 + 18) "almost universal". (c) "most" found one of the two trees; added edges "frequently" changed the tree.
-Own check: (a) agrees; (b), (c) agree only if multiple edges are allowed.
+Own check: agrees, with multiple edges allowed.
 
 ### L1-26: table with algebraic entries
 DB4 (DB1). 13 marks. Q p25; S pp37-39; R p92.
@@ -470,7 +469,7 @@ Own check: agrees; only x = 8 gives an untied nearest-neighbour run (7 and 9 giv
 ### L1-27: spanning tree facts and Kruskal on ten vertices
 DB2 (DB1). 10 marks. Q pp25-26; S pp39-41; R p92.
 
-Givens: 10 vertices, miles. AB 14, BC 8.5, CD 22.5, DE 21, AJ 15, AI 15.5, BI 12, CI 13, CH 16.5, CG 10, DG 25, EG 16, EF 8, IJ 11.5, IH 18, HG 19, GF 20.5.
+Givens: 10 vertices, no unit stated. AB 14, BC 8.5, CD 22.5, DE 21, AJ 15, AI 15.5, BI 12, CI 13, CH 16.5, CG 10, DG 25, EG 16, EF 8, IJ 11.5, IH 18, HG 19, GF 20.5.
 
 **(a) 2 marks.** Edges in a minimum spanning tree with (i) 10 vertices: 9; (ii) n vertices: n − 1. B1 each.
 **(b)(i) 5 marks.** Kruskal: EF, BC, CG, JI, BI, AB, GE, CH, DE. M1 7+ edges ascending; A1 BC second; A1 JI fourth; B1 9 edges (may be awarded in (iii)); A1 all.
@@ -496,7 +495,7 @@ Own check: agrees. 88 is the true minimum.
 ### L1-29: fibre cable between bus stops
 DB2. 10 marks. Q p28; S pp43-44; R p92.
 
-Givens: miles. AB 2.8, BC 2.1, CD 3.1, DE 2.5, AJ 2.2, AI 3.0, BH 3.2, CG 3.3, DF 1.2, EF 2.4, JI 2.9, IH 1.8, HG 2.6, GF 2.7.
+Givens: kilometres. AB 2.8, BC 2.1, CD 3.1, DE 2.5, AJ 2.2, AI 3.0, BH 3.2, CG 3.3, DF 1.2, EF 2.4, JI 2.9, IH 1.8, HG 2.6, GF 2.7.
 
 **(a) 5 marks.** Kruskal: DF, IH, BC, AJ, EF, HG, GF, AB, JI. B1 9 edges; M1 correct algorithm (SCA); A1 AJ fourth; A1 HG sixth; A1 all.
 **(b) 1 mark.** 20.7. B1.
@@ -635,10 +634,10 @@ DB2 (DB1). 10 marks. Q pp38-39; S pp59-61; R p94.
 Givens: miles. AB 6, BC 18, AF 13, CG 15, BD 8, BE 17, FD 20, DE 14, EG 9, DH 19, EI 7, HI 12, FH 16, GI 5, HJ 11, IJ 10.
 
 **(a) 1 + 1 marks.** Edges: 9; n − 1. B1 each.
-**(b)(i) 5 marks.** Kruskal: GI, EI, AB, BD, (EG rejected), IJ, HJ, (HI rejected), AF, DE, CG. B1 9 edges; M1 SCA; A1 starts with GI; A1 IJ fifth; A1 all.
+**(b)(i) 5 marks.** Kruskal: GI, AB, EI, BD, (EG rejected), IJ, HJ, (HI rejected), AF, DE, CG. B1 9 edges; M1 SCA; A1 starts with GI; A1 IJ fifth; A1 all.
 **(b)(ii) 1 mark.** 89.
 **(b)(iii) 2 marks.** M1; A1.
-Order note: ascending weights are GI 5, AB 6, EI 7, BD 8, so the second and third edges are AB then EI.
+Order note: ascending weights are GI 5, AB 6, EI 7, BD 8, which is the order the scheme prints (S p60).
 
 Report: a good source of marks for "virtually all"; "few" used the wrong algorithm; a common mistake was including FH; some trees unlabelled.
 Own check: agrees; unique tree.
@@ -746,7 +745,7 @@ Givens: symmetric. AB 8, AC 6, AD 9, AE 12, AF 7, BC 10, BD 14, BE 13, BF 8, CD 
 **(a)(i) 2 marks.** Length of a given tour: 58. M1 six values; A1.
 **(a)(ii) 4 marks.** Nearest neighbour from A: A C D F B E A = 51. M1 tour from and to A; M1 all visited; A1 order; B1 51.
 **(b) 5 marks.** Delete A: tree BF 8, FE 11, FD 5, DC 7 = 31; add AC 6 and AF 7. Bound 44. M1 delete A; M1 4 edges not using A (SCA: tree plus 2 edges); M1 adds 6 and 7; A1 44.
-**(c) 3 marks.** 44 ≤ T ≤ 51. M1 inequalities; A1F 44; A1F 51 (follow through their (a) and (b)).
+**(c) 3 marks.** A further given: deleting F gives another lower bound of 45 miles (checked). Ask: the smallest interval for the minimum tour length T from (a), (b) and this. 45 ≤ T ≤ 51. M1 inequalities; A1F 45 (the larger of 45 and their (b)); A1F 51 (the smaller of their (a) values).
 Own working: the true minimum is 50.
 
 Report: (a) scored well, "a small number" not returning to the start; (b) discriminated: the bound is tree plus the two shortest edges, not twice the shortest; a "significant number" lost the (c) mark by writing strict inequalities.
@@ -761,11 +760,11 @@ Givens: metres. AB 20, BD 30, DF 50, BF 50, FI 35, BE 40, EF 40, FH 40, IH 30, I
 **(a) 5 marks.** Prim from A: AB, AC, BD, CE, EF, FI, IH, IK, HG, HJ. M1 SCA; B1 10 edges; A1 BD third; A1 CE fourth; A1.
 **(b) 1 mark.** 335. B1.
 **(c) 3 marks.** B1; M1; A1 the tree.
-**(d) 2 marks.** AE must be included: add AE (40), drop CE (35): extra 5 m. M1, A1.
+**(d) 2 marks.** AE must be included: add AE (40), drop CE (35): extra 5 m. M1, A1. Special case: 15 with no working earns M1, A0 (15 = 40 − 25, the result of adding AE and removing AC instead of CE; the method note names both arcs).
 
 Report: "many" did not show Prim was used; order of edges must be listed; a "significant number" did not finish.
 Own check: agrees. Ties at 30, 35, 40 change the order but not the minimum length.
-Printed defects: the first line of the scheme's edge list reads "AB or 20"; the special-case note in (d) reads "15 with no working (M1, A0)" where the answer is 5 (likely a misprint, J).
+Printed defect: the first line of the scheme's edge list reads "AB or 20".
 
 ### L1-49: five places in Venice, both bounds
 DB4. 13 marks. Q p49; S pp72-74; R p95.
@@ -891,7 +890,7 @@ Givens: metres. BD 17, DF 14, FH 9, AB 18, BC 6, CD 8, DE 13, EF 19, FG 15, GH 1
 
 **(a)(i) 5 marks.** Kruskal: BC, CD, CE, FH, GH, AC, GI, DF, AM = 109. B1 109; M1 SCA; M1 9 edges (the two marks independent; CE, FH either order); A1 DE not chosen; A1 all correct (the A marks need both M marks).
 **(a)(ii) 2 marks.** Draw the tree. M1 9 edges; A1.
-**(b) 4 marks.** Closed route from M. Odd A, B, H, I: AB 17 + HI 22 = 39 (the others are 80 and 85). Length 303. B1; E1 rejects the other pairings; M1 264 + 39; A1 CAO.
+**(b) 4 marks.** Closed route from M. Odd A, B, H, I: AB 17 + HI 22 = 39 (the other two pairings are each 85). Length 303. B1; E1 rejects the other pairings; M1 264 + 39; A1 CAO.
 Special cases as printed: "248 with no working 2/4"; a misread with odd set A, B, H, I, M: M1 repeat HB, A1 309.
 
 Report: (a) well done by the majority, some weaker candidates thinking a spanning tree should give a cycle; (b) "poorly answered": many treated it as unrelated and found a route on the four vertices in the table only, earning some credit for the pairing.
