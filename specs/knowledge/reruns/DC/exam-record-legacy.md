@@ -1,0 +1,100 @@
+# DC network flows: legacy exam record
+
+Status: built by one agent from the legacy packs; not yet audited.
+
+## Sources, coverage and method
+
+| Item | Value |
+|---|---|
+| Questions | L1.pdf, 63 pages. All 63 viewed. |
+| Schemes and reports | L1m.pdf, 73 pages. All 73 viewed. Page 1 is blank; schemes pp2-64; reports pp65-73. |
+| Entries | 36 (L-1 to L-36, pack order). |
+| Series, year, level, paper code | None printed on any question, scheme or report page. No legacy entry can be dated or given a level. |
+| Mark-code key | None printed. M, m, A, B, E, F/ft, OE, CAO, CSO, PI, SC, AG and "SCA" appear and are recorded as printed. |
+| Examiner reports | 32 entries have one. None for L-30, L-31, L-32, L-34. |
+
+Method: every part was solved from the question and figure before L1m.pdf was opened (maximum flows and all minimum cuts by script). "Own check" says whether that solution agreed. Scheme flow diagrams and path lists were checked for feasibility by hand where the entry says so; not every printed label on every scheme labelling diagram was checked.
+
+Notation: "AB 10" is the arc A to B with capacity 10; "AB 8-10" is lower capacity 8, upper 10; "cut {S,A}" names the source-side set. The value of a cut with lower capacities is upper capacities of arcs crossing source to sink minus lower capacities of arcs crossing back (the convention every scheme here uses). Labelling diagram: each arc carries a forward number (spare, upper minus flow) and a backward number (flow minus lower), each with an arrow; a path's flow is taken off forward and added to backward.
+
+Topic labels are judgement (J): **DC** for every entry except L-29 (**DA**, graphs).
+
+## L-1 · Deductions from a flow and a cut; an impossible network (DC)
+6 marks · Q p1 · scheme p2 · report p65
+
+Givens: (a) three separate flow/cut pairs: flow 50 and cut 50; flow 35 and cut 50; flow 50 and cut 35. (b) 13-arc network with lower and upper capacities, source A, sink H: AB 5-8, AC 6-7, AD 7-10, BE 3-5, BF 2-3, CE 2-3, CF 2-3, CG 2-3, DF 4-5, DG 4-5, EH 6-7, FH 6-7, GH 6-7.
+
+- **(a)** [4] Ask: what follows about the maximum flow in each case. Answers: maximum flow 50; 35 to 50 inclusive; impossible, so a mistake has been made. Scheme: (i) E1 for "max flow 50" or "min cut 50"; (ii) E1 E1 for the range (of max flow or min cut), only one E1 if the inequalities are strict; (iii) E1 for error or contradiction (OE).
+- **(b)** [2] Ask: use one vertex to explain why no flow exists. Steps: compare the least flow in with the most flow out. F needs at least 2+2+4 = 8 in and can send at most 7 out. Scheme: M1 A1 for F with flow in at least 8 and flow out at most 7; the printed note reads "stating F and one of the flows".
+- Report: (a)(i) "answered quite well"; (a)(ii) "many" failed to give a range; (a)(iii) "some" realised there was an error; (b) fully correct answers "rarely seen", "many" chose a vertex other than F.
+- Own check: agrees.
+
+## L-2 · Initial routes, labelling procedure, flow, cut (DC)
+9 marks · Q pp2-3 · scheme pp3-4 · report p65
+
+Givens: source A, sink H: AB 10, AC 12, AD 14, BE 8, BF 4, CE 2, CF 5, CG 4, DF 4, DG 11, EH 12, FH 8, GH 16 (litres per second). Figure 1: blank network beside a Route/Flow table with three routes filled in. Figure 2: arrowed blank network.
+
+- **(a)** [1] Maximum flow along ABEH, ACFH, ADGH (least capacity on each): 8, 5, 11. Scheme: B1, all three.
+- **(b)(i)** [5] From that initial flow of 24, label forward and backward values and augment until no path remains (+9). Carries (a). Scheme: M1 one correct route and flow (printed example ACEH 2); A1 at least one other (ACGH 4); A1 all correct, either ADFH 1 with ABFH 2, or ADFH 3; M1 forward and backward flows on the diagram; A1 all correct.
+- **(b)(ii)** [2] Value 33 (B1) and a consistent flow on Figure 2 (B1, OE). The scheme's flow prints bracketed alternatives on AB, BF, AD and DF.
+- **(c)** [1] List the arcs of a cut of value 33: BE, CE, FH, CG, DG (B1). Own check: the only minimum cut ({A,B,C,D,F}).
+- Report: (a) "most" correct; (b)(i) "a significant number" gave no convincing diagram, backward arrows for existing flow and forward arrows for potential flow are "essential"; "a significant number" got 5 in (b)(i) but not both (b)(ii) marks; (c) "poorly" answered, "many" drew the cut and did not list its arcs.
+- Alternatives: several maximum flows (BF + CF + DF = 8 with BF at most 2, CF at most 5, DF at most 3).
+- Own check: agrees.
+
+## L-3 · Reading a network with an initial flow (DC)
+8 marks · Q p4 · scheme pp4-5 · report p65
+
+Givens: arcs with capacity and circled initial flow (flow in brackets): AD 20 (x), AC 12 (12), BA 22 (20), BC 15 (y), DC 42 (z), EC 12 (12), EB 18 (16), ED 20 (18), EF 19 (17), EG 14 (13), FB 21 (17), GD 15 (13).
+
+- **(a)** [1] Capacity of EF: 19 (B1).
+- **(b)** [1] Source: E, all arcs leave it (B1). **(c)** [1] Sink: C (B1).
+- **(d)** [3] Conservation at A, B, D: x = 8, y = 13, z = 39 (B1 each).
+- **(e)** [1] Value of the initial flow: 76 (B1).
+- **(f)** [1] Value of the cut through EB, EC, ED, EF, EG: 18+12+20+19+14 = 83 (B1).
+- Report: full marks "rarely seen"; errors "common" in (e) and (f).
+- Own check: agrees.
+
+## L-4 · Two sources, three sinks, labelling from a given flow (DC)
+11 marks · Q pp5-7 · scheme pp5-6 · report p65
+
+Givens (capacity, initial flow): R1A 44 (32), R1B 12 (8), R2B 20 (10), R2C 32 (20), AT1 18 (18), AD 18 (14), BD 10 (6), BE 20 (12), CE 18 (12), CT3 8 (8), DT1 18 (12), DT2 8 (8), ET2 18 (14), ET3 20 (10). Initial flow 70.
+
+- **(a)** [2] Add supersource S and supersink T with weighted arcs: capacities at least 56 (to R1), 52 (to R2), and at least 36, 26, 28 from T1, T2, T3. Scheme: B1 source side, B1 sink side ("at least" values accepted).
+- **(b)(i)** [5] Labelling procedure from the initial flow on Figure 2, routes recorded in a table. Scheme: M1 initial diagram with forward/back values; A1 fully correct; M1 one correct path and flow; A1 at least one other; A1 all correct. Printed set: SR1ADT1T 4, SR1BDT1T 2, SR2CET3T 6, SR2BET2T 4, SR2BET3T 4 (+20). Note: ignore connections to S and T.
+- **(b)(ii)** [2] Value 90 (B1) and a flow on Figure 3 (B1).
+- **(c)** [2] List a cut of 90: AT1, DT1, DT2, ET2, ET3, CT3. Scheme: B1 cut shown (PI by a correct list), B1 (OE) the list.
+- Alternatives: the other minimum cut is AT1, DT1, DT2, BE, CE, CT3.
+- Report: "a significant number" put initial-flow values on the new arcs in (a); "a large number" started (b) from zero flow, built up to the given flow and stopped; "a significant number" got 5 in (b)(i) but not both (b)(ii) marks; (c) "poorly answered", "many" drew the cut and did not list it.
+- Printed defects: the scheme's final-flow diagram (p6) has its arrows pointing from sinks to sources. The routes table named in (b)(i) with Figure 2 is printed beside Figure 3 (J: layout).
+- Own check: agrees.
+
+## L-5 · Lower and upper capacities: cut, complete a feasible flow, augment (DC)
+14 marks · Q pp7-10 · scheme pp6-9 · report p65
+
+Givens: SA 9-13, SC 7-9, SF 14-16, CA 3-4, AB 8-10, AD 4-5, CD 10-12, FC 4-7, FD 2-3, FG 6-7, DE 10-13, DG 5-8, BE 2-6, BT 3-4, ET 12-17, EG 1-3, GT 12-17 (litres per second); dashed cut Q crossing AB, DE, EG, GT. Figure 1: a feasible flow of 34 with DE and FG blank.
+
+- **(a)** [2] Value of Q: 10+13+17-1 = 39 (EG runs back, take off its lower capacity). Scheme: M1 three values added and 1 taken off (one slip condoned); A1.
+- **(b)(i)** [2] DE = 12, FG = 7 (conservation). B1 each.
+- **(b)(ii)** [2] Forward and backward values on Figure 2 from that flow (forward/back: SA 3/1, AB 1/1, BT 0/1, SC 0/2, CA 0/1, AD 0/1, CD 1/1, DE 1/2, BE 1/3, ET 2/3, SF 1/1, FC 1/2, FD 1/0, FG 0/1, DG 2/1, EG 1/1, GT 2/3). Scheme: M1 at least 6 pairs correct with arrows; A1 all.
+- **(b)(iii)** [4] Augment to the maximum (+3); paths in a table, diagram updated. Printed paths SABET 1, SFDGT 1, SACDGT 1 (the last goes back along CA). Scheme: M1 one correct path and flow; A1 all (triangle DEG may differ, affecting G, E, T); M1 one path augmented forward and back, only if the M1 in (b)(ii) was earned; A1 network correct.
+- **(c)(i)** [1] 37 (B1). **(c)(ii)** [2] A flow of 37 on Figure 3: B2; two slips or omissions condoned; a correct feasible flow of 36 earns SC1.
+- **(d)** [1] Cut of 37: AB, AD, CD, FD, FG, {S,A,C,F} (B1).
+- Alternatives: three other minimum cuts, {S,A}, {S,A,B}, {S,A,B,C,F}; the scheme prints only one.
+- Report: (a) "a large number of able candidates" could not value the cut, confusing upper and lower; (b)(i) "few" had trouble; (b)(ii) "many more" than before showed increases and decreases, those who did not lost these two marks and two in (b)(iii); (b)(iii) table and diagram helped, advice to keep the initial values readable; (c) a stated 36 with a matching flow got some credit; (d) "quite a few" read the cut off their final-flow diagram, where every cut is 37, instead of the original network.
+- Own check: agrees. Scheme flow of 37 checked: conserved and within bounds.
+
+## L-6 · Table of all cuts, max flow, then two capacities raised (DC)
+16 marks · Q pp10-12 · scheme pp9-11 · report p66
+
+Givens: SA 18, SB 7, SC 5, AT 12, AB 5, BT 10, BC 3, CT 8; a dashed cut. (b): SC and AT each raised by 4.
+
+- **(a)(i)** [1] Show the drawn cut {S,B} is 36: 18 + 10 + 3 + 5 (AB runs back, adds 0). B1.
+- **(a)(ii)** [3] Complete the 8-row cut table (5 given): {S,A,B} 30, {S,A,C} 32, {S,B,C} 36. B1 each.
+- **(a)(iii)** [2] Maximum flow 29 with reason: equals the minimum cut. B1 value, E1 reason that names the minimum cut and says it is the maximum flow; B0 E1 if their minimum cut is below 29.
+- **(a)(iv)** [1] A flow of 29: SA 17, SB 7, SC 5, AT 12, AB 5, BT 10, BC 2, CT 7 (or BT 9, BC 3, CT 8). B1 cao.
+- **(b)(i)** [6] With the new capacities, start from the (a)(iv) flow, label, augment: SAT 1, SCT 1, SCBAT 2 (the last uses backward flow on BC and AB). Scheme: M1 4 pairs "correct" including SC and AT (ft their flow if 0 < flow < 30); A1ft all pairs (missing zeros condoned); m1 one correct flow in the table; A1 table correct (a weaker starting flow below 29 may still score it if it reaches 33); m1 one flow updated forward and back (ft); A1 all updated values including zeros.
+- **(b)(ii)** [3] New maximum 33 (B1) and the flow: SA 18, SB 7, SC 8, AT 15, AB 3, BT 10, BC 0, CT 8 (or AB 2, AT 16, BT 9). M1 six flows read correctly from their labelling, needs M2 or M3 in (b)(i); A1 flow correct. SC: B1 if a correct flow of 33 is shown without a correct labelling procedure.
+- Report: (a)(i) "many" showed the working; (a)(ii) "far fewer" got the three values; (a)(iii) "some" wanted the maximum cut, others wrote max flow at most min cut; (a)(iv) correct when max was 29, "some" exceeded a capacity; (b) "some" did not add the 4s; "many" still do not show both forward and backward values; original values should stay readable; partial credit for correct augmentation short of 33.
+- Printed defect: the scheme prints a margin total of 2 beside the 1-mark (a)(iv) (p9). The cut table is otherwise consistent.
+- Own check: agrees.
