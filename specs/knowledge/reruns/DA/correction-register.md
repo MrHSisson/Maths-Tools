@@ -162,3 +162,22 @@ An audit by another model ([specs/knowledge/audits/DA-codex.md](../../audits/DA-
 | DA-B2 | "Needs multiple edges" excludes valid drawings with loops | Applied: roadmap section 6; catalogues 9.2 and F13; chains legacy rows L-13 and L-30; exam-record-legacy defects 10 and 11, L-13 and the closing list; O-2 above. Checked: one edge with a loop at each end gives degrees 3 and 3; a path 8, 11, 17, 17 with loops 10, 10, 13, 18 has tree 53; a path 4, 5, 8 with loops 4.5, 6.5, 7, 9 has tree 17 |
 
 Same kind of claim elsewhere: cases.md O12 12.1A Q2(c) also said multiple edges were needed (V 4, E 9, F 7 can be met with loops); corrected.
+
+| ID | Finding | Handling |
+|---|---|---|
+| DA-D1 | C-4(c)(i) mark row asked for one particular drawing | Applied: chains 16 |
+| DA-D2 | C-27(c) implied degrees and the extra A with B calculation missing from the A1 | Applied: chains 22 |
+| DA-D3 | C-22: a star is not possible in the table; only CE and EF are interchangeable | Applied: chains C-22 requirements; exam-record-current C-22(a) |
+| DA-D4 | C-23: banned link not named; a unit is needed, not the £ sign | Applied: chains C-23 requirements and "to settle" 6 |
+| DA-D5 | L-12 degree signs, omission and inequality conditions | Applied: chains legacy L-12 |
+| DA-D6 | L-37(b)(ii) follow-through; L-54(a) and (b) credit | Applied: chains legacy |
+| DA-D7 | L-16(a)(iii) special case; L-38(c)(i) drawing; L-51 drawing in each part | Applied: chains legacy |
+| DA-D8 | L-39(d) codes and part credit; L-41(b)(ii) n greater than 2 | Applied: chains legacy |
+| DA-D9 | L-48(a) and L-49(b), (c) credit | Applied: chains legacy |
+| DA-D10 | L-58 drawings and report credit | Applied: chains legacy |
+| DA-D11 | L-2 and L-3 method conditions and start vertices | Applied: chains legacy |
+| DA-D12 | L-36(b) mark codes | Applied: chains legacy |
+| DA-D13 | L-7 and L-10 codes, vertices and follow-through | Applied: chains legacy |
+| DA-D14 | L-35(a)(iii), L-47(a), (b), (d), L-56(a) asks | Applied: chains legacy |
+| DA-D15 | H1 names route inspection; shortest-path list incomplete | Applied: catalogues 2.2 and section 3 |
+| DA-D16 | Three layout details | Applied: catalogues section 7; cases H1 Ex1.3 Q7 and Ex1.5 Q6. The audit's colouring of the lecture graph (1,2,1,1,2,3) is **rejected**: a and d are joined (H1 p20), so it is not a proper colouring. First-fit in alphabetical order gives 1,2,1,2,3,4 (by script) |

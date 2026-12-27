@@ -311,8 +311,8 @@ Rows: C1 0, H1 4, O12 6, O28 0 (total 10).
 
 | Locator | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|
-| H1 Ex1.3 Q7 p13 | Ski lifts and runs (directed) | Which lift must be repeated | Directed | Route-inspection flavour | The lift out of the village |
-| H1 Ex1.5 Q6 p20 | Greedy vertex-colouring method | (i) to (iii): colour, improve, loops and repeated edges, timetable | Not in DA | Algorithm | 4 colours then 3 |
+| H1 Ex1.3 Q7 p13 | Ski lifts and runs (directed): two From/To tick tables, each a rectangular grid with different origins and destinations | Which lift must be repeated | Directed | Route-inspection flavour | The lift out of the village |
+| H1 Ex1.5 Q6 p20 | Greedy vertex-colouring method: in alphabetical order, the first colour no neighbour has; boxes beside the vertices, a already coloured in Fig 1.47 | (i) to (iii): colour, improve, loops and repeated edges, timetable | Not in DA | Algorithm | 4 colours then 3 (Fig 1.47: 1,2,3,1,4; lecture graph: 1,2,1,2,3,4; 3 is possible for both) |
 | H1 Ex1.5 Q7 p21 | Six people | Three mutual acquaintances or strangers | Not in DA | Ramsey proof | - |
 | H1 Ex1.5 Q8 p21 | Handshakes at a party | Two people with the same count | Not in DA (J: it is the degree fact F-4, examined at L-40(b)(ii)) | Pigeonhole | - |
 | O12 E6 p350 | Mixed directed and undirected graph | Matrix | Directed | Directed loop 1, undirected loop 2 | Agrees |

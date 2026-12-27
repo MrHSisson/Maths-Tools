@@ -363,7 +363,7 @@ No report.
 - **Ask.** Why at least six paths must be widened.
 - **Steps.** All 7 statues must be connected by the wide paths; a connected graph on 7 vertices needs at least 6 edges (a spanning tree).
 - **Scheme.** B1 (3.3): uses a model to explore the minimum number. E1 (2.4): explains all statues still need to be connected and reasons the minimum is 6.
-- **Disagreement (S p12).** The typical solution argues from one statue joined to all others. That shows only that one star-shaped choice uses 6 paths, not that no choice uses fewer.
+- **Disagreement (S p12).** The typical solution argues from one statue joined to all others. The table allows no such star (no statue has more than five direct paths), and it would not show that no choice uses fewer than six. The tree in (b) shows that six are enough.
 
 ### (b) 3 marks
 - **Given.** Table of trees to remove per path (dash = no path): AB 4, AC 7, BC 6, BD 2, BE 3, CE 3, CG 4, DE 4, DF 5, EF 3, EG 7, FG 6.

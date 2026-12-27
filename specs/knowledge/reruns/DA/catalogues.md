@@ -69,7 +69,7 @@ Neighbouring clauses on spec p.28 (A level): DB1 node, arc, weight; DB2 spanning
 | Edge bounds E ≤ 3V − 6 and E ≤ 2V − 4 | O28 pp.859-860 only. No scheme in either pack lists a bound as a route; C-19(b) asks for a fully justified answer and its scheme uses Kuratowski |
 | Colouring, Ramsey and pigeonhole arguments | H1 Ex1.5 Q6-8 |
 | Linear programming | C-28(a) only |
-| Shortest path | L-27(a)(i), L-56(a); not among DB1 to DB5 on the supplied page |
+| Shortest path | L-27(a)(i), L-56(a); O28 28.1B Q4(b) p863 (path lengths between binary codes); O12 E10 p354 and 12.1B Q2 p355 (direct times or fares turned into shortest times or cheapest costs). Not among DB1 to DB5 on the supplied page |
 
 ### 2.3 Level of current-pack entries (J)
 
@@ -103,7 +103,7 @@ The current pack prints no series, year or level on any page. Entries whose sche
 | Hamiltonian cycle, tour | DA2 | C1 p13, H1 p5, O12 p356 ("tour"), O28 p856 | both packs; "tour" in L-14's scheme |
 | planar, face (region) | DA3, DA4 | C1 pp.16-17, H1 p6, O12 p348, O28 p859 | both packs |
 | isomorphic | DA7 | C1 p19, H1 p13, O12 p346, O28 p857 | C-13(b), C-16; L-39(d), L-45, L-50, L-57(b), L-58(c) |
-| Chinese postman (postperson), route inspection | DB3 | not in these extracts' DA pages | legacy route entries, e.g. L-7, L-47 |
+| Chinese postman (postperson), route inspection | DB3 | H1 p5 names the route inspection problem (a gritting-lorry example) and leaves the method to its chapter 2 | legacy route entries, e.g. L-7, L-47 |
 
 Notation: Kₙ and $K_{m,n}$ throughout. Euler's formula is written v − e + f = 2 (C1 p17), F + V = E + 2 (H1 p6), V + F − E = 2 (O12 p348, O28 p859).
 
@@ -231,7 +231,9 @@ Judging or explaining a printed claim appears in the current pack at C-1(b), C-4
 | Dot template for a drawing | vertex dots given, edges drawn by the student | C-15(b), C-28(c)(ii) |
 | Two-column bipartite drawing | one set in each column | C-3, C-25; L-1, L-4, L-5, L-9, L-26 |
 | Coordinate grid with partly drawn boundary lines and a region to label | a linear programming region, not a graph in this topic's sense | C-28(a) |
-| Full 0/1 or count matrix | adjacency between all vertices, with multiplicity | C-9, C-18, C-27; L-31 |
+| Full 0/1 or count matrix | adjacency between all vertices, with multiplicity. For a bipartite graph with each set listed together: two square blocks of zeros, and two other blocks that are transposes of each other | C-9, C-18, C-27; L-31; O12 p350 E5 |
+| From/To tick tables | two tables of one-way links (lifts, runs), each a rectangular grid whose origin and destination labels differ | H1 Ex1.3 Q7 p13 |
+| Vertex boxes for a colouring | a box beside each vertex for its colour | H1 Ex1.5 Q6 p20 |
 | Reduced (two-set) 0/1 table | edges of a bipartite graph, rows one set and columns the other | L-1, L-4, L-5, L-9, L-26; O12 pp.350, 353 |
 | Blank degree table | the degree of each vertex, filled in | C-1(a) |
 | Table of expressions for v, e and f | counts written in an unknown | C-11(b), C-21 |
