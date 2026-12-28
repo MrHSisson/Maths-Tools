@@ -9,8 +9,27 @@ export const PREVIEW_SIZES = [
   { id: "tablet", label: "Tablet sideways", width: 1366, height: 949 },
   { id: "upright", label: "Tablet upright", width: 480, height: 691 },
 ] as const;
-export type PreviewSize = typeof PREVIEW_SIZES[number];
-export const sizeOf = (id: string | null): PreviewSize => PREVIEW_SIZES.find(s => s.id === id) ?? PREVIEW_SIZES[0];
+export type PreviewSize = { id: string; label: string; width: number; height: number };
+
+export function customSize(id: string): PreviewSize | undefined {
+  const match = /^(\d{3,4})x(\d{3,4})$/.exec(id);
+  if (!match) return;
+  const width = Number(match[1]), height = Number(match[2]);
+  if (width < 320 || width > 7680 || height < 240 || height > 4320) return;
+  return { id, label: "Custom", width, height };
+}
+
+export function sizeOf(id: string | null): PreviewSize {
+  return PREVIEW_SIZES.find(s => s.id === id) ?? customSize(id ?? "") ?? PREVIEW_SIZES[0];
+}
+
+// Input is displacement in stick radii. Output is preview pixels per second.
+export function velocity(x: number, y: number) {
+  const length = Math.hypot(x, y);
+  if (length <= 0.08) return { x: 0, y: 0 };
+  const speed = 1100 * ((Math.min(length, 1) - 0.08) / 0.92) ** 2;
+  return { x: speed * x / length, y: speed * y / length };
+}
 
 /** Only a page of this site may be framed; anything else (another site, the preview itself) opens the home page. */
 export function framedPath(raw: string | null): string {

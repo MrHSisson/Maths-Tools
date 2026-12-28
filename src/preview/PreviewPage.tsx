@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, ZoomIn, ZoomOut } from "lucide-react";
+import { Controls } from "./Controls";
+import { Joystick, MousePointer2, ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, ZoomIn, ZoomOut } from "lucide-react";
 import { unlockDevMode, useDevMode } from "../devMode";
 import { useProjectPlan } from "../projectPlan/useProjectPlan";
 import { CATEGORIES } from "../registry";
 import { PAGE_BG } from "../shared/colors";
 import { PREVIEW_FRAME } from "../shared/layoutMode";
-import { addFlag, framedPath, PREVIEW_SIZES, scaleOf, sizeOf, type Fit, type PreviewSize } from "./preview";
+import { addFlag, customSize, framedPath, PREVIEW_SIZES, scaleOf, sizeOf, type Fit, type PreviewSize } from "./preview";
 
 const tools = CATEGORIES.flatMap(category => category.tools);
 const toolAt = (path: string) => tools.find(t => t.path.toLowerCase() === path.split(/[?#]/)[0].replace(/\/$/, "").toLowerCase());
@@ -43,6 +44,27 @@ export default function PreviewPage() {
   const [room, setRoom] = useState({ width: 0, height: 0 });
   const landscape = useLandscape();
   const devMode = useDevMode();
+  const [joystick, setJoystick] = useState(false);
+  const [point, setPoint] = useState({ x: size.width / 2, y: size.height / 2 });
+  const [editing, setEditing] = useState(false);
+  const [saved, setSaved] = useState(() => {
+    try { return localStorage.getItem("preview-sizes")?.split(",").filter(id => customSize(id)) ?? []; }
+    catch { return []; }
+  });
+  function saveSizes(ids: string[]) {
+    setSaved(ids);
+    try { localStorage.setItem("preview-sizes", ids.join(",")); } catch { /* session only */ }
+  }
+  function choose(id: string) {
+    if (id === "edit") { setEditing(true); return; }
+    const next = sizeOf(id);
+    setSize(next);
+    setPoint({ x: next.width / 2, y: next.height / 2 });
+    setZoom(1);
+    setFit("screen");
+    setEditing(false);
+  }
+  const custom = Array.from(new Set([...saved, ...(customSize(size.id) ? [size.id] : [])]));
 
   useLayoutEffect(() => {
     const el = stage.current!;
@@ -56,7 +78,7 @@ export default function PreviewPage() {
   // follow the frame as it moves about (tools rewrite their own address), so a reload or a saved link comes back to the same place
   useEffect(() => {
     const timer = window.setInterval(() => {
-      const at = frame.current?.contentWindow?.location;
+      const at = frame.current?.contentDocument?.location;
       if (!at || at.href === "about:blank") return;
       setPath(framedPath(at.pathname + at.search + at.hash));
     }, 500);
@@ -69,19 +91,49 @@ export default function PreviewPage() {
   const go = (to: string) => frame.current?.contentWindow?.location.assign(to);
   const scale = scaleOf(size, room, fit, zoom);
   const tool = toolAt(path);
+  const previousScale = useRef(0);
+  useLayoutEffect(() => {
+    const el = stage.current!;
+    const center = previousScale.current !== scale;
+    previousScale.current = scale;
+    if (!joystick) return;
+    function follow(value: number, offset: number, length: number) {
+      const at = value * scale;
+      return center ? at - length / 2 : Math.max(at - length + 28, Math.min(offset, at - 28));
+    }
+    el.scrollLeft = follow(point.x, el.scrollLeft, el.clientWidth);
+    el.scrollTop = follow(point.y, el.scrollTop, el.clientHeight);
+  }, [point, scale, joystick]);
+
+  function move(dx: number, dy: number) {
+    if (!dx && !dy) return;
+    const speed = Math.min(1, 0.65 / scale);
+    setPoint(p => ({
+      x: Math.max(0, Math.min(size.width - 1, p.x + dx * speed)),
+      y: Math.max(0, Math.min(size.height - 1, p.y + dy * speed)),
+    }));
+  }
 
   return <div className={`fixed inset-0 flex ${landscape ? "flex-row" : "flex-col"}`} style={{ backgroundColor: "#dfe3ea", padding: "env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)" }}>
     <div ref={stage} data-preview-stage className="flex min-h-0 min-w-0 flex-1 overflow-auto">
-      <div className="m-auto shrink-0 overflow-hidden shadow-lift" style={{ width: size.width * scale, height: size.height * scale }}>
+      <div className="relative m-auto shrink-0 overflow-hidden shadow-lift" style={{ width: size.width * scale, height: size.height * scale }}>
         <iframe ref={frame} name={PREVIEW_FRAME} title="Preview" src={start}
           style={{ width: size.width, height: size.height, border: 0, transform: `scale(${scale})`, transformOrigin: "top left", backgroundColor: PAGE_BG }} />
+        {joystick && <MousePointer2 data-cursor className="pointer-events-none absolute fill-indigo-700 text-white drop-shadow-md" size={25}
+          style={{
+            left: point.x * scale - 4, top: point.y * scale - 4,
+            transformOrigin: "4px 4px",
+            transform: `scale(${(size.width - point.x) * scale < 22 ? -1 : 1}, ${(size.height - point.y) * scale < 22 ? -1 : 1})`,
+          }} />}
       </div>
     </div>
 
+    {joystick && !editing && flagging === undefined && <Controls landscape={landscape} frame={frame} point={point} move={move} />}
     {/* one narrow strip: Flag stays put, everything else scrolls */}
     <nav aria-label="Preview controls" className={`flex shrink-0 gap-1 p-1 ${landscape ? "w-12 flex-col" : "h-12 flex-row"}`} style={{ backgroundColor: PAGE_BG }}>
       <button type="button" className={`${button} !border-indigo-700 !bg-indigo-700 !text-white`} aria-label="Flag a problem" onClick={() => setFlagging(path)}><Flag size={18} /></button>
       <div data-preview-scroll className={`flex min-h-0 min-w-0 flex-1 gap-1 overscroll-contain [scrollbar-width:none] ${landscape ? "flex-col overflow-y-auto" : "flex-row overflow-x-auto"}`}>
+        <button className={button + (joystick ? " !bg-indigo-100 !border-indigo-600 !text-indigo-800" : "")} aria-label="Joystick" aria-pressed={joystick} onClick={() => setJoystick(!joystick)}><Joystick size={20} /></button>
         <button type="button" className={button} aria-label="Site home" onClick={() => go("/")}><Home size={18} /></button>
         <button type="button" className={button} aria-label="Back" onClick={() => frame.current?.contentWindow?.history.back()}><ArrowLeft size={18} /></button>
         <Picker label="Open a tool" icon={<Search size={18} />} value={tool?.path ?? ""} onPick={go}>
@@ -90,8 +142,9 @@ export default function PreviewPage() {
             {category.tools.filter(t => t.enabled !== false || devMode).map(t => <option key={t.id} value={t.path}>{t.name}</option>)}
           </optgroup>)}
         </Picker>
-        <Picker label="Screen size" icon={<Monitor size={18} />} value={size.id} onPick={id => { setSize(sizeOf(id)); setZoom(1); }}>
-          {PREVIEW_SIZES.map(s => <option key={s.id} value={s.id}>{s.label} ({s.width} × {s.height})</option>)}
+        <Picker label="Screen size" icon={<Monitor size={18} />} value={size.id} onPick={choose}>
+          {[...PREVIEW_SIZES, ...custom.map(sizeOf)].map(s => <option key={s.id} value={s.id}>{s.label} ({s.width} × {s.height})</option>)}
+          <option value="edit">Add or manage sizes…</option>
         </Picker>
         <button type="button" className={button} aria-label={fit === "screen" ? "Fill the width" : "Show the whole screen"} onClick={() => { setFit(fit === "screen" ? "width" : "screen"); setZoom(1); }}>
           {fit === "screen" ? <MoveHorizontal size={18} /> : <Maximize2 size={18} />}
@@ -103,6 +156,26 @@ export default function PreviewPage() {
       </div>
     </nav>
 
+    {editing && <div className="fixed inset-0 z-10 overflow-auto bg-slate-950/40 p-4">
+      <form role="dialog" aria-label="Custom screens" className="mx-auto my-4 max-w-sm space-y-4 rounded-3xl bg-white p-5 text-slate-800 shadow-xl" onSubmit={e => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        const id = Number(data.get("width")) + "x" + Number(data.get("height"));
+        if (customSize(id)) { saveSizes(Array.from(new Set([...saved, id]))); choose(id); }
+      }}>
+        <h2 className="text-lg font-semibold">Laptop screen sizes</h2>
+        <p className="text-sm text-slate-600">Use the browser’s inner width and height in CSS pixels at 100% zoom. Saved on this device.</p>
+        <div className="flex gap-3">{["width","height"].map((axis,i) => <label key={axis} className="min-w-0">{i ? "Height" : "Width"}
+          <input name={axis} type="number" inputMode="numeric" required min={i ? 240 : 320} max={i ? 4320 : 7680} defaultValue={i ? size.height : size.width} className="mt-1 w-full rounded-xl border border-slate-300 p-2" />
+        </label>)}</div>
+        {saved.map(id => <div className="flex justify-between" key={id}>
+          <button type="button" className="py-2 text-indigo-700" onClick={() => choose(id)}>{id.replace("x"," × ")}</button>
+          <button type="button" className="px-2 text-sm" onClick={() => { saveSizes(saved.filter(v => v !== id)); if (size.id === id) choose("laptop"); }}>Remove</button>
+        </div>)}
+        <div className="flex justify-end gap-4"><button type="button" onClick={() => setEditing(false)}>Cancel</button>
+          <button className="rounded-xl bg-indigo-700 px-4 py-3 text-white">Save and use</button></div>
+      </form>
+    </div>}
     {flagging !== undefined && <FlagSheet path={flagging} size={size} onClose={() => setFlagging(undefined)} />}
   </div>;
 }
