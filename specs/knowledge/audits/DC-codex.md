@@ -8,6 +8,10 @@ Locations are relative to `specs/knowledge/reruns/DC/`. Page numbers refer to th
 
 - **BLOCKER · Lower capacities.** `roadmap.md:89,115` and `catalogues.md:80`, C-17(a–b), Q p19 and scheme p13. The sum of forward lower capacities minus backward upper capacities is a lower bound on net flow. Calling it the least flow implies that it is attainable for the chosen cut. For source side {S,A,B,C}, the printed forward lows on AD, BE, BG and CG give 4 + 0 + 5 + 2 = 11. Conservation forces BE = 1, so no feasible flow has value 11. A different cut with D and E also on the source side gives 12 directly. Use a single cut to rule out smaller values. To claim an attained minimum also establish feasibility at the proposed value. Keep the forced-flow explanation in `chains.md:388`.
 
+An explicit feasible flow of 12 confirms attainment. On SA, SB, SC send 7, 2, 3. On AB, AD, DE, DT send 3, 4, 1, 3. On CB, BE, BG send 1, 1, 5. On EF, FT, FG, CG, GT send 2, 0, 2, 2, 9. All internal nodes balance.
+
+- **BLOCKER · Enlarging a direct pipe.** `roadmap.md:100`, compare C-14(c), C pp15–17 and Cm pp9–10. The stated limiting cut must exist. A direct S→T pipe crosses every cut forwards, so there is no cut left to minimise over and no finite plateau. Every extra unit of capacity on that pipe adds one unit to the maximum. This is a derived boundary case. The printed network has no such pipe. Enumerating its 256 partitions gives 44 initially and 45, 46, 45, 45 respectively after raising AD, BF, BH or CH individually to 100. Adding a direct pipe of capacity x instead gives 44 + x. Preserve the printed answer and qualify the general method.
+
 ## Discrepancies
 
 No separate content discrepancy confirmed.
