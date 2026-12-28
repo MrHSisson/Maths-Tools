@@ -1,59 +1,42 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ArrowLeftRight, Keyboard, MousePointer2 } from "lucide-react";
-import { velocity } from "./preview";
+import { padGain } from "./preview";
 
 type Point = { x: number; y: number };
 const keyStyle = "rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm active:bg-indigo-100 min-h-10";
 
-function Stick({ move }: { move: (dx: number, dy: number) => void }) {
-  const pad = useRef<HTMLDivElement>(null);
-  const knob = useRef<HTMLDivElement>(null);
-  const speed = useRef({ x: 0, y: 0 });
-  const active = useRef<number>();
-  const tick = useRef(0);
-  const onMove = useRef(move);
-  useEffect(() => { onMove.current = move; }, [move]);
-
-  function stop() {
-    cancelAnimationFrame(tick.current);
-    active.current = undefined;
-    if (knob.current) knob.current.style.transform = "";
-  }
-  useEffect(() => {
-    window.addEventListener("blur", stop);
-    return () => { window.removeEventListener("blur", stop); stop(); };
-  }, []);
-
-  function steer(e: PointerEvent) {
-    if (active.current !== e.pointerId) return;
-    const rect = pad.current!.getBoundingClientRect();
-    const radius = rect.width * 0.33;
-    const x = (e.clientX - rect.left - rect.width / 2) / radius;
-    const y = (e.clientY - rect.top - rect.height / 2) / radius;
-    const mult = radius / Math.max(1, Math.hypot(x, y));
-    knob.current!.style.transform = 'translate(' + x * mult + 'px,' + y * mult + 'px)';
-    speed.current = velocity(x, y);
-  }
+function Trackpad({ move, tap }: { move: (dx: number, dy: number) => void; tap: () => void }) {
+  const contact = useRef<{ id: number; x: number; y: number; start: number; time: number; moved: boolean }>();
   function start(e: PointerEvent) {
-    if (active.current !== undefined) return;
+    if (contact.current || e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    active.current = e.pointerId;
-    steer(e);
-    let last = performance.now();
-    function step(now: number) {
-      const dt = Math.min(0.04, Math.max(0, now - last) / 1000);
-      last = now;
-      onMove.current(speed.current.x * dt, speed.current.y * dt);
-      tick.current = requestAnimationFrame(step);
-    }
-    tick.current = requestAnimationFrame(step);
+    contact.current = { id: e.pointerId, x: e.clientX, y: e.clientY, start: e.timeStamp, time: e.timeStamp, moved: false };
   }
-  return <div ref={pad} aria-label="Move cursor" role="group"
-    onPointerDown={start} onPointerMove={steer} onLostPointerCapture={stop}
-    onContextMenu={e => e.preventDefault()}
-    className="relative grid aspect-square h-full touch-none place-items-center rounded-full border border-slate-300 bg-slate-200 shadow-inner">
-    <div className="absolute inset-[15%] rounded-full border border-dashed border-slate-400" />
-    <div ref={knob} className="z-[1] aspect-square w-1/3 rounded-full border-4 border-indigo-200 bg-indigo-700 shadow-md" />
+  function slide(e: PointerEvent) {
+    const finger = contact.current;
+    if (!finger || finger.id !== e.pointerId) return;
+    const dx = e.clientX - finger.x, dy = e.clientY - finger.y;
+    const distance = Math.hypot(dx, dy);
+    if (!finger.moved && distance < 3) return;
+    const gain = padGain(distance, e.timeStamp - finger.time);
+    move(dx * gain, dy * gain);
+    finger.moved = true;
+    finger.x = e.clientX;
+    finger.y = e.clientY;
+    finger.time = e.timeStamp;
+  }
+  function finish(e: PointerEvent) {
+    const finger = contact.current;
+    if (!finger || finger.id !== e.pointerId) return;
+    contact.current = undefined;
+    if (e.type === "pointerup" && !finger.moved && e.timeStamp - finger.start < 300
+      && Math.hypot(e.clientX - finger.x, e.clientY - finger.y) < 3) tap();
+  }
+  return <div aria-label="Move cursor" role="group"
+    onPointerDown={start} onPointerMove={slide} onPointerUp={finish}
+    onPointerCancel={finish} onLostPointerCapture={finish} onContextMenu={e => e.preventDefault()}
+    className="grid h-full touch-none place-items-center rounded-2xl border border-slate-300 bg-slate-100 text-center text-xs font-medium text-slate-500 shadow-inner active:bg-indigo-50">
+    <span className="pointer-events-none">Swipe to move<br />Tap to click</span>
   </div>;
 }
 
@@ -128,7 +111,7 @@ export function Controls({ landscape, frame, point, move }: {
     mouse(target, "click", point, false);
   }
 
-  return <section aria-label="Joystick controls" onMouseDown={e => e.preventDefault()}
+  return <section aria-label="Trackpad controls" onMouseDown={e => e.preventDefault()}
     className={"select-none flex-none max-h-[90dvh] overflow-auto rounded-3xl border border-slate-200 bg-white/95 p-2 shadow-lg " +
       (landscape ? "absolute bottom-[max(8px,env(safe-area-inset-bottom))] " + (left ? "left-[max(8px,env(safe-area-inset-left))]" : "right-[calc(3.5rem+env(safe-area-inset-right))]") : "mx-2 mb-2")}>
     {keys && <div className="mb-2 grid grid-cols-4 gap-1">
@@ -139,14 +122,14 @@ export function Controls({ landscape, frame, point, move }: {
         }}>{["Esc","Tab","Space","Enter","←","↑","↓","→"][i]}</button>)}
     </div>}
     <div className="flex items-center justify-evenly gap-3">
-      <div style={{ height: landscape ? "min(30dvh, 116px)" : "min(23dvh, 184px, 46vw)" }}><Stick move={move} /></div>
+      <div className={landscape ? "w-[min(24vw,190px)]" : "min-w-0 flex-1"} style={{ height: landscape ? "min(38dvh, 144px)" : "min(23dvh, 184px, 46vw)" }}><Trackpad move={move} tap={() => press(false)} /></div>
       <div className="grid grid-cols-2 gap-1.5">
         <button className="col-span-2 flex h-12 items-center justify-center gap-2 rounded-xl bg-indigo-700 font-semibold text-white active:bg-indigo-900" onClick={() => press(false)}>
           <MousePointer2 size={17} />{drag ? "Drop" : "Click"}
         </button>
         <button className={keyStyle} onClick={() => press(true)} disabled={!!drag} style={{ opacity: drag ? 0.5 : 1 }}>Drag</button>
         <button className={keyStyle} aria-label="Shortcuts" aria-expanded={keys} onClick={() => setKeys(!keys)}><Keyboard size={20} /></button>
-        {landscape && <button className={keyStyle+" col-span-2 flex justify-center items-center"} aria-label="Switch joystick side" onClick={() => setLeft(!left)}><ArrowLeftRight size={18} /></button>}
+        {landscape && <button className={keyStyle+" col-span-2 flex justify-center items-center"} aria-label="Switch trackpad side" onClick={() => setLeft(!left)}><ArrowLeftRight size={18} /></button>}
       </div>
     </div>
   </section>;

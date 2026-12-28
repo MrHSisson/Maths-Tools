@@ -1,8 +1,8 @@
 Strand: Maths
 
-## 2026-12-28 — Joystick for Bigger screen preview
+## 2026-12-28 — Trackpad for Bigger screen preview
 
-In /preview, tap the joystick to show a cursor. Hold the stick away from its centre to move, pushing farther for speed. Use Click or Drag then Drop. Zoom follows the cursor. In landscape the floating panel can switch sides. The keyboard button sends Escape, Tab, Space, Enter and arrow keys to the page.
+In /preview, tap the trackpad to show a cursor. Swipe to move, lift to stop and tap to click. Faster swipes travel farther. Use Drag then Drop to move objects. Zoom follows the cursor. In landscape the floating panel can switch sides. The keyboard button sends Escape, Tab, Space, Enter and arrow keys to the page.
 
 Under Screen size, choose Add or manage sizes to save browser viewport dimensions on this device. Shared links include the dimensions.
 

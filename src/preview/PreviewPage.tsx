@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Controls } from "./Controls";
-import { Joystick, MousePointer2, ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, ZoomIn, ZoomOut } from "lucide-react";
+import { Touchpad, MousePointer2, ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, ZoomIn, ZoomOut } from "lucide-react";
 import { unlockDevMode, useDevMode } from "../devMode";
 import { useProjectPlan } from "../projectPlan/useProjectPlan";
 import { CATEGORIES } from "../registry";
@@ -44,7 +44,7 @@ export default function PreviewPage() {
   const [room, setRoom] = useState({ width: 0, height: 0 });
   const landscape = useLandscape();
   const devMode = useDevMode();
-  const [joystick, setJoystick] = useState(false);
+  const [trackpad, setTrackpad] = useState(false);
   const [point, setPoint] = useState({ x: size.width / 2, y: size.height / 2 });
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState(() => {
@@ -96,14 +96,14 @@ export default function PreviewPage() {
     const el = stage.current!;
     const center = previousScale.current !== scale;
     previousScale.current = scale;
-    if (!joystick) return;
+    if (!trackpad) return;
     function follow(value: number, offset: number, length: number) {
       const at = value * scale;
       return center ? at - length / 2 : Math.max(at - length + 28, Math.min(offset, at - 28));
     }
     el.scrollLeft = follow(point.x, el.scrollLeft, el.clientWidth);
     el.scrollTop = follow(point.y, el.scrollTop, el.clientHeight);
-  }, [point, scale, joystick]);
+  }, [point, scale, trackpad]);
 
   function move(dx: number, dy: number) {
     if (!dx && !dy) return;
@@ -119,7 +119,7 @@ export default function PreviewPage() {
       <div className="relative m-auto shrink-0 overflow-hidden shadow-lift" style={{ width: size.width * scale, height: size.height * scale }}>
         <iframe ref={frame} name={PREVIEW_FRAME} title="Preview" src={start}
           style={{ width: size.width, height: size.height, border: 0, transform: `scale(${scale})`, transformOrigin: "top left", backgroundColor: PAGE_BG }} />
-        {joystick && <MousePointer2 data-cursor className="pointer-events-none absolute fill-indigo-700 text-white drop-shadow-md" size={25}
+        {trackpad && <MousePointer2 data-cursor className="pointer-events-none absolute fill-indigo-700 text-white drop-shadow-md" size={25}
           style={{
             left: point.x * scale - 4, top: point.y * scale - 4,
             transformOrigin: "4px 4px",
@@ -128,12 +128,12 @@ export default function PreviewPage() {
       </div>
     </div>
 
-    {joystick && !editing && flagging === undefined && <Controls landscape={landscape} frame={frame} point={point} move={move} />}
+    {trackpad && !editing && flagging === undefined && <Controls landscape={landscape} frame={frame} point={point} move={move} />}
     {/* one narrow strip: Flag stays put, everything else scrolls */}
     <nav aria-label="Preview controls" className={`flex shrink-0 gap-1 p-1 ${landscape ? "w-12 flex-col" : "h-12 flex-row"}`} style={{ backgroundColor: PAGE_BG }}>
       <button type="button" className={`${button} !border-indigo-700 !bg-indigo-700 !text-white`} aria-label="Flag a problem" onClick={() => setFlagging(path)}><Flag size={18} /></button>
       <div data-preview-scroll className={`flex min-h-0 min-w-0 flex-1 gap-1 overscroll-contain [scrollbar-width:none] ${landscape ? "flex-col overflow-y-auto" : "flex-row overflow-x-auto"}`}>
-        <button className={button + (joystick ? " !bg-indigo-100 !border-indigo-600 !text-indigo-800" : "")} aria-label="Joystick" aria-pressed={joystick} onClick={() => setJoystick(!joystick)}><Joystick size={20} /></button>
+        <button className={button + (trackpad ? " !bg-indigo-100 !border-indigo-600 !text-indigo-800" : "")} aria-label="Trackpad" aria-pressed={trackpad} onClick={() => setTrackpad(!trackpad)}><Touchpad size={20} /></button>
         <button type="button" className={button} aria-label="Site home" onClick={() => go("/")}><Home size={18} /></button>
         <button type="button" className={button} aria-label="Back" onClick={() => frame.current?.contentWindow?.history.back()}><ArrowLeft size={18} /></button>
         <Picker label="Open a tool" icon={<Search size={18} />} value={tool?.path ?? ""} onPick={go}>

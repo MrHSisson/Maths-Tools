@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
-import { velocity, customSize, addFlag, FLAG_CARD, framedPath, scaleOf, sizeOf } from "../preview/preview";
+import { padGain, customSize, addFlag, FLAG_CARD, framedPath, scaleOf, sizeOf } from "../preview/preview";
 
 describe("phone preview", () => {
   it("frames only pages of this site, never itself", () => {
@@ -24,12 +24,10 @@ describe("phone preview", () => {
     }
   });
 
-  it("has a dead zone, accelerates and caps diagonal speed", () => {
-    expect(velocity(0.04, 0.04)).toEqual({ x: 0, y: 0 });
-    expect(velocity(1, 0).x).toBeGreaterThan(2 * velocity(0.5, 0).x);
-    const { x, y } = velocity(-2, 2);
-    expect(x).toBe(-y);
-    expect(Math.hypot(x, y)).toBeCloseTo(velocity(1, 0).x);
+  it("gives faster swipes more travel and caps the gain", () => {
+    expect(padGain(10, 12)).toBeGreaterThan(padGain(10, 80));
+    expect(padGain(100, 0)).toBe(padGain(50, 10));
+    expect(padGain(8, 16)).toBe(padGain(16, 32));
   });
 
   const plan = { ...emptyPlan, nodes: [makeNode("rounding", null, "Rounding", "branch")] };

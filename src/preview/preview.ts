@@ -23,12 +23,9 @@ export function sizeOf(id: string | null): PreviewSize {
   return PREVIEW_SIZES.find(s => s.id === id) ?? customSize(id ?? "") ?? PREVIEW_SIZES[0];
 }
 
-// Input is displacement in stick radii. Output is preview pixels per second.
-export function velocity(x: number, y: number) {
-  const length = Math.hypot(x, y);
-  if (length <= 0.08) return { x: 0, y: 0 };
-  const speed = 1100 * ((Math.min(length, 1) - 0.08) / 0.92) ** 2;
-  return { x: speed * x / length, y: speed * y / length };
+// Slow swipes give fine control. Cap acceleration so an event after a pause cannot fling the cursor.
+export function padGain(distance: number, milliseconds: number) {
+  return 1.4 + 4 * Math.min(1, distance / Math.max(8, milliseconds));
 }
 
 /** Only a page of this site may be framed; anything else (another site, the preview itself) opens the home page. */
