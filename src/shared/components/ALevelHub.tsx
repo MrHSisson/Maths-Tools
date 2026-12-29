@@ -27,6 +27,5 @@ function buildChapter(chapter: Chapter): SpecChapter {
 
 export default function Hub({ strand }: { strand: Strand }) {
   return <SpecLanding public title={strand.name} subtitle="AQA A-level Mathematics"
-    about={`AQA 7357. ${strand.assessment} Each chapter lists the available generators and summarises the specification. A2 marks content beyond AS.`}
     chapters={chaptersFor(strand).map(buildChapter)} />;
 }

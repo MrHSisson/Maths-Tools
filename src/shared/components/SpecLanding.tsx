@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { rememberHubView } from "../homeTarget";
 import { ExamPlanTab, type ExamPlan } from "./ExamPlanTab";
-import { Home, ChevronLeft, ChevronRight, Info, FileText, ExternalLink, Lock } from "lucide-react";
+import { Home, ChevronLeft, ChevronRight, FileText, ExternalLink, Lock } from "lucide-react";
 import { PAGE_BG } from "../colors";
 import { useLayoutMode } from "../layoutMode";
 import { usePageScale } from "../pageFit";
@@ -58,6 +58,8 @@ export interface SpecChapter {
   glance?: React.ReactNode;
   id: string;
   name: string;
+  /** one short line on what the chapter is about, shown on its card */
+  summary?: string;
   statements: SpecStatement[];
   resources: SpecResource[];
   /** the tools built (or being built) for this chapter */
@@ -73,8 +75,6 @@ export interface SpecChapter {
 interface SpecLandingProps {
   title: string;
   subtitle: string;
-  /** the (i) on the landing page */
-  about: string;
   chapters: SpecChapter[];
   generalResources?: SpecResource[];
   papers?: { heading: string; intro: string; cardText: string };
@@ -99,13 +99,13 @@ const SMALL = new Set(["a", "an", "and", "as", "at", "by", "for", "in", "of", "o
 const titleCase = (t: string): string => t.replace(/[A-Za-z][A-Za-z']*/g, (w, i: number) => (i > 0 && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1)));
 /** one accent per chapter, so the hub has colour and contrast without a different style for each */
 const ACCENTS = [
-  { band: "bg-indigo-600", soft: "bg-indigo-50", text: "text-indigo-700", ring: "ring-indigo-200" },
-  { band: "bg-sky-600", soft: "bg-sky-50", text: "text-sky-700", ring: "ring-sky-200" },
-  { band: "bg-emerald-600", soft: "bg-emerald-50", text: "text-emerald-700", ring: "ring-emerald-200" },
-  { band: "bg-amber-600", soft: "bg-amber-50", text: "text-amber-700", ring: "ring-amber-200" },
-  { band: "bg-rose-600", soft: "bg-rose-50", text: "text-rose-700", ring: "ring-rose-200" },
-  { band: "bg-violet-600", soft: "bg-violet-50", text: "text-violet-700", ring: "ring-violet-200" },
-  { band: "bg-teal-600", soft: "bg-teal-50", text: "text-teal-700", ring: "ring-teal-200" },
+  { dot: "bg-indigo-600", text: "text-indigo-700" },
+  { dot: "bg-sky-600", text: "text-sky-700" },
+  { dot: "bg-emerald-600", text: "text-emerald-700" },
+  { dot: "bg-amber-600", text: "text-amber-700" },
+  { dot: "bg-rose-600", text: "text-rose-700" },
+  { dot: "bg-violet-600", text: "text-violet-700" },
+  { dot: "bg-teal-600", text: "text-teal-700" },
 ];
 const accentOf = (i: number) => ACCENTS[i % ACCENTS.length];
 
@@ -277,7 +277,6 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
     else window.history.replaceState(window.history.state, "", url);
   };
   const scale = usePageScale({ shrink: view.kind === "home" });   // the front page fits the window; a chapter page scrolls anyway
-  const [aboutOpen, setAboutOpen] = useState(false);
   const [section, setSection] = useState<SectionKey | null>(null);   // the chapter's open section: null until picked, then the first one that has something
   useEffect(() => { window.scrollTo(0, 0); setSection(null); }, [view]);
   // a tool opened from this hub comes back to the chapter it was opened from
@@ -315,35 +314,26 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
 
         {view.kind === "home" && (
           <>
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{titleCase(p.title)}</h1>
-                <p className="mt-1 text-slate-600">{p.subtitle}</p>
-              </div>
-              <button type="button" onClick={() => setAboutOpen(o => !o)} aria-expanded={aboutOpen} aria-label="About this page"
-                className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${aboutOpen ? "bg-indigo-700 text-white" : "text-slate-400 hover:bg-slate-100 hover:text-indigo-700"}`}>
-                <Info size={20} />
-              </button>
-            </div>
-            {aboutOpen && <p role="note" className="mt-3 rounded-xl bg-slate-900 p-3 text-sm leading-snug text-white">{p.about}</p>}
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{titleCase(p.title)}</h1>
+            <p className="mt-1 text-slate-600">{p.subtitle}</p>
 
-            <div className="mt-5 grid content-start gap-4 sm:grid-cols-2 lg:auto-rows-[clamp(160px,calc((100dvh/var(--page-scale)-15rem)/3),210px)] lg:grid-cols-3 lg:pb-2" style={{ "--page-scale": scale } as React.CSSProperties}>
+            {/* more than six chapters sit four across, so seven make two rows rather than leaving one card on its own */}
+            <div className={`mt-6 grid auto-rows-fr gap-4 sm:grid-cols-2 ${p.chapters.length > 6 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
               {p.chapters.map((c, ci) => {
                 const open = shownTools(c.tools, planning).filter(t => !t.revision), ac = accentOf(ci);
                 return (
                   <button key={c.id} onClick={() => setView({ kind: "chapter", id: c.id })}
-                    className={`${card} group relative flex min-h-[110px] min-w-0 flex-col justify-between gap-3 overflow-hidden p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-lift ${open.length === 0 ? "opacity-80" : ""}`}>
-                    <span className={`absolute inset-y-0 left-0 w-1.5 ${ac.band}`} aria-hidden />
-                    <div className="flex items-start justify-between gap-2 pl-1">
-                      <div className="min-w-0">
-                        <span className={`inline-block rounded-md px-2 py-0.5 font-mono text-xs font-semibold ${ac.soft} ${ac.text}`}>{c.id}</span>
-                        <h2 className="mt-1.5 text-xl font-semibold leading-tight text-slate-900">{titleCase(c.name)}</h2>
-                      </div>
-                      <ChevronRight size={22} className={`mt-1 shrink-0 text-slate-400 group-hover:text-slate-700`} />
-                    </div>
-                    <p className={`pl-1 text-sm font-medium ${open.length ? ac.text : "text-slate-500"}`}>
-                      {open.length ? `${open.length} Generator${open.length === 1 ? "" : "s"} Available` : planning ? toolState(c, planning) : "Coming Soon"}
-                    </p>
+                    className={`${card} group flex min-w-0 flex-col items-stretch justify-start p-5 text-left transition-all hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-lift lg:min-h-[190px]`}>
+                    <span className="flex items-center justify-between">
+                      <span className="flex items-center gap-2">
+                        <span className={`h-2.5 w-2.5 rounded-full ${ac.dot}`} aria-hidden />
+                        <span className={`font-mono text-xs font-semibold ${ac.text}`}>{c.id}</span>
+                      </span>
+                      <ChevronRight size={20} className="shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-slate-600" />
+                    </span>
+                    <h2 className="mt-2 text-xl font-semibold leading-tight text-slate-900">{titleCase(c.name)}</h2>
+                    {c.summary && <p className="mt-2 text-[15px] leading-snug text-slate-600">{c.summary}</p>}
+                    {open.length === 0 && <span className="mt-auto pt-3 text-sm font-medium text-slate-400">{planning ? toolState(c, planning) : "Coming Soon"}</span>}
                   </button>
                 );
               })}

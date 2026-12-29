@@ -27,8 +27,18 @@ const REVISION = ["further-maths-flashcards"].flatMap((id) => {
   return t ? [{ name: t.name, path: t.path, live: t.enabled !== false, revision: true }] : [];
 });
 
+/** one line for each chapter's card */
+const SUMMARIES: Record<string, string> = {
+  MA: "Using units to check formulae and predict how quantities depend on each other.",
+  MB: "What happens to speeds and directions when objects collide.",
+  MC: "How forces move energy into, out of and around a system.",
+  MD: "The forces that keep objects moving in circles.",
+  ME: "Where the weight of an object acts, and when it balances or topples.",
+};
+
 const buildChapters = (studio: boolean, dev: boolean): SpecChapter[] => CHAPTERS.map((c) => ({
   ...c,
+  summary: SUMMARIES[c.id],
   glance: dev && glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,   // a draft: Developing-tools mode until Harry has passed it
   statements: c.statements.map((s) => ({
     ...s,
@@ -59,7 +69,6 @@ export default function FurtherMechanics() {
       public
       title="Further Mechanics"
       subtitle="AQA A-level Further Mathematics"
-      about="The mechanics option of AQA 7367 (sections MA to ME), planned chapter by chapter. Each chapter lists the whole course's specification statements, with anything beyond AS marked A2. Open a chapter to find its question generators and exam-style questions; Dimensional Analysis (MA) is the first built."
       chapters={chapters}
       generalResources={GENERAL_RESOURCES}
       papers={{ heading: "Older papers and question banks", intro: "The legacy AQA mechanics papers have a much deeper bank than the current spec.", cardText: "AQA M1–M3 papers and the checked legacy map" }}
