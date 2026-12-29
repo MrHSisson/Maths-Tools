@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Controls } from "./Controls";
 import { ChevronRight, ChevronLeft, Maximize, Minimize, Touchpad, MousePointer2, ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, Minus, Plus, MoreHorizontal, X } from "lucide-react";
-import { unlockDevMode, useDevMode } from "../devMode";
+import { unlockDevMode, useSignedIn } from "../devMode";
 import { useProjectPlan } from "../projectPlan/useProjectPlan";
 import { CATEGORIES } from "../registry";
 import { PAGE_BG } from "../shared/colors";
@@ -46,7 +46,7 @@ export default function PreviewPage() {
   const landscape = useLandscape();
   const menu = useRef<HTMLDialogElement>(null);
   const cursor = useRef<SVGSVGElement>(null);
-  const devMode = useDevMode();
+  const devMode = useSignedIn();   // signed in: the preview keeps its own Public/Admin choice
   const [admin, setAdmin] = useState(() => params.current.get("view") === "admin");
   const view = admin && devMode ? "Admin" : "Public";
   function currentPath() {
@@ -273,7 +273,7 @@ export default function PreviewPage() {
 }
 
 function FlagSheet({ path, view, size, onClose }: { path: string; view: string; size: PreviewSize; onClose: () => void }) {
-  const devMode = useDevMode();
+  const devMode = useSignedIn();
   const { plan, saving, error, save } = useProjectPlan(devMode);
   const [note, setNote] = useState("");
   const [password, setPassword] = useState("");

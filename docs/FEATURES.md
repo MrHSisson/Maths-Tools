@@ -60,6 +60,9 @@ Deck grids and book activities reveal an individual answer with a 500 ms hold wi
 ### Bigger screen preview
 For checking the site's laptop and tablet layouts from a phone (logged in: the landing menu, or `/preview`). The page is shown at the chosen screen size and shrunk to fit, and Flag saves a note as a Fix on that tool's card in the Project dashboard.
 
+### Public view and Admin view
+**For:** checking the site as students see it, without logging out of admin. **How it works:** once logged in, the home page menu has a **Public view | Admin view** switch. Public view hides admin features and unreleased tools and keeps you signed in; the choice holds across pages and reloads, and the menu's dot is outlined as a reminder. Logging in or out returns to Admin view.
+
 ## Controls — what a teacher can change
 
 **Decision Question Options:** each sub-tool and level shows its own relevant choices and remembers its own selections during the visit. Switching levels starts with that level’s defaults, then restores its previous selections on return. Course/practice selectors remain shared. Larger menus use the same Questions, Numbers, Method and Display tabs as normal tools on laptop, tablet and phone. Old links and saved questions are checked against the current level’s choices. This also covers Dimensional Analysis.

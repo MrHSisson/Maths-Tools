@@ -619,6 +619,16 @@
    ]
   },
   {
+   "title": "Public view and Admin view",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** checking the site as students see it, without logging out of admin. **How it works:** once logged in, the home page menu has a **Public view | Admin view** switch. Public view hides admin features and unreleased tools and keeps you signed in; the choice holds across pages and reloads, and the menu's dot is outlined as a reminder. Logging in or out returns to Admin view."
+    }
+   ]
+  },
+  {
    "title": "Controls — what a teacher can change",
    "level": 2,
    "blocks": [

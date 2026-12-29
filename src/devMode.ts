@@ -6,13 +6,35 @@ let active = false;
 let requestVersion = 0;
 let listeners = 0;
 
-// A public preview hides admin UI in this frame only. The parent retains
-// its real session for flagging. Server permissions still use the cookie.
-function publicPreview() {
-  return typeof window !== "undefined" && window.frameElement?.getAttribute("data-preview-view") === "public";
+// "Public" view hides admin features without signing out, so the site can be seen
+// as students see it. The session is untouched: server permissions still use the cookie.
+const viewKey = "mt-view-public";
+let publicHere = false;   // used when storage is unavailable
+
+/** Set on the frame of the Bigger screen preview, whose own Public/Admin choice wins inside it. */
+function frameView() {
+  return typeof window === "undefined" ? null : window.frameElement?.getAttribute("data-preview-view") ?? null;
+}
+const publicPreview = () => frameView() === "public";
+
+function viewingPublic() {
+  const framed = frameView();
+  if (framed) return framed === "public";
+  try { return localStorage.getItem(viewKey) === "1"; } catch { return publicHere; }
 }
 
-export const getDevMode = () => active && !publicPreview();
+export const getDevMode = () => active && !viewingPublic();
+/** Signed in, whichever view is showing. Only for the view switch and the preview page. */
+export const getSignedIn = () => active && !publicPreview();
+
+export function setPublicView(on: boolean) {
+  publicHere = on;
+  try {
+    if (on) localStorage.setItem(viewKey, "1");
+    else localStorage.removeItem(viewKey);
+  } catch { /* Storage is unavailable. */ }
+  window.dispatchEvent(new Event(event));
+}
 
 function update(next: boolean) {
   active = next;
@@ -31,6 +53,7 @@ async function refresh() {
 
 function storageChanged(event: StorageEvent) {
   if (event.key === signalKey) void refresh();
+  if (event.key === viewKey) window.dispatchEvent(new Event("mt-dev-mode-change"));
 }
 
 async function changeSession(body: { password: string } | { lock: true }): Promise<string | null> {
@@ -44,7 +67,8 @@ async function changeSession(body: { password: string } | { lock: true }): Promi
     const result = await response.json();
     if (!response.ok) return result.error ?? "Could not update Developing tools access.";
     ++requestVersion;
-    update(result.active === true);
+    active = result.active === true;
+    setPublicView(false);   // logging in or out always starts in Admin view
     try { localStorage.setItem(signalKey, crypto.randomUUID()); } catch { /* Storage is unavailable. */ }
     return null;
   } catch {
@@ -75,3 +99,4 @@ function subscribe(notify: () => void) {
 }
 
 export const useDevMode = () => useSyncExternalStore(subscribe, getDevMode, () => false);
+export const useSignedIn = () => useSyncExternalStore(subscribe, getSignedIn, () => false);

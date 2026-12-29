@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Monitor, Calculator, ChevronDown, ChevronRight, Columns, Info, KeyRound, LogOut, Menu, Search, X } from 'lucide-react';
 import { CATEGORIES } from '../registry';
-import { useDevMode, lockDevMode, unlockDevMode } from '../devMode';
+import { useDevMode, useSignedIn, setPublicView, lockDevMode, unlockDevMode } from '../devMode';
 import { PREVIEW_FRAME, setSwapSides, useSwapSides, useLayoutMode } from '../shared/layoutMode';
 
 // Top-level tabs, in display order. Categories declare their subject in the
@@ -227,6 +227,7 @@ export default function LandingPage(): JSX.Element {
 
   const navigate = useNavigate();
   const devMode = useDevMode();
+  const signedIn = useSignedIn();
   const [menuOpen, setMenuOpen] = useState(false);
   const [layoutOpen, setLayoutOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -298,7 +299,7 @@ export default function LandingPage(): JSX.Element {
                 className={`relative w-11 h-11 rounded-xl flex items-center justify-center text-white transition-colors ${menuOpen ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
               >
                 {menuOpen ? <X size={24} /> : <Menu size={24} />}
-                {devMode && <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-400 border border-blue-900" />}
+                {signedIn && <span className={`absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full border ${devMode ? 'bg-amber-400 border-blue-900' : 'bg-blue-900 border-amber-400'}`} />}
               </button>
               {menuOpen && (
                 <div className="absolute right-0 top-full mt-2 z-50 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-2xl border border-slate-300 shadow-lift p-4 flex flex-col gap-4">
@@ -323,9 +324,19 @@ export default function LandingPage(): JSX.Element {
                     )}
                   </div>
                   <div className="border-t border-slate-200 pt-3">
-                    {devMode ? (
+                    {signedIn ? (
                       <div className="flex flex-col gap-2">
                         {window.name !== PREVIEW_FRAME && (
+                          <div role="group" aria-label="View" className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+                            {([[true, 'Public'], [false, 'Admin']] as Array<[boolean, string]>).map(([v, label]) => (
+                              <button key={label} type="button" onClick={() => setPublicView(v)} aria-pressed={devMode !== v}
+                                className={`rounded-lg px-1 py-2 text-xs font-semibold transition-colors ${devMode !== v ? 'bg-white text-blue-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
+                                {label} view
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                        {devMode && window.name !== PREVIEW_FRAME && (
                           <a href="/preview" className="flex w-full items-center gap-2 rounded-lg px-1 py-1 text-sm font-semibold text-slate-800 hover:text-blue-900">
                             <Monitor size={16} className="text-slate-500" /> Bigger screen preview
                           </a>
@@ -340,7 +351,7 @@ export default function LandingPage(): JSX.Element {
                         <KeyRound size={16} className="text-slate-500" /> Admin log in
                       </button>
                     )}
-                    {unlockOpen && !devMode && (
+                    {unlockOpen && !signedIn && (
                       <form
                         onSubmit={async (e) => {
                           e.preventDefault();
