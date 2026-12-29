@@ -1,6 +1,6 @@
 # DB Networks: correction register
 
-Status: built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.
+Status: built and checked by agents. A later audit found one blocker, since fixed (end of this file); that fix is not rechecked. Not independently approved.
 
 Defects printed in the sources are listed in [catalogues.md](catalogues.md) section 9; this register is for faults found in this folder.
 
@@ -239,3 +239,16 @@ Report agent-audit/final1.md: no blockers, 14 discrepancies. Each was checked ag
 | D12 | L2-4 and C-23 also check an answer against a printed figure | catalogues 6, conversion or limit row: now 11 current, 7 legacy, 18 |
 | D13 | L2-16 (c) said to read "5 with 6" | Rejected: exam-record-legacy2.md already reads "5 with 6.5", which matches the drawing (L2m p22) |
 | D14 | chains.md described as not yet written | catalogues and roadmap introductions |
+
+## Later audit (handoff applied 29 Dec 2026)
+
+Findings from a later targeted audit. Each was checked against the page or recomputed before it was applied. The changed lines have not been rechecked by a fresh agent. No current exam answer changed.
+
+| # | Fault | Fix, where, and the check |
+|---|---|---|
+| B1 (blocker) | "2k odd nodes need at least k repeated arcs" was stated without saying the route is closed | roadmap 2.3, catalogues 4: closed, fixed-end and free-end cases. Script: k − 1 holds and is reached on 400 random graphs |
+| D1 | L1-3(c, d), L1-5(c, d): the SC2 route was missing | chains; L1m pp5, 7-8 |
+| D2 | L1-6(a): the SC2 route was missing | chains; L1m p9 |
+| D3 | L1-23(b, c): conditions on the marks were missing, and the 425 special case | chains; L1m pp33-34 |
+| D4 | L2-32(b): how the two E marks are earned | chains; L2m p37 |
+| D5 | "Only" on shortest distances overstated what one network needs | roadmap 2.4, catalogues 4, guide, books-notes; counterexample by script |

@@ -31,6 +31,16 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-29: audit fixes to three Decision knowledge bases
+
+- **DB Networks:** the rule for how many arcs a route must repeat now separates closed, fixed-end and free-end routes. Five smaller fixes: special-case marks on L1-3, L1-5, L1-6 and L1-23, the two marks on L2-32(b), and when a deletion bound is guaranteed.
+- **DC Network flows:** a lower bound from a cut is no longer called the least flow, and the rule for enlarging one pipe now says when there is no limit. Added the source manifest (the 21 Dec baseline; all ten PDFs match).
+- **DF Game theory:** the condition on one final mark in L-2, and when the probability total must equal 1.
+- **Checked:** against the source pages or by script, by the session that made the fixes. No fresh agent has rechecked the changed lines. No current exam answer changed.
+
+Agent: Claude Code
+Notes: see the correction register in each topic folder.
+
 ## 2026-12-27: DC Network flows knowledge base
 
 - **New knowledge base, on the Knowledge Base tab:** DC (network flows) in `specs/knowledge/reruns/DC/`: guide, roadmap, catalogues, exam chains, question styles, two exam record files, textbook rows and book notes.

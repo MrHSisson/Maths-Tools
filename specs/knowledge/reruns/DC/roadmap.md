@@ -86,7 +86,7 @@ The routes chosen and the final pattern need not be unique; the maximum value is
 - Each arc carries a pair, lower then upper, and its flow must lie between them (C3 p12 key point 3.10; H5 p86; O28 p869).
 - Forced flows: at a node, if the most that can come in equals the least that must go out, every arc involved is fixed (C-17(a)).
 - **No feasible flow**: a node whose least inflow exceeds its greatest outflow, or the reverse, proves it (L-1(b), L-27(b); C3 p15 Q4; O28 p872 Q6b). The same test applied to a group of nodes can show infeasibility that no single node shows (C3 MP9: see books-notes warning 1). Passing the node-by-node test does not prove a flow exists (books-notes warning 2).
-- A required value can be impossible because some cut forces more: the least flow across a cut is the lower capacities forwards minus the upper capacities backwards (J; checked by script, [coverage](coverage.md)). C-17(b) uses a cut in this way: the scheme's cut needs one arc's forced value, and two other cuts give 12 from the printed lower capacities alone (record C-17(b)).
+- A required value can be impossible because some cut forces more: the net flow across a cut is **at least** the lower capacities forwards minus the upper capacities backwards (J). That is a lower bound, not necessarily a value the cut can carry: in C-17 the cut {S,A,B,C} | rest gives 4 + 0 + 5 + 2 = 11 from the printed capacities, yet BE is forced to 1, so no feasible flow is 11. One cut is enough to rule out any smaller value: {S,A,B,C,D,E} | {F,G,T} gives 12 from the printed lower capacities alone, and the scheme reaches 12 on its own cut by using the forced BE = 1 (record C-17(b)). To claim that a bound is the minimum flow, also give a feasible flow of that value. For C-17 one is SA 7, SB 2, SC 3, AB 3, AD 4, DE 1, DT 3, CB 1, BE 1, BG 5, EF 2, FT 0, FG 2, CG 2, GT 9.
 - Cut value: upper capacities forwards minus lower capacities backwards (2.2). The theorem then applies whenever a feasible flow exists (checked by script on random small networks, [coverage](coverage.md)).
 - Augmentation is the same as 2.6 with potential decrease = flow − lower. It must start from a feasible flow, not zero (C-9 report).
 - In the exam entries with lower capacities and augmentation, the starting flow is given complete or partly (C-9, C-17, L-5, L-10, L-12, L-14, L-16, L-17). Books also ask students to find one (O28 p872 Q6).
@@ -97,7 +97,7 @@ The routes chosen and the final pattern need not be unique; the maximum value is
 - The six entries with a node limit ask only for the new maximum or the effect on it, argued from the flow currently through the node (L-8(d), L-11(e), L-18(e), L-21(c), L-22(e), C-17(c)(iv)). The reduction equals (flow through node − limit) only if none of that flow can be sent another way; check by splitting the node or by finding a matching cut (J).
 - Other changes asked: an arc removed or blocked (C-4(c), L-25), an arc raised (C-9(d), L-30(d)), which arc to enlarge (C-14(c)), extra arcs added (L-9(b), L-20(c), L-36(c)), capacities raised (L-6(b)). These are not tied to one clause (J).
 - Why they work: raising one arc's capacity cannot raise the maximum if some minimum cut does not cross it forwards (C-9(d)); to reach a target, the arc must cross forwards every cut below the target (L-30(d)). Both hold with or without lower capacities. With upper capacities only, removing a forward arc of a minimum cut lowers the maximum by exactly its capacity (C-4(c): 110 − 31 = 79).
-- Choosing which arc to enlarge: being in a minimum cut is not enough. With one arc made large enough, the new maximum is the smallest cut that does not cross that arc forwards. In C-14, AD, BF, BH and CH are all in the only minimum cut (44), but enlarging AD, BH or CH gives only 45, and BF gives 46.
+- Choosing which arc to enlarge: being in a minimum cut is not enough. With one arc made large enough, the new maximum is the smallest cut that does not cross that arc forwards, **provided such a cut exists**. A pipe straight from S to T crosses every cut forwards, so there is no limit: each extra unit on it adds one unit to the maximum (J). C-14 has no such pipe. In C-14, AD, BF, BH and CH are all in the only minimum cut (44), but enlarging AD, BH or CH gives only 45, and BF gives 46.
 
 ## 3. Choosing a method
 
@@ -112,7 +112,7 @@ The routes chosen and the final pattern need not be unique; the maximum value is
 | A starting flow | label increases and decreases, augment, prove | A level |
 | Unknown flows in a part-given flow | conservation at each node | AS |
 | Show an arc is limited, or a delivery pattern is impossible | argue from what can enter and leave the nodes (L-31(c), L-33(e)) | AS (J) |
-| Forced arcs, or a value that cannot be achieved, with lower capacities | node in/out argument, or least flow across a cut (C-17(a), (b)) | A level |
+| Forced arcs, or a value that cannot be achieved, with lower capacities | node in/out argument, or a lower bound on the flow from a cut (C-17(a), (b)) | A level |
 | Lower capacities | keep every arc within both bounds; augment from a feasible flow | A level |
 | Node limit | split the node, or argue the reduction and check rerouting | A level |
 | An arc removed, raised or chosen for upgrade (C-4(c), C-9(d), C-14(c)) | compare the arc with the minimum cuts (§2.8) | with the method used (J) |

@@ -532,7 +532,7 @@ No current question in our collection asks these whole questions in the same way
 
 - **L-2** (12). Rows A (−2, 0, 3), B (3, −2, −2), C (4, 1, −1); columns D, E, F.
   - (a) [1] Why the row player should not use B. E1: row C is greater than row B.
-  - (b) [7] The row player's optimal mixed strategy and the value. M1: two expected gains. A1: all three, 4 − 6p, 1 − p, 4p − 1, with p the probability of A. M1: three lines. A1: with values shown. M1: the correct maximum from the graph. A1: A 2/5, C 3/5. B1: value 3/5.
+  - (b) [7] The row player's optimal mixed strategy and the value. M1: two expected gains. A1: all three, 4 − 6p, 1 − p, 4p − 1, with p the probability of A. M1: three lines. A1: with values shown. M1: the correct maximum from the graph. A1: A 2/5 and C 3/5, both stated, from equating the correct two expressions, with M2 scored. B1: value 3/5.
   - (c) [4] The column player's optimal mixed strategy. M1: an expected loss in p, q and 1 − p − q. M1 (dependent): both set equal to the value. A1 (CSO): q = 4/5 (or p found). E1: D 0, E 4/5, F 1/5. The scheme also allows D = 0 to be argued first.
 - **L-19** (13). Rows I (4, −1, 2), II (2, 3, 1), III (1, −2, 1); columns I, II, III.
   - (a) [1] Why it is never best for the row player to use III. E1: row I or row II beats row III.

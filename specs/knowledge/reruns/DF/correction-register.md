@@ -1,6 +1,6 @@
 # DF Game theory: correction register
 
-Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Two points from a later audit are fixed (end of this file) and not rechecked. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the two exam records). This register is for faults found **in this folder**.
 
@@ -136,3 +136,12 @@ One fresh auditor, on the lines changed by the round 2 fixes. No blocker, 1 disc
 ## Last changed-lines check (agent-audit/round-changed2.md)
 
 One fresh auditor, on the lines changed by the last fixes. No blocker, 1 discrepancy (To settle 2 listed chains 4 and 5 and also needed 6), applied. That one label is not rechecked. Where an entry above says a change has not been rechecked, this check covers the round 4 changes.
+
+## Later audit (handoff applied 29 Dec 2026)
+
+Findings from a later targeted audit. Each was checked against the page or recomputed before it was applied. The changed lines have not been rechecked by a fresh agent. No current exam answer changed.
+
+| # | Fault | Fix, where, and the check |
+|---|---|---|
+| D1 | L-2(b): the condition on the final A1 was missing | chains; L1m pp3-4 |
+| D2 | The probability total was said to be 1 at the optimum without a condition | roadmap 2.9, catalogues 4.4, books-notes; argued in the text, stability test unchanged |

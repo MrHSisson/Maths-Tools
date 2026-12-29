@@ -338,10 +338,10 @@ q19–21, s13–15, no report. **Printed total 11; printed part marks are 1, 1, 
 - Scheme: E1, the same maximum-in, minimum-out argument at E.
 
 **(b)** (1) Explain why a flow of 11 is impossible.
-- Steps: a cut's least possible flow: AD 4 (its lower capacity) + BE 1 (forced, from (a)(ii)) + BG 5 + CG 2 = 12 > 11.
+- Steps: a lower bound on the flow across the cut: AD 4 (its lower capacity) + BE 1 (forced, from (a)(ii)) + BG 5 + CG 2 = 12 > 11.
 - The question asks only why 11 is impossible; it is the scheme's marking instruction that asks for a cut.
 - Scheme: E1, an explanation using a cut; its cut is written {S,A,B,C} / {D,E,G,T}.
-- Two other valid cuts need no forced value: {S,A,B,C,D,E} / {F,G,T}, least flow DT 3 + EF 2 + BG 5 + CG 2 = 12; and {S,A,B,C,D,E,F} / {G,T}, least flow DT 3 + FT 0 + FG 2 + BG 5 + CG 2 = 12. No arc runs back across either. With bare lower capacities the scheme's cut gives only 11.
+- Two other valid cuts need no forced value: {S,A,B,C,D,E} / {F,G,T}, flow at least DT 3 + EF 2 + BG 5 + CG 2 = 12; and {S,A,B,C,D,E,F} / {G,T}, flow at least DT 3 + FT 0 + FG 2 + BG 5 + CG 2 = 12. No arc runs back across either. With bare lower capacities the scheme's cut gives only 11.
 - Alternative (node argument): SA 7, SC 3 and SB ≥ 2 force at least 12; not a cut argument, and the marking instruction asks for a cut (J: may not score).
 - **Defect:** the scheme's cut leaves out node F (s13); the sink side should be {D,E,F,G,T}.
 - Note: feasible flows are 12 to 13.

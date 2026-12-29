@@ -150,7 +150,7 @@ Learning outcomes and seven key points H42; Exercise 2.4 (H39-H41) is the closin
 
 ### Both books: bounds on incomplete networks (matters for any question built on this)
 - Both say the lower bound method is for complete networks (C20; H34), and both then use it on incomplete ones (C WE2.13, 2C.4, M2.5; H Ex.2.8, Ex.2.9, 2.3.1, 2.3.3). H also says nearest neighbour is only guaranteed on complete networks (H35) and then applies it to incomplete ones.
-- On an incomplete network the deletion method bounds **Hamiltonian cycles** only, not routes that may revisit. In H 2.3.1 the best deletion bound is 33, but a closed route visiting all eight nodes has length **30** (A B C H C D E F G F E D A). On the Cambridge 8-node network the best Hamiltonian cycle is 36 and the best route with revisits is 34 (script). (J) To bound the practical problem, convert to the complete network of shortest distances first (H33).
+- On an incomplete network the deletion method is guaranteed to bound **Hamiltonian cycles** only, not routes that may revisit. In H 2.3.1 the best deletion bound is 33, but a closed route visiting all eight nodes has length **30** (A B C H C D E F G F E D A). On the Cambridge 8-node network the best Hamiltonian cycle is 36 and the best route with revisits is 34 (script). (J) To bound the practical problem, convert to the complete network of shortest distances first (H33).
 
 ## Representations met in the two books
 | Representation | Encodes | Layout features that matter | Pages |
