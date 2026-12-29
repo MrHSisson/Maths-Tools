@@ -168,7 +168,6 @@ export function CameraBoard({ camera: c, fullscreen, toggleFullscreen }: {
       </div>}
       {panel === "more" && <div className="camera-panel camera-more" aria-label="More visualiser controls">
         {control(RotateCw,"Rotate",()=>patch({angle:(view.angle+90)%360,x:0,y:0}))}
-        {control(Scan,view.fill?"Fit":"Fill",()=>patch({fill:!view.fill,x:0,y:0}))}
         {control(FlipHorizontal,"Flip horizontally",()=>patch({flipX:!view.flipX}),view.flipX)}
         {control(FlipVertical,"Flip vertically",()=>patch({flipY:!view.flipY}),view.flipY)}
         {control(RotateCcw,"Reset view",()=>setView(initialView))}
@@ -180,6 +179,7 @@ export function CameraBoard({ camera: c, fullscreen, toggleFullscreen }: {
         {control(ZoomOut,"Zoom out",()=>patch({zoom:view.zoom-0.5,x:view.zoom===1.5?0:view.x,y:view.zoom===1.5?0:view.y}),false,view.zoom<=1)}
         <span className="camera-zoom" aria-live="polite">{view.zoom}×</span>
         {control(ZoomIn,"Zoom in",()=>patch({zoom:view.zoom+0.5}),false,view.zoom>=5)}
+        {control(Scan,view.fill?"Fit":"Fill",()=>patch({fill:!view.fill,x:0,y:0}),view.fill)}
         {control(SplitSquareHorizontal,reference?"End compare":"Compare",compare,!!reference,!available&&!reference)}
         {control(full?Minimize2:Maximize2,full?"Exit fullscreen":"Fullscreen",toggleFullscreen??(()=>setOwn(!own)))}
         {control(MoreHorizontal,"More",()=>setPanel(panel==="more"?null:"more"),panel==="more")}
