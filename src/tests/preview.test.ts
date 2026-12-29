@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
-import { addFlag, FLAG_CARD, framedPath, scaleOf, sizeOf } from "../preview/preview";
+import { padGain, customSize, addFlag, FLAG_CARD, framedPath, scaleOf, sizeOf } from "../preview/preview";
 
 describe("phone preview", () => {
   it("frames only pages of this site, never itself", () => {
@@ -14,6 +14,20 @@ describe("phone preview", () => {
     expect(scaleOf(sizeOf("laptop"), stage, "screen", 1)).toBe(0.25);
     expect(scaleOf(sizeOf("laptop"), stage, "width", 2)).toBe(1);
     expect(sizeOf("nonsense").id).toBe("laptop");
+  });
+
+  it("restores laptop dimensions from links and rejects excessive or malformed sizes", () => {
+    expect(sizeOf("1536x864")).toMatchObject({ width: 1536, height: 864 });
+    for (const id of ["0x0", "9999x9999", "800x100", "1440x900.5", "1440x900px"]) {
+      expect(customSize(id)).toBeUndefined();
+      expect(sizeOf(id).id).toBe("laptop");
+    }
+  });
+
+  it("gives faster swipes more travel and caps the gain", () => {
+    expect(padGain(10, 12)).toBeGreaterThan(padGain(10, 80));
+    expect(padGain(100, 0)).toBe(padGain(50, 10));
+    expect(padGain(8, 16)).toBe(padGain(16, 32));
   });
 
   const plan = { ...emptyPlan, nodes: [makeNode("rounding", null, "Rounding", "branch")] };
