@@ -83,7 +83,7 @@ Each part is listed once, under its main ask.
 |---|---|
 | Current, path | C-4(a) [1], C-6(a) [1], C-7(a)(ii) [1], C-14(b) [1] |
 | Current, activities | C-5(b) [1], C-9(a)(ii) [1] |
-| Legacy, path | L-1(c) [1], L-2(b) [1], L-3(b) [2], L-5(b)(i) [1], L-16(d) [1], L-18(b) [1], L-19(b) [1], L-26(b) [1] |
+| Legacy, path | L-1(c) [1], L-2(b) [1], L-3(b) [2], L-5(b) [3] (with the float of D), L-16(d) [1], L-18(b) [1], L-19(b) [1], L-26(b) [1] |
 | Legacy, path and time | L-4(b) [3], L-6(b) [3], L-7(c) [3], L-8(b) [3], L-9(b) [3], L-10(c) [2], L-11(c) [2], L-12(b) [3], L-13(d) [4], L-14(c) [2], L-15(d) [2], L-20(b) [1], L-25(b) [1], L-28(a)(iv) [2], L-29(d) [2], L-30(d) [2], L-32(d) [2] |
 | Legacy, activities | L-17(d)(ii) [3] (with how to recognise them), L-21(b) [1], L-23(c) [1], L-27(d) [2] (with the time) |
 
@@ -107,7 +107,7 @@ Each part is listed once, under its main ask.
 | Where | Parts |
 |---|---|
 | Current, one activity | C-2(a)(ii) [1] |
-| Legacy, one activity | L-1(d) [1], L-2(c) [1], L-5(b)(ii) [2], L-7(b) [1] |
+| Legacy, one activity | L-1(d) [1], L-2(c) [1], L-7(b) [1] |
 | Legacy, the greatest, or above an amount | L-3(c) [2], L-6(c) [2], L-14(d) [2], L-18(c) [1], L-19(c) [1] |
 | Legacy, several | L-15(e) [2], L-16(e) [2], L-24(d) [2], L-31(c) [2] |
 | Legacy, which activity can overrun with no effect | L-20(c) [1], L-32(e) [2] |
