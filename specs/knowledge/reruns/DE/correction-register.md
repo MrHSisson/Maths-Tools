@@ -1,0 +1,30 @@
+# DE correction register
+
+Status: self-checked, audit pending, not independently approved.
+
+Source errors and disagreements that affect how this topic is used. Full lists: [current record](exam-record-current.md), [legacy record](exam-record-legacy.md), [book notes](books-notes.md).
+
+## Source errors to apply
+
+| ID | Where | Problem | What to use | Checked |
+|---|---|---|---|---|
+| S1 | L-25(c) scheme | its cuts (B 2, J 1, K 1; £79 000) leave a path of 25 weeks, not 24; K is called non-critical but is critical | A 1, B 2, J 1, K 1: 24 weeks, £91 000 | every combination tried by script (record and synthesis) |
+| S2 | L-32(f)(ii) scheme | second worker's order puts J before H, but J needs H | H before J | scheme page viewed |
+| S3 | L-18 question and scheme figures | arrows into M point backwards and no arc K to M is drawn, though K's latest finish treats K as preceding M | M follows J, K and L | question page viewed |
+| S4 | L-19(d), L-21(c), L-26(c), L-27(e), L-29(e) scheme charts | the printed Gantt chart does not match the scheme's own network | the network values | legacy record |
+| S5 | L-28(c) scheme | "F and G back 4 days" is misleading | F moved 6 days and G 4 days, or D moved 4 days | legacy record |
+| S6 | C-6 | paper gives (b) 2 marks (total 3); scheme 3 marks (total 4) | unresolved; quote both | current record |
+| S7 | C-14(c)(i) | scheme asks for a critical path on the bottom row; report says not necessary | do not require it | report page viewed |
+| S8 | C-15(c)(ii) | the latest switch-on time depends on whether the food is needed when serving starts or ends; only the latter is credited (J) | state the needed time when reusing | current record |
+| S9 | scheme and report numbering, current pack | 6 and 7 are swapped against the paper | follow the paper | report page viewed |
+| S10 | O13 p17 Review Q3 | an arc (D to H) is missing | add it | books record |
+| S11 | C5 pp2, 16 | says arcs represent events | arcs show precedence | p2 and p16 viewed |
+| S12 | C5 p5; O13 pp10, 16; O29 p2 | says the critical activities (or a sequence of them) form a critical path | true only along arcs with earliest finish equal to next earliest start; counterexample in roadmap §3.4 | pages viewed; script |
+| S13 | H4 p12 Ex 4.6 | calls 4 the smallest possible workforce; 6 are needed | a lower bound | page viewed |
+| S14 | O29 pp8-9 Ex 1c | 32 days with 8 workers is not shown to be least | do not quote as a minimum | books record |
+| S15 | O29 p10 29.2A Q2b | implies splitting is needed to reach 11 workers | 11 is reachable unsplit | books record |
+| S16 | O29 Gantt-only questions (pp8-10, 19) | no precedences shown; answers depend on unstated rules | give a network or table as well | books record |
+
+## Changes to the evidence files
+
+None made in synthesis.
