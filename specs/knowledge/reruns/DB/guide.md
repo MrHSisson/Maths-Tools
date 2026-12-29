@@ -1,6 +1,6 @@
 # DB Networks: entry page
 
-Status: built and checked by agents. A later audit found one blocker, since fixed; that fix is not rechecked. Not independently approved.
+Status: built and checked by agents. A later audit found one blocker, since fixed; a fresh check of the changes found one more in the new wording, also fixed and not rechecked. Not independently approved.
 
 AQA Further Mathematics, DB1-DB5: network language, spanning trees, route inspection, travelling salesperson bounds, and models. All five statements are worded the same for AS and A level.
 
@@ -37,7 +37,7 @@ AQA Further Mathematics, DB1-DB5: network language, spanning trees, route inspec
 ## Before relying on it
 
 - "Travelling salesperson problem" and "tour" mean different things in different books. Say which meaning is in use.
-- The lower bound by deleting a node is guaranteed for every closed route on a network of shortest distances; without one, check before using it for routes that revisit.
+- The lower bound by deleting a node is guaranteed for every closed route on the complete network of shortest distances; without one, check before using it for routes that revisit.
 - Do not use Oxford's upper bound example on pp384-385: it contradicts itself.
 - C-15 and C-18 in the current pack are network flow questions, not DB.
 - Families and demand tags are judgements. Weights were read by one builder and compared with the pages by auditing agents, not by a person.

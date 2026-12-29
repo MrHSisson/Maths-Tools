@@ -43,13 +43,13 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["DB", {
     title: "Networks",
-    status: "Built and checked by agents. Later audit findings, including one blocker, fixed; those changes are not rechecked. Not independently approved.",
+    status: "Built and checked by agents. Later audit findings fixed; a fresh check found one more blocker, fixed and not rechecked. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1", "Exam questions: legacy 1"], ["exam-record-legacy2", "Exam questions: legacy 2"],
       ["cases", "Textbook questions"], ["cases-oxford", "Textbook questions: Oxford"], ["books-notes", "Textbook notes"], ["books-notes-oxford", "Textbook notes: Oxford"], ...end],
   }],
   ["DC", {
     title: "Network Flows",
-    status: "Built and audited by agents. Later audit findings, including two blockers, fixed; those changes are not rechecked. Not independently approved.",
+    status: "Built and audited by agents. Later audit findings fixed, including two blockers, and rechecked by an agent. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
@@ -62,7 +62,7 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["DF", {
     title: "Game Theory",
-    status: "Built and checked by agents; the last checks found no blocker. Two later audit points fixed, not rechecked. Not independently approved.",
+    status: "Built and checked by agents; the last checks found no blocker. Two later audit points fixed and rechecked by an agent. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],

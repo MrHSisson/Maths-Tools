@@ -1,6 +1,6 @@
 # DB Networks: correction register
 
-Status: built and checked by agents. A later audit found one blocker, since fixed (end of this file); that fix is not rechecked. Not independently approved.
+Status: built and checked by agents. A later audit found one blocker, since fixed; a fresh check of the changes found one more in the new wording, also fixed and not rechecked (end of this file). Not independently approved.
 
 Defects printed in the sources are listed in [catalogues.md](catalogues.md) section 9; this register is for faults found in this folder.
 
@@ -242,7 +242,7 @@ Report agent-audit/final1.md: no blockers, 14 discrepancies. Each was checked ag
 
 ## Later audit (handoff applied 29 Dec 2026)
 
-Findings from a later targeted audit. Each was checked against the page or recomputed before it was applied. The changed lines have not been rechecked by a fresh agent. No current exam answer changed.
+Findings from a later targeted audit. Each was checked against the page or recomputed before it was applied. A fresh agent then checked the changed lines (agent-audit/round-handoff-changed.md): 1 blocker (my roadmap wording: two lower bounds written as exact counts) and 6 discrepancies, all applied. The corrections made after it were checked by the fixer only. No current exam answer changed.
 
 | # | Fault | Fix, where, and the check |
 |---|---|---|

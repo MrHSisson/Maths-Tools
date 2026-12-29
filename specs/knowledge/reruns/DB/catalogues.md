@@ -105,7 +105,7 @@ Directed cases are networks, so DB1 and DB5 could reach them; nothing here shows
 | A lower bound that equals a tour's length, or whose arcs form a tour, is optimal (among the routes the bound covers) | C p20, H p37, O p387 | C-19, L1-16, L1-33, L1-38, L1-49, L1-54, L1-56, L2-38, L2-51 |
 | Swap the middle two of four consecutive nodes if d(1,3) + d(2,4) < d(1,2) + d(3,4) | H p36 | no exam entry |
 
-Derived in this folder (J; checked by script on random small networks, not printed in the sources): the general start-finish rule and the effects of changing a network, both in [roadmap.md](roadmap.md) sections 2.2 and 2.3; the deletion bound is guaranteed for every closed route on a shortest-distance network, though some other networks satisfy it too (roadmap section 2.4).
+Derived in this folder (J; checked by script on random small networks, not printed in the sources): the general start-finish rule and the effects of changing a network, both in [roadmap.md](roadmap.md) sections 2.2 and 2.3; the deletion bound is guaranteed for every closed route on the complete network of shortest distances, though some other networks satisfy it too (roadmap section 2.4).
 
 ## 5. Textbook question styles
 

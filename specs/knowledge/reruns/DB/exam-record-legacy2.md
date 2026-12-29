@@ -329,7 +329,7 @@ Status: built and checked by agents; the final check found no blocker. Its small
 - **(a)(i) [2]** Roads driven twice: C D E F (11). M1 any C–F route, A1 the shortest.
 - **(a)(ii) [2]** A route from A, for example A B C D E F E D C E B F A. M1 route with C–F repeated, A1 follow-through.
 - **(a)(iii) [3]** BE must now be cleared once each way: add a second BE; odd B, C, E, F; repeat BC and EF (new length 79 (J)); for example A B E B C D E C B F E F A. B1 two directed BE; M1 route with BE and EB; A1 with BC and EF repeated.
-- **(b) [2]** Draw the graph without lifting the pen or repeating: exactly two odd vertices, so start at C and finish at F, or the reverse. E1, E1 for any two of: start and finish may differ; only C and F are odd; start C finish F. Alternative: write the whole trail, e.g. F A B F E B C E D C (E2).
+- **(b) [2]** Draw the graph without lifting the pen or repeating: exactly two odd vertices, so start at C and finish at F, or the reverse. E1 for any two of: start and finish may differ; only C and F are odd; start C finish F. The second E1 for the third. Alternative: write the whole trail, e.g. F A B F E B C E D C (E2).
 - **Report:** candidates worked with the odd vertices but did not consider the shortest route joining them, the same difficulty arising in (a)(iii); (b) correctly answered.
 - **Check:** agrees; the scheme's three routes are valid. Printed defects: none found.
 

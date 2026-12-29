@@ -1,6 +1,6 @@
 # DF Game theory: correction register
 
-Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Two points from a later audit are fixed (end of this file) and not rechecked. Not independently approved.
+Status: agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Two points from a later audit are fixed; a fresh check found no blocker (end of this file). Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the two exam records). This register is for faults found **in this folder**.
 
@@ -139,7 +139,7 @@ One fresh auditor, on the lines changed by the last fixes. No blocker, 1 discrep
 
 ## Later audit (handoff applied 29 Dec 2026)
 
-Findings from a later targeted audit. Each was checked against the page or recomputed before it was applied. The changed lines have not been rechecked by a fresh agent. No current exam answer changed.
+Findings from a later targeted audit. Each was checked against the page or recomputed before it was applied. A fresh agent then checked the changed lines (agent-audit/round-handoff-changed.md): no blocker, 1 discrepancy, applied. The corrections made after it were checked by the fixer only. No current exam answer changed.
 
 | # | Fault | Fix, where, and the check |
 |---|---|---|

@@ -1,6 +1,6 @@
 # DC correction register
 
-Status: built and audited by agents. A later audit found two blockers, since fixed (end of this file); those fixes are not rechecked. Not independently approved.
+Status: built and audited by agents. A later audit found two blockers, since fixed, and a fresh check of the changes found nothing further (end of this file). Not independently approved.
 
 Source errors and disagreements that affect how this topic is used. Full lists: [current record](exam-record-current.md), [legacy record](exam-record-legacy.md), [book notes](books-notes.md).
 
@@ -77,7 +77,7 @@ No blockers. All nine points applied: two over-general lines in styles.md, legac
 
 ## Later audit (handoff applied 29 Dec 2026)
 
-Findings from a later targeted audit. Each was checked against the page or recomputed before it was applied. The changed lines have not been rechecked by a fresh agent. No current exam answer changed.
+Findings from a later targeted audit. Each was checked against the page or recomputed before it was applied. A fresh agent then checked the changed lines (agent-audit/round-handoff-changed.md): no blocker and no discrepancy. No current exam answer changed.
 
 | # | Fault | Fix, where, and the check |
 |---|---|---|
