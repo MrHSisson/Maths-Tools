@@ -1,6 +1,6 @@
 # DE Critical path analysis: roadmap
 
-Status: self-checked, audit pending, not independently approved.
+Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
 
 Entry ids: C-1 to C-17 ([current record](exam-record-current.md)), L-1 to L-33 ([legacy record](exam-record-legacy.md)). Textbook pages are PDF positions: C5 (Cambridge ch 5), H4 (Hodder ch 4), O13 and O29 (Oxford chs 13 and 29). (J) marks a judgement of this folder. "Tested" means a rule was tried by script on random activity networks ([coverage.md](coverage.md)); that is evidence, not a proof. Marking is not covered here: see the entries (and chains.md once written).
 
@@ -32,7 +32,7 @@ Questions ask students to challenge these: C-3 (are there enough builders?), C-1
 
 ### 3.1 Precedence table and network (DE1)
 
-Each activity is a node; arcs show precedence. Draw only immediate predecessors: if A precedes B and B precedes C, no arc A to C is needed (C5 p2; O13 p3). Adding such an implied arc changes no time (tested). Some books and exams add a zero-duration **Start** or **End** box (H4 p2, O13 p3); C-9 and C-12 schemes condone an End box. Several activities can finish the project, and then each of them has the project time as latest finish (C-5, C-9, O13 p20 Q5). The reverse task, table from a network, is also asked (C-15(a)(i), L-1(b), L-14, L-23; H4 4.3 Q9).
+Each activity is a node; arcs show precedence. Draw only immediate predecessors: if A precedes B and B precedes C, no arc A to C is needed (C5 p2; O13 p3). Adding such an implied arc changes no time (tested). Some printed textbook lists and one network include implied predecessors all the same ([books-notes](books-notes.md)). Some books and exams add a zero-duration **Start** or **End** box (H4 p2, O13 p3); C-5, C-9 and C-12 schemes condone an End box, and the C-9 report recommends one. Several activities can finish the project, and then each of them has the project time as latest finish (C-5, C-9, O13 p20 Q5). The reverse task, table from a network, is also asked (C-15(a)(i), L-1(b), L-14, L-23; H4 4.3 Q9).
 
 Arcs do not represent events in this convention (C5 p2 and p16 say they do: see the register).
 
@@ -43,7 +43,7 @@ Arcs do not represent events in this convention (C5 p2 and p16 say they do: see 
 - **Latest finish (LF)**: T with no successor, otherwise the smallest **latest start** (LF − duration) of the immediate successors. Work from the end.
 - **Latest start** = LF − duration. **Earliest finish** = ES + duration.
 
-The usual box holds ES, duration, LF (C5 p5, H4 p2, O13 p3, current figures). The two slips to watch: taking a predecessor's LF instead of its earliest finish in the forward pass (5A Q1 in C5 tests this), and a wrong LF where an activity has several successors (reports on C-1, C-5, C-7, C-9).
+The usual box holds ES, duration, LF (C5 p5, H4 p2, O13 p3, current figures). The two slips to watch: taking a predecessor's LF instead of its earliest finish in the forward pass (5A Q1 in C5 tests this), and wrong latest finishes (reports on C-1, C-5, C-7, C-9). One form of the second: using a successor's earliest start where its latest start is needed (C-7 report: LF of A given as 17, the earliest start of its successor D, instead of 18, the latest start of D).
 
 ### 3.3 Float and critical activities (DE3)
 
@@ -81,7 +81,7 @@ A new rule must not create a loop. ES, latest start and EF here are the old valu
 
 **Several changes at once: recompute the passes.** The increase is at least the largest single effect and at most the sum of the overruns. It is **not** the largest single effect, and it can be **more than the sum of the single effects**: two delays each within float can together delay the project when they share a chain (tested; O13 13.2B Q2). L-2(d), L-18(e) and L-19(e) ask for two changes.
 
-**Shortening to a target** (C-9(b), C-16(b)): find, for each candidate, the new longest route; a critical activity may save less than the reduction, or nothing, because another route takes over. With several reductions, **every route longer than the target** must lose its excess, including routes that were not critical at first (L-25: J starts with float 1 and must be cut).
+**Shortening** (C-9(b) and C-16(b) ask which single activity to reduce; neither sets a target time): find, for each candidate, the new longest route; a critical activity may save less than the reduction, or nothing, because another route takes over. To reach a **target time** with several reductions, **every route longer than the target** must lose its excess, including routes that were not critical at first (L-25: J starts with float 1 and must be cut).
 
 **With costs** (books and legacy L-25, L-30; no current entry asks for a cost calculation): compare the possible combinations. Neither short cut is guaranteed to be cheapest: cutting the cheapest way one unit at a time and never undoing a cut, or cutting everything to its minimum and then relaxing (the approach of H4 p6). Counterexamples are in [coverage.md](coverage.md).
 
@@ -93,7 +93,7 @@ One bar per activity against time, starting at ES or at latest start **as the qu
 
 ### 3.7 Resource histograms (A level, DE5)
 
-Height = number of workers in use; time across; blocks labelled with their activity; no float shown; no holes or overhangs (C5 p12). A block can be stepped (C5 p12; C-4 scheme). Assume ES starts unless told otherwise (L-7 asks for latest starts). With no splitting and fixed worker numbers, the area equals the sum of duration × workers whatever the schedule, which checks a drawing.
+An activity may need no workers: it takes time but adds nothing to the histogram, even if it is critical (C5 pp11-12). Height = number of workers in use; time across; blocks labelled with their activity; no float shown; no holes or overhangs (C5 p12). A block can be stepped (C5 p12; C-4 scheme). Assume ES starts unless told otherwise (L-7 asks for latest starts). With no splitting and fixed worker numbers, the area equals the sum of duration × workers whatever the schedule, which checks a drawing.
 
 ### 3.8 Levelling and limited workers (A level, DE6)
 
@@ -119,7 +119,7 @@ Assume no splitting, interchangeable workers and fixed worker numbers. Then:
 | two or more changes, a removal, a new rule | redo the passes (or use §3.5 for a single new rule) |
 | which to shorten | test each candidate against all routes, not just the critical one |
 | a claim about the project | give a number or a named route, then say whether the claim holds and under what assumption |
-| can n workers finish in time | look for a timetable; to show they cannot, use a bound or show which activities are forced to overlap |
+| can n workers finish in time | look for a timetable; to show they cannot, use a bound or show which activities are forced to overlap; these need not be enough (§3.8), and then argue through the possible placings |
 
 ## 5. How it is examined
 
@@ -141,7 +141,7 @@ Sources are in [catalogues §8](catalogues.md).
 
 AS is DE1 to DE4: network, four times, critical activities and paths, float, effects of changes. A level adds Gantt charts, histograms (DE5), levelling and restricted resources (DE6). In the current pack 17 of 85 DE marks need DE5 or DE6 (J: C-2(b) 3, C-4(b)(c) 6, C-7(b) 3, C-8 1, C-14(c) 4). A limited workforce can still be raised in words at AS level (C-3(b); J, the pack prints no level). C5 marks its second-year material "Y2"; Oxford puts it in chapter 29; H4 marks no boundary.
 
-**Outside the specification, or not asked (J):** activity-on-arc networks and their dummy activities (the specification says activity-on-node; one legacy scheme, L-33, also accepts activity-on-arc); "drag" (O29 p16 enrichment). Cost calculations, splitting an activity and time lags appear in books and legacy questions; reading them as part of DE4 is a judgement.
+**Outside the specification, or not asked (J):** activity-on-arc networks and their dummy activities (the specification says activity-on-node; one legacy scheme, L-33, also accepts activity-on-arc); "drag" (O29 p16 enrichment). Cost calculations and time lags appear in books and legacy questions. Splitting an activity appears in the books only: no legacy question asks for it or allows it (L-3(e) assumes activities are continuous, and reports treat split bars as errors). Reading any of these as part of DE4 is a judgement.
 
 ## 8. Neighbouring topics
 

@@ -1,6 +1,6 @@
 # DE correction register
 
-Status: self-checked, audit pending, not independently approved.
+Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
 
 Source errors and disagreements that affect how this topic is used. Full lists: [current record](exam-record-current.md), [legacy record](exam-record-legacy.md), [book notes](books-notes.md).
 
@@ -24,7 +24,19 @@ Source errors and disagreements that affect how this topic is used. Full lists: 
 | S14 | O29 pp8-9 Ex 1c | 32 days with 8 workers is not shown to be least | do not quote as a minimum | books record |
 | S15 | O29 p10 29.2A Q2b | implies splitting is needed to reach 11 workers | 11 is reachable unsplit | books record |
 | S16 | O29 Gantt-only questions (pp8-10, 19) | no precedences shown; answers depend on unstated rules | give a network or table as well | books record |
+| S17 | L-5(d) scheme chart | says B and D may be interchanged; they cannot (E needs B and starts at day 8) | only I and H swap | scheme page viewed |
+| S18 | L-17 scheme network | the arc from B to F is missing | F follows B | scheme and question pages viewed |
+| S19 | L-27 scheme network | K's latest finish appears as 8½ (poor glyphs) | 9½ | scheme page zoomed |
+| S20 | L-28 scheme network | I printed as 14 and 28 | ES 28, LF 30 | scheme page viewed |
+| S21 | L-29 scheme network | C's earliest start printed as 5 | 1 | scheme page viewed |
+| S22 | O29 p19 assessment Q6c | 8 workers cannot finish in 90 minutes within the float boxes shown | a longer time, which depends on precedences not shown | chart viewed; exhaustive search |
 
-## Changes to the evidence files
+## Audit round 1 and fixes
 
-None made in synthesis.
+Three fresh auditors (current, legacy, books): no blockers; listed discrepancies 11, 12 and 7, and one uncounted minor note in the books report. Reports are in [agent-audit/](agent-audit/). Every finding was checked against its source page and applied; none was rejected. Notes on how:
+
+- Current 1: the cropped-figures row was removed (pages 2, 8, 14 and 15 re-viewed at 200 dpi, 9 and 10 at 90 dpi). Current 2: the row now says the apostrophe is overprinted, not missing. Current 8: the current column of catalogues §2 is now counted from the record's clause index, so DE5 and DE2 changed as well as DE3 and DE4.
+- Legacy 1-12: applied; new scheme defects are S17 to S21.
+- Books 1-7 and the minor locator note: applied; O29-D5 is S22 (rechecked by exhaustive search).
+
+The fixes themselves have not been checked by a second agent.

@@ -1,6 +1,6 @@
 # DE Critical path analysis: current exam record and specification
 
-Status: built by one agent; not audited; not independently approved.
+Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
 
 Sources: `AS.pdf` (AS Further Mathematics 7366, 2 pages), `spec.pdf` (A level 7367, 1 page), `C.pdf` (questions, 24 pages), `Cm.pdf` (mark schemes and examiner reports, 21 pages). Page numbers are PDF page numbers unless marked printed: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report. All 48 pages of these four files were viewed as page images; `Cm.pdf` p1 is blank.
 
@@ -38,7 +38,7 @@ Topic and clauses are judgements (J). A level only (J): any part needing DE5 or 
 | C-3 | 6 | 4-5 | 5-6 | 19 | CPA: construct; claim | DE1, DE2, DE4 |
 | C-4 | 7 | 6-7 | 6-7 | 19 | CPA: histogram, levelling | DE3, DE5, DE6 |
 | C-5 | 7 | 8 | 8 | 19-20 | CPA: times; claim | DE2, DE3, DE4 |
-| C-6 | 3 (scheme 4) | 9 | 10 | 20 | CPA: critical path; change | DE3, DE4 |
+| C-6 | 3 (scheme 4) | 9 | 10 | 20 | CPA: critical path; change | DE2, DE3, DE4 |
 | C-7 | 8 | 10-11 | 9-10 | 20 | CPA: times, Gantt, removal | DE2, DE3, DE5, DE4 |
 | C-8 | 1 | 12-13 | 11 | 20 | CPA: levelled histogram choice | DE5, DE6 |
 | C-9 | 6 | 14 | 11-12 | 21 | CPA: times; shorten | DE2, DE3, DE4 |
@@ -350,8 +350,9 @@ Q p24; S p18; no report. Not critical path analysis.
 | S p15 / R p21 | C-14 (c)(i): scheme requires a critical path on the bottom row; report says not necessary |
 | S p15 | C-14 (c)(ii): closing clause of the worked explanation is unclear |
 | Q p19 | C-14 Figure 1 printed turned through 90 degrees |
-| Q p2, 8, 9, 10, 14, 15 | Figures cropped at an edge (right-hand box borders; letters B and G on p8 clipped); all values still readable |
-| S p12 | Missing apostrophe in the C-9 (b) instruction |
+| S p12 | In the C-9 (b) instruction the apostrophe after the activity letter overlaps the italic letter (printed, hard to see) |
+| Q p15 | C-10: box z is labelled but no part asks for it (it is 7) |
+| Q p23 | C-16 (c) asks for a limitation "in the building project", where a limitation of the model seems meant (J) |
 | S p11, p14 | "activities each activity" in two instructions |
 | R p19 | Full stop for comma after "However" in report 1 |
 | R p21 | C-15: report describes (b)'s clock time as a start time; (b)(ii) asks for the finish |

@@ -1,6 +1,6 @@
 # DE Critical path analysis: catalogues
 
-Status: self-checked, audit pending, not independently approved.
+Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
 
 C- and L- entries are in [exam-record-current.md](exam-record-current.md) and [exam-record-legacy.md](exam-record-legacy.md); textbook locators are those of [cases.md](cases.md) (PDF pages): C5 Cambridge ch 5, H4 Hodder ch 4 (printed page = PDF + 57), O13 Oxford ch 13 (PDF + 408), O29 Oxford ch 29 (PDF + 884). (J) marks a judgement of this folder.
 
@@ -15,15 +15,15 @@ C- and L- entries are in [exam-record-current.md](exam-record-current.md) and [e
 
 ## 2. Scope
 
-Clause wording and levels: [roadmap §1](roadmap.md). Entries are counted by the action codes of §6 (J).
+Clause wording and levels: [roadmap §1](roadmap.md). Current entries are counted from the clause index of the current record; legacy entries by the action codes of §6 (both J).
 
 | Clause | AS | A level | Current entries (of 16) | Legacy entries (of 33) | Textbooks |
 |---|---|---|---|---|---|
 | DE1 network | yes | yes | 4: C-3, 12, 14, 15 | 18 | C5 pp2-3; H4 pp1-2; O13 pp2-3, 8 |
-| DE2 times | yes | yes | 12: all except C-4, 6, 8, 11 | all 33 | C5 pp3-4; H4 pp2-4; O13 pp3-6 |
-| DE3 critical, float | yes | yes | 8: C-2, 4, 5, 6, 7, 9, 11, 14 | 32 (all except L-22) | C5 pp4-9; H4 p5; O13 pp10-13 |
-| DE4 changes | yes | yes | 8: C-1, 3, 6, 7, 9, 12, 15, 16 | 13: L-2, 4, 8, 10, 12, 17, 18, 19, 20, 25, 27, 30, 32 | C5 pp9, 14-18; H4 pp5-9; O13 pp7-9, 14-15 |
-| DE5 Gantt, histogram | no | yes | 4: C-2, 4, 7, 14 | 24 | C5 pp9-15; H4 pp10-11; O29 |
+| DE2 times | yes | yes | 13: all except C-4, 8, 11 | all 33 (L-22 has no TM code; its part (b), minimum time, needs a forward pass) | C5 pp3-4; H4 pp2-4; O13 pp3-6 |
+| DE3 critical, float | yes | yes | 9: C-2, 4, 5, 6, 7, 9, 11, 13, 14 | 32 (all except L-22) | C5 pp4-9; H4 p5; O13 pp10-13 |
+| DE4 changes | yes | yes | 10: C-1, 3, 5, 6, 7, 9, 11, 12, 15, 16 | 13: L-2, 4, 8, 10, 12, 17, 18, 19, 20, 25, 27, 30, 32 | C5 pp5, 7-9, 12, 14-18; H4 pp5-9; O13 pp7-9, 14-15 |
+| DE5 Gantt, histogram | no | yes | 5: C-2, 4, 7, 8, 14 | 24 | C5 pp9-15; H4 pp10-11; O29 |
 | DE6 levelling, restrictions | no | yes | 3: C-4, 8, 14 | 15: L-1, 3, 5, 9, 11, 15, 20, 21, 23, 26, 28, 29, 31, 32, 33 | C5 pp11-21; H4 pp11-16; O29 pp8-13 |
 
 **Levels.** No paper prints a level. Current entries with no DE5 or DE6 part: C-1, 3, 5, 6, 9, 10, 11, 12, 13, 15, 16 (11 of 16). C-2, 4, 7, 14 have AS parts and A level parts; C-8 is wholly A level (J). **Not this topic:** C-17 (spanning tree, DB).
@@ -33,7 +33,7 @@ Clause wording and levels: [roadmap §1](roadmap.md). Entries are counted by the
 | Term | Meaning | Where used |
 |---|---|---|
 | activity; duration | a job; the time it takes | all sources |
-| immediate predecessor | an activity that must finish just before another can start | current tables (C-15); C5 p2; H4 p1 "immediately preceding activities" |
+| immediate predecessor | an activity on which another depends directly; it must finish before the other starts | current tables (C-15); C5 p2; H4 p1 "immediately preceding activities" |
 | precedence table; dependence table | list of activities and predecessors ("depends on", "preceded by") | C5 p2; H4 p1; O13 p2; L-1(b) |
 | precedence (activity) network; activity-on-node | the diagram with activities at nodes | spec DE1; C5 p2; H4 p1; O13 p3 |
 | activity-on-arc | the other convention | named H4 p1; L-33 scheme only; not in the specification |
@@ -209,7 +209,9 @@ Current reports cover C-1 to C-9, C-13 to C-15; legacy reports cover L-1 to L-33
 | Area | Error | Sources |
 |---|---|---|
 | Passes | wrong latest finishes | C-1, C-5, C-7, C-9, L-8, L-10 reports |
-| Passes | arithmetic slips carried into paths | C-3, C-14, C-15 reports; L-14 report |
+| Passes | a successor's earliest start used where its latest start is needed | C-7 report |
+| Passes | backward-pass slips | L-26, L-33 reports |
+| Passes | arithmetic slips (C-3), carried through the network (C-15) or into the paths (C-14, L-14) | C-3, C-14, C-15 reports; L-14 report |
 | Passes | a latest finish below the earliest start | C-15 report |
 | Passes | confusing latest finish with earliest finish | C5 p4 (warning box) |
 | Critical paths | adding a non-critical path | L-3, L-8, L-9, L-12 reports |
@@ -222,6 +224,9 @@ Current reports cover C-1 to C-9, C-13 to C-15; legacy reports cover L-1 to L-33
 | Changes | vague, not stating each item asked | C-6 report |
 | Changes | the joint effect of two overruns missed | L-2, L-18 reports |
 | Changes | new completion time given as the delay | L-10 report |
+| Changes | a speed-up's effect on the project or on other routes and activities not followed through | L-25, L-30 reports |
+| Critical paths | unclear explanation of why activities are critical | L-17 report |
+| Gantt | every activity drawn from time zero | L-33 report |
 | Shortening | not showing that every other choice saves less | C-9 report |
 | Gantt | floats missing or wrong | C-7 report; L-4, L-6, L-8, L-12, L-16, L-22 reports |
 | Gantt | drawn as a histogram | C-2 report; L-19, L-21 reports |

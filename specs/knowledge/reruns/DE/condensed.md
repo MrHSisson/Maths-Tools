@@ -1,6 +1,6 @@
 # DE Critical path analysis: condensed families
 
-Status: a proposal for Harry to change. Grouped by Claude from the current exam record; a script checked that every current DE question is in exactly one family, not that it is the right one. Self-checked, audit pending, not independently approved.
+Status: a proposal for Harry to change. Grouped by Claude from the current exam record; a script checked that every current DE question is in exactly one family, not that it is the right one. Audited once by agents, findings applied, fixes not re-checked; not independently approved.
 
 A **family** is one idea a student has to use. A **chain** is one question's order of asks and marks. Current questions decide the families. Chains are given here by entry id; chains.md is not yet written.
 
@@ -54,18 +54,18 @@ The chart parts are 3 marks each; the other parts are AS content.
 - Critical path, histogram, least time with four workers · C-4 · marks 7
 - Build the network, times, critical paths, histogram, effect of two workers · C-14 · marks 10
 
-(With C-8 this is all the current levelling: 18 marks in three questions.)
+(With C-8 these are all the current questions with levelling: 18 marks of whole questions, 6 of them levelling: C-4(c) 3, C-8 1, C-14(c)(ii) 2.)
 
 ## Legacy-only additions
 
 These appear in the legacy record and in no current question. They add no family and do not change the order or marks above.
 
 - A full precedence table read from the diagram (L-1, L-14, L-23).
-- Listing float for every non-critical activity, or naming the greatest float (L-6, L-14, L-15, L-16, L-19, L-24, L-31).
+- Listing float for every non-critical activity, or naming the greatest float (L-3, L-6, L-14, L-15, L-16, L-19, L-24, L-31).
 - Gantt chart or histogram at latest starts (L-6, L-7, L-16, L-23).
 - An inequality for an unknown duration (L-4).
 - A lag after another activity starts (L-17).
 - Speeding up at a cost (L-25, L-30); choosing which extra tradesman to hire (L-27).
 - Two or more overruns together (L-2, L-18, L-19).
-- Splitting activities between named workers (L-20, L-21, L-32).
+- Splitting the list of activities between named workers (L-20, L-21, L-32), or allocating them to three workers (L-29).
 - At most a stated number of activities at once (L-26); minimum number of helpers (L-31).

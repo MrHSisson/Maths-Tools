@@ -1,6 +1,6 @@
 # DE Critical path analysis
 
-Status: self-checked, audit pending, not independently approved.
+Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
 
 AQA Discrete clauses DE1-DE4 (AS 7366) and DE1-DE6 (A level 7367): activity-on-node networks, earliest and latest times, critical paths and float, effects of changes; at A level also Gantt charts, resource histograms and levelling.
 

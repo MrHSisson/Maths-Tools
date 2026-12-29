@@ -1,6 +1,6 @@
 # DE textbooks: how each chapter opens, sums up and mixes practice
 
-Status: built by agents, not independently approved. Page numbers are PDF positions. Question-by-question detail is in cases.md.
+Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
 
 ## How the chapters open
 

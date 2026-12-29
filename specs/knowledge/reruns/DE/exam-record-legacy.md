@@ -1,6 +1,6 @@
 # DE critical path analysis: exam record, legacy pack
 
-Status: built by one agent from page images; not audited, not independently approved. All 33 entries are recorded.
+Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
 
 ## Sources and conventions
 
@@ -24,17 +24,22 @@ Page references: "Q p" = L1.pdf page, "S p" = L1m.pdf scheme page, "R p" = L1m.p
 
 **Times notation.** `A 0/11 (3)` means earliest start 0, latest finish 11, float 3. These are own computed values; "Scheme agrees" says whether the printed scheme matches.
 
-**No-working rule.** Only L-4 (d) prints one. No other part says what a right answer with no working earns; do not infer one.
+**No-working rule.** Only two parts print one: L-4 (d), and L-2 (d), where the scheme says the new time 51 scores 3/3. No other part says what a right answer with no working earns; do not infer one.
 
 ## Disagreements with the schemes and printed defects (summary)
 
 Wrong in the scheme (checked by script and by hand):
 - **L-25 (c):** the scheme's speed-ups (B 2, J 1, K 1; £79 000) leave path A-D-G-J-L at 25 weeks, not 24. A correct cheapest plan for 24 weeks is A 1, B 2, J 1, K 1, costing £91 000.
+- **L-5 (d):** the levelled chart says B and D may be interchanged. They cannot: E needs B and C and starts at day 8, and with D first B would finish at day 14. The I and H interchange is valid.
+- **L-17 (a):** the scheme network has no arc from B to F, although F follows B (its earliest start of 6 for F depends on it).
+- **L-27 (a):** the scheme network appears to print K's latest finish as 8½, the same as its earliest start; it is 9½ (poor glyphs).
+- **L-28 (a):** the scheme network prints I as 14 and 28; it is 28 and 30.
+- **L-29 (a):** the scheme network prints C's earliest start as 5; it is 1.
 - **L-19 (d), L-21 (c), L-26 (c), L-27 (e), L-29 (e):** the printed cascade chart does not match the scheme's own network (details in the entries).
 - **L-28 (c):** the second method is printed misleadingly ("back 4 days" for F and G); it works only with F moved 6 days and G 4 days, which the small print under the letters says.
 - **L-32 (f)(ii):** the second worker's order as printed puts J before H, but J needs H.
 
-Other printed defects are recorded in entries L-11, L-12, L-15, L-18, L-19, L-20, L-21, L-23, L-24, L-26, L-27, L-28, L-29, L-30, L-31 and L-32 (some are in the report comment only).
+Other printed defects are recorded in entries L-5, L-11, L-12, L-15, L-18, L-19, L-20, L-21, L-23, L-24, L-26, L-27, L-28, L-29, L-30, L-31 and L-32 (some are in the report comment only).
 
 Near-duplicate pair: L-1 and L-23 use almost the same network and durations (L-1 adds activity K and gives both I and J the predecessors G and H).
 
@@ -158,7 +163,8 @@ Scheme agrees.
 | c (4) | histogram, earliest starts, activities identified | heights: 6 (0-2), 10 (2-7), 7 (7-13), 5 (13-17), 4 (17-20), 9 (20-22), 8 (22-23), 5 (23-24), 2 (24-26), 4 (26-27) | M1 A C E G I K L with right durations and heights (M for one slip, A for all right); B1 D, B, F right with no holes; B1 H, J right with no holes; withhold the final mark earned if activities are not identified | used in d |
 | d (3) | only 8 workers: levelled histogram and least extra time | 3 days (finish 30) | B1 D, B, F handled (ft 1 slip); B1 H, J handled (ft 1 slip); B1 3 days, CAO | |
 
-Valid alternatives: the printed levelled chart marks B/D and I/H as interchangeable and says other possibilities exist. The printed chart is feasible (checked by hand). Own search gives 30 days as the least.
+Valid alternatives: I and H may be interchanged, and the scheme says other possibilities exist. The printed chart is feasible (checked by hand). Own search gives 30 days as the least.
+Printed defect (S p11): the chart also marks B and D as interchangeable. They are not: E needs B and C and starts at day 8, and with D on days 2-9 B would run on days 9-14.
 Report (p64-65): a, b(i): almost all right. b(ii): a few did not know the float calculation. c: usually right; a few left gaps or overhangs, or a wrong height or width; most identified activities. d: a few could not fit F before G; several orders after G were possible; the common mistake was starting K before H had finished.
 
 ### L-6 (13 marks) · Q p10-11 · S p11-13 · R p65
@@ -331,7 +337,7 @@ Scheme agrees.
 
 Own check: agrees (27 days least with 3 workers).
 Printed defect: g says the project "will overran".
-Report (p67): a-e very well done. In f some histograms were not histograms at all (rectangles piled on each other); candidates were expected to identify activities. In the levelling part many found the extra time but explanations were often incomplete. The report calls the levelling part (f); it is (g).
+Report (p67): a-e very well done. In f some histograms were not histograms at all (rectangles piled on each other); candidates were expected to identify activities. In the levelling part many found the extra time but explanations were often incomplete.
 
 ### L-16 (14 marks) · Q p28-30 · S p31-33 · R p67
 
@@ -355,7 +361,8 @@ Report (p67): a few could not find floats; the main chart fault was no slack, or
 
 Givens (table, hours; A, B, C pre-drawn): `A4; B6; C7<A,B; D9<C; E10<C; F3<B; G6<D,E; H5<F,G; I3<G; J2<H,I`
 Own times: finish 36; critical BCEGHJ; A 0/6 (2); B 0/6; C 6/13; D 13/23 (1); E 13/23; F 6/29 (20); G 23/29; H 29/34; I 29/34 (2); J 34/36.
-Scheme agrees.
+Scheme box values agree.
+Printed defect (S p34): the scheme network omits the arc from B to F.
 
 | Part (marks) | Ask | Steps and answer | What the scheme awards | Carries forward |
 |---|---|---|---|---|
@@ -424,7 +431,7 @@ Scheme agrees.
 | e(ii) (1) | split of activities | ACEGK and BDF(H)IJ | B1; H may go to either worker | |
 
 Valid alternative: H on either worker (as printed). Own search: 28 least.
-Printed defects: the histogram and no start rule; the report's last sentence is garbled.
+Printed defects: in the scheme histogram (S p40) the axis label 18 prints as 8 (the heights are right); the question states no start rule for the histogram; the report's last sentence is garbled.
 Report (p68): some drew a Gantt chart instead of a histogram in d; in e(ii) marks were lost by not saying clearly who did which task, and quoting the critical path from b did not earn the mark.
 
 ### L-21 (12 marks) · Q p34 · S p41-42 · R p68
@@ -535,7 +542,8 @@ Report (p69): d was the hardest question on the paper; some errors on the backwa
 
 Givens (table with activity, tradesman, predecessors, days): `A2; B1<A; C1.5<A; D1<B,C; E1<D; F1<E; G0.5<E; H1<E; I1<E; J2<G,H,I; K1<F,J; L0.5<I,J; M0.5<K,L` (A's predecessor cell is left blank.) Trades: A builder; B, G electrician; C, I plumber; D, E plasterer; F, K decorator; H, J joiner; L tiler; M cleaner.
 Own times: finish 10; critical ACDEHJKM, ACDEIJKM; A 0/2; B 2/3.5 (0.5); C 2/3.5; D 3.5/4.5; E 4.5/5.5; F 5.5/8.5 (2); G 5.5/6.5 (0.5); H 5.5/6.5; I 5.5/6.5; J 6.5/8.5; K 8.5/9.5; L 8.5/9.5 (0.5); M 9.5/10.
-Scheme agrees.
+Scheme agrees apart from one box.
+Printed defect (S p50): the scheme network appears to print K's latest finish as 8½, the same as its earliest start; it should be 9½ (the latest start of M). The glyphs are poor.
 
 | Part (marks) | Ask | Steps and answer | What the scheme awards | Carries forward |
 |---|---|---|---|---|
@@ -554,7 +562,8 @@ Report (p69): nearly all marks on the first five parts; f challenging, with a nu
 
 Givens (table with durations and workers): `A2; B6<A; C12<A; D12<B; E16<B; F4<B; G10<C,F; H4<E; I2<D,G,H`; workers A8 B4 C4 D8 E4 F6 G6 H4 I8.
 Own times: finish 30; critical ABEHI; A 0/2; B 2/8; C 2/18 (4); D 8/28 (8); E 8/24; F 8/18 (6); G 14/28 (4); H 24/28; I 28/30.
-Scheme agrees.
+Scheme agrees apart from one box.
+Printed defect (S p52): the scheme network prints activity I as 14 and 28 (the figures in G's box); it should be earliest start 28, latest finish 30.
 
 | Part (marks) | Ask | Steps and answer | What the scheme awards | Carries forward |
 |---|---|---|---|---|
@@ -573,7 +582,8 @@ Report (p69): standard question; network used as a working diagram; c a good dis
 
 Givens (table with activity names, days; one worker per activity from f): `A1; B4<A; C7<A; D3<B; E9<B; F7<B; G6<C,D; H3<E; I2<F,G,H`
 Own times: finish 19; critical ABEHI; A 0/1; B 1/5; C 1/11 (3); D 5/11 (3); E 5/14; F 5/17 (5); G 8/17 (3); H 14/17; I 17/19.
-Scheme network agrees.
+Scheme network agrees apart from one box.
+Printed defect (S p54): the scheme network prints C's earliest start as 5; it is 1 (C follows only A, which takes 1).
 
 | Part (marks) | Ask | Steps and answer | What the scheme awards | Carries forward |
 |---|---|---|---|---|

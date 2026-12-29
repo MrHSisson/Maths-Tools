@@ -1,6 +1,6 @@
 # DE textbook cases: every worked example and exercise question
 
-Status: built by agents, not independently approved.
+Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
 
 Sources: C5 (Cambridge chapter 5, 21 pp), H4 (Hodder chapter 4, 17 pp), O13 and O29 (Oxford chapters 13 and 29, 22 and 20 pp). All 80 pages were viewed as images. Page numbers are PDF positions. Textbook questions carry no marks here. The books print no answers in these extracts, so every result below is this pack's own solution (scripted where numerical), except where it is a printed worked-example value that was checked. Questions are described in our own words. Defect codes (C5-D1 and so on) are defined in books-notes.md.
 
@@ -31,8 +31,8 @@ Some questions with several independent parts have one row per part, so there ar
 | p5 WE5.5 | Same | Floats; X's start delayed 5 days | | Floats 1, 0, 3, 1, 0; 13 days; V and X become critical. Display cut off at the right margin (C5-D2) |
 | p9 WE5.6 | Table, 7 activities | Passes, floats; D's start delayed 3; G reaching 52 | Shared float | 46 (B-C-E); 47 (B-C-D-F); G 28 → 52 adds 6; D may then be delayed 8 |
 | p10 WE5.7 (Y2) | WE5.6 results | Gantt chart at latest starts | Float drawn before the bar | Latest-start chart |
-| p11 WE5.8 (Y2) | Workers per activity | Why 4 workers cannot finish in 46; schedule for 4 | | F and G overlap needs 5; 48 with 4 |
-| p12 WE5.9 (Y2) | Same | Histogram at latest starts; effect of G needing fewer days (11) | | Peak 5; 4 workers then finish in 46 |
+| p11 WE5.8 (Y2) | Workers per activity | Why 4 workers cannot finish in 46; schedule for 4 | | F and G overlap needs 5; 48 with 4; E needs no workers |
+| p12 WE5.9 (Y2) | Same | Histogram at latest starts; effect of reducing G's duration to 11 minutes | | Peak 5; 4 workers then finish in 46 |
 
 ### Exercise 5A (pp5–8)
 
@@ -57,7 +57,7 @@ Some questions with several independent parts have one row per part, so there ar
 | Q3 (Y2) | Durations and workers | Why 3 workers cannot finish in 13 | Worker-hour bound | 40 worker-hours > 39 |
 | Q4 | Table, 4, decimal hours | Time; time under three changes to K (and L) | | 10.9; 10.9, 11.0, 11.0 |
 | Q5 (Y2) | Q4's third case | Gantt chart at ES | | Drawing |
-| Q6 (Y2) | Gantt chart with floats; two activities have two predecessors | Recover the table; times with 3 and 2 workers; S shortened using 2 workers | Critical need 1 worker, others 2 | 13 and 21; shortening S gives 13 (no gain) and 20 |
+| Q6 (Y2) | Gantt chart with floats; two activities have two predecessors | Recover the table; times with 3 and 2 workers; S shortened using 2 workers | Critical need 1 worker, others 2; latest-start chart (float before the bar) | 13 and 21; shortening S gives 13 (no gain) and 20 |
 | Q7 | Table, 5 | Time; V delayed 2; largest delay to X, to Y | | 74; none; X 0, Y 8 |
 | Q8 (Y2) | Table with workers, 6 | Worker-hour argument; why 6 workers are needed for 11 h; time with 4; saving with 5 | | 48 > 44; 6; 17 h; 14 h, saving 3 (the baseline for "saved" is not named, C5-D4) |
 
@@ -183,7 +183,7 @@ Page numbers below are PDF positions; printed page = PDF + 408. "Passes" = earli
 | Q1 | Table, 9 | Duration, critical path(s); cheapest way to shorten by 3 hours | C, D, E reducible at £50 per hour each | 32; A-B-E-I and A-C-G. Cheapest £350: cut C 3, D 1, E 3 (O13-D3 punctuation) |
 | Q2 | Table, 9 | Duration, critical activities; effect of D delayed 4; of F and I each delayed 2 | Delays apply one case at a time | 24 (A-B-E-G); 26; 25 (F and I share float, so two delays within their floats still add a day) |
 | Q3 | Table, 8 | Duration, critical activities, floats; largest delay to B | | 30 (A-C-E-G); B 1 |
-| Q4 | Table, 8 | Duration, critical; split B into two 5-hour parts, one of which may wait for F and is not needed by G | Where the second part must finish is not stated | 33 (A-B-G-H). Running the parts side by side or the second after F can give 31; if the second part must precede H it gives 32 (O13-D4) |
+| Q4 | Table, 8 | Duration, critical; split B into two 5-hour parts, one of which may wait for F and is not needed by G | Where the second part must finish is not stated | 33 (A-B-G-H). The answer is 31 whether or not the second half must precede H, because it need not be delayed; 32 only if the delay until F is forced and it also precedes H (O13-D4) |
 
 ### Review (p17) and assessment (pp19–22); pp18 is an extension page
 
@@ -260,6 +260,6 @@ Page numbers below are PDF positions; printed page = PDF + 884. Many Gantt-only 
 | Q3 | Table, 11 | Network with passes; critical path; how long G and C can be delayed | [6][1][3] | 27; A-D-G-H-J-K; G 0, C 11 |
 | Q4 | Partly filled times table, 8, decimals | Complete; Gantt; activities definitely at time 2.5 and possibly at time 9 | [8][3][1][3] | C 6.1; D LS 8.5; F float 3.4; definite B; possible C (certain), D, F |
 | Q5 | Gantt chart (hours), two people per activity | Seen for certain at a clock time; lower bound for people; histogram with 8; finish if F cannot start until 2:30 pm | [1][2][3][2] | C and E; 21.5 h × 2 ÷ 9 → 5 by formula but 8 is the true minimum within the float boxes (O29-D4); 6:15 pm if H follows F (J) |
-| Q6 | Gantt chart with workers (minutes) | Histogram; 9 workers in minimum time; new time with 8 | [4][3][4] | Peak 10; 9 fits; the 8-worker answer depends on precedences not shown (O29-D5) |
+| Q6 | Gantt chart with workers (minutes) | Histogram; 9 workers in minimum time; new time with 8 | [4][3][4] | Peak 10; 9 fits; 8 workers cannot finish in 90 within the float shown; the new minimum depends on precedences not shown (O29-D5) |
 | Q7 | Table with workers, 12 | Lower bound for 26 hours; histogram; whether to do C with 4 people in 5 hours | [2][4][3]; minimum time is 25 | 188 ÷ 26 → 8; levelled minimum is 9 either way; the change lowers the ES peak 11 → 10 and adds 1 hour (25 → 26) |
 | Q8 | Network with workers, 10 | Passes; critical paths; histogram; explain levelling; delay with 10 workers | [4][2][5][2][2] | 28; A-C-G-H-J and B-E-G-H-J; peak 13; minimum 11; +1 day |
