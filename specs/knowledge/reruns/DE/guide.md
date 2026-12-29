@@ -1,6 +1,6 @@
 # DE Critical path analysis
 
-Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
+Status: two agent audit rounds, an agent chain check and a later independent audit (1 blocker, 10 discrepancies, applied). No person has approved it.
 
 AQA Discrete clauses DE1-DE4 (AS 7366) and DE1-DE6 (A level 7367): activity-on-node networks, earliest and latest times, critical paths and float, effects of changes; at A level also Gantt charts, resource histograms and levelling.
 

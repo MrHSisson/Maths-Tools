@@ -1,6 +1,6 @@
 # DE textbooks: sequence, definitions, conventions, warnings
 
-Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
+Status: two agent audit rounds, an agent chain check and a later independent audit (1 blocker, 10 discrepancies, applied). No person has approved it.
 
 Sources and page convention as in cases.md: C5, H4, O13, O29, PDF page positions (printed page: H4 = PDF + 57, O13 = PDF + 408, O29 = PDF + 884; C5 shows none).
 
@@ -16,12 +16,10 @@ Sources and page convention as in cases.md: C5, H4, O13, O29, PDF page positions
 | C5-D4 | p15–16 Ex 5B Q8d | "Hours saved" with 5 workers does not say compared with what (4 workers is the likely reading, J) | Wording |
 | H4-D2 | p13 Ex 4.3 Q3(ii)(a) | It asks which activity is resourced below its maximum without saying clearly what the maximum is | Wording (J) |
 | O13-D1 | p7 Ex 2 | A node is mislabelled in the first network (B shown as A) | Figure slip |
-| O13-D2 | p10 13.2 Ex 1 | The note's float calculation for E has its terms in the wrong order; the value 3 is right | Misprint |
 | O13-D3 | p15 13.2B Q1, Q2 | A predecessor list is punctuated "E.F" instead of "E, F" | Misprint |
 | O13-D4 | p15 13.2B Q4b | The split activity's second half has no stated successor or deadline, and its wait for F is optional | 31 hours, since the second half need not be delayed; 32 arises only if it is made to wait for F and must also precede H |
 | O29-D1 | pp8–10, p18–19 and other Gantt-only questions | Precedences are not shown, and in several charts activities have earliest starts at times when nothing shown finishes (p8 E at 9 and G at 13; p9 chart i H at 15, chart ii C and D at 3; p10 chart iii E at 18) | Finish-to-start precedence among the bars cannot explain these charts; levelling answers depend on unstated rules (J) |
 | O29-D2 | pp8–9 29.2 Ex 1c | The answer is 32 days with 8 workers, delaying a critical activity by 3 days. With the latest finishes shown, or moved 1 day later, no unsplit 8-worker timetable exists (chain B-D-F-H kept in order; exhaustive search). With latest finishes moved 2 days, 29 days already works, because E may then run to day 21. E's dashed box stops at 19, but no activity shown explains that limit | The printed value is not shown to be the minimum |
-| O29-D3 | p10 29.2A Q2b | It implies splitting activities is needed to get down to 11 workers; 11 is reachable with every activity unsplit (starts A0 B1 C1 D4 E4 F7 G7 H12 I14) | Wrong premise |
 | O29-D4 | p19 assessment Q5b | The formula bound is 5 people but the true minimum within the chart is 8 | Not an error; do not treat the bound as the answer (J) |
 | O29-D5 | p19 assessment Q6c | With each activity kept between the earliest start and latest finish shown, and not split, 8 workers cannot finish in 90 minutes, whatever the precedences | The new minimum is longer and depends on precedences not shown (100 if only the critical chain is assumed and every latest finish may move by the same amount) |
 | O13-D6 | p18 Research | In the cascade diagram F (2 people) runs under all of A, B and C (C is twice as wide as A), but the histogram shows F in only the first three of its columns, so the fourth column is 2 people short | Use the cascade diagram; the peak can still fall from 8 to 6 (J) |

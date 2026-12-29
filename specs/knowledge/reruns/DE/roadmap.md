@@ -1,6 +1,6 @@
 # DE Critical path analysis: roadmap
 
-Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
+Status: two agent audit rounds, an agent chain check and a later independent audit (1 blocker, 10 discrepancies, applied). No person has approved it.
 
 Entry ids: C-1 to C-17 ([current record](exam-record-current.md)), L-1 to L-33 ([legacy record](exam-record-legacy.md)). Textbook pages are PDF positions: C5 (Cambridge ch 5), H4 (Hodder ch 4), O13 and O29 (Oxford chs 13 and 29). (J) marks a judgement of this folder. "Tested" means a rule was tried by script on random activity networks ([coverage.md](coverage.md)); that is evidence, not a proof. Marking is not covered here: see the entries and [chains.md](chains.md).
 
@@ -71,12 +71,16 @@ For one change with everything else fixed, and unlimited workers:
 | One activity takes k longer, or starts k late | rises by k − float if k > float, otherwise unchanged |
 | the same, k equal to float | T unchanged; that activity becomes critical and the old critical paths stay |
 | the same, k greater than float | every new critical path goes through that activity |
-| Other times, when the overrun is within float | T and the latest finishes of all following activities are unchanged, but the **earliest starts of following activities can rise**; for a longer duration (not a late start) latest finishes of preceding activities can also fall. C-6(b): G (float 5) takes 4 days longer; T stays 30, the earliest starts of I and J become 14, the latest finishes of I and J and both times of K are unchanged, and the latest finish of C falls from 11 to 7. When box times are asked, redo the passes |
+| Other times, when the overrun is within float | T and the latest finishes of all following activities are unchanged, but the **earliest starts of following activities can rise**; latest finishes of preceding activities can also fall when the delay is extra time that has to pass after its predecessors finish (see below). C-6(b): G (float 5) takes 4 days longer; T stays 30, the earliest starts of I and J become 14, the latest finishes of I and J and both times of K are unchanged, and the latest finish of C falls from 11 to 7. When box times are asked, redo the passes |
 | One activity takes k less | falls by the smaller of k and (T − longest route that avoids it); so **no saving unless it is on every critical path** |
 | Activity dropped, successors still waiting for its predecessors | same as giving it duration 0; T cannot rise (C-7(c): check what now controls the successors) |
 | A precedence removed | T cannot rise |
 | New rule "Y cannot start until X has finished, plus a wait w" | rises by (EF of X + w) − (latest start of Y) if that is positive (w may be 0) |
 | New rule "Y cannot start until w after X **starts**" | rises by (ES of X + w) − (latest start of Y) if positive (L-17(e)) |
+
+**Two meanings of a late start.** Say which is meant before redoing the backward pass. The effect on T is the same; the earlier activities' latest finishes are not.
+- **A wait after the predecessors finish** counts as extra duration. Cambridge does this (C5 p9 WE5.6, times in minutes): D starting 3 late is D lasting 12 instead of 9, T goes from 46 to 47 and A's latest finish from 26 to 24. A wait of 2, within D's float, leaves T at 46 and still brings A's latest finish to 24 (our test, not a printed exercise).
+- **A fixed earliest clock time** ("D cannot start before minute 26") leaves D lasting 9. Its latest start and A's latest finish stay at 26.
 
 A new rule must not create a loop. ES, latest start and EF here are the old values.
 

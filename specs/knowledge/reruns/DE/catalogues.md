@@ -1,6 +1,6 @@
 # DE Critical path analysis: catalogues
 
-Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
+Status: two agent audit rounds, an agent chain check and a later independent audit (1 blocker, 10 discrepancies, applied). No person has approved it.
 
 C- and L- entries are in [exam-record-current.md](exam-record-current.md) and [exam-record-legacy.md](exam-record-legacy.md); textbook locators are those of [cases.md](cases.md) (PDF pages): C5 Cambridge ch 5, H4 Hodder ch 4 (printed page = PDF + 57), O13 Oxford ch 13 (PDF + 408), O29 Oxford ch 29 (PDF + 884). (J) marks a judgement of this folder.
 
@@ -80,7 +80,7 @@ Every one of the 147 rows of cases.md is in at least one style (assigned by hand
 | Style | C5 | H4 | O13 | O29 |
 |---|---|---|---|---|
 | S1 Draw the network only (table or words) | p2 WE5.1, p2–3 WE5.2 | — | 13.1B Q1, 13.1B Q2, Review Q1, Ass Q1, Ass Q2, Ass Q3 | — |
-| S2 Table or words to network, then passes and time | p2 WE5.1, 5A Q5, 5A Q6, 5A Q7, MP Q2, MP Q5, MP Q7, MP Q8, MP Q10 | p1–2 Ex 4.1, 4.1 Q1, 4.1 Q2, 4.1 Q3, 4.1 Q4, 4.1 Q5, 4.1 Q6, 4.1 Q7, 4.2 Q6, 4.2 Q7, 4.2 Q8, 4.3 Q1, 4.3 Q2, 4.3 Q3, 4.3 Q4, 4.3 Q5, 4.3 Q6, 4.3 Q7, 4.3 Q10 | p2–4 narrative, p5–6 Ex 1, p7–8 Ex 2, 13.1A Q2a, 13.1A Q2b, 13.1A Q2c, 13.1A Q2d, 13.1A Q2e, 13.1B Q3, 13.1B Q4, 13.2A Q3, 13.2A Q4, 13.2B Q1, 13.2B Q2, 13.2B Q3, 13.2B Q4, Ass Q6, Ass Q7, Ass Q8, Ass Q9, Ass Q10, Ass Q11 | 29.1B Q1, 29.1B Q2, 29.1B Q3, 29.1B Q4, 29.2B Q1, 29.2B Q3, 29.2B Q4, Ass Q3, Ass Q7 |
+| S2 Table or words to network, then passes and time | 5A Q5, 5A Q6, 5A Q7, MP Q2, MP Q5, MP Q7, MP Q8, MP Q10 | p1–2 Ex 4.1, 4.1 Q1, 4.1 Q2, 4.1 Q3, 4.1 Q4, 4.1 Q5, 4.1 Q6, 4.1 Q7, 4.2 Q6, 4.2 Q7, 4.2 Q8, 4.3 Q1, 4.3 Q2, 4.3 Q3, 4.3 Q4, 4.3 Q5, 4.3 Q6, 4.3 Q7, 4.3 Q10 | p2–4 narrative, p5–6 Ex 1, p7–8 Ex 2, 13.1A Q2a, 13.1A Q2b, 13.1A Q2c, 13.1A Q2d, 13.1A Q2e, 13.1B Q3, 13.1B Q4, 13.2A Q3, 13.2A Q4, 13.2B Q1, 13.2B Q2, 13.2B Q3, 13.2B Q4, Ass Q6, Ass Q7, Ass Q8, Ass Q9, Ass Q10, Ass Q11 | 29.1B Q1, 29.1B Q2, 29.1B Q3, 29.1B Q4, 29.2B Q1, 29.2B Q3, 29.2B Q4, Ass Q3, Ass Q7 |
 | S3 Passes or missing box values on a given network | p3–4 WE5.3, p4 WE5.4, 5A Q1, 5A Q2, MP Q3, MP Q9 | 4.3 Q8, 4.3 Q9 | p14 Ex 4, 13.1A Q1, 13.2A Q2a, 13.2A Q2b, 13.2A Q2c, Review Q2, Review Q3, Ass Q4, Ass Q5 | 29.1A Q2b, 29.1A Q2c, 29.1A Q2d, 29.2B Q2, Review Q1, Ass Q1, Ass Q2, Ass Q4, Ass Q8 |
 | S4 Floats, critical activities and paths (read or justify) | p5 WE5.5, p9 WE5.6, 5A Q3, 5A Q4, 5A Q5, 5A Q6, 5A Q7, 5A Q9, 5B Q7, MP Q1, MP Q2, MP Q3, MP Q4, MP Q5, MP Q6, MP Q7, MP Q9, MP Q10 | p5 Ex 4.2 | p10 13.2 Ex 1, p11 Ex 2, p12 Ex 3, 13.1B Q4, 13.2A Q1, 13.2A Q2a, 13.2A Q2b, 13.2A Q2c, 13.2A Q3, 13.2A Q4, 13.2B Q1, 13.2B Q2, 13.2B Q3, Review Q4, Ass Q7, Ass Q8, Ass Q9, Ass Q10, Ass Q11 | p16 Research, Ass Q2, Ass Q3, Ass Q8 |
 | S5 Reverse reading: recover a table, predecessors or what can be deduced | 5A Q2, 5A Q7, 5B Q6 | 4.3 Q8, 4.3 Q9 | — | — |
@@ -196,9 +196,9 @@ A code is given for what a part asks; a float or time used only inside a part is
 | Box with a workers row | workers per activity | | C-4 |
 | Gantt grid / chart | start, duration, float | start rule; label every bar | C-2, C-7; L-4, L-6 |
 | Histogram grid / histogram | workers against time | blocks, not bars with float; gaps under blocks | C-4, C-14 |
-| Histogram choices to tick | a levelled schedule | each must keep durations, earliest starts and precedence | C-8 |
+| Histogram choices to tick | a levelled schedule | each must keep durations and precedence, and start nothing before its earliest start (activities may move later) | C-8 |
 | Worker timetable (time against worker) | who does what when | | C5 p11 |
-| Two lists of activities | split between two workers | the order within each list must obey precedence | L-20, L-21, L-32 |
+| Two lists of activities | split between two workers | the timetable behind it must obey precedence; the list itself need not be in time order | L-20, L-21, L-32 |
 | Gantt chart given with worker numbers, no network | a schedule | precedences are not shown, so levelling answers are not determined | O29 pp8-10, 19 |
 | Activity-on-arc network | alternative convention | not in the specification | L-33 scheme |
 

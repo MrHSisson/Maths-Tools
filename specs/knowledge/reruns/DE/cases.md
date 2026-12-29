@@ -1,6 +1,6 @@
 # DE textbook cases: every worked example and exercise question
 
-Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
+Status: two agent audit rounds, an agent chain check and a later independent audit (1 blocker, 10 discrepancies, applied). No person has approved it.
 
 Sources: C5 (Cambridge chapter 5, 21 pp), H4 (Hodder chapter 4, 17 pp), O13 and O29 (Oxford chapters 13 and 29, 22 and 20 pp). All 80 pages were viewed as images. Page numbers are PDF positions. Textbook questions carry no marks here. The books print no answers in these extracts, so every result below is this pack's own solution (scripted where numerical), except where it is a printed worked-example value that was checked. Questions are described in our own words. Defect codes (C5-D1 and so on) are defined in books-notes.md.
 
@@ -145,7 +145,7 @@ Page numbers below are PDF positions; printed page = PDF + 408. "Passes" = earli
 | p2–4 narrative | Room-painting table, 10 activities | Draw the network, run both passes | Start and End boxes added as zero-duration dummy activities | Introduces the method; duration 235, critical A-C-E-G-H-J |
 | p5–6 Ex 1 | Table, 8 activities (hours) | Network, passes, latest start of one activity | All predecessors immediate | Duration 27; D's latest start 13 |
 | p7–8 Ex 2 | Table, 9 activities | Network, duration, effect of a 5-day overrun on D, E or F | One overrun at a time | 18; overrun gives 23, 19, 18. p7 figure mislabels node B (O13-D1) |
-| p10 13.2 Ex 1 | Network, 10 activities | Total float of each, critical activities | | 22; A-D-I-J. Green note printing E's float is mis-ordered (O13-D2) |
+| p10 13.2 Ex 1 | Network, 10 activities | Total float of each, critical activities | | 22; A-D-I-J. |
 | p11 Ex 2 | Completed network, 11 activities | Critical paths | Two critical paths | 15; A-E-F-I and C-D-H-G-I |
 | p12 Ex 3 | Table, 10 activities | Critical paths; cost to shorten by one day | Activities A–F reducible at £100 a day | 24; A-E-G-J and C-H-I-J, so one activity on each path: £200 |
 | p14 Ex 4 | Network with durations, 8 activities | Duration; effect of C taking 7 days longer | | 29 (B-D-F-H); 31, A becomes critical (A-C-F-H) |
@@ -241,7 +241,7 @@ Page numbers below are PDF positions; printed page = PDF + 884. Many Gantt-only 
 | 29.2A Q1i | Gantt chart with workers | Histogram at ES; level | No precedences; float boxes treated as free | Peak 7 → 6 |
 | 29.2A Q1ii | same | same | | 11 → 7 |
 | 29.2A Q1iii | same | same | | Peak 15 and no rescheduling lowers it: compulsory parts overlap |
-| 29.2A Q2 | Gantt chart with workers | Histogram; show 12 suffice; show 11 suffice if activities may be split | | Peak 14; **11 is reachable without splitting** (O29-D3) |
+| 29.2A Q2 | Gantt chart with workers | Histogram; show 12 suffice; show 11 suffice if activities may be split | | Peak 14; 11 can also be reached without splitting, starts A0 B1 C1 D4 E4 F7 G7 H12 I14 |
 | 29.2B Q1 | Table with durations and workers, 9 | Histogram; show 3 fewer workers possible; time with 11 | | Peak 16; minimum 13; 11 workers take 18 (P = 16) |
 | 29.2B Q2 | Network with workers in brackets, 12 | Histogram; least workers in minimum time; delay with 8 | | Peak 11; 9; 8 workers take 20 (+2) |
 | 29.2B Q3 | Table with workers, 11 | Histogram; show peak can fall; delay with 5 and with 4 | | Peak 8; minimum 6; +4 and +6 (P = 22) |
