@@ -121,7 +121,7 @@ Status: built and checked by agents; the final check found no blocker. Its small
 - **Givens:** symmetric table for planets M, J, S, N, P in terms of x: MJ 3x+6, MS x+24, MN 2x+17, MP 5x, JS x+4, JN 2x−3, JP 3x−2, SN x+13, SP 2x−1, NP x+6.
 - **(a) [3]** J is nearest to M: x < 9 (against MS), x < 11 (against MN), x > 3 (against MP). B1 B1 B1, −1 for using equals signs; a special case covers reading J→M wrongly (B2).
 - **(b) [3]** For an integer x the nearest neighbour tour is uniquely M J S P N M. At J, S beats N and P: x+4 < 2x−3 gives x > 7; x+4 < 3x−2 gives x > 3. M1 A1, A1.
-- **(c) [5]** Hence x and the tour length: 7 < x < 9, so x = 8; 30+12+15+14+33 = 104. B1 x>3, B1 x<9, B1 x>7, B1 x = 8, B1 104 (2x > 6 ignored).
+- **(c) [5]** Hence x and the tour length: 7 < x < 9, so x = 8; 30+12+15+14+33 = 104. B1 x>3, B1 x<9, B1 x>7 (2x > 6 ignored), B1 x = 8, B1 104.
 - **Carries:** inequalities from (a) and (b) into (c).
 - **Report:** candidates were led through in stages; nearly all scored some marks and those who followed the instructions scored full marks.
 - **Check:** agrees. **Printed defects:** the scheme's (b) prints the first comparison as x = 4 < (2x−3) instead of x+4.
