@@ -6,7 +6,13 @@ let active = false;
 let requestVersion = 0;
 let listeners = 0;
 
-export const getDevMode = () => active;
+// A public preview hides admin UI in this frame only. The parent retains
+// its real session for flagging. Server permissions still use the cookie.
+function publicPreview() {
+  return typeof window !== "undefined" && window.frameElement?.getAttribute("data-preview-view") === "public";
+}
+
+export const getDevMode = () => active && !publicPreview();
 
 function update(next: boolean) {
   active = next;
@@ -14,6 +20,7 @@ function update(next: boolean) {
 }
 
 async function refresh() {
+  if (publicPreview()) return;
   const version = ++requestVersion;
   try {
     const response = await fetch("/api/dev-session", { cache: "no-store" });
@@ -27,6 +34,7 @@ function storageChanged(event: StorageEvent) {
 }
 
 async function changeSession(body: { password: string } | { lock: true }): Promise<string | null> {
+  if (publicPreview()) return "Use More in the preview controls to switch to Admin view.";
   try {
     const response = await fetch("/api/dev-session", {
       method: "POST",
@@ -49,6 +57,7 @@ export const lockDevMode = () => changeSession({ lock: true });
 export const refreshDevMode = () => void refresh();
 
 function subscribe(notify: () => void) {
+  if (publicPreview()) return () => {};
   window.addEventListener(event, notify);
   if (listeners++ === 0) {
     try { localStorage.removeItem("mt-project-plan-access"); } catch { /* Storage is unavailable. */ }

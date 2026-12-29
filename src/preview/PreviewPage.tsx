@@ -34,12 +34,12 @@ function Picker({ label, icon, value, onPick, children }: { label: string; icon:
 
 export default function PreviewPage() {
   const params = useRef(new URLSearchParams(window.location.search));
-  const [start] = useState(() => framedPath(params.current.get("path")));
+  const [start, setStart] = useState(() => framedPath(params.current.get("path")));
   const [path, setPath] = useState(start);
   const [size, setSize] = useState<PreviewSize>(() => sizeOf(params.current.get("size")));
   const [fit, setFit] = useState<Fit>("screen");
   const [zoom, setZoom] = useState(1);
-  const [flagging, setFlagging] = useState<string>();
+  const [flagging, setFlagging] = useState<{ path: string; view: string }>();
   const frame = useRef<HTMLIFrameElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState({ width: 0, height: 0 });
@@ -47,6 +47,21 @@ export default function PreviewPage() {
   const menu = useRef<HTMLDialogElement>(null);
   const cursor = useRef<SVGSVGElement>(null);
   const devMode = useDevMode();
+  const [admin, setAdmin] = useState(() => params.current.get("view") === "admin");
+  const view = admin && devMode ? "Admin" : "Public";
+  function currentPath() {
+    const at = frame.current?.contentDocument?.location;
+    return at && at.href !== "about:blank" ? framedPath(at.pathname + at.search + at.hash) : undefined;
+  }
+  function switchView(next: boolean) {
+    if (admin !== next) {
+      const here = currentPath() ?? path;
+      setStart(here);
+      setPath(here);
+      setAdmin(next);
+    }
+    menu.current?.close();
+  }
   const [trackpad, setTrackpad] = useState(false);
   const [point, setPoint] = useState({ x: size.width / 2, y: size.height / 2 });
   const [editing, setEditing] = useState(false);
@@ -81,15 +96,14 @@ export default function PreviewPage() {
   // follow the frame as it moves about (tools rewrite their own address), so a reload or a saved link comes back to the same place
   useEffect(() => {
     const timer = window.setInterval(() => {
-      const at = frame.current?.contentDocument?.location;
-      if (!at || at.href === "about:blank") return;
-      setPath(framedPath(at.pathname + at.search + at.hash));
+      const here = currentPath();
+      if (here) setPath(here);
     }, 500);
     return () => window.clearInterval(timer);
   }, []);
   useEffect(() => {
-    window.history.replaceState(window.history.state, "", `/preview?${new URLSearchParams({ size: size.id, path })}`);
-  }, [size, path]);
+    window.history.replaceState(window.history.state, "", `/preview?${new URLSearchParams({ size: size.id, path, view: admin ? "admin" : "public" })}`);
+  }, [size, path, admin]);
 
   const go = (to: string) => frame.current?.contentWindow?.location.assign(to);
   const scale = scaleOf(size, room, fit, zoom);
@@ -138,13 +152,13 @@ export default function PreviewPage() {
   return <div className={`fixed inset-0 flex ${landscape ? "flex-row" : "flex-col"}`} style={{ backgroundColor: "#dfe3ea", padding: "env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)" }}>
     <div ref={stage} data-preview-stage className="flex min-h-0 min-w-0 flex-1 overflow-auto [scrollbar-width:none]">
       <div className="relative m-auto shrink-0 overflow-hidden shadow-lift" style={{ width: size.width * scale, height: size.height * scale }}>
-        <iframe ref={frame} name={PREVIEW_FRAME} title="Preview" src={start}
+        <iframe key={String(admin)} data-preview-view={admin ? "admin" : "public"} ref={frame} name={PREVIEW_FRAME} title="Preview" src={start}
           style={{ width: size.width, height: size.height, border: 0, transform: `scale(${scale})`, transformOrigin: "top left", backgroundColor: PAGE_BG }} />
       </div>
     </div>
     {trackpad && <MousePointer2 ref={cursor} data-cursor className="pointer-events-none fixed z-[2] fill-indigo-700 text-white drop-shadow-md" size={25} />}
 
-    {trackpad && !editing && flagging === undefined && <Controls landscape={landscape} frame={frame} point={point} move={move} />}
+    {trackpad && !editing && flagging === undefined && <Controls key={String(admin)} landscape={landscape} frame={frame} point={point} move={move} />}
     <nav aria-label="Preview controls" className={`flex shrink-0 items-center justify-evenly bg-white p-1 shadow-sm ${landscape ? "w-14 flex-col overflow-y-auto" : "h-14"}`}>
       <button className={button + (trackpad ? " bg-indigo-100 text-indigo-800" : "")} aria-label="Trackpad" aria-pressed={trackpad} onClick={() => setTrackpad(!trackpad)}>
         <Touchpad size={19} />Pad
@@ -154,7 +168,7 @@ export default function PreviewPage() {
         <button className={button + " tabular-nums"} aria-label="Reset zoom" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
         <button className={button} aria-label="Zoom in" disabled={zoom >= 4} onClick={() => setZoom(z => Math.min(4, z * 1.25))}><Plus size={18} /></button>
       </div>
-      <button className={button} aria-label="Flag a problem" onClick={() => setFlagging(path)}><Flag size={18} />Flag</button>
+      <button className={button} aria-label="Flag a problem" onClick={() => setFlagging({ path: currentPath() ?? path, view })}><Flag size={18} />Flag</button>
       <button className={button} aria-label="More options" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}><MoreHorizontal size={20} />More</button>
     </nav>
 
@@ -166,11 +180,17 @@ export default function PreviewPage() {
         </div>
         <button className={button} aria-label="Close options" onClick={() => menu.current?.close()}><X size={20} /></button>
       </div>
+      <div role="group" aria-label="Preview as" className="mb-3 flex gap-1 rounded-xl bg-slate-100 p-1">
+        {(["Public", "Admin"] as const).map(label => <button key={label}
+          disabled={label === "Admin" && !devMode} aria-pressed={view === label}
+          className={"flex-1 rounded-lg py-2 text-sm font-semibold disabled:opacity-40 " + (view === label ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600")}
+          onClick={() => switchView(label === "Admin")}>{label}</button>)}
+      </div>
       <div className="grid grid-cols-2 gap-2">
         <Picker label="Open a tool" icon={<Search size={18} />} value={tool?.path ?? ""} onPick={value => { menu.current?.close(); go(value); }}>
           <option value="" disabled>Open a tool…</option>
           {CATEGORIES.map(category => <optgroup key={category.name} label={category.name}>
-            {category.tools.filter(t => t.enabled !== false || devMode).map(t => <option key={t.id} value={t.path}>{t.name}</option>)}
+            {category.tools.filter(t => t.enabled !== false || view === "Admin").map(t => <option key={t.id} value={t.path}>{t.name}</option>)}
           </optgroup>)}
         </Picker>
         <Picker label="Screen size" icon={<Monitor size={18} />} value={size.id} onPick={value => { menu.current?.close(); choose(value); }}>
@@ -209,11 +229,11 @@ export default function PreviewPage() {
           <button className="rounded-xl bg-indigo-700 px-4 py-3 text-white">Save and use</button></div>
       </form>
     </div>}
-    {flagging !== undefined && <FlagSheet path={flagging} size={size} onClose={() => setFlagging(undefined)} />}
+    {flagging !== undefined && <FlagSheet path={flagging.path} view={flagging.view} size={size} onClose={() => setFlagging(undefined)} />}
   </div>;
 }
 
-function FlagSheet({ path, size, onClose }: { path: string; size: PreviewSize; onClose: () => void }) {
+function FlagSheet({ path, view, size, onClose }: { path: string; view: string; size: PreviewSize; onClose: () => void }) {
   const devMode = useDevMode();
   const { plan, saving, error, save } = useProjectPlan(devMode);
   const [note, setNote] = useState("");
@@ -235,7 +255,7 @@ function FlagSheet({ path, size, onClose }: { path: string; size: PreviewSize; o
     const next = addFlag(plan, {
       id: `flag-${Date.now().toString(36)}`,
       note,
-      detail: `Flagged in the preview, ${date}. ${size.label} ${size.width} × ${size.height}. Page: ${path}`,
+      detail: `Flagged in the preview, ${date}. ${view} view. ${size.label} ${size.width} × ${size.height}. Page: ${path}`,
       cards: tool ? [...(sub ? [`subtool:${tool.id}:${sub}`] : []), tool.id] : [],
     });
     if (await save(next.plan)) setSavedOn(next.card);
@@ -257,7 +277,7 @@ function FlagSheet({ path, size, onClose }: { path: string; size: PreviewSize; o
           <button type="submit" disabled={!password} className={primary}>Log in</button>
         </form>
         : <form onSubmit={submit} className="space-y-2">
-          <p className="truncate text-xs text-slate-500">{tool?.name ?? path} · {size.label}</p>
+          <p className="truncate text-xs text-slate-500">{view} view · {tool?.name ?? path} · {size.label}</p>
           <textarea autoFocus rows={3} aria-label="What is wrong?" placeholder="What is wrong?" value={note} onChange={e => setNote(e.target.value)} className={field} />
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           <button type="submit" disabled={!plan || saving || !note.trim()} className={primary}>{saving ? "Saving…" : plan ? "Save flag" : "Loading…"}</button>

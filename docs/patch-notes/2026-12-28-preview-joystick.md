@@ -6,5 +6,7 @@ In /preview, tap the trackpad to show a cursor. Swipe to move, lift to stop and 
 
 Use More for tools, sizing, fit and navigation. Tap the zoom percentage to reset. The cursor keeps its orientation and runs off the edge without shrinking the preview. Under More → Screen size, choose Add or manage sizes to save browser viewport dimensions on this device. Shared links include the dimensions.
 
+The preview opens in Public view. Under More, signed-in reviewers can switch between Public and Admin. Both views save flags through the reviewer’s session and record the view.
+
 Agent: Codex
 Notes: Simulated input cannot reproduce every browser hover or native drag. Physical iPhone testing is outstanding.
