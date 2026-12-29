@@ -9,8 +9,24 @@ export const PREVIEW_SIZES = [
   { id: "tablet", label: "Tablet sideways", width: 1366, height: 949 },
   { id: "upright", label: "Tablet upright", width: 480, height: 691 },
 ] as const;
-export type PreviewSize = typeof PREVIEW_SIZES[number];
-export const sizeOf = (id: string | null): PreviewSize => PREVIEW_SIZES.find(s => s.id === id) ?? PREVIEW_SIZES[0];
+export type PreviewSize = { id: string; label: string; width: number; height: number };
+
+export function customSize(id: string): PreviewSize | undefined {
+  const match = /^(\d{3,4})x(\d{3,4})$/.exec(id);
+  if (!match) return;
+  const width = Number(match[1]), height = Number(match[2]);
+  if (width < 320 || width > 7680 || height < 240 || height > 4320) return;
+  return { id, label: "Custom", width, height };
+}
+
+export function sizeOf(id: string | null): PreviewSize {
+  return PREVIEW_SIZES.find(s => s.id === id) ?? customSize(id ?? "") ?? PREVIEW_SIZES[0];
+}
+
+// Slow swipes give fine control. Cap acceleration so an event after a pause cannot fling the cursor.
+export function padGain(distance: number, milliseconds: number) {
+  return 1.4 + 4 * Math.min(1, distance / Math.max(8, milliseconds));
+}
 
 /** Only a page of this site may be framed; anything else (another site, the preview itself) opens the home page. */
 export function framedPath(raw: string | null): string {
