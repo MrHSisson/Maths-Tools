@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-export const TOPICS = ["MB", "MC", "MD", "ME", "DA", "DD", "DF", "DG"];
+export const TOPICS = ["MA", "MB", "MC", "MD", "ME", "DA", "DB", "DC", "DD", "DE", "DF", "DG"];
 const ROOT = new URL("../", import.meta.url);
 const slug = (s) => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 

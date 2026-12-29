@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-export type ExamTopic = "MB" | "MC" | "MD" | "ME" | "DA" | "DD" | "DF" | "DG";
+export type ExamTopic = "MA" | "MB" | "MC" | "MD" | "ME" | "DA" | "DB" | "DC" | "DD" | "DE" | "DF" | "DG";
 /** One order of asks and marks. `refs` are exam-record ids in the Knowledge Base, never question text. */
 export interface ExamChain { key: string; name: string; refs: string[]; marks: string; aLevel: boolean }
 /** One idea a student has to use. */

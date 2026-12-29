@@ -2,6 +2,160 @@
 import type { ExamFamily, ExamTopic } from "./types";
 
 export const EXAM_FAMILIES: Record<ExamTopic, ExamFamily[]> = {
+  "MA": [
+    {
+      "key": "one-markers",
+      "name": "One-markers",
+      "text": "One-mark multiple choice. Quick-fire.",
+      "chains": [
+        {
+          "key": "m1",
+          "name": "Choose the dimensions of a named quantity",
+          "refs": [
+            "C-1",
+            "C-4",
+            "C-8",
+            "C-11"
+          ],
+          "marks": "1",
+          "aLevel": false
+        },
+        {
+          "key": "m2",
+          "name": "Choose the consistent formula",
+          "refs": [
+            "C-20"
+          ],
+          "marks": "1",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "checking-consistency",
+      "name": "Checking consistency",
+      "text": "Show that the two sides of a formula have the same dimensions. It has one current question, but it is in the specification, so it is kept on its own.",
+      "chains": [
+        {
+          "key": "c3",
+          "name": "Show that a formula is consistent",
+          "refs": [
+            "C-12"
+          ],
+          "marks": "4",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "dimensions-of-an-unknown",
+      "name": "Dimensions of an unknown",
+      "text": "Use a consistent formula to find the dimensions of a constant or quantity.",
+      "chains": [
+        {
+          "key": "c4",
+          "name": "Find the dimensions of a constant in a formula",
+          "refs": [
+            "C-5",
+            "C-16"
+          ],
+          "marks": "4 or 3",
+          "aLevel": false
+        },
+        {
+          "key": "c5",
+          "name": "Find the dimensions of a constant, then say what it is",
+          "refs": [
+            "C-7"
+          ],
+          "marks": "4",
+          "aLevel": false
+        },
+        {
+          "key": "c6",
+          "name": "Show the dimensions of a quantity in a formula",
+          "refs": [
+            "C-15"
+          ],
+          "marks": "2",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "predicting-a-formula",
+      "name": "Predicting a formula",
+      "text": "Make the dimensions match to find the powers in a model.",
+      "chains": [
+        {
+          "key": "c7",
+          "name": "Show a quantity's dimensions, then find the powers",
+          "refs": [
+            "C-14",
+            "C-18"
+          ],
+          "marks": "5",
+          "aLevel": false
+        },
+        {
+          "key": "c8",
+          "name": "Show a constant is dimensionless, then find powers",
+          "refs": [
+            "C-9"
+          ],
+          "marks": "5",
+          "aLevel": false
+        },
+        {
+          "key": "c9",
+          "name": "Find the powers in a model",
+          "refs": [
+            "C-3",
+            "C-17"
+          ],
+          "marks": "3",
+          "aLevel": false
+        },
+        {
+          "key": "c10",
+          "name": "Explain [k] = 1, then find the powers",
+          "refs": [
+            "C-2"
+          ],
+          "marks": "4",
+          "aLevel": false
+        },
+        {
+          "key": "c11",
+          "name": "State the dimensions of force, then find the powers",
+          "refs": [
+            "C-6",
+            "C-10"
+          ],
+          "marks": "4 or 5",
+          "aLevel": false
+        },
+        {
+          "key": "c12",
+          "name": "Find a constant's dimensions from knowledge, then the powers",
+          "refs": [
+            "C-13"
+          ],
+          "marks": "4",
+          "aLevel": false
+        },
+        {
+          "key": "c13",
+          "name": "Reject one of two models, then find the powers",
+          "refs": [
+            "C-19"
+          ],
+          "marks": "4",
+          "aLevel": false
+        }
+      ]
+    }
+  ],
   "MB": [
     {
       "key": "one-markers",
@@ -1541,6 +1695,421 @@ export const EXAM_FAMILIES: Record<ExamTopic, ExamFamily[]> = {
       ]
     }
   ],
+  "DB": [
+    {
+      "key": "one-markers",
+      "name": "One-markers",
+      "text": "A whole question worth one mark. Quick-fire.",
+      "chains": [
+        {
+          "key": "m15",
+          "name": "Choose the best pair of bounds",
+          "refs": [
+            "C-4"
+          ],
+          "marks": "1",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "join-everything-for-the-least-total",
+      "name": "Join everything for the least total",
+      "text": "See that \"all joined, directly or not\" means a minimum spanning tree, and find its total. C-2 names the tree.",
+      "chains": [
+        {
+          "key": "c1",
+          "name": "Draw the minimum spanning tree, then its length",
+          "refs": [
+            "C-2"
+          ],
+          "marks": "4",
+          "aLevel": false
+        },
+        {
+          "key": "c2",
+          "name": "Least cost of connecting everything, in one part",
+          "refs": [
+            "C-21"
+          ],
+          "marks": "5",
+          "aLevel": false
+        },
+        {
+          "key": "c5",
+          "name": "Which connections, least total time, one limitation",
+          "refs": [
+            "C-5"
+          ],
+          "marks": "4",
+          "aLevel": false
+        },
+        {
+          "key": "c3",
+          "name": "Least total length, effect of a banned link",
+          "refs": [
+            "C-3"
+          ],
+          "marks": "5",
+          "aLevel": false
+        },
+        {
+          "key": "c4",
+          "name": "Least total cost, why the real cost differs, effect of a banned link",
+          "refs": [
+            "C-16"
+          ],
+          "marks": "7",
+          "aLevel": false
+        },
+        {
+          "key": "c6",
+          "name": "Why that many links, least total, adapt it for a free link",
+          "refs": [
+            "C-14"
+          ],
+          "marks": "7",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "keep-the-greatest-total",
+      "name": "Keep the greatest total",
+      "text": "The same idea turned round: a maximum spanning tree.",
+      "chains": [
+        {
+          "key": "c7",
+          "name": "Keep the greatest length, total, cost of removing the rest, criticise the model",
+          "refs": [
+            "C-7"
+          ],
+          "marks": "7",
+          "aLevel": false
+        },
+        {
+          "key": "c8",
+          "name": "Greatest yield, estimate it, why it may differ, effect of a lost link",
+          "refs": [
+            "C-12"
+          ],
+          "marks": "8",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "cover-every-arc-and-return",
+      "name": "Cover every arc and return",
+      "text": "Route inspection: name the odd nodes, pair them in the cheapest way, then use the length, or in C-10 the street total.",
+      "chains": [
+        {
+          "key": "c9",
+          "name": "Is there enough fuel to cover every road?",
+          "refs": [
+            "C-6"
+          ],
+          "marks": "6",
+          "aLevel": false
+        },
+        {
+          "key": "c10",
+          "name": "Shortest walk along every street, then check a regulation",
+          "refs": [
+            "C-10"
+          ],
+          "marks": "6",
+          "aLevel": false
+        },
+        {
+          "key": "c11",
+          "name": "Least time to walk every street, why the real time may differ",
+          "refs": [
+            "C-20"
+          ],
+          "marks": "6",
+          "aLevel": false
+        },
+        {
+          "key": "c12",
+          "name": "Explain missing entries, least time along every pathway",
+          "refs": [
+            "C-22"
+          ],
+          "marks": "5",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "cover-every-arc-then-free-the-ends",
+      "name": "Cover every arc, then free the ends",
+      "text": "Route inspection, then see that starting and finishing at different odd nodes saves distance.",
+      "chains": [
+        {
+          "key": "c13",
+          "name": "Earliest finishing time, then relax the start and finish",
+          "refs": [
+            "C-8"
+          ],
+          "marks": "8",
+          "aLevel": false
+        },
+        {
+          "key": "c14",
+          "name": "Least closed length, least open length, why prefer the closed one",
+          "refs": [
+            "C-11"
+          ],
+          "marks": "7",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "visit-every-place-bounds",
+      "name": "Visit every place: bounds",
+      "text": "The travelling salesperson problem: an upper bound by nearest neighbour, a lower bound by deleting a place, and what they show.",
+      "chains": [
+        {
+          "key": "c16",
+          "name": "Upper bound, lower bound",
+          "refs": [
+            "C-9"
+          ],
+          "marks": "5",
+          "aLevel": false
+        },
+        {
+          "key": "c17",
+          "name": "Upper bound, lower bound, judge a claim",
+          "refs": [
+            "C-1",
+            "C-17"
+          ],
+          "marks": "6 and 6",
+          "aLevel": false
+        },
+        {
+          "key": "c18",
+          "name": "Both bounds, comment on a target time, evaluate against a real time, criticise the model",
+          "refs": [
+            "C-23"
+          ],
+          "marks": "8",
+          "aLevel": false
+        },
+        {
+          "key": "c19",
+          "name": "Upper bound for a total time, effect of a closed road",
+          "refs": [
+            "C-13"
+          ],
+          "marks": "7",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "cover-every-arc-and-visit-every-place",
+      "name": "Cover every arc and visit every place",
+      "text": "Tell the two kinds of route apart on one network, and compare them.",
+      "chains": [
+        {
+          "key": "c20",
+          "name": "Least time over every path, both bounds, compare two people, an assumption",
+          "refs": [
+            "C-19"
+          ],
+          "marks": "13",
+          "aLevel": false
+        }
+      ]
+    }
+  ],
+  "DC": [
+    {
+      "key": "one-markers",
+      "name": "One-markers",
+      "text": "Circle or tick one answer.",
+      "chains": [
+        {
+          "key": "m1",
+          "name": "A flow and a cut with the same value",
+          "refs": [
+            "C-1"
+          ],
+          "marks": "1",
+          "aLevel": false
+        },
+        {
+          "key": "m2",
+          "name": "What does one cut say about the maximum?",
+          "refs": [
+            "C-11"
+          ],
+          "marks": "1",
+          "aLevel": false
+        },
+        {
+          "key": "m3",
+          "name": "Value of a cut, upper capacities",
+          "refs": [
+            "C-13"
+          ],
+          "marks": "1",
+          "aLevel": false
+        },
+        {
+          "key": "m4",
+          "name": "Value of a cut, lower and upper capacities",
+          "refs": [
+            "C-10"
+          ],
+          "marks": "1",
+          "aLevel": false
+        },
+        {
+          "key": "m5",
+          "name": "Which nodes join the supersource?",
+          "refs": [
+            "C-5"
+          ],
+          "marks": "1",
+          "aLevel": false
+        },
+        {
+          "key": "m6",
+          "name": "Which nodes join the supersource and the supersink?",
+          "refs": [
+            "C-12"
+          ],
+          "marks": "1",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "what-cuts-say-about-the-maximum",
+      "name": "What cuts say about the maximum",
+      "text": "Find cut values, then say what they prove about the maximum or whether a claim holds. Some also name sources and sinks or add a new node. No augmentation.",
+      "chains": [
+        {
+          "key": "c7",
+          "name": "Value of a cut, write down another, what follows",
+          "refs": [
+            "C-7"
+          ],
+          "marks": "4",
+          "aLevel": false
+        },
+        {
+          "key": "c8",
+          "name": "Two drawn cuts, then a supersink",
+          "refs": [
+            "C-8"
+          ],
+          "marks": "4",
+          "aLevel": false
+        },
+        {
+          "key": "c10",
+          "name": "Cut and what follows, then sources and sinks",
+          "refs": [
+            "C-15"
+          ],
+          "marks": "6",
+          "aLevel": false
+        },
+        {
+          "key": "c12",
+          "name": "Describe a new facility, value of a cut, judge a claim",
+          "refs": [
+            "C-6"
+          ],
+          "marks": "5",
+          "aLevel": false
+        },
+        {
+          "key": "c13",
+          "name": "Nodes to join, value of a cut, judge two claims",
+          "refs": [
+            "C-2"
+          ],
+          "marks": "6",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "flows-along-the-arcs",
+      "name": "Flows along the arcs",
+      "text": "Flow in equals flow out: find or show actual flows, and check them against a cut.",
+      "chains": [
+        {
+          "key": "c9",
+          "name": "Every cut in a table, the maximum, a flow that gives it",
+          "refs": [
+            "C-16"
+          ],
+          "marks": "4",
+          "aLevel": false
+        },
+        {
+          "key": "c11",
+          "name": "Missing flows, then prove an upper limit",
+          "refs": [
+            "C-3"
+          ],
+          "marks": "7",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "flow-augmentation",
+      "name": "Flow augmentation",
+      "text": "Raise a starting flow with a potential increase and decrease network, then use a cut or a change to the network.",
+      "chains": [
+        {
+          "key": "c14",
+          "name": "Supersource and supersink, augment, shut a pipe",
+          "refs": [
+            "C-4"
+          ],
+          "marks": "8",
+          "aLevel": false
+        },
+        {
+          "key": "c15",
+          "name": "Supersink, augment, prove, judge a claim",
+          "refs": [
+            "C-9"
+          ],
+          "marks": "10",
+          "aLevel": false
+        },
+        {
+          "key": "c16",
+          "name": "Cut in context, potential changes, augment, upgrade a pipe",
+          "refs": [
+            "C-14"
+          ],
+          "marks": "10",
+          "aLevel": false
+        },
+        {
+          "key": "c17",
+          "name": "Forced flows, an impossible flow, augment, prove, restrict a node",
+          "refs": [
+            "C-17"
+          ],
+          "marks": "11",
+          "aLevel": false
+        }
+      ]
+    }
+  ],
   "DD": [
     {
       "key": "one-markers",
@@ -1727,6 +2296,194 @@ export const EXAM_FAMILIES: Record<ExamTopic, ExamFamily[]> = {
             "C-11"
           ],
           "marks": "14",
+          "aLevel": true
+        }
+      ]
+    }
+  ],
+  "DE": [
+    {
+      "key": "one-mark-and-box-asks",
+      "name": "One-mark and box asks",
+      "text": "A short question worth one or two marks.",
+      "chains": [
+        {
+          "key": "c1",
+          "name": "A missing earliest start and latest finish on three activities",
+          "refs": [
+            "C-10"
+          ],
+          "marks": "1 + 1",
+          "aLevel": false
+        },
+        {
+          "key": "c3",
+          "name": "Which statement about critical paths is always true",
+          "refs": [
+            "C-11"
+          ],
+          "marks": "1",
+          "aLevel": false
+        },
+        {
+          "key": "c2",
+          "name": "A duration on a critical chain",
+          "refs": [
+            "C-13"
+          ],
+          "marks": "1",
+          "aLevel": false
+        },
+        {
+          "key": "c4",
+          "name": "Which levelled histogram is correct for two workers",
+          "refs": [
+            "C-8"
+          ],
+          "marks": "1",
+          "aLevel": true
+        }
+      ]
+    },
+    {
+      "key": "claims-about-critical-paths",
+      "name": "Claims about critical paths",
+      "text": "Find the times, then test a claim about the critical activities.",
+      "chains": [
+        {
+          "key": "c7",
+          "name": "Times, minimum time, critical activities; show a claim about adding their durations is false and say when it is true",
+          "refs": [
+            "C-5"
+          ],
+          "marks": "7",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "effect-of-a-change-to-the-project",
+      "name": "Effect of a change to the project",
+      "text": "Find the times, then say what a change to one activity does.",
+      "chains": [
+        {
+          "key": "c5",
+          "name": "Times, then whether a possible delay to one activity matters",
+          "refs": [
+            "C-1"
+          ],
+          "marks": "5",
+          "aLevel": false
+        },
+        {
+          "key": "c6",
+          "name": "Critical path, then one duration doubled: effect on named activities",
+          "refs": [
+            "C-6"
+          ],
+          "marks": "3",
+          "aLevel": false
+        },
+        {
+          "key": "c8",
+          "name": "Times, critical activities, which activity to shorten",
+          "refs": [
+            "C-9"
+          ],
+          "marks": "6",
+          "aLevel": false
+        },
+        {
+          "key": "c13",
+          "name": "Build the network, then one duration increases: new time",
+          "refs": [
+            "C-12"
+          ],
+          "marks": "6",
+          "aLevel": false
+        },
+        {
+          "key": "c9",
+          "name": "Times, which activity to reduce to one hour, a limitation of the model",
+          "refs": [
+            "C-16"
+          ],
+          "marks": "7",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "build-the-network-and-use-it",
+      "name": "Build the network and use it",
+      "text": "Draw the network or complete the table, then answer in context.",
+      "chains": [
+        {
+          "key": "c12",
+          "name": "Draw from a table and comment on a claim about finishing in time",
+          "refs": [
+            "C-3"
+          ],
+          "marks": "6",
+          "aLevel": false
+        },
+        {
+          "key": "c14",
+          "name": "Missing predecessors, times, what to start first, clock time, a second linked project",
+          "refs": [
+            "C-15"
+          ],
+          "marks": "9",
+          "aLevel": false
+        }
+      ]
+    },
+    {
+      "key": "gantt-charts",
+      "name": "Gantt charts (A level for the chart part)",
+      "text": "Find the times, then draw a Gantt chart. The chart parts are 3 marks each; the other parts are AS content.",
+      "chains": [
+        {
+          "key": "c10",
+          "name": "Times, one float, Gantt chart",
+          "refs": [
+            "C-2"
+          ],
+          "marks": "6",
+          "aLevel": true
+        },
+        {
+          "key": "c11",
+          "name": "Times, critical path, Gantt chart, then an activity removed",
+          "refs": [
+            "C-7"
+          ],
+          "marks": "8",
+          "aLevel": true
+        }
+      ]
+    },
+    {
+      "key": "histograms-and-levelling",
+      "name": "Histograms and levelling (A level)",
+      "text": "Draw a resource histogram and say what a limit on workers does.",
+      "chains": [
+        {
+          "key": "c15",
+          "name": "Critical path, histogram, least time with four workers",
+          "refs": [
+            "C-4"
+          ],
+          "marks": "7",
+          "aLevel": true
+        },
+        {
+          "key": "c16",
+          "name": "Build the network, times, critical paths, histogram, effect of two workers",
+          "refs": [
+            "C-14"
+          ],
+          "marks": "10",
           "aLevel": true
         }
       ]
