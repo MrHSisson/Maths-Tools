@@ -33,7 +33,7 @@ Keep the split even when a session only touches one.
 
 ## 2026-12-29 — Overview pages fill the screen
 
-The Decision Maths hub (and the other specification hubs) now grows with a bigger screen instead of staying one size in the middle; phone and 1366×768 are unchanged.
+The Decision Maths hub (and the other specification hubs) front page now fits the window: larger on a big screen, slightly smaller on a short one so it does not scroll. The phone layout is unchanged.
 
 Agent: Claude Code
 Notes: `usePageScale()` in `src/shared/pageFit.ts`.

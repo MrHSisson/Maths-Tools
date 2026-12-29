@@ -3006,7 +3006,7 @@
        "t": "ul",
        "items": [
         "Every tool, page and chapter card in the Project dashboard has a Devices row (Desktop, Mobile) of green dots. Generators and the two whiteboard sandboxes (Algebra Tiles, Negative Counters) are desktop only: the sandboxes show a \"needs a larger screen\" notice on a phone (`DesktopOnly`, `src/shared/components/SandboxChrome.tsx`).",
-        "A page that should grow on a bigger screen (the specification hubs, through `SpecLanding`) takes `usePageScale()` (`src/shared/pageFit.ts`) as its content's CSS `zoom`: the 1366×768 design enlarged, never shrunk, 1 on the phone. Use it for other menu and overview pages; tools with a stage or a slide have their own fitting."
+        "A page that should grow on a bigger screen (the specification hubs, through `SpecLanding`) takes `usePageScale()` (`src/shared/pageFit.ts`) as its content's CSS `zoom`: the 1366×768 design enlarged on a bigger screen and shrunk in a shorter window so it does not scroll (check a window with the browser bars showing, e.g. 1280×650), 1 on the phone. Use it for other menu and overview pages; tools with a stage or a slide have their own fitting."
        ]
       }
      ]

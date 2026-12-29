@@ -260,7 +260,6 @@ function SectionTabs({ current, has, onPick }: { current: SectionKey; has: Recor
 export function SpecLanding(p: SpecLandingProps): JSX.Element {
   const devMode = useDevMode();
   const { phone } = useLayoutMode();
-  const scale = usePageScale();   // a bigger screen shows the same page enlarged
   // a chapter has an address of its own (#DB), so a link can open straight to it, and opening one is a step in the browser history, so Back returns to the hub's front page
   const viewOf = useCallback((hash: string): View => {
     const id = hash.replace(/^#/, "");
@@ -277,6 +276,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
     if (v.kind !== "home" && view.kind === "home") window.history.pushState({ mtHub: true }, "", url);
     else window.history.replaceState(window.history.state, "", url);
   };
+  const scale = usePageScale({ shrink: view.kind === "home" });   // the front page fits the window; a chapter page scrolls anyway
   const [aboutOpen, setAboutOpen] = useState(false);
   const [section, setSection] = useState<SectionKey | null>(null);   // the chapter's open section: null until picked, then the first one that has something
   useEffect(() => { window.scrollTo(0, 0); setSection(null); }, [view]);
