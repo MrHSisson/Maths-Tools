@@ -1,9 +1,53 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { ArrowLeftRight, Keyboard, Move } from "lucide-react";
+import { ArrowLeftRight, ChevronUp, ChevronDown, Keyboard, Move } from "lucide-react";
 import { padGain } from "./preview";
 
 type Point = { x: number; y: number };
 const keyStyle = "rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm active:bg-indigo-100 min-h-10";
+
+// Synthetic wheel events have no browser default action. Scroll the first pane
+// under the cursor that can move, unless the tool handled the wheel itself.
+function scrollAt(doc: Document | null | undefined, point: Point, deltaY: number) {
+  const target = doc?.elementFromPoint(point.x, point.y);
+  if (!doc || !target || !deltaY) return;
+  const wheel = new WheelEvent("wheel", {
+    bubbles: true, cancelable: true, clientX: point.x, clientY: point.y, deltaY,
+  });
+  if (!target.dispatchEvent(wheel)) return;
+  for (let el: Element | null = target; el; el = el.parentElement) {
+    const style = getComputedStyle(el);
+    const root = el === doc.scrollingElement;
+    if (!root && !["auto", "scroll", "overlay"].includes(style.overflowY)) continue;
+    if (el.scrollHeight <= el.clientHeight) continue;
+    const before = el.scrollTop;
+    el.scrollBy({ top: deltaY, behavior: "instant" });
+    if (el.scrollTop !== before || style.overscrollBehaviorY !== "auto") return;
+  }
+}
+
+function ScrollWheel({ scroll }: { scroll: (delta: number) => void }) {
+  const finger = useRef<{ id: number; y: number }>();
+  function start(e: PointerEvent) {
+    if (finger.current) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    finger.current = { id: e.pointerId, y: e.clientY };
+  }
+  function roll(e: PointerEvent<HTMLDivElement>) {
+    if (finger.current?.id !== e.pointerId) return;
+    const dy = e.clientY - finger.current.y;
+    finger.current.y = e.clientY;
+    e.currentTarget.style.backgroundPositionY = e.clientY + "px";
+    scroll(dy * 5);
+  }
+  return <div role="group" aria-label="Scroll wheel" className="flex w-11 shrink-0 flex-col items-center rounded-2xl border border-slate-300 bg-slate-100 text-slate-600">
+    <button aria-label="Scroll up" className="grid h-9 w-full place-items-center active:text-indigo-700" onClick={() => scroll(-160)}><ChevronUp size={18} /></button>
+    <div aria-hidden="true" className="w-full flex-1 touch-none cursor-ns-resize active:text-indigo-700"
+      style={{ backgroundImage: "linear-gradient(currentColor 2px, transparent 2px)", backgroundSize: "16px 7px", backgroundRepeat: "repeat-y", backgroundPosition: "center" }}
+      onPointerDown={start} onPointerMove={roll} onContextMenu={e => e.preventDefault()}
+      onLostPointerCapture={() => { finger.current = undefined; }} />
+    <button aria-label="Scroll down" className="grid h-9 w-full place-items-center active:text-indigo-700" onClick={() => scroll(160)}><ChevronDown size={18} /></button>
+  </div>;
+}
 
 function Trackpad({ move, tap, dragging }: { dragging: boolean; move: (dx: number, dy: number) => void; tap: () => void }) {
   const contact = useRef<{ id: number; x: number; y: number; start: number; time: number; moved: boolean }>();
@@ -121,12 +165,13 @@ export function Controls({ landscape, frame, point, move }: {
           if (doc) shortcut(doc, key);
         }}>{["Esc","Tab","Space","Enter","←","↑","↓","→"][i]}</button>)}
     </div>}
-    <div className="flex gap-2">
-      <div className={landscape ? "w-[min(30vw,224px)]" : "min-w-0 flex-1"}
+    <div className="flex gap-1.5">
+      <ScrollWheel scroll={delta => scrollAt(frame.current?.contentDocument, point, delta)} />
+      <div className={landscape ? "w-[min(26vw,200px)]" : "min-w-0 flex-1"}
         style={{ height: landscape ? "144px" : "clamp(112px, 22dvh, 180px)" }}>
         <Trackpad move={move} tap={() => press(false)} dragging={!!drag} />
       </div>
-      <div className="flex w-16 flex-col gap-1.5">
+      <div className="flex w-14 flex-col gap-1.5">
         <button className={keyStyle + " flex flex-1 flex-col items-center justify-center gap-0.5 !px-1" + (drag ? " !border-indigo-700 !bg-indigo-700 !text-white" : "")}
           aria-pressed={!!drag} onClick={() => press(true)}>
           <Move size={17} />{drag ? "Drop" : "Drag"}
