@@ -65,7 +65,9 @@ function ViewMenu({ phone, form, onForm, splits, every }: { phone: boolean; form
   );
 }
 
-export default function WorkingPopup({ problem, shown, parts, title, prompt, steps, model, onClose, toggle, onShowQuestion }: {
+export default function WorkingPopup({ problem, shown, parts, title, prompt, steps, model, onClose, toggle, onShowQuestion, onTop = false }: {
+  /** opened from the large question, so it lies over it */
+  onTop?: boolean;
   /** opens the Enlarged Question (question, givens and picture) over the working; the Question button and the picture both use it */
   onShowQuestion?: () => void;
   problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; parts?: (st: SolveStep | undefined) => PicturePart[] | null;
@@ -121,7 +123,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   const canvasForm = form === "canvas";
   const split = SPLITS.find((x) => x.id === (splitPick ?? (mech?.scene ? "11" : diagram ? "21" : noPicture ? "23" : "32")))!;   // a page's own proportion: a mechanics scene half and half, a drawn picture two thirds, a written page (a tableau, a formulation) three fifths
   return (
-    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
+    <div className={`fixed inset-0 ${onTop ? "z-[62]" : "z-50"} flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3`} onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl [&_.step-badge]:!hidden" style={{ "--new-ink": "#0f172a" } as CSSProperties}>
         <div className={`flex items-center justify-between gap-3 border-b border-slate-200 ${phone ? "py-1.5 pl-4 pr-2" : "px-4 py-3"}`}>
           <div className={phone ? "shrink-0 text-sm font-semibold" : "min-w-0 flex-1 text-sm font-semibold"}>{title}</div>
