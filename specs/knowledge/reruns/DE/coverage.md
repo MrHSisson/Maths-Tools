@@ -82,6 +82,5 @@ Every clause DE1 to DE6 has textbook rows and current and legacy entries (catalo
 ## Not done
 
 - Two rounds of agent audit (current, legacy, books), findings applied; the round 2 fixes are not re-checked. No check by a person.
-- chains.md and styles.md are not written.
-- DE is not yet listed in api/_knowledgeTopics.ts (to be done once chains exist).
+- chains.md and styles.md are written; their check against the pages is not done.
 - The first-pass drafts and Git history were not opened.
