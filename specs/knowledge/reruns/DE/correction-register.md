@@ -72,4 +72,3 @@ Reviewed main at 9a0a20d3. Each point was checked against its page before applyi
 - **D3:** L-32(f)(ii) allocation withdrawn as a scheme error (S2).
 - **D4–D7:** L-21(d)(ii) equivalent answers; L-9(c)(ii) two separate schedules; L-31(e) conditions; C-15(c)(i) spring rolls.
 - **D8–D10:** chain 6 style wording; WE5.1 left in S1 only; earliest starts are lower bounds when levelling.
-
