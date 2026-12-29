@@ -6,6 +6,8 @@ The Decision Maths hub (and the other specification hubs) front page now fits th
 
 The hub cards are redrawn: a small colour dot, the title and one line on the topic, four across when there are more than six. The (i) is gone.
 
+Every At a Glance page is Developing-tools only.
+
 A-level Pure, Statistics and Mechanics (and the four Pure generators) are Developing-tools only, and their cards have a line each.
 
 Agent: Claude Code

@@ -60,7 +60,7 @@ const SUMMARIES: Record<string, string> = {
 const buildChapters = (studio: boolean, dev: boolean): SpecChapter[] => DECISION_CHAPTERS.map(({ toolIds, ...c }) => ({
   ...c,
   summary: SUMMARIES[c.id],
-  glance: studio && c.id === "DB" ? <NetworksGlance /> : dev && glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,   // the others are drafts: Developing-tools mode
+  glance: !dev ? undefined : studio && c.id === "DB" ? <NetworksGlance /> : glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,   // all drafts: Developing-tools mode
   examPlan: EXAM_PLANS[c.id],
   statements: c.statements.map(s => ({ ...s, links: [...oneEach((DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio))), ...reasonLinks(studio, s.ref)] })),
   groups: (DECISION_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map(g => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.filter(r => !(studio && r.tool === "network-flows" && r.sub === "reason")).flatMap(linkOf(studio)) })).filter(g => g.links.length > 0),
