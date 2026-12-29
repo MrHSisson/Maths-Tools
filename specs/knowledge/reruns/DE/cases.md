@@ -1,6 +1,6 @@
 # DE textbook cases: every worked example and exercise question
 
-Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
+Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
 
 Sources: C5 (Cambridge chapter 5, 21 pp), H4 (Hodder chapter 4, 17 pp), O13 and O29 (Oxford chapters 13 and 29, 22 and 20 pp). All 80 pages were viewed as images. Page numbers are PDF positions. Textbook questions carry no marks here. The books print no answers in these extracts, so every result below is this pack's own solution (scripted where numerical), except where it is a printed worked-example value that was checked. Questions are described in our own words. Defect codes (C5-D1 and so on) are defined in books-notes.md.
 
@@ -29,7 +29,7 @@ Some questions with several independent parts have one row per part, so there ar
 | p3–4 WE5.3 | WE5.2 network with durations | Earliest start times | | 0, 0, 3, 4, 4 |
 | p4 WE5.4 | Same | Latest finish times | | Project 11; V 4, W 4, X, Y, Z 11 |
 | p5 WE5.5 | Same | Floats; X's start delayed 5 days | | Floats 1, 0, 3, 1, 0; 13 days; V and X become critical. Display cut off at the right margin (C5-D2) |
-| p9 WE5.6 | Table, 7 activities | Passes, floats; D's start delayed 3; G reaching 52 | Shared float | 46 (B-C-E); 47 (B-C-D-F); G 28 → 52 adds 6; D may then be delayed 8 |
+| p9 WE5.6 | Completed network, 7 activities | Critical path, floats; D's start delayed 3; instead G's duration changed from 13 to 28 | Shared float | 46 (B-C-E); 47 (B-C-D-F); G at 28: project 52, up 6; D may then be delayed 8 |
 | p10 WE5.7 (Y2) | WE5.6 results | Gantt chart at latest starts | Float drawn before the bar | Latest-start chart |
 | p11 WE5.8 (Y2) | Workers per activity | Why 4 workers cannot finish in 46; schedule for 4 | | F and G overlap needs 5; 48 with 4; E needs no workers |
 | p12 WE5.9 (Y2) | Same | Histogram at latest starts; effect of reducing G's duration to 11 minutes | | Peak 5; 4 workers then finish in 46 |
@@ -146,9 +146,9 @@ Page numbers below are PDF positions; printed page = PDF + 408. "Passes" = earli
 | p5–6 Ex 1 | Table, 8 activities (hours) | Network, passes, latest start of one activity | All predecessors immediate | Duration 27; D's latest start 13 |
 | p7–8 Ex 2 | Table, 9 activities | Network, duration, effect of a 5-day overrun on D, E or F | One overrun at a time | 18; overrun gives 23, 19, 18. p7 figure mislabels node B (O13-D1) |
 | p10 13.2 Ex 1 | Network, 10 activities | Total float of each, critical activities | | 22; A-D-I-J. Green note printing E's float is mis-ordered (O13-D2) |
-| p11 Ex 2 | Table, 11 activities | Critical paths | Two critical paths | 15; A-E-F-I and C-D-H-G-I |
+| p11 Ex 2 | Completed network, 11 activities | Critical paths | Two critical paths | 15; A-E-F-I and C-D-H-G-I |
 | p12 Ex 3 | Table, 10 activities | Critical paths; cost to shorten by one day | Activities A–F reducible at £100 a day | 24; A-E-G-J and C-H-I-J, so one activity on each path: £200 |
-| p14 Ex 4 | Table, 8 activities | Duration; effect of C taking 7 days longer | | 29 (B-D-F-H); 31, A becomes critical (A-C-F-H) |
+| p14 Ex 4 | Network with durations, 8 activities | Duration; effect of C taking 7 days longer | | 29 (B-D-F-H); 31, A becomes critical (A-C-F-H) |
 
 ### Exercise 13.1A (p6) and 13.1B (pp8–9)
 
@@ -193,7 +193,7 @@ Page numbers below are PDF positions; printed page = PDF + 408. "Passes" = earli
 | Review Q2 | Network, durations only | Forward pass, duration | H starts with no predecessor and no Start box | 29 |
 | Review Q3 | Network with ES filled | Backward pass | **Figure omits an arrow** (O13-D5): as drawn the printed ES values are impossible | With arrow D→H: 29, matches the printed boxes |
 | Review Q4 | Completed network | Floats, critical activities | | B-D-F-H; floats A2 C5 E10 G15 |
-| p18 Research | Cascade diagram with worker numbers and a histogram, no scale | Level the histogram | Enrichment only; O13 does not teach histograms | Cannot be solved numerically without a time scale; reading columns as equal units the peak can fall from 8 to 6 (J) |
+| p18 Research | Cascade diagram with worker numbers and a histogram, no scale | Level the histogram | Enrichment only; O13 does not teach histograms | Cannot be solved numerically without a time scale; reading columns as equal units the peak can fall from 8 to 6 (J). The printed histogram leaves F out of column four (O13-D6) |
 | Assessment Q1 | Table, 6, no durations | Draw | | [2] printed |
 | Q2 | Table, 12, no durations | Draw | | [3] |
 | Q3 | Table, 13, no durations | Draw | | [4] |

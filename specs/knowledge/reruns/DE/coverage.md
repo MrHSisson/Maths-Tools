@@ -1,6 +1,6 @@
 # DE coverage
 
-Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
+Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
 
 ## Sources read by the record builders
 
@@ -71,13 +71,17 @@ The staffing statement (a histogram never above n means n interchangeable worker
 
 What each auditor read and did not check is stated at the end of its report in [agent-audit/](agent-audit/). The fixer re-viewed only the pages behind the findings.
 
+## Audit round 2
+
+What each auditor read and did not check is stated at the end of its report in [agent-audit/](agent-audit/). The fixer re-viewed only the pages behind the findings and ran two extra scripts (implied arcs in the record entries; O29 29.2 Ex 1c by exhaustive search).
+
 ## By clause
 
 Every clause DE1 to DE6 has textbook rows and current and legacy entries (catalogues §2).
 
 ## Not done
 
-- One round of agent audit (current, legacy, books), findings applied; the fixes are not re-checked. No check by a person.
+- Two rounds of agent audit (current, legacy, books), findings applied; the round 2 fixes are not re-checked. No check by a person.
 - chains.md and styles.md are not written.
 - DE is not yet listed in api/_knowledgeTopics.ts (to be done once chains exist).
 - The first-pass drafts and Git history were not opened.

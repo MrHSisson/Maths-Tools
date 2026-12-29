@@ -1,6 +1,6 @@
 # DE textbooks: how each chapter opens, sums up and mixes practice
 
-Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
+Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
 
 ## How the chapters open
 

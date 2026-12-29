@@ -1,6 +1,6 @@
 # DE critical path analysis: exam record, legacy pack
 
-Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
+Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
 
 ## Sources and conventions
 
@@ -33,6 +33,9 @@ Wrong in the scheme (checked by script and by hand):
 - **L-5 (d):** the levelled chart says B and D may be interchanged. They cannot: E needs B and C and starts at day 8, and with D first B would finish at day 14. The I and H interchange is valid.
 - **L-17 (a):** the scheme network has no arc from B to F, although F follows B (its earliest start of 6 for F depends on it).
 - **L-27 (a):** the scheme network appears to print K's latest finish as 8½, the same as its earliest start; it is 9½ (poor glyphs).
+- **L-19 (a):** the scheme network prints F's latest finish as 13; it is 22.
+- **L-26 (a):** the scheme network omits the arcs E-G and F-H.
+- **L-33 (a):** the scheme network does not join G to the finish node.
 - **L-28 (a):** the scheme network prints I as 14 and 28; it is 28 and 30.
 - **L-29 (a):** the scheme network prints C's earliest start as 5; it is 1.
 - **L-19 (d), L-21 (c), L-26 (c), L-27 (e), L-29 (e):** the printed cascade chart does not match the scheme's own network (details in the entries).
@@ -88,6 +91,7 @@ Near-duplicate pair: L-1 and L-23 use almost the same network and durations (L-1
 Givens (diagram, hours, one worker per activity): `A8; B5; C3<B; D6<A,C; E1<C; F7<B,C; G4<D,E; H6<E,F; I12<G,H; J9<G,H; K1<I,J`
 Own times: finish 34; critical BCFHIK; A 0/11 (3); B 0/5; C 5/8; D 8/17 (3); E 8/15 (6); F 8/15; G 14/21 (3); H 15/21; I 21/33; J 21/33 (3); K 33/34.
 Scheme agrees on all boxes.
+The diagram draws B to F although C (which follows B) also precedes F, so B is implied; the scheme's table in (b) still lists B, C for F with no bracket (S p2), unlike L-23(a), which brackets it.
 
 | Part (marks) | Ask and given aids | Steps and answer | What the scheme awards | Carries forward |
 |---|---|---|---|---|
@@ -285,7 +289,7 @@ Scheme agrees.
 
 Valid alternative layouts: the scheme shows a bars-on-critical-line chart and a one-row-per-activity chart.
 Own check: agrees.
-Report (p67): quite a large number gave ADGJK as a third path; several forgot to state 22. Cascade caused few problems; the main loss was ignoring slack. Explanation not always adequate (F after 12, I and K delayed one day, so 23). Printed defect: both remarks say part (c); the explanation is part (d).
+Report (p67): some gave only one of the two critical paths; quite a large number gave ADGJK as a third path; several forgot to state 22. Cascade caused few problems; the main loss was ignoring slack. Explanation not always adequate (F after 12, I and K delayed one day, so 23). Printed defect: both remarks say part (c); the explanation is part (d).
 
 ### L-13 (11 marks) · Q p24-25 · S p26-27 · R p67
 
@@ -392,7 +396,7 @@ Scheme agrees, reading M as following J, K and L.
 | d (2) | C overruns 3 days: project overrun | C takes 9, E starts 14; overrun 2 | M1; A1 2 days. **SC: 32 scores ½** | |
 | e (3) | C and F both overrun 3 days | F starts 14; finish 35; overrun 5 | M1 A1; A1 5 days. **SC: 35 scores 2/3** | |
 
-Own check: agrees.
+Own check: agrees. Read literally (no arc from K to M), K would have float 4 and (c) would have two answers, D and K, instead of one; this supports reading K as preceding M.
 Printed defects (question figure, p31): the arrows on the arcs from J and L to M point from M back to J and L; **no arc from K to M is drawn**. The scheme network has the same arrows and no K to M arc, but gives K latest finish 27, which treats K as preceding M.
 Report (p67): a significant number failed d and e; some got them right by adding the overruns to their figure.
 
@@ -400,7 +404,8 @@ Report (p67): a significant number failed d and e; some got them right by adding
 
 Givens (diagram, days): `A6; B3; C5; D4<A,B; E8<B,C; F4<D; G9<D,E; H5<E; I11<F,G,H; J3<I; K5<I; L12<J,K`
 Own times: finish 50; critical CEGIKL; A 0/9 (3); B 0/5 (2); C 0/5; D 6/13 (3); E 5/13; F 10/22 (8); G 13/22; H 13/22 (4); I 22/33; J 33/38 (2); K 33/38; L 38/50.
-Scheme network agrees.
+Scheme network agrees except one box.
+Printed defect (S p37): the scheme network prints F's latest finish as 13; it is 22 (13 would give float −1, against F as the greatest float, 8, in (c)).
 
 | Part (marks) | Ask | Steps and answer | What the scheme awards | Carries forward |
 |---|---|---|---|---|
@@ -525,7 +530,8 @@ Report (p68): most scored full marks on a and b; c discriminated; candidates fou
 
 Givens (diagram with arcs without arrowheads, days): `A5; B3<A; C6<A; D4<A; E8<B,C; F7<C,D; G9<E,F; H10<E,F; I15<G; J8<G,H; K13<H; L7<I,J,K`
 Own times: finish 50; critical ACEGIL; A 0/5; B 5/11 (3); C 5/11; D 5/12 (3); E 11/19; F 11/19 (1); G 19/28; H 19/30 (1); I 28/43; J 29/43 (6); K 29/43 (1); L 43/50.
-Scheme network agrees.
+Scheme network values agree.
+Printed defect (S p48): the scheme network draws only the crossing lines E-H and F-G; the arcs E-G and F-H, both in the question figure (Q p41), are missing.
 
 | Part (marks) | Ask | Steps and answer | What the scheme awards | Carries forward |
 |---|---|---|---|---|
@@ -555,7 +561,7 @@ Printed defect (S p50): the scheme network appears to print K's latest finish as
 | f (5) | one extra worker: electrician (cuts electrical work 50%), plumber (plumbing 25%) or joiner (joinery 20%); which, and new minimum | electrician: 10 (B, G not critical); plumber: 9⅝; joiner: 9⅗ → joiner | M1 electrician saves ¾ day on B, G; A1 plumber ⅜ day on C (I); M1 joiner ⅖ day on (H), J; A1 use the joiner, electrical work is not critical; cao 9⅗ | |
 
 Own check: agrees. Two critical paths: ACDEHJKM and ACDEIJKM.
-Printed defects: the scheme network shows no line for several links (B-D, D-E, E-F, J-K) and its fractions are hard to read; the scheme chart (p51) is inaccurate and shows no floats (for example J about 6¾-8 instead of 6½-8½).
+Printed defects: the scheme network shows no line for several links (B-D, D-E, E-F, J-K, J-L) and its fractions are hard to read; the scheme chart (p51) is inaccurate and shows no floats (for example J about 6¾-8 instead of 6½-8½).
 Report (p69): nearly all marks on the first five parts; f challenging, with a number of correct solutions linking the new data to the critical path.
 
 ### L-28 (20 marks) · Q p43-44 · S p52-53 · R p69
@@ -636,7 +642,7 @@ Scheme agrees where legible.
 | e (2) | one helper lost before the start: least delay and how | 1 day: A and B early, then C straight after B | B1 1 day; E1 the method (OE with B and C in sequence instead of together) | |
 
 Valid alternative: any schedule with B and C done one after the other (as printed). Own search: 2 helpers need 48; 1 helper 79.
-Printed defects: no cascade diagram is printed; the scheme network's small figures are broken glyphs and it draws no line from H to I.
+No start rule is stated for the cascade in (d). Printed defects: no cascade diagram is printed; the scheme network's small figures are broken glyphs and it draws no line from H to I.
 Report (p69): routine question, nearly all marks scored.
 
 ### L-32 (17 marks) · Q p47-48 · S p60-61 · R p69
@@ -666,11 +672,12 @@ Own times: finish 10; critical AEH; A 0/3; B 0/2 (1); C 1/3 (1); D 3/8 (1); E 3/
 
 | Part (marks) | Ask | Steps and answer | What the scheme awards | Carries forward |
 |---|---|---|---|---|
-| a (5) | draw an activity network | | marked with b (codes total 11): M1; A1 "Sca"; A3 single start and finish, −1 each error | b-d |
+| a (5) | draw an activity network | | marked with b (codes total 11). The printed column is offset (S p62): the first M1 has no note and "Sca" sits above the A1; pairing uncertain, likely (J) M1 Sca, A1 single start and finish, A3 −1 each error | b-d |
 | b (6) | forward and backward pass, minimum time, critical activities | 10 days; A, E, H | M1 A1 forward pass; M1 A1 backward pass; B1, A1 for the time and critical activities (which code goes with which is not labelled) | c, d |
 | c (3) | complete a cascade chart (A and B given, rows in a fixed order G F C B D H E A), earliest starts | C 1-2, D 3-7, E 3-8, F 1-3, G 3-5, H 8-10 | M1 A2, −1 each error | d |
 | d (2) | at most 5 people, finishing on time: new start times of D, F, G | D 4, F 2, G 8 | B2 (−1) | |
 
+Printed defect (S p62): the scheme's activity-on-node network draws no line from G to the finish node, although a single start and finish is credited.
 Accepted alternatives: the scheme prints both an activity-on-node network (early and late **starts**) and an activity-on-arc network (event times, one dummy from the end of A to the start of E).
 Own check: agrees; an exhaustive search finds only one schedule within 5 people and 10 days, with exactly these starts.
 Report (p69): many scored at least 14 of 16; slips in the backward pass, particularly for B; a few drew every activity from time zero in c; far fewer got d.
@@ -740,6 +747,7 @@ Every SC, no-working, follow-through, withholding and dependency-type condition 
 | L-28 (a)(iv) | answers on the diagram allowed |
 | L-28 (b) | SCA |
 | L-29 (d), L-32 (d) | allowed marked on the diagram |
+| L-33 (a) | "Sca" printed, on M1 or A1 (pairing uncertain, see entry) |
 | L-31 (b) | A1F A1F ft the candidate's labels provided upper and lower figures match |
 | L-31 (d) | helper count can be earned independently |
 | L-31 (e) | OE with B and C sequential |

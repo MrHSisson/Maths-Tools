@@ -1,12 +1,12 @@
 # DE Critical path analysis: current exam record and specification
 
-Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
+Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
 
 Sources: `AS.pdf` (AS Further Mathematics 7366, 2 pages), `spec.pdf` (A level 7367, 1 page), `C.pdf` (questions, 24 pages), `Cm.pdf` (mark schemes and examiner reports, 21 pages). Page numbers are PDF page numbers unless marked printed: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report. All 48 pages of these four files were viewed as page images; `Cm.pdf` p1 is blank.
 
 Every entry was solved from the question pages before `Cm.pdf` was opened. Networks were recomputed by script (forward and backward pass, floats, every critical path), and the two levelling problems by exhaustive search (no splitting of activities). Judgements are marked (J). Questions are described in our own words. People and organisations named in questions are not named.
 
-**Series, year and level:** none is printed on any page of `C.pdf` or `Cm.pdf`. The AS page footer shows version 1.2, 11 January 2018, exams June 2018 onwards (AS p2). No entry can be dated or assigned to AS or A level from the pack. Some scheme tables print assessment objectives as `1.1b` (S p2-13) and others as `AO1.1b` (S p14-18) (J: possibly different papers; not a date).
+**Series, year and level:** none is printed on any page of `C.pdf` or `Cm.pdf`. The AS page header shows version 1.2, 11 January 2018, exams June 2018 onwards (AS p2). No entry can be dated or assigned to AS or A level from the pack. Some scheme tables print assessment objectives as `1.1b` (S p2-13) and others as `AO1.1b` (S p14-18) (J: possibly different papers; not a date).
 
 **Scheme conventions:** `Cm.pdf` prints no general marking guidance and no key to its codes (M1, A1, B1, B1F, A1F, E1, E1F, R1, PI, CAO, FT, OE). No page says what a correct answer with no working earns unless an entry says so. "Scheme silent" means the page says nothing on the point.
 
@@ -33,7 +33,7 @@ Topic and clauses are judgements (J). A level only (J): any part needing DE5 or 
 
 | ID | Marks | Q p | S p | R p | Topic (J) | Clauses (J) |
 |---|---:|---|---|---|---|---|
-| C-1 | 5 | 1 | 2 | 19 | CPA: times; delay | DE2, DE4 |
+| C-1 | 5 | 1 | 2 | 19 | CPA: times; delay | DE2, DE3, DE4 |
 | C-2 | 6 | 2-3 | 3-4 | 19 | CPA: times, float, Gantt | DE2, DE3, DE5 |
 | C-3 | 6 | 4-5 | 5-6 | 19 | CPA: construct; claim | DE1, DE2, DE4 |
 | C-4 | 7 | 6-7 | 6-7 | 19 | CPA: histogram, levelling | DE3, DE5, DE6 |
@@ -47,8 +47,8 @@ Topic and clauses are judgements (J). A level only (J): any part needing DE5 or 
 | C-12 | 6 | 16-17 | 13 | none | CPA: construct; delay | DE1, DE2, DE4 |
 | C-13 | 1 | 17 | 14 | 21 | CPA: duration on a critical path | DE2, DE3 |
 | C-14 | 10 | 18-20 | 14-15 | 21 | CPA: construct, histogram, two workers | DE1, DE2, DE3, DE5, DE6 |
-| C-15 | 9 | 21-22 | 16 | 21 | CPA: meal; clock times; extension | DE1, DE2, DE4 |
-| C-16 | 7 | 23 | 17 | none | CPA: times; shorten; limitation | DE2, DE4 |
+| C-15 | 9 | 21-22 | 16 | 21 | CPA: meal; clock times; extension | DE1, DE2, DE3, DE4 |
+| C-16 | 7 | 23 | 17 | none | CPA: times; shorten; limitation | DE2, DE3, DE4 |
 | C-17 | 3 | 24 | 18 | none | **Minimum spanning tree (topic DB, not DE)** | DB2 |
 
 17 entries. 88 marks as printed on the question paper (89 with the scheme's total for C-6); 85 DE, 3 DB.
@@ -62,6 +62,8 @@ Topic and clauses are judgements (J). A level only (J): any part needing DE5 or 
 Q p1; S p2; R p19.
 
 **Givens.** Drawn network, days. Durations and immediate predecessors: A 3; B 2; C 4 (A); D 3 (A, B); E 5 (A, C, D); F 10 (D); G 2 (C, E); H 4 (D, E, F); I 3 (F); J 2 (G, H, I). ES 0 printed for A and B.
+
+The drawn arcs include three that others imply (A to E, C to G, D to H).
 
 **(a) 3 marks. Ask:** every ES and LF.
 - Steps: forward pass (largest predecessor finish), then backward pass from 22 (smallest successor LF minus duration).
@@ -93,7 +95,7 @@ Q p2-3; S p3-4; R p19.
 - Scheme (S p4): M1 all 10 activities shown and labelled; A1 the 4 critical ones right, on separate rows or all on one row; A1 fully correct with all floats.
 - **Layout:** any row order; the scheme figure gives one row per activity, solid bar with end ticks and dashed float (S p4). Critical activities may share a row (S p4).
 
-**Report (R p19):** (a)(i) nearly 90% both marks. (a)(ii) vast majority; no unit needed "in this series". (b) just over half all 3, nearly 90% at least 2; most common cause of losing marks was drawing a histogram-like diagram with no floats.
+**Report (R p19):** (a)(i) nearly 90% both marks; where both were lost it was often through misapplying the forward and reverse passes. (a)(ii) vast majority; no unit needed "in this series". (b) just over half all 3, nearly 90% at least 2; most common cause of losing marks was drawing a histogram-like diagram with no floats.
 
 ## C-3 (6 marks). Build the network from a table; 20-day claim
 
@@ -154,7 +156,7 @@ Q p8; S p8; R p19-20.
 - When all critical activities lie on one single critical path. Scheme (S p8): E1 exactly that.
 
 **Carries forward:** (a) to (a)(ii), (b), (c)(i).
-**Report (R p19-20):** (a)(i) overwhelming majority at least 2, errors in LF. (a)(ii) almost all. (b) just over half. (c)(i) about one-third; usually only one of the two values, no comparison. (c)(ii) about half; most common correct answer was the single-critical-path one.
+**Report (R p19-20):** (a)(i) overwhelming majority at least 2, errors in LF. (a)(ii) almost all. (b) just over half. (c)(i) about one-third; usually only one of the two values, no comparison. (c)(ii) about half; most common correct answer was the single-critical-path one; the usual failures were a situation in which the claim would not be true, or an incomplete or confused description.
 
 ## C-6 (3 marks on the paper; 4 in the scheme). Critical path; one duration doubled
 
@@ -205,7 +207,7 @@ Q p12-13; S p11; R p20. A level only (J).
 - Option 3: part of K at 27-30, before its earliest start 30 (split 27-30, 40-47): wrong.
 - Option 4: E and F swapped and K at 27-30: wrong.
 - Scheme (S p11): B1 second option. **Bare answer** is the whole answer.
-- **Report (R p20):** fewer students were correct; many chose option 3, the shortest, ignoring the precedence order. No percentage given.
+- **Report (R p20):** fewer students were correct; students were caught out by choosing option 3, the shortest, which ignores the precedence order. No quantity or percentage given for that choice.
 - Note (J): the report's word for the option is "option 3"; option 3 ends at 47, option 4 also shows 47.
 
 ## C-9 (6 marks). Times, critical activities, choose an activity to shorten
@@ -223,7 +225,7 @@ Q p14; S p11-12; R p21.
 - J: new minimum 26 (saves 2). Cutting B, F, H or L saves 1; any other activity saves nothing (script).
 - Scheme (S p12): M1 names J; R1 says a 2-week cut to J cuts the project by 2 weeks.
 
-**Report (R p21):** (a)(i) most got 2, fewer than half all 3 (wrong LFs); best answers added an END node. (a)(ii) just over two-thirds. (b) most chose J; fewer than half explained that every other activity saves at most 1 week.
+**Report (R p21):** (a)(i) most got 2, fewer than half all 3 (wrong LFs); best answers added an END node. (a)(ii) just over two-thirds; wrong critical activities usually followed from wrong times in (a)(i). (b) most chose J; fewer than half explained that every other activity saves at most 1 week.
 
 ## C-10 (2 marks). Missing values on a three-activity network
 
@@ -282,13 +284,13 @@ Q p18-20; S p14-15; R p21. A level for (c) (J).
 - Heights: 0-6: 3; 6-16: 2; 16-22: 3; 22-38: 2; 38-39: 1; 39-47: 2; 47-60: 1.
 - Scheme (S p15): M1 consistent vertical scale, at least 10 labelled regions, a correct critical path on the bottom row, floats condoned but no overhangs; A1 correct histogram.
 
-**(c)(ii) 2 marks. Ask:** effect on the minimum time when two members are assigned to the project (read as only two) (J).
+**(c)(ii) 2 marks. Ask:** effect on the minimum time when two members are assigned to the project (the scheme's instruction reads this as only two members, S p15).
 - A and B cannot both run beside C, so B follows A and the time rises from 60 to **66 days** (optimum by exhaustive search; e.g. A 0-7, C 0-15, B 7-13, D 13-22, G 15-22, F 22-28, E 22-30, I 28-45, H 30-44, J 45-54, K 45-53, L 54-66).
 - Scheme (S p15): M1 notes A and B cannot be done together (implied by Figure 3 or a rise of 6); R1 states the time rises to 66.
 - **Valid alternatives:** other 66-day arrangements exist (J).
 - **Bare answer:** a stated rise of 6 implies the M1 (S p15).
 
-**Printed points:** scheme (c)(i) M1 requires a critical path on the bottom row, but the report says this is not necessary, only good practice (S p15 against R p21): unresolved conflict. The scheme's worked explanation for (c)(ii) has an unclear closing clause about E, F and G (S p15). The question does not say "only" two members (Q p20).
+**Printed points:** scheme (c)(i) M1 requires a critical path on the bottom row, but the report says this is not necessary, only good practice (S p15 against R p21): unresolved conflict. The scheme's worked explanation for (c)(ii) has an unclear closing clause about E, F and G (S p15). The question does not say "only" two members (Q p20), but the scheme's instruction does (S p15).
 **Report (R p21):** (a)(i) nearly all. (a)(ii) many numerical slips, leading to one or three paths in (b). (c)(i) weaker: gaps under rectangles, Gantt charts drawn instead, floats shown. (c)(ii) only a few reached 66; the best used Figure 3 (not required).
 
 ## C-15 (9 marks). Preparing a meal; clock times; added food
@@ -361,5 +363,5 @@ No wrong numerical answer was found in the scheme: every network value, histogra
 
 ## Limits
 
-- One builder, no second check yet. Figures read from 95 dpi page images, with 200-220 dpi zooms of Q p1, 2, 6, 8, 9, 10, 12, 13, 14, 21, 23; the other figures (the printed scheme networks and charts) were read at 95 dpi.
+- Audited by agents, not independently approved (see the correction register). Figures read from 95 dpi page images, with 200-220 dpi zooms of Q p1, 2, 6, 8, 9, 10, 12, 13, 14, 21, 23; the other figures (the printed scheme networks and charts) were read at 95 dpi.
 - Alternative levelled schedules are not listed exhaustively.

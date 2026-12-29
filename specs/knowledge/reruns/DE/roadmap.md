@@ -1,6 +1,6 @@
 # DE Critical path analysis: roadmap
 
-Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
+Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
 
 Entry ids: C-1 to C-17 ([current record](exam-record-current.md)), L-1 to L-33 ([legacy record](exam-record-legacy.md)). Textbook pages are PDF positions: C5 (Cambridge ch 5), H4 (Hodder ch 4), O13 and O29 (Oxford chs 13 and 29). (J) marks a judgement of this folder. "Tested" means a rule was tried by script on random activity networks ([coverage.md](coverage.md)); that is evidence, not a proof. Marking is not covered here: see the entries (and chains.md once written).
 
@@ -23,7 +23,7 @@ A project is a set of **activities**, each with a **duration** and a list of **i
 
 - durations are fixed and known;
 - an activity can start as soon as all its immediate predecessors have finished (no waiting or travel time);
-- as many activities can run at once as the precedences allow, that is, there are **enough workers** (C5 p3 says this);
+- as many activities can run at once as the precedences allow, that is, there are **enough workers** (C5 p3 and O13 p2 say this);
 - once resources are counted (A level): an activity is not interrupted, its workers all start and finish together, any worker can do any activity, equipment is available, unless the question says otherwise (C5 pp10-11; the other books do not list these).
 
 Questions ask students to challenge these: C-3 (are there enough builders?), C-16 (name a limitation).
@@ -32,7 +32,7 @@ Questions ask students to challenge these: C-3 (are there enough builders?), C-1
 
 ### 3.1 Precedence table and network (DE1)
 
-Each activity is a node; arcs show precedence. Draw only immediate predecessors: if A precedes B and B precedes C, no arc A to C is needed (C5 p2; O13 p3). Adding such an implied arc changes no time (tested). Some printed textbook lists and one network include implied predecessors all the same ([books-notes](books-notes.md)). Some books and exams add a zero-duration **Start** or **End** box (H4 p2, O13 p3); C-5, C-9 and C-12 schemes condone an End box, and the C-9 report recommends one. Several activities can finish the project, and then each of them has the project time as latest finish (C-5, C-9, O13 p20 Q5). The reverse task, table from a network, is also asked (C-15(a)(i), L-1(b), L-14, L-23; H4 4.3 Q9).
+Each activity is a node; arcs show precedence. Draw only immediate predecessors: if A precedes B and B precedes C, no arc A to C is needed (C5 p2; O13 p3 leaves such arcs out of its figure without comment). Adding such an implied arc changes no time (tested). Several exam networks and tables include implied ones all the same (current C-1: A-E, C-G, D-H; legacy L-1, L-2, L-9, L-23, L-27), as do some textbook lists and networks ([books-notes](books-notes.md)). So a table read from a diagram lists every activity with an arc drawn into the box: the L-1(b) scheme gives B, C for F with no bracket (S p2), while L-23(a) brackets the B (S p44). Some books and exams add a zero-duration **Start** or **End** box (H4 p2, O13 p3); C-5, C-9 and C-12 schemes condone an End box, and the C-9 report recommends one. Several activities can finish the project, and then each of them has the project time as latest finish (C-5, C-9, O13 p20 Q5). The reverse task, table from a network, is also asked (C-15(a)(i), L-1(b), L-14, L-23; H4 4.3 Q9).
 
 Arcs do not represent events in this convention (C5 p2 and p16 say they do: see the register).
 
@@ -43,7 +43,7 @@ Arcs do not represent events in this convention (C5 p2 and p16 say they do: see 
 - **Latest finish (LF)**: T with no successor, otherwise the smallest **latest start** (LF − duration) of the immediate successors. Work from the end.
 - **Latest start** = LF − duration. **Earliest finish** = ES + duration.
 
-The usual box holds ES, duration, LF (C5 p5, H4 p2, O13 p3, current figures). The two slips to watch: taking a predecessor's LF instead of its earliest finish in the forward pass (5A Q1 in C5 tests this), and wrong latest finishes (reports on C-1, C-5, C-7, C-9). One form of the second: using a successor's earliest start where its latest start is needed (C-7 report: LF of A given as 17, the earliest start of its successor D, instead of 18, the latest start of D).
+The usual box holds ES, duration, LF (C5 p5, H4 p2, O13 p3, current figures). The two slips to watch: taking a predecessor's LF instead of its earliest finish in the forward pass (5A Q1 in C5 tests this), and wrong latest finishes (reports on C-1, C-5, C-7, C-9). One form of the second: using a successor's earliest start where its latest start is needed (the C-7 report says only that LF of A was given as 17 instead of 18; that 17 came from using the earliest start of its successor D, not its latest start, is a likely cause (J), and 17 is also the duration and latest finish of B).
 
 ### 3.3 Float and critical activities (DE3)
 
@@ -71,6 +71,7 @@ For one change with everything else fixed, and unlimited workers:
 | One activity takes k longer, or starts k late | rises by k − float if k > float, otherwise unchanged |
 | the same, k equal to float | T unchanged; that activity becomes critical and the old critical paths stay |
 | the same, k greater than float | every new critical path goes through that activity |
+| Other times, when the overrun is within float | T and the latest finishes of all following activities are unchanged, but the **earliest starts of following activities can rise**; for a longer duration (not a late start) latest finishes of preceding activities can also fall. C-6(b): G (float 5) takes 4 days longer; T stays 30, the earliest starts of I and J become 14, the latest finishes of I and J and both times of K are unchanged, and the latest finish of C falls from 11 to 7. When box times are asked, redo the passes |
 | One activity takes k less | falls by the smaller of k and (T − longest route that avoids it); so **no saving unless it is on every critical path** |
 | Activity dropped, successors still waiting for its predecessors | same as giving it duration 0; T cannot rise (C-7(c): check what now controls the successors) |
 | A precedence removed | T cannot rise |
@@ -79,25 +80,27 @@ For one change with everything else fixed, and unlimited workers:
 
 A new rule must not create a loop. ES, latest start and EF here are the old values.
 
-**Several changes at once: recompute the passes.** The increase is at least the largest single effect and at most the sum of the overruns. It is **not** the largest single effect, and it can be **more than the sum of the single effects**: two delays each within float can together delay the project when they share a chain (tested; O13 13.2B Q2). L-2(d), L-18(e) and L-19(e) ask for two changes.
+**Several changes at once: recompute the passes.** For several **increases**, the increase in T is at least the largest single effect and at most the sum of the overruns. (With a mixture of increases and reductions these bounds need not hold.) It is **not** the largest single effect, and it can be **more than the sum of the single effects**: two delays each within float can together delay the project when they share a chain (tested; O13 13.2B Q2). L-2(d), L-18(e) and L-19(e) ask for two changes.
 
 **Shortening** (C-9(b) and C-16(b) ask which single activity to reduce; neither sets a target time): find, for each candidate, the new longest route; a critical activity may save less than the reduction, or nothing, because another route takes over. To reach a **target time** with several reductions, **every route longer than the target** must lose its excess, including routes that were not critical at first (L-25: J starts with float 1 and must be cut).
 
 **With costs** (books and legacy L-25, L-30; no current entry asks for a cost calculation): compare the possible combinations. Neither short cut is guaranteed to be cheapest: cutting the cheapest way one unit at a time and never undoing a cut, or cutting everything to its minimum and then relaxing (the approach of H4 p6). Counterexamples are in [coverage.md](coverage.md).
 
-**Unknown duration** (L-4(d), C-13, C5 5A Q9, O13 assessment Q9): T is unchanged while the duration is at most LF − ES of that activity; it is non-critical while strictly less.
+**Unknown duration** (L-4(d), C5 5A Q9, C5 Mixed Q6, O13 assessment Q9): take T and the activity's LF as fixed by the routes that do not depend on the unknown (safe when the activity has float at the value used). Then T is unchanged while the duration is at most LF − ES, and the activity is non-critical while strictly less. If the activity is critical at the value used, its LF was set by its own duration: use the shortening row above, as cutting it may lower T or leave it critical. C-13 is the reverse case: the activity is stated to be on the critical path, so its duration equals LF − ES.
 
 ### 3.6 Gantt (cascade) charts (A level, DE5)
 
-One bar per activity against time, starting at ES or at latest start **as the question says**; float drawn as a dashed extension, after an ES bar and before a latest-start bar (C5 p10). Label every bar. Critical activities on one critical path can share a row (C-2, C5 p10, H4 p10, O29 p2); critical activities that run at the same time, on different critical paths, cannot. All-ES and all-LS schedules both obey the precedences, but picking each start separately inside its own window need not (tested): after moving a bar, check its successors. The chart alone does not show the precedences (C5 p10); O29 p3 draws a "fence" to show one.
+One bar per activity against time, starting at ES or at latest start **as the question says**. Where it states no rule (legacy L-19(d), L-21(c), L-26(c), L-31(d)), use earliest starts with float after the bar, as the three printed scheme charts (L-19, L-21, L-26) do. Float is drawn as a dashed extension, after an ES bar and before a latest-start bar (C5 p10). Label every bar. Critical activities on one critical path can share a row (C-2, C5 p10, H4 p10, O29 p2); critical activities that run at the same time, on different critical paths, cannot. All-ES and all-LS schedules both obey the precedences, but picking each start separately inside its own window need not (tested): after moving a bar, check its successors. The chart alone does not show the precedences (C5 p10); O29 p3 draws a "fence" to show one.
+
+**In progress at a given time** (H4 p11; O29 assessment Q4(c), Q5(a)): an activity is certainly taking place between its latest start and its earliest finish (if the first is earlier), and can possibly be taking place anywhere between its ES and its LF.
 
 ### 3.7 Resource histograms (A level, DE5)
 
-An activity may need no workers: it takes time but adds nothing to the histogram, even if it is critical (C5 pp11-12). Height = number of workers in use; time across; blocks labelled with their activity; no float shown; no holes or overhangs (C5 p12). A block can be stepped (C5 p12; C-4 scheme). Assume ES starts unless told otherwise (L-7 asks for latest starts). With no splitting and fixed worker numbers, the area equals the sum of duration × workers whatever the schedule, which checks a drawing.
+An activity may need no workers: it takes time but adds nothing to the histogram, even if it is critical (C5 pp11-12). Height = number of workers in use; time across; blocks labelled with their activity; no float shown; no holes or overhangs, although there may be horizontal gaps (a period with no workers) (C5 p12). Critical activities are usually placed along the bottom (C5 p12 Key point 5.9; not necessary, see the C-14 report). A block can be stepped (C5 p12; C-4 scheme). Assume ES starts unless told otherwise (L-7 asks for latest starts). With no splitting and fixed worker numbers, the area equals the sum of duration × workers whatever the schedule, which checks a drawing.
 
 ### 3.8 Levelling and limited workers (A level, DE6)
 
-**Resource levelling** moves non-critical activities within their float to lower the peak; with a fixed workforce too small for that, activities are delayed and T grows (C5 p12, H4 p11, O29 p8). The specification calls the procedures heuristic; H4 p11 says the result is not guaranteed optimal. A simple rule such as "whenever workers are free, start the most urgent activity" did fail to find the best time in tests.
+**Resource levelling** moves non-critical activities within their float to lower the peak; with a fixed workforce too small for that, activities are delayed and T grows (C5 p12, H4 p11, O29 p8). Levelling does not mean "within float only": in all three current levelling asks (C-4(c), C-8, C-14(c)(ii)) the worker limit is given and the time grows (60 to 96, 45 to 50, 60 to 66), and C-8 calls the longer schedule correctly levelled. None asks for levelling within the original time; legacy L-28(c) and L-33(d) do. The specification calls the procedures heuristic; H4 p11 says the result is not guaranteed optimal. A simple rule such as "whenever workers are free, start the most urgent activity" did fail to find the best time in tests.
 
 Assume no splitting, interchangeable workers and fixed worker numbers. Then:
 
@@ -115,8 +118,9 @@ Assume no splitting, interchangeable workers and fixed worker numbers. Then:
 |---|---|
 | times, critical activities, float | forward pass, backward pass, subtract |
 | critical paths | follow tight arcs only (§3.4); check each sum is T |
-| one delay or overrun | compare with that activity's float |
+| one delay or overrun | for T, compare with that activity's float; for the times of other activities, redo the passes (§3.5: following earliest starts can move even within float) |
 | two or more changes, a removal, a new rule | redo the passes (or use §3.5 for a single new rule) |
+| a clock time or deadline (C-15) | finish = start time + T; latest start of a second chain = finish of the main project minus the length of the chain, added to the start time (25 − 19 = 6 minutes, so 6:36 pm) |
 | which to shorten | test each candidate against all routes, not just the critical one |
 | a claim about the project | give a number or a named route, then say whether the claim holds and under what assumption |
 | can n workers finish in time | look for a timetable; to show they cannot, use a bound or show which activities are forced to overlap; these need not be enough (§3.8), and then argue through the possible placings |

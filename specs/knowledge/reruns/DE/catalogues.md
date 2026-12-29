@@ -1,6 +1,6 @@
 # DE Critical path analysis: catalogues
 
-Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
+Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
 
 C- and L- entries are in [exam-record-current.md](exam-record-current.md) and [exam-record-legacy.md](exam-record-legacy.md); textbook locators are those of [cases.md](cases.md) (PDF pages): C5 Cambridge ch 5, H4 Hodder ch 4 (printed page = PDF + 57), O13 Oxford ch 13 (PDF + 408), O29 Oxford ch 29 (PDF + 884). (J) marks a judgement of this folder.
 
@@ -21,7 +21,7 @@ Clause wording and levels: [roadmap §1](roadmap.md). Current entries are counte
 |---|---|---|---|---|---|
 | DE1 network | yes | yes | 4: C-3, 12, 14, 15 | 18 | C5 pp2-3; H4 pp1-2; O13 pp2-3, 8 |
 | DE2 times | yes | yes | 13: all except C-4, 8, 11 | all 33 (L-22 has no TM code; its part (b), minimum time, needs a forward pass) | C5 pp3-4; H4 pp2-4; O13 pp3-6 |
-| DE3 critical, float | yes | yes | 9: C-2, 4, 5, 6, 7, 9, 11, 13, 14 | 32 (all except L-22) | C5 pp4-9; H4 p5; O13 pp10-13 |
+| DE3 critical, float | yes | yes | 12: C-1, 2, 4, 5, 6, 7, 9, 11, 13, 14, 15, 16 (C-12(b) also uses a float, but amending the network is allowed instead) | 32 (all except L-22) | C5 pp4-9; H4 p5; O13 pp10-13 |
 | DE4 changes | yes | yes | 10: C-1, 3, 5, 6, 7, 9, 11, 12, 15, 16 | 13: L-2, 4, 8, 10, 12, 17, 18, 19, 20, 25, 27, 30, 32 | C5 pp5, 7-9, 12, 14-18; H4 pp5-9; O13 pp7-9, 14-15 |
 | DE5 Gantt, histogram | no | yes | 5: C-2, 4, 7, 8, 14 | 24 | C5 pp9-15; H4 pp10-11; O29 |
 | DE6 levelling, restrictions | no | yes | 3: C-4, 8, 14 | 15: L-1, 3, 5, 9, 11, 15, 20, 21, 23, 26, 28, 29, 31, 32, 33 | C5 pp11-21; H4 pp11-16; O29 pp8-13 |
@@ -68,7 +68,7 @@ No formula is noted as printed on any exam question; questions print the box key
 | Critical path | longest route; may be several, all of length T | H4 p5 note; C5 p3 "longest route" | C-5, C-14(b) |
 | Float can be shared | one delay reduces another activity's room | C5 p9 key point 5.7; O29 p3 | no current entry asks about two delays on one chain (J) |
 | Gantt conventions | ES or latest start as told; float dashed | C5 p10; O29 pp2-3 | C-2, C-7 |
-| Histogram conventions | no holes or overhangs; float not shown | C5 p12 | C-4, C-14 |
+| Histogram conventions | no holes or overhangs (horizontal gaps allowed); float not shown; critical activities usually along the bottom | C5 p12 | C-4, C-14 |
 | Levelling is heuristic | not guaranteed optimal | H4 p11 | spec DE6 |
 | Workers lower bound | ⌈Σ(duration × workers) ÷ T⌉ | H4 p12; C5 5B Q8 | no current entry asks for it (J) |
 | Forced overlap | an activity must run from its latest start to its earliest finish | C5 p11 WE5.8 | C-4(c), C-14(c) (J) |
@@ -80,8 +80,8 @@ Every one of the 147 rows of cases.md is in at least one style (assigned by hand
 | Style | C5 | H4 | O13 | O29 |
 |---|---|---|---|---|
 | S1 Draw the network only (table or words) | p2 WE5.1, p2–3 WE5.2 | — | 13.1B Q1, 13.1B Q2, Review Q1, Ass Q1, Ass Q2, Ass Q3 | — |
-| S2 Table or words to network, then passes and time | p2 WE5.1, 5A Q5, 5A Q6, 5A Q7, MP Q3, MP Q7, MP Q8 | p1–2 Ex 4.1, 4.1 Q1, 4.1 Q2, 4.1 Q3, 4.1 Q4, 4.1 Q5, 4.1 Q6, 4.1 Q7, 4.2 Q6, 4.2 Q7, 4.2 Q8, 4.3 Q1, 4.3 Q2, 4.3 Q3, 4.3 Q4, 4.3 Q5, 4.3 Q6, 4.3 Q7, 4.3 Q10 | p2–4 narrative, p5–6 Ex 1, p7–8 Ex 2, 13.1A Q2a, 13.1A Q2b, 13.1A Q2c, 13.1A Q2d, 13.1A Q2e, 13.1B Q3, 13.1B Q4, 13.2A Q3, 13.2A Q4, 13.2B Q1, 13.2B Q2, 13.2B Q3, 13.2B Q4, Ass Q6, Ass Q7, Ass Q8, Ass Q9, Ass Q10, Ass Q11 | Ass Q3 |
-| S3 Passes or missing box values on a given network | p3–4 WE5.3, p4 WE5.4, 5A Q1, 5A Q2, MP Q9 | 4.3 Q8 | p5–6 Ex 1, 13.1A Q1, 13.2A Q2a, 13.2A Q2b, 13.2A Q2c, Review Q2, Review Q3, Ass Q4, Ass Q5 | Review Q1, Ass Q2, Ass Q4, Ass Q8 |
+| S2 Table or words to network, then passes and time | p2 WE5.1, 5A Q5, 5A Q6, 5A Q7, MP Q2, MP Q5, MP Q7, MP Q8, MP Q10 | p1–2 Ex 4.1, 4.1 Q1, 4.1 Q2, 4.1 Q3, 4.1 Q4, 4.1 Q5, 4.1 Q6, 4.1 Q7, 4.2 Q6, 4.2 Q7, 4.2 Q8, 4.3 Q1, 4.3 Q2, 4.3 Q3, 4.3 Q4, 4.3 Q5, 4.3 Q6, 4.3 Q7, 4.3 Q10 | p2–4 narrative, p5–6 Ex 1, p7–8 Ex 2, 13.1A Q2a, 13.1A Q2b, 13.1A Q2c, 13.1A Q2d, 13.1A Q2e, 13.1B Q3, 13.1B Q4, 13.2A Q3, 13.2A Q4, 13.2B Q1, 13.2B Q2, 13.2B Q3, 13.2B Q4, Ass Q6, Ass Q7, Ass Q8, Ass Q9, Ass Q10, Ass Q11 | 29.1B Q1, 29.1B Q2, 29.1B Q3, 29.1B Q4, 29.2B Q1, 29.2B Q3, 29.2B Q4, Ass Q3, Ass Q7 |
+| S3 Passes or missing box values on a given network | p3–4 WE5.3, p4 WE5.4, 5A Q1, 5A Q2, MP Q3, MP Q9 | 4.3 Q8, 4.3 Q9 | p14 Ex 4, 13.1A Q1, 13.2A Q2a, 13.2A Q2b, 13.2A Q2c, Review Q2, Review Q3, Ass Q4, Ass Q5 | 29.1A Q2b, 29.1A Q2c, 29.1A Q2d, 29.2B Q2, Review Q1, Ass Q1, Ass Q2, Ass Q4, Ass Q8 |
 | S4 Floats, critical activities and paths (read or justify) | p5 WE5.5, p9 WE5.6, 5A Q3, 5A Q4, 5A Q5, 5A Q6, 5A Q7, 5A Q9, 5B Q7, MP Q1, MP Q2, MP Q3, MP Q4, MP Q5, MP Q6, MP Q7, MP Q9, MP Q10 | p5 Ex 4.2 | p10 13.2 Ex 1, p11 Ex 2, p12 Ex 3, 13.1B Q4, 13.2A Q1, 13.2A Q2a, 13.2A Q2b, 13.2A Q2c, 13.2A Q3, 13.2A Q4, 13.2B Q1, 13.2B Q2, 13.2B Q3, Review Q4, Ass Q7, Ass Q8, Ass Q9, Ass Q10, Ass Q11 | p16 Research, Ass Q2, Ass Q3, Ass Q8 |
 | S5 Reverse reading: recover a table, predecessors or what can be deduced | 5A Q2, 5A Q7, 5B Q6 | 4.3 Q8, 4.3 Q9 | — | — |
 | S6 Unknown duration: a condition or range | 5A Q9, MP Q6 | — | Ass Q9 | — |
@@ -117,7 +117,7 @@ L-7 and L-24 ask for a histogram with no restriction on workers; they are in F.
 | NW | draw or complete a network (also durations for new activities) | 4 | 15 |
 | BX | single missing box values | 2 | 1 |
 | TM | forward and backward passes | 10 | 31 |
-| MT | state the minimum time | 2 | 21 |
+| MT | state the minimum time | 1 | 21 |
 | CR | critical path or activities (or list the non-critical) | 6 | 31 |
 | CP | a statement about critical paths | 2 | 0 |
 | FL | float asked | 1 | 13 |
@@ -150,7 +150,7 @@ A code is given for what a part asks; a float or time used only inside a part is
 | C-12 | C | 6 | NW → TM → CH |
 | C-13 | A | 1 | BX |
 | C-14 | F | 10 | NW → TM → CR → HG → LV |
-| C-15 | D | 9 | TB → TM → CL → MT → NW → PP |
+| C-15 | D | 9 | TB → TM → CL → PP → NW → PP |
 | C-16 | C | 7 | TM → SP → CL |
 | L-1 | F | 13 | TM → TB → CR → FL → HG → LV → LV |
 | L-2 | C | 9 | TM → CR → FL → CH |
@@ -184,14 +184,14 @@ A code is given for what a part asks; a float or time used only inside a part is
 | L-30 | C | 19 | NW → TM → CR → MT → SP |
 | L-31 | F | 19 | NW → TM → CR → FL → GT → LV → LV |
 | L-32 | F | 17 | NW → TM → CR → MT → CH → LV → LV |
-| L-33 | F | 16 | NW → TM → CR → MT → GT → LV |
+| L-33 | F | 16 | NW → TM → MT → CR → GT → LV |
 
 ## 7. Diagrams and representations
 
 | Representation | Encodes | Watch for | Examples |
 |---|---|---|---|
 | Precedence table | activity, duration, immediate predecessors, sometimes workers or a description | only immediate predecessors | C-3, C-14, C-15; L-31 |
-| Activity-on-node network, blank or part filled | precedences and durations | arrowheads may be absent (read left to right, L-20, L-21, L-25, L-26); several end boxes; crossing arcs (C-12) | most entries |
+| Activity-on-node network, blank or part filled | precedences and durations | arrowheads may be absent (read left to right, L-20, L-21, L-25, L-26) or wrong (L-18 prints the J to M and L to M arrows backwards and draws no arc from K to M); several end boxes; crossing arcs (C-12) | most entries |
 | Box with three cells (or six) | ES, duration, LF | the middle is duration, not a time | C-5, C-10 |
 | Box with a workers row | workers per activity | | C-4 |
 | Gantt grid / chart | start, duration, float | start rule; label every bar | C-2, C-7; L-4, L-6 |
@@ -209,20 +209,26 @@ Current reports cover C-1 to C-9, C-13 to C-15; legacy reports cover L-1 to L-33
 | Area | Error | Sources |
 |---|---|---|
 | Passes | wrong latest finishes | C-1, C-5, C-7, C-9, L-8, L-10 reports |
-| Passes | a successor's earliest start used where its latest start is needed | C-7 report |
+| Passes | misapplying the forward and reverse passes | C-2 report |
+| Unknown duration | not using latest finish minus earliest start | L-4 report |
+| Float | a few could not calculate or identify it | L-5, L-16 reports |
+| Gantt | drawn inaccurately, or start and finish times not clear | L-19, L-21, L-23 reports |
+| Claims | a situation in which the claim would not be true, or an incomplete or confused description | C-5 report |
+| Passes | a successor's earliest start used where its latest start is needed | C-7 report (the report gives the wrong value; the cause is inferred, J) |
 | Passes | backward-pass slips | L-26, L-33 reports |
 | Passes | arithmetic slips (C-3), carried through the network (C-15) or into the paths (C-14, L-14) | C-3, C-14, C-15 reports; L-14 report |
 | Passes | a latest finish below the earliest start | C-15 report |
 | Passes | confusing latest finish with earliest finish | C5 p4 (warning box) |
 | Critical paths | adding a non-critical path | L-3, L-8, L-9, L-12 reports |
-| Critical paths | missing one of several | L-13 report (also C-14 report: one or three after time slips) |
+| Critical paths | missing one of several | L-12, L-13 reports (also C-14 report: one or three after time slips) |
 | Critical paths | listing activities when paths were asked | L-8 report |
 | Minimum time | not stated | L-6, L-7, L-12, L-10 reports |
 | Claims and changes | float known but the effect not explained with it | C-1 report |
 | Claims | only one of two values, no comparison | C-5 report |
 | Claims | invalid or no reason | C-3 report |
 | Changes | vague, not stating each item asked | C-6 report |
-| Changes | the joint effect of two overruns missed | L-2, L-18 reports |
+| Changes | the joint effect of two overruns missed | L-2 report |
+| Changes | many failed the overrun parts (d) and (e); some succeeded by amending the figure | L-18 report |
 | Changes | new completion time given as the delay | L-10 report |
 | Changes | a speed-up's effect on the project or on other routes and activities not followed through | L-25, L-30 reports |
 | Critical paths | unclear explanation of why activities are critical | L-17 report |

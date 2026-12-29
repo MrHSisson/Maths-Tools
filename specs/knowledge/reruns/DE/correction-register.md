@@ -1,6 +1,6 @@
 # DE correction register
 
-Status: audited once by agents, findings applied, fixes not re-checked; not independently approved.
+Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
 
 Source errors and disagreements that affect how this topic is used. Full lists: [current record](exam-record-current.md), [legacy record](exam-record-legacy.md), [book notes](books-notes.md).
 
@@ -21,7 +21,7 @@ Source errors and disagreements that affect how this topic is used. Full lists: 
 | S11 | C5 pp2, 16 | says arcs represent events | arcs show precedence | p2 and p16 viewed |
 | S12 | C5 p5; O13 pp10, 16; O29 p2 | says the critical activities (or a sequence of them) form a critical path | true only along arcs with earliest finish equal to next earliest start; counterexample in roadmap §3.4 | pages viewed; script |
 | S13 | H4 p12 Ex 4.6 | calls 4 the smallest possible workforce; 6 are needed | a lower bound | page viewed |
-| S14 | O29 pp8-9 Ex 1c | 32 days with 8 workers is not shown to be least | do not quote as a minimum | books record |
+| S14 | O29 pp8-9 Ex 1c | 32 days with 8 workers is not shown to be least: once E may run to day 21 (latest finishes 2 days later), 29 days works | do not quote as a minimum | exhaustive search |
 | S15 | O29 p10 29.2A Q2b | implies splitting is needed to reach 11 workers | 11 is reachable unsplit | books record |
 | S16 | O29 Gantt-only questions (pp8-10, 19) | no precedences shown; answers depend on unstated rules | give a network or table as well | books record |
 | S17 | L-5(d) scheme chart | says B and D may be interchanged; they cannot (E needs B and starts at day 8) | only I and H swap | scheme page viewed |
@@ -30,6 +30,10 @@ Source errors and disagreements that affect how this topic is used. Full lists: 
 | S20 | L-28 scheme network | I printed as 14 and 28 | ES 28, LF 30 | scheme page viewed |
 | S21 | L-29 scheme network | C's earliest start printed as 5 | 1 | scheme page viewed |
 | S22 | O29 p19 assessment Q6c | 8 workers cannot finish in 90 minutes within the float boxes shown | a longer time, which depends on precedences not shown | chart viewed; exhaustive search |
+| S23 | L-19 scheme network | F's latest finish printed as 13 | 22 | scheme page viewed |
+| S24 | L-26 scheme network | the arcs E-G and F-H are missing | as in the question figure | question and scheme pages viewed |
+| S25 | L-33 scheme network | G is not joined to the finish node | G is an end activity | scheme page viewed |
+| S26 | O13 p18 Research | histogram omits F from its fourth column | F covers all of A, B and C | page viewed |
 
 ## Audit round 1 and fixes
 
@@ -39,4 +43,13 @@ Three fresh auditors (current, legacy, books): no blockers; listed discrepancies
 - Legacy 1-12: applied; new scheme defects are S17 to S21.
 - Books 1-7 and the minor locator note: applied; O29-D5 is S22 (rechecked by exhaustive search).
 
-The fixes themselves have not been checked by a second agent.
+The round 1 fixes were then read in round 2.
+
+## Audit round 2 and fixes
+
+Three fresh auditors: no blockers; 14 current, 13 legacy and 10 book discrepancies, plus a minor note in the books report and an order slip (L-33(b)) in the legacy report's coverage. Every finding was checked against its source page or by script and applied; none was rejected. Notes:
+
+- Implied predecessors (legacy 1, books D2): a script over every record entry also found three implied arcs in current C-1; included.
+- Books D6: rechecked by exhaustive search (none with latest finishes as shown or 1 day later; 29 days once they move 2).
+- Books D1: the unknown-duration rule now states its condition; C-13 is described separately.
+- The round 2 fixes have not been checked by another agent.

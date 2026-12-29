@@ -1,6 +1,6 @@
 # DE Critical path analysis: condensed families
 
-Status: a proposal for Harry to change. Grouped by Claude from the current exam record; a script checked that every current DE question is in exactly one family, not that it is the right one. Audited once by agents, findings applied, fixes not re-checked; not independently approved.
+Status: a proposal for Harry to change. Grouped by Claude from the current exam record; a script checked that every current DE question is in exactly one family, not that it is the right one. Audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
 
 A **family** is one idea a student has to use. A **chain** is one question's order of asks and marks. Current questions decide the families. Chains are given here by entry id; chains.md is not yet written.
 
@@ -67,5 +67,9 @@ These appear in the legacy record and in no current question. They add no family
 - A lag after another activity starts (L-17).
 - Speeding up at a cost (L-25, L-30); choosing which extra tradesman to hire (L-27).
 - Two or more overruns together (L-2, L-18, L-19).
+- Which activities could overrun by a stated number of days with no effect (L-20(c), L-32(e)).
+- Rescheduling to meet a worker limit with the finish time unchanged (L-28(c), L-33(d)).
+- The one activity with float above a given value (L-18(c)).
+- Explaining how critical activities are recognised (L-17(d)(ii); the nearest current ask is the justification in C-15(b)(i)).
 - Splitting the list of activities between named workers (L-20, L-21, L-32), or allocating them to three workers (L-29).
 - At most a stated number of activities at once (L-26); minimum number of helpers (L-31).
