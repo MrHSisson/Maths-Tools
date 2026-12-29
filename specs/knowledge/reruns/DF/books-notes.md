@@ -155,7 +155,7 @@ Recap of zero-sum games, play-safe, stable solutions and expectation (pp921-922)
 
 ### Definitions and notation
 - Maximise P = v subject to v ≤ A's expected pay-off against each column, sum of probabilities ≤ 1, all ≥ 0.
-- The sum is written as ≤ 1 so that a slack variable can be added; the slack ends at zero.
+- The sum is written as ≤ 1 so that a slack variable can be added; the slack ends at zero (J: certain only when the value after adding the constant is positive; see roadmap 2.9).
 - B's strategy is found by setting B's expectation against each row of A equal to the value to B.
 
 ### Printed defects

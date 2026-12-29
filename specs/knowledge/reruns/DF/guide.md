@@ -1,6 +1,6 @@
 # DF Game theory for zero-sum games: entry page
 
-Status: **agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **agent-checked (two audit rounds, a chain check and a changed-lines check). The first round found one blocker, since fixed; no later check found one. A last changed-lines check of those fixes found no blocker; the one column label it raised is corrected. Two points from a later audit are fixed; a fresh check found no blocker. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DF. AS covers DF1 to DF5 (pay-off matrices, play-safe strategies, stable solutions, dominance, optimal mixed strategies including graphs). A level adds DF6 (higher order games as linear programmes).
 

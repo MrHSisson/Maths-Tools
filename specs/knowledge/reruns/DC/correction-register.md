@@ -1,6 +1,6 @@
 # DC correction register
 
-Status: built and audited by agents (audit rounds 1 and 2 applied; chain check found no blocker). Not independently approved.
+Status: built and audited by agents. A later audit found two blockers, since fixed, and a fresh check of the changes found nothing further (end of this file). Not independently approved.
 
 Source errors and disagreements that affect how this topic is used. Full lists: [current record](exam-record-current.md), [legacy record](exam-record-legacy.md), [book notes](books-notes.md).
 
@@ -12,7 +12,7 @@ Source errors and disagreements that affect how this topic is used. Full lists: 
 | S2 | C3 p6 key point 3.6 | says every arc of a minimum cut is saturated | true of forward arcs; backward arcs carry their least |
 | S3 | C-7(b) scheme | shows one cut of value 300; there are two | accept both (current record) |
 | S4 | C-11 | cut printed {S,S,B} | read {S,A,B} |
-| S5 | C-17(b) scheme | cut's sink side omits node F | sink side {D,E,F,G,T}. Two other cuts need no forced flow: {S,A,B,C,D,E} / {F,G,T} and {S,A,B,C,D,E,F} / {G,T} each have least flow 12 > 11 (not in the scheme) |
+| S5 | C-17(b) scheme | cut's sink side omits node F | sink side {D,E,F,G,T}. Two other cuts need no forced flow: {S,A,B,C,D,E} / {F,G,T} and {S,A,B,C,D,E,F} / {G,T} each give a lower bound of 12 > 11 (not in the scheme) |
 | S6 | C-17 | part marks sum to 9, total 11; (c)(ii) printed 1, scheme gives 3 | use the printed total 11 and note the split |
 | S7 | C-17(c)(i) scheme diagram | three values missing | SC increase 4, DT decrease 3, FT increase 2 (current record) |
 | S8 | L-23 | the network's maximum is 124; the question asks only for 122 | never quote 122 as the maximum |
@@ -74,3 +74,13 @@ Round 2 (reports dc-a2-current, dc-a2-legacy, dc-a2-books; no blockers). Changed
 ## Chain check (report round-chains)
 
 No blockers. All nine points applied: two over-general lines in styles.md, legacy notes in chains 4, 10 and 16 and at L-34, the legacy list for proving a maximum, one more "to settle" row, and the round 2 lines confirmed. The C-15(a)(ii) "OE" is noted here only. These fixes are not rechecked.
+
+## Later audit (handoff applied 29 Dec 2026)
+
+Findings from a later targeted audit. Each was checked against the page or recomputed before it was applied. A fresh agent then checked the changed lines (agent-audit/round-handoff-changed.md): no blocker and no discrepancy. No current exam answer changed.
+
+| # | Fault | Fix, where, and the check |
+|---|---|---|
+| B1 (blocker) | The lower bound across a cut was called the least flow, as if it could always be reached | roadmap 2.7 and 3, catalogues 4, chains, current record, row S5. Script: 128 cuts give at most 12, a feasible flow of 12 exists, the scheme's cut gives 11 from printed capacities; C p19, Cm p13 |
+| B2 (blocker) | The rule for enlarging one arc assumed a cut that does not cross it forwards | roadmap 2.8. Script on C-14: AD 45, BF 46, BH 45, CH 45; a direct pipe of 100 gives 144 |
+| Source files | No manifest in this folder | manifest.json copied from `specs/knowledge/decision/DC-network-flows/`, committed 21 Dec 2026, before this folder was built. All ten PDFs on Drive match it; the other files were not downloaded |

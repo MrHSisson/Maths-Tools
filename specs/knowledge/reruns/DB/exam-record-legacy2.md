@@ -121,7 +121,7 @@ Status: built and checked by agents; the final check found no blocker. Its small
 - **Givens:** symmetric table for planets M, J, S, N, P in terms of x: MJ 3x+6, MS x+24, MN 2x+17, MP 5x, JS x+4, JN 2x−3, JP 3x−2, SN x+13, SP 2x−1, NP x+6.
 - **(a) [3]** J is nearest to M: x < 9 (against MS), x < 11 (against MN), x > 3 (against MP). B1 B1 B1, −1 for using equals signs; a special case covers reading J→M wrongly (B2).
 - **(b) [3]** For an integer x the nearest neighbour tour is uniquely M J S P N M. At J, S beats N and P: x+4 < 2x−3 gives x > 7; x+4 < 3x−2 gives x > 3. M1 A1, A1.
-- **(c) [5]** Hence x and the tour length: 7 < x < 9, so x = 8; 30+12+15+14+33 = 104. B1 x>3, B1 x<9, B1 x>7, B1 x = 8, B1 104.
+- **(c) [5]** Hence x and the tour length: 7 < x < 9, so x = 8; 30+12+15+14+33 = 104. B1 x>3, B1 x<9, B1 x>7 (2x > 6 ignored), B1 x = 8, B1 104.
 - **Carries:** inequalities from (a) and (b) into (c).
 - **Report:** candidates were led through in stages; nearly all scored some marks and those who followed the instructions scored full marks.
 - **Check:** agrees. **Printed defects:** the scheme's (b) prints the first comparison as x = 4 < (2x−3) instead of x+4.
@@ -190,7 +190,7 @@ Status: built and checked by agents; the final check found no blocker. Its small
 - **Givens:** symmetric table for A to G. A–B..G: 13, 17, 18, 16, 15, 14. B–C..G: 19, 16, 18, 17.5, 16.5. C–D..G: 24, 22, 21.5, 22. D–E..G: 23, 22, 21. E–F, E–G: 20, 19. F–G: 18.
 - **(a)(i) [2]** Total for A B C D E F G A: 131. M1 A1; 117, or a route stopping at G, earns B1.
 - **(a)(ii) [2]** Why an upper bound: it is a tour, it may be improved. B1, E1.
-- **(b) [4]** Nearest neighbour from A: A B D G F E C A = 127. M1 starts and ends at A; m1 visits all; A1 order; B1 127 (special case for a correct route or length without the return earns B2; its wording is garbled).
+- **(b) [4]** Nearest neighbour from A: A B D G F E C A = 127. M1 starts and ends at A; m1 visits all; A1 order; B1 127 (special case: 110, or the correct route ending at C, scores B2; if returning and getting 220, then B1).
 - **(c) [5]** Lower bound ignoring A: tree on B to G (BD16, BG16.5, BF17.5, BE18, BC19) = 87; add 13 and 14; 114. Codes M1, A1 (five edges), B1 87, M1; main line 87+2×13 = 113 "or 87+13+14 = 114", follow-through.
 - **Report:** candidates well prepared; most scored well, very few full marks; many vague answers and simple arithmetic errors in (a)(ii); in (c) many included A, and others made a cycle from B to B and added two shortest distances from B.
 - **Check:** disagrees on the main answer in (c): 114 is the standard bound (J). Optimum 127 (J).
@@ -212,7 +212,7 @@ Status: built and checked by agents; the final check found no blocker. Its small
 - **(a) [3]** Show 376 m for 365 plants (seven rows of 50 and one of 15): along rows 7×49+14 = 357, between rows 7×2 = 14, mains 5. M1, M1, A1.
 - **(b) [1]** Least length for 30 plants: scheme 29+5 = 34 (one row). B1.
 - **(c) [3]** m rows of n plants: m(n−1) + 2(m−1) + 5 = mn+m+3. M1 along rows or between rows; A1 the other; A1 cao.
-- **(d) [2]** x plants in rows of 60: m = x/60, so 61x/60 + 3. M1, A1 cao.
+- **(d) [2]** x plants in rows of 60: m = x/60, so 61x/60 + 3. M1 (or using (c)), A1 cao.
 - **Carries:** (c) into (d).
 - **Report:** a good discriminator, a number scoring full marks; only the most able handled the algebra in (d).
 - **Check:** agrees on (a), (c), (d). (b) is ambiguous (J): 34 is right if the layout is free, but the picture's layout of 30 plants needs 38.
@@ -329,7 +329,7 @@ Status: built and checked by agents; the final check found no blocker. Its small
 - **(a)(i) [2]** Roads driven twice: C D E F (11). M1 any C–F route, A1 the shortest.
 - **(a)(ii) [2]** A route from A, for example A B C D E F E D C E B F A. M1 route with C–F repeated, A1 follow-through.
 - **(a)(iii) [3]** BE must now be cleared once each way: add a second BE; odd B, C, E, F; repeat BC and EF (new length 79 (J)); for example A B E B C D E C B F E F A. B1 two directed BE; M1 route with BE and EB; A1 with BC and EF repeated.
-- **(b) [2]** Draw the graph without lifting the pen or repeating: exactly two odd vertices, so start at C and finish at F, or the reverse. E1, E1 for any two of: start and finish may differ; only C and F are odd; start C finish F. Alternative: write the whole trail, e.g. F A B F E B C E D C (E2).
+- **(b) [2]** Draw the graph without lifting the pen or repeating: exactly two odd vertices, so start at C and finish at F, or the reverse. E1 for any two of: start and finish may differ; only C and F are odd; start C finish F. The second E1 for the third. Alternative: write the whole trail, e.g. F A B F E B C E D C (E2).
 - **Report:** candidates worked with the odd vertices but did not consider the shortest route joining them, the same difficulty arising in (a)(iii); (b) correctly answered.
 - **Check:** agrees; the scheme's three routes are valid. Printed defects: none found.
 
@@ -355,8 +355,8 @@ Status: built and checked by agents; the final check found no blocker. Its small
 
 - **Givens:** network on A to G. AC2, AB1.5, CB0.5, CD4, CE3, DE0.75, DG2, EG1, EF1.5, FG2.5, BF0.75; total 19.5. Odd B, D, F, G.
 - **(a) [2]** Why each road cannot be driven once only: odd vertices, so edges must be repeated. E1, E1.
-- **(b) [2]** The pairings of B, D, F, G. M1 A1.
-- **(c) [3]** Sums of shortest distances: BD+FG = 3+2.5 = 5.5 (BD by B F E D; FG direct or F E G); BF+DG = 0.75+1.75 = 2.5; BG+DF = 3.25+2.25 = 5.5. M1, A1 any correct pair, A1.
+- **(b) [2]** The pairings of B, D, F, G. M1 A1 (noted "any correct pair").
+- **(c) [3]** Sums of shortest distances: BD+FG = 3+2.5 = 5.5 (BD by B F E D; FG direct or F E G); BF+DG = 0.75+1.75 = 2.5; BG+DF = 3.25+2.25 = 5.5. M1, A1 any correct pair, A1 (noted: 1.75 with three pairs listed).
 - **(d) [3]** Route and length: repeat BF and D E G; 19.5+2.5 = 22; for example A B C D E F B F G E D G E C A. M1 route using BF and DG, A1, B1 22.
 - **Carries:** (b) and (c) into (d).
 - **Report:** (a) and (b) well answered, but candidates assumed the direct road is the shortest between odd vertices, giving numerical errors in (c); very few correct answers to (d).
@@ -420,8 +420,8 @@ Status: built and checked by agents; the final check found no blocker. Its small
 ### L2-41 · route inspection, minimum connector and a round tour · 16 marks · Q35, S46–47, no report
 
 - **Givens:** rail network on stations P to W. PQ5, QR5, PS4, PU5, SQ3, QT4, RT4, RW5, ST5, SU5, SV5, TV6, TW4, UV2, VW2; total 64. Odd P, R, S, T, U, W.
-- **(a)(i) [2]** Why at least three tracks are repeated: six odd vertices; pairing them needs at least three. B1 (odd vertices), B1.
-- **(a)(ii) [5]** A shortest inspection that repeats PS or PU: repeat PS, RT and U–V–W (4+4+4); total 76. M1 pairs the six to include PS (or PU), A1 and A1 list pairings, A1 choice with the argument that no pairing can beat 4 per pair.
+- **(a)(i) [2]** Why at least three tracks are repeated: six odd vertices; pairing them needs at least three. B1 (odd vertices), B1; "odd vertices" alone earns just one B1.
+- **(a)(ii) [5]** A shortest inspection that repeats PS or PU: repeat PS, RT and U–V–W (4+4+4); total 76. M1 pairs the six to include PS (or PU), A1 and A1 list pairings, A1 choice with the argument that no pairing can beat 4 per pair. Any sensible short-cut is allowed.
 - **(b) [4]** Minimum connector: UV, VW, QS, PS, QT, RT, WT = 23, with the tree (unique). M1 A1 M1 A1.
 - **(c)(i) [2]** Home is 25 miles from every station; a round trip visiting all stations is at least 25+25+23 = 73. M1.
 - **(c)(ii) [3]** 73 is impossible because the only minimum connector is not a path; replacing QT by QR gives a path of 24, so 74: home P S Q R T W V U home. A1, B1 M1, A1 (codes as split on S47).

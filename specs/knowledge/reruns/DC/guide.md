@@ -1,6 +1,6 @@
 # DC Network flows
 
-Status: built and audited by agents (audit rounds 1 and 2 applied; chain check found no blocker). Not independently approved.
+Status: built and audited by agents. A later audit found two blockers, since fixed; a fresh check of the changes found nothing further. Not independently approved.
 
 AQA Discrete clauses DC1–DC4 (AS 7366) and DC1–DC7 (A level 7367): directed flow networks, cuts, the maximum flow-minimum cut theorem, supersources and supersinks; at A level also augmentation, lower and upper capacities and restricted nodes.
 

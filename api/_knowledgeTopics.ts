@@ -43,13 +43,13 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["DB", {
     title: "Networks",
-    status: "Built and checked by agents; the final check found no blocker. Its small fixes are not rechecked. Not independently approved.",
+    status: "Built and checked by agents. Later audit findings and special-case marks fixed, and changed lines rechecked by an agent. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1", "Exam questions: legacy 1"], ["exam-record-legacy2", "Exam questions: legacy 2"],
       ["cases", "Textbook questions"], ["cases-oxford", "Textbook questions: Oxford"], ["books-notes", "Textbook notes"], ["books-notes-oxford", "Textbook notes: Oxford"], ...end],
   }],
   ["DC", {
     title: "Network Flows",
-    status: "Built and audited by agents (two audit rounds and a chain check; no blocker in the last two). The small fixes after the chain check are not rechecked. Not independently approved.",
+    status: "Built and audited by agents. Later audit findings fixed, including two blockers, and rechecked by an agent. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
@@ -60,9 +60,15 @@ export const readerTopics = new Map<string, Topic>([
       ["exam-record-legacy1b", "Exam questions: legacy 1b"], ["exam-record-legacy2", "Exam questions: legacy 2"], ["cases", "Textbook questions"],
       ["cases-oxford", "Textbook questions: Oxford"], ["books-notes", "Textbook notes"], ["books-notes-oxford", "Textbook notes: Oxford"], ...end],
   }],
+  ["DE", {
+    title: "Critical Path Analysis",
+    status: "Two agent audit rounds and an agent chain check; no blocker found in any; findings applied, the last fixes not yet checked. Not independently approved: no person has approved it.",
+    sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
+      ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
+  }],
   ["DF", {
     title: "Game Theory",
-    status: "Built and checked by agents; the last checks found no blocker. Not independently approved.",
+    status: "Built and checked by agents; the last checks found no blocker. Two later audit points fixed and rechecked by an agent. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],

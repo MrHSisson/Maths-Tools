@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { expect, it } from "vitest";
 import { chapterMatrix, furtherHubs } from "../projectPlan/catalogue";
 import { topicLayers } from "../projectPlan/FurtherMathsProgress";
+import { chapterByCode } from "../tools/ALevel/course";
 import inventory from "../../specs/further-maths-progress.json";
 
 it("tracks each chapter once and links to existing records", () => {
@@ -19,5 +20,7 @@ it("tracks each chapter once and links to existing records", () => {
 
 it("marks extraction only where the rebuilt records exist", () => {
   expect(topicLayers("MC").map(cell => cell.on)).toEqual([true, true, true, true]);
-  expect(topicLayers("DE")[1].on).toBe(false);
+  expect(topicLayers("DE").map(cell => cell.on).slice(0, 2)).toEqual([true, true]);
+  const [aLevelCode] = [...chapterByCode.keys()];
+  expect(topicLayers(aLevelCode)[1].on).toBe(false);
 });

@@ -156,9 +156,9 @@ No formula booklet is among the sources, so whether any of these is supplied in 
 
 | Fact | Where printed | Variants and conditions |
 |---|---|---|
-| Add a constant so entries are non-negative | C6 p17; O30 p922 | H6 p101 asks for strictly positive |
+| Add a constant so entries are non-negative | C6 p17; O30 p922 | H6 p101 asks for strictly positive; non-negative alone allows value 0 (see the next rows) |
 | Value of the original game = value found − constant; strategies unchanged | H6 p101; O30 pp.922-924 | |
-| Maximise the value variable subject to value ≤ expected pay-off against each column, sum of probabilities ≤ 1, all ≥ 0 | C6 pp.17-18; H6 pp.101-102 (the general programme on p102 leaves out v ≥ 0, H6-D6); O30 p923 | the exam writes (column expression) ≥ v (C-2(b), C-5, C-10, C-12); L-23 asks for v ≤ |
+| Maximise the value variable subject to value ≤ expected pay-off against each column, sum of probabilities ≤ 1, all ≥ 0 | C6 pp.17-18; H6 pp.101-102 (the general programme on p102 leaves out v ≥ 0, H6-D6); O30 p923 | the exam writes (column expression) ≥ v (C-2(b), C-5, C-10, C-12); L-23 asks for v ≤. The total is sure to be 1 at an optimum only if the shifted value is positive; if it could be 0, require the total to be 1 (J) |
 | Second form: write the last probability as 1 minus the others | O30 pp.924-925 | no sum row; column rows have non-zero right-hand sides; p1 + p2 ≤ 1 is still needed (O30-D3). Not used by an exam entry |
 | Objective | | m, or m − constant (C6); P = v − k (H6); P = v then subtract (O30, exam) |
 | Simplex: initial tableau, pivot until the objective row has no negative entry | O30 p926; H6 pp.102-103 | C6 quotes package output |

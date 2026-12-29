@@ -230,7 +230,7 @@ Givens: network of seven schools, miles: AB 2, BD 3, AD 4, AC 6, DF 12, DE 4, EF
 **(b)(iii) 1 mark.** Other starts gave 77, 77, 77, 76, 77, 76. Best upper bound 76. B1F, the smaller of 76 and their (b)(i).
 **(c)(i) 4 marks.** Prim from A on Table 2 (E removed): AB 2, BD 3, AC 6, DF 12, FG 20. Matrix layout: circle chosen entries, cross out rows, number the columns 1-6 (A 1, B 2, D 3, C 4, F 5, G 6).
 Scheme: M1 matrix form with 4+ circled values and 4+ lines; A1 C added fourth; B1 any 5 values circled; A1 all circled values and lines (or mirror image), order of vertices clear; omission of G's line condoned.
-**(c)(ii) 3 marks.** Lower bound: 43 + two shortest edges at E (4 and 7) = 54. B1 43; M1 their 43 + 2 different edges from E; A1 54. SC: 54 with no working 2/3.
+**(c)(ii) 3 marks.** Lower bound: 43 + two shortest edges at E (4 and 7) = 54. B1 43 (or the five values added); M1 their 43 + 2 different edges from E; A1 54. SC: 54 with no working 2/3.
 **(c)(iii) 1 mark.** Other deletions gave 50, 48, 52, 51, 56, 64. Best 64. B1.
 **(d) 2 marks.** 64 ≤ T ≤ 76, which must be written in symbols. B1 B1.
 
@@ -315,7 +315,7 @@ Givens: 8×8 symmetric table, pence. A: B 15, C 10, D 12, E 16, F 11, G 14, H 17
 **(a)(i) 4 marks.** Prim from A: AC 10, CH 9, HF 8, CE 10, CD or ED 11 (tie), HG 13, DB 14. M1 5+ edges, no cycles, edges not lengths or vertices, first 4 correct; B1 7 edges; A1 CD (or ED) fifth; A1 all.
 **(a)(ii) 2 marks.** M1 spanning tree with 5+ edges; A1 correct and labelled (either CD or ED).
 **(a)(iii) 1 mark.** 75p. B1.
-**(b) 2 marks.** H leaves: new minimum 70p. Remove CH, HG, HF; add FA and one of GC, GA, GD, GF. M1 that, or a 6-edge spanning tree without H; A1 70. 70 alone scores 2/2.
+**(b) 2 marks.** H leaves: new minimum 70p. Remove CH, HG, HF; add FA and one of GC, GA, GD, GF. M1 that, or a 6-edge spanning tree without H (list or diagram); A1 70. 70 alone scores 2/2.
 
 Report: a problem for "some" candidates, who did not understand Prim or Kruskal and kept looking for a route; better candidates did well. Candidates applied Prim but failed to show which edges, often working inside the table; an explicit statement of the order of choice is wanted. (b): "many" removed two edges instead of three; others gave unexplained numbers.
 Own check: agrees. Own search: two minimum trees on all eight (CD or DE); eight on the seven without H.
@@ -356,7 +356,7 @@ Givens: road network, minutes: PQ 30, QR 20, QU 11, RS 16, PU 14, RU 30, US 10, 
 **(a)(ii) 2 marks.** PR 40, PS 24, PT 26, PU 14, RS 16, RT 28, RU 26, ST 12, SU 10, TU 12. B1 6+ correct above or below the diagonal; B1 all.
 **(b)(i) 4 marks.** Nearest neighbour from Q on the table: Q U S T P R Q = 11 + 10 + 12 + 26 + 40 + 20 = 119. M1 tour visiting vertices once; m1 all; A1 order; B1 119.
 **(b)(ii) 2 marks.** Route with every place passed: Q U S T U P U S R Q. M1 any expansion of TP or PR (PI); A1.
-**(c) 5 marks.** Delete Q: tree PU 14, US 10, SR 16, and UT or ST 12 = 52; add QU 11 and QR 20. Bound 83. M1 spanning tree without Q and 2 different edges from Q; A1 UT or TS in a correct tree; B1 4 edges in a labelled tree without Q; A1 correct two edges; B1 83.
+**(c) 5 marks.** Delete Q: tree PU 14, US 10, SR 16, and UT or ST 12 = 52; add QU 11 and QR 20. Bound 83. M1 spanning tree without Q and 2 different edges from Q (each drawn with vertices labelled, or listed); A1 UT or TS in a correct tree; B1 4 edges in a labelled tree without Q; A1 correct two edges; B1 83.
 
 Report: (a) "many" lost a mark by only checking PUSR is 40; "very few" marks lost in the table. (b): "some" used the diagram despite "on the table"; "many" gave only a number; "most" missed the point of (b)(ii) and repeated (b)(i). (c): method often unclear; "many" reached 83 through unlabelled sums; tree edges and the two edges at Q must be identified.
 Own check: agrees. Own search: true minimum on the table 99.
@@ -395,7 +395,7 @@ DB2. 11 marks. Q p22; S pp30-31; R p91.
 Givens: minutes. AB 12, BC 27, AD 21, AE 22, BE 17, BF 16, CF 21, CG 14, DE 8, EF 18, FG 22, DH 20, EH 20, FI 19, GI 11, HI 6, DJ 25, HJ 10, IJ 9, GJ 26.
 
 **(a) 6 marks.** Kruskal showing order: HI, DE, IJ, IG, AB, CG, BF, BE, FI. Rejected: HJ (10), EF (18). Every weight up to the last one chosen (19) is different, so the tree is unique.
-Scheme: M1 6+ edges in ascending order (one slip condoned); B1 9 edges; A1 IJ third; A1 AB fifth; A1 BF seventh; A1 all.
+Scheme: M1 6+ edges, not just lengths, no cycle, in ascending order (one slip condoned); B1 9 edges; A1 IJ third; A1 AB fifth; A1 BF seventh; A1 all.
 **(b) 1 mark.** 112. B1.
 **(c) 3 marks.** Draw: M1 7+ edges; A1 9 edges; A1 correct.
 **(d) 1 mark.** Prim from B, last edge: CG. B1.
@@ -434,7 +434,7 @@ Givens: miles. BE 10, EI 16, AB 17, BD 11, DE 14, EG 7, HI 14, IK 23, AD 22, DG 
 
 **(a) 6 marks.** Prim from G: GH, GE, HJ, BE, BD, IH, DC, AC, FJ, HK. M1 Prim from any vertex (not Kruskal, not a path), at least 8 edges; B1 10 edges; A1 HJ third; A1 BE fourth; A1 AC eighth; A1 all.
 **(b) 1 mark.** 117. B1.
-**(c) 3 marks.** M1 8+ edges; A1 10 edges; A1 correct and labelled.
+**(c) 3 marks.** M1 8+ edges; A1 10 edges; A1 correct and labelled (may be shown in (a)).
 
 Report: (a) "reasonably well answered" but a "significant number" made minor slips, perhaps from the busy diagram; "a few" lost marks for undecipherable method. (b)/(c): "very few" left the diagram unlabelled.
 Own check: agrees. Note: the report calls the drawing part (b); it is (c).
@@ -460,7 +460,7 @@ Givens: symmetric 5×5 table of distances: AB x+6, AC 2x−4, AD 3x−7, AE 4x�
 **(a)(i) 2 marks.** First edge chosen is AC: show x < 10. From 2x−4 < x+6. M1 an inequality comparing AC with another entry from A; A1 CSO, answer given.
 **(a)(ii) 2 marks.** Two other inequalities: x > 3 (against 3x−7), x > 5 (against 4x−14). B1 B1 (any expression from the table being positive is allowed).
 **(b)(i) 3 marks.** The second vertex chosen from C is D: two inequalities, 2x−1 < 3x−7 and 2x−1 < x+8. M1 (≤ condoned); A1; A1.
-**(b)(ii) 4 marks.** x is an integer: x < 9 (and x > 6); then from D, 2x−2 < 3x−9 gives x > 7; so x = 8. B1 the range; M1 the next inequality; A1 x > 7; B1 x = 8.
+**(b)(ii) 4 marks.** x is an integer: x < 9 (and x > 6); then from D, 2x−2 < 3x−9 gives x > 7; so x = 8. B1 the range (may be earned in (b)(i)); M1 the next inequality (≤ condoned); A1 x > 7; B1 x = 8.
 **(b)(iii) 2 marks.** Length of tour A C D E B A = 8x + 8 = 72. M1; A1 CAO. 72 unsupported scores M0 A0.
 
 Report: inequalities were where "many" failed, often writing equations. (a)(i) well answered, (a)(ii) slightly less. (b)(i) success "usually" led to full marks after; "most" solved the inequality although not asked. (b)(ii) the last major hurdle. In (b)(iii) "many" had the wrong x.
@@ -473,7 +473,7 @@ DB2 (DB1). 10 marks. Q pp25-26; S pp39-41; R p92.
 Givens: 10 vertices, no unit stated. AB 14, BC 8.5, CD 22.5, DE 21, AJ 15, AI 15.5, BI 12, CI 13, CH 16.5, CG 10, DG 25, EG 16, EF 8, IJ 11.5, IH 18, HG 19, GF 20.5.
 
 **(a) 2 marks.** Edges in a minimum spanning tree with (i) 10 vertices: 9; (ii) n vertices: n − 1. B1 each.
-**(b)(i) 5 marks.** Kruskal: EF, BC, CG, JI, BI, AB, GE, CH, DE. M1 7+ edges ascending; A1 BC second; A1 JI fourth; B1 9 edges (may be awarded in (iii)); A1 all.
+**(b)(i) 5 marks.** Kruskal: EF, BC, CG, JI, BI, AB, GE, CH, DE. M1 7+ edges ascending, not lengths alone, no cycle; A1 BC second; A1 JI fourth; B1 9 edges (may be awarded in (iii)); A1 all.
 **(b)(ii) 1 mark.** 117.5. B1.
 **(b)(iii) 2 marks.** M1 7+ edges; A1 correct.
 
@@ -488,7 +488,7 @@ Givens: From row To column. A: B 25, C 20, D 20, E 27, F 25. B: A 15, C 10, D 11
 **(a) 2 marks.** Ask: state a tour (give an example). Any such as ABCDEFA. M1 any closed route starting and ending at one place; A1 all vertices once (diagram accepted).
 **(b)(i) 3 marks.** Nearest neighbour from F, shown to give 95: F D C A B E F. M1; m1; A1. A matrix answer needs the order.
 **(b)(ii) 2 marks.** Interpret 95: E1 it is a tour (upper bound); E1 it may be improved on ("can" is not accepted).
-**(c) 3 marks.** Another tour: F E C A B D F = 88 (first step F to E, B before D). M1; A1 order; B1 88.
+**(c) 3 marks.** Another tour: F E C A B D F = 88 (first step F to E, B before D). M1; A1 order; B1 88. A matrix answer needs the order. In (b)(ii) "it works", "it is possible", "could be improved" and "can't be worse" are accepted.
 
 Report: well known, weakest "often" not completing tours; "very few" matrix answers, a "considerable proportion" of them without order. (a) a "surprising number" described a tour instead of giving one. (b)(i) "usually" right; (b)(ii) a majority said can be improved rather than might; (c) "many" correct.
 Own check: agrees. 88 is the true minimum.
@@ -513,7 +513,7 @@ DB3. 5 marks. Q pp29-30; S p44; R p92.
 Givens (times in minutes): DB 15, DE 15, DI 10, BE 16, EI 8, AB 12, BF 16, EF 16, IF 10, IK 10, AF 30, FK 30, AC 10, CF 19, FG 10, FJ 5, KJ 15, CG 11, GJ 13, CH 10, GH 12, HJ 15; total 308. Shortest D to H is given as 40.
 
 **5 marks (single part).** Odd vertices A, D, H, K: AD 27 + KH 30 = 57; AH 20 + DK 20 = 40; AK 46 + DH 40 = 86. Length 348.
-Scheme: B1 odd vertices; M1 pairings; A2,1,0 totals; B1 348.
+Scheme: B1 odd vertices (may be implied); M1 pairings; A2,1,0 totals; B1 348.
 
 Report: "pleasingly well done", even by those who had not managed part (a).
 Own check: agrees. Note: the report mentions a part (a) but the question printed here has one part only, so it appears to be an extract (J).
@@ -563,10 +563,10 @@ DB3. 11 marks. Q p34; S pp50-51; R p93.
 
 Givens: metres. Circle arcs AB 300, BC 300, CD 290, DA 280; spokes AE, BF, CG, DH 120; inner square EF 30, FG 30, GH 30, HE 20; EI, FI, GI, HI 40. Total 1920 stated.
 
-**(a) 6 marks.** Round trip from A. Odd A, B, C, D: AB 270 (via E, F) + CD 270 = 540; AC 290 + BD 290 = 580; AD 260 + BC 270 = 530. Length 2450. M1 odd vertices; m1 three pairings; A2,1,0; A1F repeat AD and BC; B1.
-**(b) 2 marks.** Start A, finish D: B and C must be paired: 1920 + 270 = 2190. E1, B1 (2190 unsupported E0 B1).
-**(c)(i) 2 marks.** Any start and finish: repeat AD: 2180. E1, B1 (unsupported E0 B1).
-**(c)(ii) 1 mark.** Start at B or C. B1.
+**(a) 6 marks.** Round trip from A. Odd A, B, C, D: AB 270 (via E, F) + CD 270 = 540; AC 290 + BD 290 = 580; AD 260 + BC 270 = 530. Length 2450. M1 odd vertices (may be implied, all of A, B, C, D mentioned); m1 three pairings; A2,1,0; A1F repeat AD and BC (may be implied); B1.
+**(b) 2 marks.** Start A, finish D: B and C must be paired: 1920 + 270 = 2190. E1, B1 (E1 may be implied by the path listed in a route or by adding 270 or 2450 − 260; 2190 unsupported E0 B1).
+**(c)(i) 2 marks.** Any start and finish: repeat AD: 2180. E1, B1 (E1 may be implied by a route or by adding 260 or 2450 − 270; unsupported E0 B1).
+**(c)(ii) 1 mark.** Start at B or C (start B, finish C or reverse condoned). B1.
 
 Report: (a) method well known; "a surprising number" got one of the three totals wrong. Afterwards "a lot of problems": "roughly a third" tried inspection for (b) and (c)(i), about half of them successfully; "another third" tried to trace a route, usually unsuccessfully; the "clear majority" answer to (c)(ii) was A, B, C and D.
 Own check: agrees.
@@ -593,7 +593,7 @@ Givens: From row To column. A: B 8, C 6, D 11. B: A 14, C 13, D 25. C: A 14, B 9
 **(a) 2 marks.** Length of ABCDA: 64. M1 four numbers (in either part); A1.
 **(b) 1 mark.** Length of ADCBA: 52. A1.
 **(c) 4 marks.** Nearest neighbour from A: A C B D A = 6 + 9 + 25 + 26 = 66. M1 tour; M1 all; A1; B1. On a matrix: M1 3 numbers, M1 a 4th in different rows and columns, A1, B1.
-**(d) 1 mark.** Best upper bound: 52. B1F ("part (b)" accepted).
+**(d) 1 mark.** Best upper bound: 52. B1F, their lowest ("part (b)" accepted).
 
 Report: (a), (b) well answered though "some" confused From and To; (c) "usually" well answered, some without a clear tour on the matrix; in (d) 66 was "a common wrong answer".
 Own check: agrees. Own search: true minimum 47.
@@ -607,7 +607,7 @@ Givens: metres, points A-L and shop S. SA 14, SB 16, SC 13, SD 12, AB 27, BC 21,
 **(a)(ii) 1 mark.** 391.
 **(a)(iii) 3 marks.** M1 10+ edges; A1 12; A1.
 **(a)(iv) 2 marks.** With Kruskal, seventh and eighth edges: GF (22), GH (23). B1, B1.
-**(b) 6 marks.** Start and finish at L. Odd E, H, J, K: EH 69 + JK 131 = 200; EJ 93 + HK 106 = 199; EK 129 + JH 142 = 271. Length 1334. E1; M1 two correct sets; A3,2,1,0; B1.
+**(b) 6 marks.** Start and finish at L. Odd E, H, J, K: EH 69 + JK 131 = 200; EJ 93 + HK 106 = 199; EK 129 + JH 142 = 271. Length 1334. E1 (may be implied); M1 two correct sets; A3,2,1,0; B1.
 
 Report: a "minority" still did not show edge order; first three parts "generally" well done; (a)(iv) "often" wrong, BC appearing regularly. (b) "a real advance": the "vast majority" found the three pairings; a "small number" had 6 odd nodes, although the report says the specification allows no more than 4; only a small number added up all the edges instead of using the total.
 Own check: agrees.
@@ -619,7 +619,7 @@ Givens (a): places G, A, N, P, R, symmetric: GA 165, GN 185, GP 65, GR 160, AN 1
 
 **(a)(i) 4 marks.** Nearest neighbour from G: G P A N R G = 620. M1; M1; A1; B1.
 **(a)(ii) 5 marks.** Lower bound deleting G: tree PA 115, AN 155, NR 125 = 395; add GP 65 and GR 160 = 620. M1; m1 A1; m1; A1.
-**(a)(iii) 1 mark.** Conclusion: the minimum is exactly 620 (bounds meet). E1F.
+**(a)(iii) 1 mark.** Conclusion: the minimum is exactly 620 (bounds meet). E1F (their (a)(ii) ≤ T ≤ their (a)(i), if (a)(i) is not below (a)(ii)).
 **(b)** Public transport times, From to To: G: I 20, M 17, V 30. I: G 15, M 32, V 16. M: G 26, I 18, V 21. V: G 19, I 27, M 24.
 - (i) Length of GIMVG: 92. B1.
 - (ii) Length of GVMIG: 87. B1.
@@ -704,10 +704,10 @@ DB3. 11 marks. Q p44; S p66; R p94.
 
 Givens: miles. AB 9, BC 9, two roads AF (12, 20), two roads BE (12, 20), two roads CD (30, 30), FE 11, ED 11. Total 164 stated.
 
-**(a) 6 marks.** Round trip from A. Odd A, C, D, F: AC 18 + DF 22 = 40; AD 32 + CF 30 = 62; AF 12 + CD 30 = 42. Length 204. B1 odd nodes; M1; A2,1,0; B1 repeat AC and DF (may be implied); B1.
+**(a) 6 marks.** Round trip from A. Odd A, C, D, F: AC 18 + DF 22 = 40; AD 32 + CF 30 = 62; AF 12 + CD 30 = 42. Length 204. B1 odd nodes (may be implied); M1; A2,1,0; B1 repeat AC and DF (may be implied); B1.
 **(b) 2 marks.** A to C: repeat DF: 186. B1 (or "subtract AC"), B1.
 **(c)(i) 2 marks.** Any start and finish: repeat AF: 176. B1, B1.
-**(c)(ii) 1 mark.** C or D. B1.
+**(c)(ii) 1 mark.** C or D (may be given in a route). B1.
 
 Report: good discriminator; "many" missed the minimum pairing, shortest distances must be used; (b), (c) "poorly answered", with what looked like random numbers.
 Own check: agrees.
@@ -718,7 +718,7 @@ DB3. 7 marks. Q p45; S p67; R p95.
 Givens: miles. BD 7, DG 10, AB 8, DE 8, GI 4, AE 6, EI 5, AC 7, EF 9, IH 10, CF 7, FH 6. Total 87 stated.
 
 **(a) 1 mark.** Why no closed route uses each road once: odd vertices A, D, F, I. E1.
-**(b) 6 marks.** Find an optimal route from A and state its length. AD 14 + FI 14 = 28; AF 14 + DI 13 = 27; AI 11 + DF 17 = 28. Length 114. M1; A2,1,0; E1 choose the repeat; B1 114; B1 a route (A appears 3 times, B 1, C 2, D 2, E 3, F 2, G 1, H 1, I 2).
+**(b) 6 marks.** Find an optimal route from A and state its length. AD 14 + FI 14 = 28; AF 14 + DI 13 = 27; AI 11 + DF 17 = 28. Length 114. M1; A2,1,0; E1 choose the repeat (may be implied); B1 114; B1 a route (A appears 3 times, B 1, C 2, D 2, E 3, F 2, G 1, H 1, I 2).
 Alternative: many routes are valid; repeated edges are those of the A-F and D-I shortest paths.
 
 Report: (a) "nearly all" right; (b) all three pairings must be shown and the choice justified; some thought all three sums were equal; some who chose correctly could not trace a route; listing vertex orders after the repeats is advised.
@@ -733,7 +733,7 @@ Givens: miles. AB 3, BE 13, BC 6, CE 16, EF 5, AC 9, CF 19, AD 18, CD 20, DF 10,
 **(b) 1 mark.** 100. B1.
 **(c) 3 marks.** Draw. M1 10 edges; A2 (minus one for each error).
 **(d) 2 marks.** Without reworking: the 7th and 8th edges Kruskal would add: DF, HI. B1, B1.
-Scheme for (a): prints "M1, B1 (BE third), B1, A1, M1 A2, B1 10 edges, A1 all" with stray part letters. SCA means Kruskal or no method is not accepted.
+Scheme for (a): prints "M1, B1 (BE third), B1, A1, M1 A2, B1 10 edges, A1 all" with stray part letters. Beside the M1 is printed "SCA Kruskal's (no method)"; (J) Kruskal earns no method mark.
 Printed defect: the (a) mark column on S pp68-69 is garbled and lists more marks than the four available; a stray "or" beside FD.
 
 Report: good source of marks; some trees unlabelled; in (d) a "large number" started again with Kruskal instead of using earlier work.
@@ -892,7 +892,7 @@ Givens: metres. BD 17, DF 14, FH 9, AB 18, BC 6, CD 8, DE 13, EF 19, FG 15, GH 1
 
 **(a)(i) 5 marks.** Kruskal: BC, CD, CE, FH, GH, AC, GI, DF, AM = 109. B1 109; M1 SCA; M1 9 edges (the two marks independent; CE, FH either order); A1 DE not chosen; A1 all correct (the A marks need both M marks).
 **(a)(ii) 2 marks.** Draw the tree. M1 9 edges; A1.
-**(b) 4 marks.** Closed route from M. Odd A, B, H, I: AB 17 + HI 22 = 39 (the other two pairings are each 85). Length 303. B1; E1 rejects the other pairings; M1 264 + 39; A1 CAO.
+**(b) 4 marks.** Closed route from M. Odd A, B, H, I: AB 17 + HI 22 = 39 (the other two pairings are each 85). Length 303. B1; E1 rejects the other pairings (or shows their values); M1 264 + 39; A1 CAO.
 Special cases as printed: "248 with no working 2/4"; a misread with odd set A, B, H, I, M: M1 repeat HB, A1 309.
 
 Report: (a) well done by the majority, some weaker candidates thinking a spanning tree should give a cycle; (b) "poorly answered": many treated it as unrelated and found a route on the four vertices in the table only, earning some credit for the pairing.

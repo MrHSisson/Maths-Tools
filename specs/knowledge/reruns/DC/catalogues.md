@@ -77,7 +77,7 @@ No formula or theorem statement is noted as printed on any exam question in the 
 | Value of a flow | out of S = into T (supernodes included) | O12 p392 | C-3 |
 | Cut value, upper only | Σ upper on arcs source side → sink side (arcs back add 0) | C3 p5; H5 p77; O12 p394; O28 p864 | C-7, C-13, C-15 |
 | Cut value, with lower | Σ upper forwards − Σ lower backwards | C3 p12; H5 p86; O28 p869 | C-6, C-10, L-5, L-10, L-12, L-14 |
-| Least flow across a cut | Σ lower forwards − Σ upper backwards (J) | not stated in the extracts as a formula | C-17(b): the scheme's cut also needs one forced value; two other cuts give 12 from printed lower capacities alone |
+| Lower bound on the flow across a cut | net flow ≥ Σ lower forwards − Σ upper backwards (J); not necessarily attainable for that cut, so a claimed minimum also needs a feasible flow | not stated in the extracts as a formula | C-17(b): the scheme's cut gives 11 from printed capacities and 12 only with the forced BE = 1; two other cuts give 12 directly |
 | Theorem | maximum flow = minimum cut value | C3 p6; H5 p78; O12 p395; O28 p864 | C-2, C-3, C-7, C-9, C-17 |
 | Consequence | flow = cut ⇒ flow is maximum and cut minimum | C3 p7; H5 p78; O12 p395; O28 p864 | C-1, C-9(c), L-32(d) |
 | Supersource/supersink arcs | upper capacity at least the total out of that source / into that sink; but where a supply limit is given (or a demand limit, J) the arc takes the limit, even if smaller. With lower capacities (A level) the arc's lower capacity is the sum of the lowers | C3 p8; H5 p79; O12 p397; supply limits H5 p84 Ex5.2 Q1, Q4 | L-4, C-9, C-15 |
