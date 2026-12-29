@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { ArrowLeftRight, ChevronUp, ChevronDown, Keyboard, Move } from "lucide-react";
+import { createPortal } from "react-dom";
+import { ChevronUp, ChevronDown, Keyboard, Move } from "lucide-react";
 import { padGain } from "./preview";
 
 type Point = { x: number; y: number };
@@ -49,14 +50,47 @@ function ScrollWheel({ scroll }: { scroll: (delta: number) => void }) {
   </div>;
 }
 
-function Trackpad({ move, tap, dragging }: { dragging: boolean; move: (dx: number, dy: number) => void; tap: () => void }) {
+type Gestures = { scroll: (delta: number) => void; zoom: (factor: number) => void };
+
+function Trackpad({ move, tap, dragging, gestures, overlay }: { gestures?: Gestures; overlay?: boolean; dragging: boolean; move: (dx: number, dy: number) => void; tap: () => void }) {
   const contact = useRef<{ id: number; x: number; y: number; start: number; time: number; moved: boolean }>();
+  const fingers = useRef(new Map<number, Point>());
+  const pair = useRef<{ gap: number; y: number; mode?: "scroll" | "zoom" }>();
+  function measure() {
+    const [a, b] = fingers.current.values();
+    return { gap: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), y: (a.y + b.y) / 2 };
+  }
+
   function start(e: PointerEvent) {
+    if (gestures && e.pointerType === "touch") {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (fingers.current.size > 1) {
+        contact.current = undefined;
+        pair.current = measure();
+        return;
+      }
+    }
     if (contact.current || e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     contact.current = { id: e.pointerId, x: e.clientX, y: e.clientY, start: e.timeStamp, time: e.timeStamp, moved: false };
   }
   function slide(e: PointerEvent) {
+    if (gestures && fingers.current.has(e.pointerId)) {
+      fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const prev = pair.current;
+      if (prev && fingers.current.size === 2) {
+        const next = measure();
+        const dy = prev.y - next.y;
+        const spread = Math.abs(next.gap - prev.gap);
+        if (!prev.mode && Math.max(spread, Math.abs(dy)) < 6) return;
+        const mode = prev.mode ?? (spread > 1.5 * Math.abs(dy) ? "zoom" : "scroll");
+        if (mode === "zoom") gestures.zoom(next.gap / prev.gap);
+        else gestures.scroll(dy * 3);
+        pair.current = { ...next, mode };
+        return;
+      }
+    }
     const finger = contact.current;
     if (!finger || finger.id !== e.pointerId) return;
     const dx = e.clientX - finger.x, dy = e.clientY - finger.y;
@@ -70,6 +104,9 @@ function Trackpad({ move, tap, dragging }: { dragging: boolean; move: (dx: numbe
     finger.time = e.timeStamp;
   }
   function finish(e: PointerEvent) {
+    if (fingers.current.delete(e.pointerId)) {
+      pair.current = fingers.current.size === 2 ? measure() : undefined;
+    }
     const finger = contact.current;
     if (!finger || finger.id !== e.pointerId) return;
     contact.current = undefined;
@@ -79,8 +116,8 @@ function Trackpad({ move, tap, dragging }: { dragging: boolean; move: (dx: numbe
   return <div aria-label="Move cursor" role="group"
     onPointerDown={start} onPointerMove={slide} onPointerUp={finish}
     onPointerCancel={finish} onLostPointerCapture={finish} onContextMenu={e => e.preventDefault()}
-    className="grid h-full touch-none place-items-center rounded-2xl border border-slate-300 bg-slate-100 text-center text-xs font-medium text-slate-500 shadow-inner active:bg-indigo-50">
-    <span className="pointer-events-none">{dragging ? "Swipe to drag · Tap to drop" : "Swipe to move · Tap to click"}</span>
+    className={overlay ? "absolute inset-0 touch-none select-none" : "grid h-full touch-none place-items-center rounded-2xl border border-slate-300 bg-slate-100 text-center text-xs font-medium text-slate-500 shadow-inner active:bg-indigo-50"}>
+    {!overlay && <span className="pointer-events-none">{dragging ? "Swipe to drag · Tap to drop" : "Swipe to move · Tap to click"}</span>}
   </div>;
 }
 
@@ -111,11 +148,12 @@ function shortcut(doc: Document, key: string) {
   target.dispatchEvent(new KeyboardEvent("keyup", init));
 }
 
-export function Controls({ landscape, frame, point, move }: {
+export function Controls({ landscape, frame, point, move, dock, slot, zoom }: {
+  dock: boolean; slot: HTMLDivElement | null; zoom: Gestures["zoom"];
   landscape: boolean; frame: React.RefObject<HTMLIFrameElement | null>; point: Point;
   move: (dx: number, dy: number) => void;
 }) {
-  const [left, setLeft] = useState(false);
+
   const [keys, setKeys] = useState(false);
   const [drag, setDrag] = useState<Element>();
   const hover = useRef<Element | null>(null);
@@ -155,23 +193,17 @@ export function Controls({ landscape, frame, point, move }: {
     mouse(target, "click", point, false);
   }
 
-  return <section aria-label="Trackpad controls" onMouseDown={e => e.preventDefault()}
-    className={"select-none flex-none max-h-[90dvh] overflow-auto rounded-3xl border border-slate-200 bg-white/95 p-2 shadow-lg " +
-      (landscape ? "absolute bottom-[max(8px,env(safe-area-inset-bottom))] " + (left ? "left-[max(8px,env(safe-area-inset-left))]" : "right-[calc(4rem+env(safe-area-inset-right))]") : "mx-2 mb-2")}>
-    {keys && <div className="mb-2 grid grid-cols-4 gap-1">
+  const scroll = (delta: number) => scrollAt(frame.current?.contentDocument, point, delta);
+  const shortcuts = keys && <div className={landscape
+    ? "absolute bottom-[max(8px,env(safe-area-inset-bottom))] right-[calc(4rem+env(safe-area-inset-right))] z-[4] grid w-64 grid-cols-4 gap-1 rounded-xl bg-white p-2 shadow-lg"
+    : "mb-2 grid grid-cols-4 gap-1"}>
       {["Escape","Tab"," ","Enter","ArrowLeft","ArrowUp","ArrowDown","ArrowRight"].map((key,i) =>
         <button key={key} className={keyStyle + " !px-1"} onClick={() => {
           const doc = frame.current?.contentDocument;
           if (doc) shortcut(doc, key);
         }}>{["Esc","Tab","Space","Enter","←","↑","↓","→"][i]}</button>)}
-    </div>}
-    <div className="flex gap-1.5">
-      <ScrollWheel scroll={delta => scrollAt(frame.current?.contentDocument, point, delta)} />
-      <div className={landscape ? "w-[min(26vw,200px)]" : "min-w-0 flex-1"}
-        style={{ height: landscape ? "144px" : "clamp(112px, 22dvh, 180px)" }}>
-        <Trackpad move={move} tap={() => press(false)} dragging={!!drag} />
-      </div>
-      <div className="flex w-14 flex-col gap-1.5">
+    </div>;
+  const actions = <>
         <button className={keyStyle + " flex flex-1 flex-col items-center justify-center gap-0.5 !px-1" + (drag ? " !border-indigo-700 !bg-indigo-700 !text-white" : "")}
           aria-pressed={!!drag} onClick={() => press(true)}>
           <Move size={17} />{drag ? "Drop" : "Drag"}
@@ -180,8 +212,28 @@ export function Controls({ landscape, frame, point, move }: {
           aria-label="Shortcuts" aria-expanded={keys} onClick={() => setKeys(!keys)}>
           <Keyboard size={19} />{!landscape && "Keys"}
         </button>
-        {landscape && <button className={keyStyle + " grid flex-1 place-items-center"} aria-label="Switch trackpad side" onClick={() => setLeft(!left)}><ArrowLeftRight size={18} /></button>}
+  </>;
+
+  if (landscape) return <>
+    {dock ? <section aria-label="Side trackpad" className="flex w-[clamp(168px,25vw,288px)] shrink-0 gap-1.5 bg-white p-2">
+      <ScrollWheel scroll={scroll} />
+      <div className="min-w-0 flex-1">
+        <Trackpad move={move} tap={() => press(false)} dragging={!!drag} gestures={{ scroll, zoom }} />
       </div>
+    </section> : <Trackpad overlay move={move} tap={() => press(false)} dragging={!!drag} gestures={{ scroll, zoom }} />}
+    {slot && createPortal(actions, slot)}
+    {slot && shortcuts}
+  </>;
+
+  return <section aria-label="Trackpad controls" onMouseDown={e => e.preventDefault()}
+    className="mx-2 mb-2 max-h-[90dvh] flex-none select-none overflow-auto rounded-3xl border border-slate-200 bg-white/95 p-2 shadow-lg">
+    {shortcuts}
+    <div className="flex gap-1.5">
+      <ScrollWheel scroll={scroll} />
+      <div className="min-w-0 flex-1" style={{ height: "clamp(112px, 22dvh, 180px)" }}>
+        <Trackpad move={move} tap={() => press(false)} dragging={!!drag} />
+      </div>
+      <div className="flex w-14 flex-col gap-1.5">{actions}</div>
     </div>
   </section>;
 }

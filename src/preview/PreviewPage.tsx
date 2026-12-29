@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Controls } from "./Controls";
-import { Touchpad, MousePointer2, ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, Minus, Plus, MoreHorizontal, X } from "lucide-react";
+import { ChevronRight, ChevronLeft, Maximize, Minimize, Touchpad, MousePointer2, ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, Minus, Plus, MoreHorizontal, X } from "lucide-react";
 import { unlockDevMode, useDevMode } from "../devMode";
 import { useProjectPlan } from "../projectPlan/useProjectPlan";
 import { CATEGORIES } from "../registry";
 import { PAGE_BG } from "../shared/colors";
-import { PREVIEW_FRAME } from "../shared/layoutMode";
+import { coarsePointer, PREVIEW_FRAME } from "../shared/layoutMode";
 import { addFlag, customSize, framedPath, PREVIEW_SIZES, scaleOf, sizeOf, type Fit, type PreviewSize } from "./preview";
 
 const tools = CATEGORIES.flatMap(category => category.tools);
@@ -62,7 +62,19 @@ export default function PreviewPage() {
     }
     menu.current?.close();
   }
-  const [trackpad, setTrackpad] = useState(false);
+  const [portraitPad, setPortraitPad] = useState(false);
+  const [landscapePad, setLandscapePad] = useState(coarsePointer);
+  const [dock, setDock] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [slot, setSlot] = useState<HTMLDivElement | null>(null);
+  const [fullscreen, setFullscreen] = useState(!!document.fullscreenElement);
+  const trackpad = landscape ? landscapePad : portraitPad;
+  const hidden = landscape && collapsed;
+  useEffect(() => {
+    const changed = () => setFullscreen(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", changed);
+    return () => document.removeEventListener("fullscreenchange", changed);
+  }, []);
   const [point, setPoint] = useState({ x: size.width / 2, y: size.height / 2 });
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState(() => {
@@ -158,19 +170,25 @@ export default function PreviewPage() {
     </div>
     {trackpad && <MousePointer2 ref={cursor} data-cursor className="pointer-events-none fixed z-[2] fill-indigo-700 text-white drop-shadow-md" size={25} />}
 
-    {trackpad && !editing && flagging === undefined && <Controls key={String(admin)} landscape={landscape} frame={frame} point={point} move={move} />}
-    <nav aria-label="Preview controls" className={`flex shrink-0 items-center justify-evenly bg-white p-1 shadow-sm ${landscape ? "w-14 flex-col overflow-y-auto" : "h-14"}`}>
-      <button className={button + (trackpad ? " bg-indigo-100 text-indigo-800" : "")} aria-label="Trackpad" aria-pressed={trackpad} onClick={() => setTrackpad(!trackpad)}>
+    {trackpad && !editing && flagging === undefined && <Controls key={String(admin) + landscape + dock} landscape={landscape}
+      dock={dock} slot={slot} zoom={factor => setZoom(z => Math.max(1, Math.min(4, z * factor)))} frame={frame} point={point} move={move} />}
+    {hidden ? <button aria-label="Show toolbar" onClick={() => setCollapsed(false)}
+      className="absolute right-[env(safe-area-inset-right)] top-1/2 z-[3] grid h-12 w-8 -translate-y-1/2 place-items-center rounded-l-xl bg-white/90 text-indigo-700 shadow-md">
+      <ChevronLeft size={20} />
+    </button> : <nav aria-label="Preview controls" className={`flex shrink-0 items-center justify-evenly bg-white p-1 shadow-sm ${landscape ? "relative z-[3] w-14 flex-col overflow-y-auto [&>button]:shrink-0 [&>button]:h-[clamp(32px,11dvh,40px)] [&>div>button]:h-[clamp(32px,11dvh,44px)]" : "h-14"}`}>
+      {landscape && <button aria-label="Hide toolbar" className={button} onClick={() => setCollapsed(true)}><ChevronRight size={18} /></button>}
+      <button className={button + (trackpad ? " bg-indigo-100 text-indigo-800" : "")} aria-label="Trackpad" aria-pressed={trackpad} onClick={() => landscape ? setLandscapePad(!trackpad) : setPortraitPad(!trackpad)}>
         <Touchpad size={19} />Pad
       </button>
+      {landscape && trackpad && <div ref={setSlot} onMouseDown={e => e.preventDefault()} className="flex w-full shrink-0 flex-col gap-1 [&>button]:text-[11px]" />}
       <div className={`flex shrink-0 items-center rounded-2xl bg-slate-100 ${landscape ? "flex-col-reverse" : ""}`}>
         <button className={button} aria-label="Zoom out" disabled={zoom <= 1} onClick={() => setZoom(z => Math.max(1, z / 1.25))}><Minus size={18} /></button>
-        <button className={button + " tabular-nums"} aria-label="Reset zoom" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
+        {!landscape && <button className={button + " tabular-nums"} aria-label="Reset zoom" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>}
         <button className={button} aria-label="Zoom in" disabled={zoom >= 4} onClick={() => setZoom(z => Math.min(4, z * 1.25))}><Plus size={18} /></button>
       </div>
       <button className={button} aria-label="Flag a problem" onClick={() => setFlagging({ path: currentPath() ?? path, view })}><Flag size={18} />Flag</button>
       <button className={button} aria-label="More options" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}><MoreHorizontal size={20} />More</button>
-    </nav>
+    </nav>}
 
     <dialog ref={menu} aria-label="Preview options" className="m-auto max-h-[92dvh] w-[min(92vw,400px)] rounded-3xl bg-white p-4 text-slate-800 shadow-xl backdrop:bg-slate-950/30"
       onClick={e => { if (e.target === e.currentTarget) menu.current?.close(); }}>
@@ -180,6 +198,29 @@ export default function PreviewPage() {
         </div>
         <button className={button} aria-label="Close options" onClick={() => menu.current?.close()}><X size={20} /></button>
       </div>
+      {landscape && <>
+        <div role="group" aria-label="Landscape input" className="flex gap-1 rounded-xl bg-slate-100 p-1">
+          {["Screen pad", "Side pad", "Touch"].map((label, i) => {
+            const selected = !landscapePad ? i === 2 : i === Number(dock);
+            return <button key={label} aria-pressed={selected}
+              className={"flex-1 rounded-lg py-2 text-sm font-semibold " + (selected ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600")}
+              onClick={() => {
+                if (i !== 2) setDock(i === 1);
+                setLandscapePad(i !== 2);
+                menu.current?.close();
+              }}>{label}</button>;
+          })}
+        </div>
+        <p className="my-2 text-xs text-slate-600">On the pad, swipe to move and tap to click. Scroll with two fingers or pinch to zoom.</p>
+        <div className="mb-3 flex gap-2">
+          <button className={option + " flex-1"} onClick={() => { setZoom(1); menu.current?.close(); }}>Reset zoom · {Math.round(zoom * 100)}%</button>
+          {document.fullscreenEnabled && <button className={option + " flex-1"} onClick={() => {
+            menu.current?.close();
+            const request = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+            void request.catch(() => setCollapsed(true));
+          }}>{fullscreen ? <><Minimize size={16} />Exit full screen</> : <><Maximize size={16} />Full screen</>}</button>}
+        </div>
+      </>}
       <div role="group" aria-label="Preview as" className="mb-3 flex gap-1 rounded-xl bg-slate-100 p-1">
         {(["Public", "Admin"] as const).map(label => <button key={label}
           disabled={label === "Admin" && !devMode} aria-pressed={view === label}
