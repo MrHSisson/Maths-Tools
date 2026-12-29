@@ -64,7 +64,6 @@ export default function PreviewPage() {
   }
   const [portraitPad, setPortraitPad] = useState(false);
   const [landscapePad, setLandscapePad] = useState(coarsePointer);
-  const [dock, setDock] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const [fullscreen, setFullscreen] = useState(!!document.fullscreenElement);
@@ -170,8 +169,8 @@ export default function PreviewPage() {
     </div>
     {trackpad && <MousePointer2 ref={cursor} data-cursor className="pointer-events-none fixed z-[2] fill-indigo-700 text-white drop-shadow-md" size={25} />}
 
-    {trackpad && !editing && flagging === undefined && <Controls key={String(admin) + landscape + dock} landscape={landscape}
-      dock={dock} slot={slot} zoom={factor => setZoom(z => Math.max(1, Math.min(4, z * factor)))} frame={frame} point={point} move={move} />}
+    {trackpad && !editing && flagging === undefined && <Controls key={String(admin) + landscape} landscape={landscape}
+      slot={slot} zoom={factor => setZoom(z => Math.max(1, Math.min(4, z * factor)))} frame={frame} point={point} move={move} />}
     {hidden ? <button aria-label="Show toolbar" onClick={() => setCollapsed(false)}
       className="absolute right-[env(safe-area-inset-right)] top-1/2 z-[3] grid h-12 w-8 -translate-y-1/2 place-items-center rounded-l-xl bg-white/90 text-indigo-700 shadow-md">
       <ChevronLeft size={20} />
@@ -200,15 +199,14 @@ export default function PreviewPage() {
       </div>
       {landscape && <>
         <div role="group" aria-label="Landscape input" className="flex gap-1 rounded-xl bg-slate-100 p-1">
-          {["Screen pad", "Side pad", "Touch"].map((label, i) => {
-            const selected = !landscapePad ? i === 2 : i === Number(dock);
-            return <button key={label} aria-pressed={selected}
+          {[true, false].map(usePad => {
+            const selected = landscapePad === usePad;
+            return <button key={String(usePad)} aria-pressed={selected}
               className={"flex-1 rounded-lg py-2 text-sm font-semibold " + (selected ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600")}
               onClick={() => {
-                if (i !== 2) setDock(i === 1);
-                setLandscapePad(i !== 2);
+                setLandscapePad(usePad);
                 menu.current?.close();
-              }}>{label}</button>;
+              }}>{usePad ? "Screen pad" : "Touch"}</button>;
           })}
         </div>
         <p className="my-2 text-xs text-slate-600">On the pad, swipe to move and tap to click. Scroll with two fingers or pinch to zoom.</p>

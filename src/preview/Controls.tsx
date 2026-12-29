@@ -148,8 +148,8 @@ function shortcut(doc: Document, key: string) {
   target.dispatchEvent(new KeyboardEvent("keyup", init));
 }
 
-export function Controls({ landscape, frame, point, move, dock, slot, zoom }: {
-  dock: boolean; slot: HTMLDivElement | null; zoom: Gestures["zoom"];
+export function Controls({ landscape, frame, point, move, slot, zoom }: {
+  slot: HTMLDivElement | null; zoom: Gestures["zoom"];
   landscape: boolean; frame: React.RefObject<HTMLIFrameElement | null>; point: Point;
   move: (dx: number, dy: number) => void;
 }) {
@@ -215,12 +215,7 @@ export function Controls({ landscape, frame, point, move, dock, slot, zoom }: {
   </>;
 
   if (landscape) return <>
-    {dock ? <section aria-label="Side trackpad" className="flex w-[clamp(168px,25vw,288px)] shrink-0 gap-1.5 bg-white p-2">
-      <ScrollWheel scroll={scroll} />
-      <div className="min-w-0 flex-1">
-        <Trackpad move={move} tap={() => press(false)} dragging={!!drag} gestures={{ scroll, zoom }} />
-      </div>
-    </section> : <Trackpad overlay move={move} tap={() => press(false)} dragging={!!drag} gestures={{ scroll, zoom }} />}
+    <Trackpad overlay move={move} tap={() => press(false)} dragging={!!drag} gestures={{ scroll, zoom }} />
     {slot && createPortal(actions, slot)}
     {slot && shortcuts}
   </>;
