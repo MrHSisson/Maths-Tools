@@ -60,6 +60,12 @@ export const readerTopics = new Map<string, Topic>([
       ["exam-record-legacy1b", "Exam questions: legacy 1b"], ["exam-record-legacy2", "Exam questions: legacy 2"], ["cases", "Textbook questions"],
       ["cases-oxford", "Textbook questions: Oxford"], ["books-notes", "Textbook notes"], ["books-notes-oxford", "Textbook notes: Oxford"], ...end],
   }],
+  ["DE", {
+    title: "Critical Path Analysis",
+    status: "Built and audited by agents. Not independently approved.",
+    sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
+      ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
+  }],
   ["DF", {
     title: "Game Theory",
     status: "Built and checked by agents; the last checks found no blocker. Two later audit points fixed and rechecked by an agent. Not independently approved.",
