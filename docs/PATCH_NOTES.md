@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-29 — Overview pages fill the screen
+
+The Decision Maths hub (and the other specification hubs) now grows with a bigger screen instead of staying one size in the middle; phone and 1366×768 are unchanged.
+
+Agent: Claude Code
+Notes: `usePageScale()` in `src/shared/pageFit.ts`.
+
 ## 2026-12-29: exam family pages for all twelve topics
 
 - **New hidden pages:** Networks, Network Flows, Critical Path and Dimensional Analysis now have an exam families page, so every Decision and Mechanics topic has one. Each has a slot for every family and chain, with no questions built. Developing-tools mode only.
