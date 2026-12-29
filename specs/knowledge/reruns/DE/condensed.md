@@ -2,7 +2,7 @@
 
 Status: a proposal for Harry to change. Grouped by Claude from the current exam record; a script checked that every current DE question is in exactly one family, not that it is the right one. Two agent audit rounds, findings applied, last fixes not yet checked; not independently approved.
 
-A **family** is one idea a student has to use. A **chain** is one question's order of asks and marks. Current questions decide the families. Chains are given here by entry id; chains.md is not yet written.
+A **family** is one idea a student has to use. A **chain** is one question's order of asks and marks. Current questions decide the families. Chains are given here by entry id; the question chains are in [chains.md](chains.md).
 
 ## Coverage: 16 of 16 current DE questions
 

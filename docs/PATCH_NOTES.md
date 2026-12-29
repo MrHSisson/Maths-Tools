@@ -36,10 +36,27 @@ Keep the split even when a session only touches one.
 - **DB Networks:** the rule for how many arcs a route must repeat now separates closed, fixed-end and free-end routes. Five smaller fixes: special-case marks on L1-3, L1-5, L1-6 and L1-23, the two marks on L2-32(b), and when a deletion bound is guaranteed.
 - **DC Network flows:** a lower bound from a cut is no longer called the least flow, and the rule for enlarging one pipe now says when there is no limit. Added the source manifest (the 21 Dec baseline; all ten PDFs match).
 - **DF Game theory:** the condition on one final mark in L-2, and when the probability total must equal 1.
-- **Checked:** against the source pages or by script, by the session that made the fixes. A fresh agent then checked the changed lines: one blocker (two DB open-route counts written as exact when they are lower bounds) and seven discrepancies, all fixed. Those last corrections were not rechecked. No current exam answer changed.
+- **Checked:** against the source pages or by script, by the session that made the fixes. A fresh agent then checked the changed lines: one blocker (two DB open-route counts written as exact when they are lower bounds) and seven discrepancies, all fixed. Those corrections were rechecked later the same day. No current exam answer changed.
+
+## 2026-12-29: Critical path analysis knowledge base (DE)
+
+- **New topic on the Knowledge Base tab:** DE, the last Decision topic. Roadmap, catalogues, exam records, textbook cases, 16 question chains and styles, from 17 current and 33 legacy exam entries and four textbook chapters.
+- **Checked by agents:** two audit rounds, a chain check and a changed-lines check, none finding a blocker. Five small points from the last check were fixed and not rechecked. No person has approved it.
+- **DB legacy marks:** the mark schemes' special cases were added to the legacy summaries, then checked.
 
 Agent: Claude Code
 Notes: see the correction register in each topic folder.
+
+## 2026-12-28 — Trackpad for Bigger screen preview
+
+In /preview, tap the trackpad to show a cursor. Swipe to move, lift to stop and tap to click. Drag the wheel on the left or tap its arrows to scroll under the cursor. Faster swipes travel farther. The wider pad has a single Drag button that changes to Drop. Tap the pad to drop or use the button. Zoom follows the cursor. On touch phones in landscape, swipe anywhere to move the cursor, tap to click, use two fingers to scroll and pinch to zoom. The chevron hides or restores the toolbar. Select Touch under More to interact directly with the page. The keyboard button sends Escape, Tab, Space, Enter and arrow keys to the page.
+
+Use More for tools, sizing, fit and navigation. Tap the zoom percentage to reset. The cursor keeps its orientation and runs off the edge without shrinking the preview. Under More → Screen size, choose Add or manage sizes to save browser viewport dimensions on this device. Shared links include the dimensions.
+
+The preview opens in Public view. Under More, signed-in reviewers can switch between Public and Admin. Both views save flags through the reviewer’s session and record the view.
+
+Agent: Codex
+Notes: Simulated input cannot reproduce every browser hover or native drag. Physical iPhone testing is outstanding.
 
 ## 2026-12-27: DC Network flows knowledge base
 

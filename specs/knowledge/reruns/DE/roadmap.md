@@ -2,7 +2,7 @@
 
 Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
 
-Entry ids: C-1 to C-17 ([current record](exam-record-current.md)), L-1 to L-33 ([legacy record](exam-record-legacy.md)). Textbook pages are PDF positions: C5 (Cambridge ch 5), H4 (Hodder ch 4), O13 and O29 (Oxford chs 13 and 29). (J) marks a judgement of this folder. "Tested" means a rule was tried by script on random activity networks ([coverage.md](coverage.md)); that is evidence, not a proof. Marking is not covered here: see the entries (and chains.md once written).
+Entry ids: C-1 to C-17 ([current record](exam-record-current.md)), L-1 to L-33 ([legacy record](exam-record-legacy.md)). Textbook pages are PDF positions: C5 (Cambridge ch 5), H4 (Hodder ch 4), O13 and O29 (Oxford chs 13 and 29). (J) marks a judgement of this folder. "Tested" means a rule was tried by script on random activity networks ([coverage.md](coverage.md)); that is evidence, not a proof. Marking is not covered here: see the entries and [chains.md](chains.md).
 
 ## 1. What is in the topic
 
@@ -86,7 +86,7 @@ A new rule must not create a loop. ES, latest start and EF here are the old valu
 
 **With costs** (books and legacy L-25, L-30; no current entry asks for a cost calculation): compare the possible combinations. Neither short cut is guaranteed to be cheapest: cutting the cheapest way one unit at a time and never undoing a cut, or cutting everything to its minimum and then relaxing (the approach of H4 p6). Counterexamples are in [coverage.md](coverage.md).
 
-**Unknown duration** (L-4(d), C5 5A Q9, C5 Mixed Q6, O13 assessment Q9): take T and the activity's LF as fixed by the routes that do not depend on the unknown (safe when the activity has float at the value used). Then T is unchanged while the duration is at most LF − ES, and the activity is non-critical while strictly less. If the activity is critical at the value used, its LF was set by its own duration: use the shortening row above, as cutting it may lower T or leave it critical. C-13 is the reverse case: the activity is stated to be on the critical path, so its duration equals LF − ES.
+**Unknown duration** (L-4(d), C5 5A Q9, C5 Mixed Q6, O13 assessment Q9): take T and the activity's LF as fixed by the routes that do not depend on the unknown (safe when the activity has float at the value used). Then T is unchanged while the duration is at most LF − ES, and the activity is non-critical while strictly less. If the activity is critical at the value used, T was set by a route through it: use the shortening row above, as cutting it may lower T, or leave T unchanged with the activity no longer critical. C-13 is the reverse case: the activity is stated to be on the critical path, so its duration equals LF − ES.
 
 ### 3.6 Gantt (cascade) charts (A level, DE5)
 
