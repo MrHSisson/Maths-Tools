@@ -78,9 +78,9 @@ For one change with everything else fixed, and unlimited workers:
 | New rule "Y cannot start until X has finished, plus a wait w" | rises by (EF of X + w) − (latest start of Y) if that is positive (w may be 0) |
 | New rule "Y cannot start until w after X **starts**" | rises by (ES of X + w) − (latest start of Y) if positive (L-17(e)) |
 
-**Two meanings of a late start.** Say which is meant before redoing the backward pass. The effect on T is the same; the earlier activities' latest finishes are not.
+**Two meanings of a late start.** Say which is meant before redoing the backward pass. The effect on T is the same; the earlier activities' latest finishes can differ.
 - **A wait after the predecessors finish** counts as extra duration. Cambridge does this (C5 p9 WE5.6, times in minutes): D starting 3 late is D lasting 12 instead of 9, T goes from 46 to 47 and A's latest finish from 26 to 24. A wait of 2, within D's float, leaves T at 46 and still brings A's latest finish to 24 (our test, not a printed exercise).
-- **A fixed earliest clock time** ("D cannot start before minute 26") leaves D lasting 9. Its latest start and A's latest finish stay at 26.
+- **A fixed earliest clock time** ("D cannot start before minute 26") leaves D lasting 9. Its latest start and A's latest finish stay at 26 while the wait is within D's float ("not before 27" gives T = 47 and lets A finish at 27). The critical-path statements (table rows 2 and 3, and §3.4) are for the extra-duration meaning: with a fixed clock time the delayed activity can have float 0 while no chain of durations from the start adds to T, unless the wait is counted in the chain.
 
 A new rule must not create a loop. ES, latest start and EF here are the old values.
 
