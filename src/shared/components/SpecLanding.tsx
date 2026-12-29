@@ -278,7 +278,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
   };
   // the front page needs a header and one row of cards for every three or four chapters; it fits the window, and a chapter page (which scrolls anyway) keeps its size
   const columns = p.chapters.length > 6 ? 4 : 3, rows = Math.ceil(p.chapters.length / columns);
-  const scale = usePageScale({ width: 1200, height: 190 + rows * 206, shrink: view.kind === "home" });
+  const scale = usePageScale({ width: 1200, height: 160 + rows * 206, shrink: view.kind === "home" });
   const [section, setSection] = useState<SectionKey | null>(null);   // the chapter's open section: null until picked, then the first one that has something
   useEffect(() => { window.scrollTo(0, 0); setSection(null); }, [view]);
   // a tool opened from this hub comes back to the chapter it was opened from
@@ -303,11 +303,19 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
 
   return (
     <div className="min-h-screen" style={{ background: "linear-gradient(180deg, #eef2ff 0%, #f1f5f9 45%, #e8edf5 100%)" }}>
-      <div className={`mx-auto flex flex-col ${view.kind === "home" ? "max-w-[1600px]" : showGlance ? "max-w-7xl print:max-w-none print:p-0" : "max-w-3xl"} ${phone ? "px-4 py-4" : "px-8 py-6"} print:![zoom:1]`} style={{ zoom: scale, minHeight: view.kind === "home" && !phone ? `calc(100dvh / ${scale})` : undefined }}>
+      <div className={`mx-auto flex flex-col ${view.kind === "home" ? "max-w-[1600px]" : showGlance ? "max-w-7xl print:max-w-none print:p-0" : "max-w-3xl"} ${phone ? "px-4 py-4" : view.kind === "home" ? "px-6 py-4" : "px-8 py-6"} print:![zoom:1]`} style={{ zoom: scale, minHeight: view.kind === "home" && !phone ? `calc(100dvh / ${scale})` : undefined }}>
         {view.kind === "home" ? (
-          <button onClick={() => { window.location.href = "/"; }} className="mb-3 inline-flex items-center gap-1.5 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
-            <Home size={16} /> Home
-          </button>
+          // the top bar, like a tool's header card: Home, then the title
+          <header className="flex items-center gap-3 rounded-2xl bg-white px-3 py-3 shadow-md ring-1 ring-slate-200 sm:gap-4 sm:px-4">
+            <button onClick={() => { window.location.href = "/"; }} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl px-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+              <Home size={18} /> Home
+            </button>
+            <span className="h-9 w-px shrink-0 bg-slate-200" aria-hidden />
+            <div className="min-w-0">
+              <h1 className="text-2xl font-semibold leading-tight tracking-tight text-slate-900">{titleCase(p.title)}</h1>
+              <p className="text-sm text-slate-500">{p.subtitle}</p>
+            </div>
+          </header>
         ) : (
           <button onClick={back} className="mb-3 inline-flex items-center gap-1 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
             <ChevronLeft size={16} /> {p.title}
@@ -316,9 +324,6 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
 
         {view.kind === "home" && (
           <>
-            <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{titleCase(p.title)}</h1>
-            <p className="mt-1 text-slate-600">{p.subtitle}</p>
-
             {/* more than six chapters sit four across, so seven make two rows rather than leaving one card on its own */}
             <div className={`mt-6 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:flex-1 ${columns === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`} style={{ maxHeight: phone ? undefined : rows * 320 }}>
               {p.chapters.map((c, ci) => {
