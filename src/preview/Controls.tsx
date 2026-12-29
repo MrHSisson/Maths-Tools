@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { ArrowLeftRight, Keyboard, MousePointer2 } from "lucide-react";
+import { ArrowLeftRight, Keyboard, Move } from "lucide-react";
 import { padGain } from "./preview";
 
 type Point = { x: number; y: number };
 const keyStyle = "rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm active:bg-indigo-100 min-h-10";
 
-function Trackpad({ move, tap }: { move: (dx: number, dy: number) => void; tap: () => void }) {
+function Trackpad({ move, tap, dragging }: { dragging: boolean; move: (dx: number, dy: number) => void; tap: () => void }) {
   const contact = useRef<{ id: number; x: number; y: number; start: number; time: number; moved: boolean }>();
   function start(e: PointerEvent) {
     if (contact.current || e.button !== 0) return;
@@ -36,7 +36,7 @@ function Trackpad({ move, tap }: { move: (dx: number, dy: number) => void; tap: 
     onPointerDown={start} onPointerMove={slide} onPointerUp={finish}
     onPointerCancel={finish} onLostPointerCapture={finish} onContextMenu={e => e.preventDefault()}
     className="grid h-full touch-none place-items-center rounded-2xl border border-slate-300 bg-slate-100 text-center text-xs font-medium text-slate-500 shadow-inner active:bg-indigo-50">
-    <span className="pointer-events-none">Swipe to move<br />Tap to click</span>
+    <span className="pointer-events-none">{dragging ? "Swipe to drag · Tap to drop" : "Swipe to move · Tap to click"}</span>
   </div>;
 }
 
@@ -121,15 +121,21 @@ export function Controls({ landscape, frame, point, move }: {
           if (doc) shortcut(doc, key);
         }}>{["Esc","Tab","Space","Enter","←","↑","↓","→"][i]}</button>)}
     </div>}
-    <div className="flex items-center justify-evenly gap-3">
-      <div className={landscape ? "w-[min(24vw,190px)]" : "min-w-0 flex-1"} style={{ height: landscape ? "min(38dvh, 144px)" : "min(23dvh, 184px, 46vw)" }}><Trackpad move={move} tap={() => press(false)} /></div>
-      <div className="grid grid-cols-2 gap-1.5">
-        <button className="col-span-2 flex h-12 items-center justify-center gap-2 rounded-xl bg-indigo-700 font-semibold text-white active:bg-indigo-900" onClick={() => press(false)}>
-          <MousePointer2 size={17} />{drag ? "Drop" : "Click"}
+    <div className="flex gap-2">
+      <div className={landscape ? "w-[min(30vw,224px)]" : "min-w-0 flex-1"}
+        style={{ height: landscape ? "144px" : "clamp(112px, 22dvh, 180px)" }}>
+        <Trackpad move={move} tap={() => press(false)} dragging={!!drag} />
+      </div>
+      <div className="flex w-16 flex-col gap-1.5">
+        <button className={keyStyle + " flex flex-1 flex-col items-center justify-center gap-0.5 !px-1" + (drag ? " !border-indigo-700 !bg-indigo-700 !text-white" : "")}
+          aria-pressed={!!drag} onClick={() => press(true)}>
+          <Move size={17} />{drag ? "Drop" : "Drag"}
         </button>
-        <button className={keyStyle} onClick={() => press(true)} disabled={!!drag} style={{ opacity: drag ? 0.5 : 1 }}>Drag</button>
-        <button className={keyStyle} aria-label="Shortcuts" aria-expanded={keys} onClick={() => setKeys(!keys)}><Keyboard size={20} /></button>
-        {landscape && <button className={keyStyle+" col-span-2 flex justify-center items-center"} aria-label="Switch trackpad side" onClick={() => setLeft(!left)}><ArrowLeftRight size={18} /></button>}
+        <button className={keyStyle + " flex flex-1 flex-col items-center justify-center gap-0.5 !px-1" + (keys ? " !bg-indigo-100" : "")}
+          aria-label="Shortcuts" aria-expanded={keys} onClick={() => setKeys(!keys)}>
+          <Keyboard size={19} />{!landscape && "Keys"}
+        </button>
+        {landscape && <button className={keyStyle + " grid flex-1 place-items-center"} aria-label="Switch trackpad side" onClick={() => setLeft(!left)}><ArrowLeftRight size={18} /></button>}
       </div>
     </div>
   </section>;

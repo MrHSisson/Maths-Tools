@@ -2,7 +2,7 @@ Strand: Maths
 
 ## 2026-12-28 — Trackpad for Bigger screen preview
 
-In /preview, tap the trackpad to show a cursor. Swipe to move, lift to stop and tap to click. Faster swipes travel farther. Use Drag then Drop to move objects. Zoom follows the cursor. In landscape the floating panel can switch sides. The keyboard button sends Escape, Tab, Space, Enter and arrow keys to the page.
+In /preview, tap the trackpad to show a cursor. Swipe to move, lift to stop and tap to click. Faster swipes travel farther. The wider pad has a single Drag button that changes to Drop. Tap the pad to drop or use the button. Zoom follows the cursor. In landscape the floating panel can switch sides. The keyboard button sends Escape, Tab, Space, Enter and arrow keys to the page.
 
 Use More for tools, sizing, fit and navigation. Tap the zoom percentage to reset. The cursor keeps its orientation and runs off the edge without shrinking the preview. Under More → Screen size, choose Add or manage sizes to save browser viewport dimensions on this device. Shared links include the dimensions.
 
