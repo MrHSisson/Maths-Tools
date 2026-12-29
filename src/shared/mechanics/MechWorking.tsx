@@ -77,7 +77,6 @@ export const MECH_STAGE = {
   // the Studio question card: the diagram alone fills its cell (blurred until the teacher chooses), and the givens are written with the question, never inside the picture cell
   studio: {
     figure: (p: { mech?: MechProblemData }, fill?: boolean): ReactElement | null => (p.mech?.scene && p.mech.display !== "hidden" ? <MechQuestionFigure data={p.mech} fill={fill} /> : null),
-    wide: (p: { mech?: MechProblemData }): boolean => !!p.mech?.scene && p.mech.scene.w > p.mech.scene.h * 1.6,
     extra: (p: { mech?: MechProblemData }): ReactElement | null => (p.mech && p.mech.known.length > 0 ? <MechGivens data={p.mech} /> : null),
   },
   // the Studio pages show the tool's own canvas (the blurred diagram with Reveal Full / Build Diagram, and the givens), never just the bare diagram

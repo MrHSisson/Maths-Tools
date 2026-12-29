@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Eye, ListOrdered, RefreshCw, SlidersHorizontal, X } from "lucide-react";
+import { Eye, ListOrdered, RefreshCw, SlidersHorizontal, X, Minimize2 } from "lucide-react";
 import type { DecisionProblem, DecisionShellProps, ShellOption, SolveStep } from "../decision/types";
 import { holds, levelOption, offeredAt, optionValue, resolvedOptions } from "../decision/options";
 import { generateFromSeed, generateSeeded, replaySeeded } from "../seededGenerate";
@@ -28,7 +28,7 @@ import { Figure, FigurePanel } from "./figure";
 import { SPLITS, type SplitId } from "./splits";
 import { SplitButton } from "./SplitButton";
 import QuestionText from "../decision/QuestionText";
-import { ProjectButton, ProjectCard } from "./ProjectCard";
+import { ProjectButton } from "./ProjectCard";
 import WorkingPopup from "./WorkingPopup";
 import { GxGraphOnly } from "../decision/GxWorking";
 import InfoTip from "./InfoTip";
@@ -104,6 +104,12 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const [tabPicked, setTabPicked] = useState<QOTab | null>(null);
   const [working, setWorking] = useState(() => !!start0 && /[?&]working=1\b/.test(window.location.search));   // a link with working=1 opens the working at once (the layouts page)
   const [projected, setProjected] = useState(false);
+  useEffect(() => {
+    if (!projected) return;
+    const on = (e: KeyboardEvent) => { if (e.key === "Escape") setProjected(false); };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, [projected]);
   const [every, setEvery] = useState(false);
   const [answer, setAnswer] = useState(false);
   useEffect(() => {
@@ -398,16 +404,17 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
         </header>
 
         <div className="mt-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
-          <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+          {/* enlarged ("the question large") is this same card stretched over the screen, so the two always look alike */}
+          <section {...(projected ? { role: "dialog", "aria-label": "The question, large" } : {})} className={`rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 ${projected ? "fixed inset-x-3 bottom-[4.5rem] top-3 z-[60] flex flex-col overflow-auto lg:overflow-hidden" : "relative lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"}`}>
             <div className="lg:flex lg:min-h-0 lg:flex-1 lg:items-stretch lg:gap-6">
               <div className="relative min-w-0 lg:order-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
                 <QuestionText centre={!showFigure} prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-xl xl:text-2xl"} compact={showFigure} flat />
                 {studioExtra && <div className="mt-4">{studioExtra}</div>}
               </div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
-              {showFigure && <div className={`relative mt-3 lg:order-1 lg:mt-0 lg:h-full lg:shrink-0 ${split.pic}`}><FigurePanel className="!mt-0 lg:h-full">{figureNode}</FigurePanel><SplitButton value={splitId} onPick={(id) => setSplitPick({ sub, id })} /><ProjectButton corner onClick={() => setProjected(true)} /></div>}
+              {showFigure && <div className={`relative mt-3 lg:order-1 lg:mt-0 lg:h-full lg:shrink-0 ${split.pic}`}><FigurePanel className="!mt-0 lg:h-full">{figureNode}</FigurePanel><SplitButton value={splitId} onPick={(id) => setSplitPick({ sub, id })} />{!projected && <ProjectButton corner onClick={() => setProjected(true)} />}</div>}
             </div>
-          {!showFigure && <div className="absolute right-3 top-3"><ProjectButton onClick={() => setProjected(true)} /></div>}
+          {!showFigure && !projected && <div className="absolute right-3 top-3"><ProjectButton onClick={() => setProjected(true)} /></div>}
           </section>
           {/* phone: the actions in a row under the card; laptop and tablet: they float (below) */}
           <div className="mt-3 flex flex-wrap items-center gap-3 lg:hidden">
@@ -416,8 +423,17 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
         </div>
       </main>
 
-      {projected && <ProjectCard actions={<>{!working && <span onClickCapture={() => setProjected(false)} className="contents">{workingBtn}</span>}{answerBtn && <span onClickCapture={() => setProjected(false)} className="contents">{answerBtn}</span>}</>} label={tool.label} wide={!!qs?.studio?.wide?.(problem)} prompt={problem.prompt} onClose={() => setProjected(false)}
-        figure={showFigure ? (qs?.studio ? qs.studio.figure?.(problem, true) : stageFig && qs?.figure ? qs.figure(problem) : canvasFigure) : undefined} extra={studioExtra} />}
+      {/* enlarged: the actions float as on the page; opening the working or the answer leaves the enlarged view */}
+      {projected && (
+        <>
+          <div className="fixed inset-0 z-[59] bg-slate-100" />
+          {!working && <div className="fixed bottom-4 left-4 z-[61] flex" onClick={() => setProjected(false)}>{workingBtn}</div>}
+          <div className="fixed bottom-4 right-4 z-[61] flex items-center gap-2">
+            {answerBtn && !working && <span onClick={() => setProjected(false)} className="contents">{answerBtn}</span>}
+            <button onClick={() => setProjected(false)} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"><Minimize2 size={16} /> Close</button>
+          </div>
+        </>
+      )}
 
       {sheet}
       {answer && answerText && (
