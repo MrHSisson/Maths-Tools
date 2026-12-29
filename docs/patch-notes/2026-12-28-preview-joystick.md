@@ -4,7 +4,7 @@ Strand: Maths
 
 In /preview, tap the trackpad to show a cursor. Swipe to move, lift to stop and tap to click. Faster swipes travel farther. Use Drag then Drop to move objects. Zoom follows the cursor. In landscape the floating panel can switch sides. The keyboard button sends Escape, Tab, Space, Enter and arrow keys to the page.
 
-Under Screen size, choose Add or manage sizes to save browser viewport dimensions on this device. Shared links include the dimensions.
+Use More for tools, sizing, fit and navigation. Tap the zoom percentage to reset. The cursor keeps its orientation at the edges. Under More → Screen size, choose Add or manage sizes to save browser viewport dimensions on this device. Shared links include the dimensions.
 
 Agent: Codex
 Notes: Simulated input cannot reproduce every browser hover or native drag. Physical iPhone testing is outstanding.

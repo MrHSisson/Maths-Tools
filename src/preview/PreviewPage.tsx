@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Controls } from "./Controls";
-import { Touchpad, MousePointer2, ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, ZoomIn, ZoomOut } from "lucide-react";
+import { Touchpad, MousePointer2, ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, Minus, Plus, MoreHorizontal, X } from "lucide-react";
 import { unlockDevMode, useDevMode } from "../devMode";
 import { useProjectPlan } from "../projectPlan/useProjectPlan";
 import { CATEGORIES } from "../registry";
@@ -11,7 +11,8 @@ import { addFlag, customSize, framedPath, PREVIEW_SIZES, scaleOf, sizeOf, type F
 const tools = CATEGORIES.flatMap(category => category.tools);
 const toolAt = (path: string) => tools.find(t => t.path.toLowerCase() === path.split(/[?#]/)[0].replace(/\/$/, "").toLowerCase());
 
-const button = "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 shadow-card active:bg-slate-100";
+const button = "flex h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-slate-700 active:bg-slate-100 disabled:opacity-35";
+const option = "flex items-center justify-center gap-2 rounded-xl bg-slate-100 px-2 py-3 text-sm font-medium text-slate-800 active:bg-indigo-100";
 
 function useLandscape() {
   const [landscape, setLandscape] = useState(() => window.innerWidth > window.innerHeight);
@@ -25,8 +26,8 @@ function useLandscape() {
 
 /** An icon button with the phone's own picker laid over it. */
 function Picker({ label, icon, value, onPick, children }: { label: string; icon: ReactNode; value: string; onPick: (v: string) => void; children: ReactNode }) {
-  return <div className={`relative ${button}`}>
-    {icon}
+  return <div className={`relative ${option}`}>
+    {icon}{label}
     <select aria-label={label} value={value} onChange={e => onPick(e.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">{children}</select>
   </div>;
 }
@@ -43,6 +44,8 @@ export default function PreviewPage() {
   const stage = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState({ width: 0, height: 0 });
   const landscape = useLandscape();
+  const menu = useRef<HTMLDialogElement>(null);
+  const cursor = useRef<SVGSVGElement>(null);
   const devMode = useDevMode();
   const [trackpad, setTrackpad] = useState(false);
   const [point, setPoint] = useState({ x: size.width / 2, y: size.height / 2 });
@@ -105,6 +108,24 @@ export default function PreviewPage() {
     el.scrollTop = follow(point.y, el.scrollTop, el.clientHeight);
   }, [point, scale, trackpad]);
 
+  // Keep the tip on the target, letting the arrow extend past the clipped frame.
+  useLayoutEffect(() => {
+    if (!trackpad) return;
+    const el = stage.current!;
+    function position() {
+      const rect = frame.current?.getBoundingClientRect();
+      if (!rect || !cursor.current) return;
+      const visible = el.getBoundingClientRect();
+      const x = rect.left + point.x * scale, y = rect.top + point.y * scale;
+      cursor.current.style.visibility = x < visible.left || x > visible.right || y < visible.top || y > visible.bottom ? "hidden" : "visible";
+      cursor.current.style.left = (x - 4) + "px";
+      cursor.current.style.top = (y - 4) + "px";
+    }
+    position();
+    el.addEventListener("scroll", position);
+    return () => el.removeEventListener("scroll", position);
+  }, [trackpad, point, scale, room]);
+
   function move(dx: number, dy: number) {
     if (!dx && !dy) return;
     const speed = Math.min(1, 0.65 / scale);
@@ -115,46 +136,58 @@ export default function PreviewPage() {
   }
 
   return <div className={`fixed inset-0 flex ${landscape ? "flex-row" : "flex-col"}`} style={{ backgroundColor: "#dfe3ea", padding: "env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)" }}>
-    <div ref={stage} data-preview-stage className="flex min-h-0 min-w-0 flex-1 overflow-auto">
+    <div ref={stage} data-preview-stage className={"flex min-h-0 min-w-0 flex-1 overflow-auto [scrollbar-width:none]" + (trackpad ? " ml-1 mt-1 mr-5 mb-5" : "")}>
       <div className="relative m-auto shrink-0 overflow-hidden shadow-lift" style={{ width: size.width * scale, height: size.height * scale }}>
         <iframe ref={frame} name={PREVIEW_FRAME} title="Preview" src={start}
           style={{ width: size.width, height: size.height, border: 0, transform: `scale(${scale})`, transformOrigin: "top left", backgroundColor: PAGE_BG }} />
-        {trackpad && <MousePointer2 data-cursor className="pointer-events-none absolute fill-indigo-700 text-white drop-shadow-md" size={25}
-          style={{
-            left: point.x * scale - 4, top: point.y * scale - 4,
-            transformOrigin: "4px 4px",
-            transform: `scale(${(size.width - point.x) * scale < 22 ? -1 : 1}, ${(size.height - point.y) * scale < 22 ? -1 : 1})`,
-          }} />}
       </div>
     </div>
+    {trackpad && <MousePointer2 ref={cursor} data-cursor className="pointer-events-none fixed z-[2] fill-indigo-700 text-white drop-shadow-md" size={25} />}
 
     {trackpad && !editing && flagging === undefined && <Controls landscape={landscape} frame={frame} point={point} move={move} />}
-    {/* one narrow strip: Flag stays put, everything else scrolls */}
-    <nav aria-label="Preview controls" className={`flex shrink-0 gap-1 p-1 ${landscape ? "w-12 flex-col" : "h-12 flex-row"}`} style={{ backgroundColor: PAGE_BG }}>
-      <button type="button" className={`${button} !border-indigo-700 !bg-indigo-700 !text-white`} aria-label="Flag a problem" onClick={() => setFlagging(path)}><Flag size={18} /></button>
-      <div data-preview-scroll className={`flex min-h-0 min-w-0 flex-1 gap-1 overscroll-contain [scrollbar-width:none] ${landscape ? "flex-col overflow-y-auto" : "flex-row overflow-x-auto"}`}>
-        <button className={button + (trackpad ? " !bg-indigo-100 !border-indigo-600 !text-indigo-800" : "")} aria-label="Trackpad" aria-pressed={trackpad} onClick={() => setTrackpad(!trackpad)}><Touchpad size={20} /></button>
-        <button type="button" className={button} aria-label="Site home" onClick={() => go("/")}><Home size={18} /></button>
-        <button type="button" className={button} aria-label="Back" onClick={() => frame.current?.contentWindow?.history.back()}><ArrowLeft size={18} /></button>
-        <Picker label="Open a tool" icon={<Search size={18} />} value={tool?.path ?? ""} onPick={go}>
+    <nav aria-label="Preview controls" className={`flex shrink-0 items-center justify-evenly bg-white p-1 shadow-sm ${landscape ? "w-14 flex-col overflow-y-auto" : "h-14"}`}>
+      <button className={button + (trackpad ? " bg-indigo-100 text-indigo-800" : "")} aria-label="Trackpad" aria-pressed={trackpad} onClick={() => setTrackpad(!trackpad)}>
+        <Touchpad size={19} />Pad
+      </button>
+      <div className={`flex shrink-0 items-center rounded-2xl bg-slate-100 ${landscape ? "flex-col-reverse" : ""}`}>
+        <button className={button} aria-label="Zoom out" disabled={zoom <= 1} onClick={() => setZoom(z => Math.max(1, z / 1.25))}><Minus size={18} /></button>
+        <button className={button + " tabular-nums"} aria-label="Reset zoom" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
+        <button className={button} aria-label="Zoom in" disabled={zoom >= 4} onClick={() => setZoom(z => Math.min(4, z * 1.25))}><Plus size={18} /></button>
+      </div>
+      <button className={button} aria-label="Flag a problem" onClick={() => setFlagging(path)}><Flag size={18} />Flag</button>
+      <button className={button} aria-label="More options" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}><MoreHorizontal size={20} />More</button>
+    </nav>
+
+    <dialog ref={menu} aria-label="Preview options" className="m-auto max-h-[92dvh] w-[min(92vw,400px)] rounded-3xl bg-white p-4 text-slate-800 shadow-xl backdrop:bg-slate-950/30"
+      onClick={e => { if (e.target === e.currentTarget) menu.current?.close(); }}>
+      <div className="mb-3 flex items-center justify-between">
+        <div><h2 className="font-semibold">Preview options</h2>
+          <p className="text-sm text-slate-500">{size.label} · {size.width} × {size.height}</p>
+        </div>
+        <button className={button} aria-label="Close options" onClick={() => menu.current?.close()}><X size={20} /></button>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <Picker label="Open a tool" icon={<Search size={18} />} value={tool?.path ?? ""} onPick={value => { menu.current?.close(); go(value); }}>
           <option value="" disabled>Open a tool…</option>
           {CATEGORIES.map(category => <optgroup key={category.name} label={category.name}>
             {category.tools.filter(t => t.enabled !== false || devMode).map(t => <option key={t.id} value={t.path}>{t.name}</option>)}
           </optgroup>)}
         </Picker>
-        <Picker label="Screen size" icon={<Monitor size={18} />} value={size.id} onPick={choose}>
+        <Picker label="Screen size" icon={<Monitor size={18} />} value={size.id} onPick={value => { menu.current?.close(); choose(value); }}>
           {[...PREVIEW_SIZES, ...custom.map(sizeOf)].map(s => <option key={s.id} value={s.id}>{s.label} ({s.width} × {s.height})</option>)}
           <option value="edit">Add or manage sizes…</option>
         </Picker>
-        <button type="button" className={button} aria-label={fit === "screen" ? "Fill the width" : "Show the whole screen"} onClick={() => { setFit(fit === "screen" ? "width" : "screen"); setZoom(1); }}>
-          {fit === "screen" ? <MoveHorizontal size={18} /> : <Maximize2 size={18} />}
+        <button className={option + " col-span-2"} onClick={() => { menu.current?.close(); setFit(fit === "screen" ? "width" : "screen"); setZoom(1); }}>
+          {fit === "screen" ? <><MoveHorizontal size={18} />Fill the width</> : <><Maximize2 size={18} />Show the whole screen</>}
         </button>
-        <button type="button" className={button} aria-label="Zoom in" onClick={() => setZoom(z => Math.min(4, z * 1.25))}><ZoomIn size={18} /></button>
-        <button type="button" className={button} aria-label="Zoom out" onClick={() => setZoom(z => Math.max(1, z / 1.25))}><ZoomOut size={18} /></button>
-        <button type="button" className={button} aria-label="Reload" onClick={() => frame.current?.contentWindow?.location.reload()}><RotateCw size={18} /></button>
-        <button type="button" className={button} aria-label="Leave the preview" onClick={() => { window.location.href = path; }}><LogOut size={18} /></button>
       </div>
-    </nav>
+      <div className="mt-3 grid grid-cols-3 gap-1 border-t border-slate-200 pt-3">
+        <button className={button} onClick={() => { menu.current?.close(); frame.current?.contentWindow?.history.back(); }}><ArrowLeft size={18} />Back</button>
+        <button className={button} onClick={() => { menu.current?.close(); go("/"); }}><Home size={18} />Site home</button>
+        <button className={button} onClick={() => { menu.current?.close(); frame.current?.contentWindow?.location.reload(); }}><RotateCw size={18} />Reload</button>
+      </div>
+      <button className={option + " mt-2 w-full !bg-indigo-50 !text-indigo-800"} onClick={() => { window.location.href = path; }}><LogOut size={18} />Leave the preview</button>
+    </dialog>
 
     {editing && <div className="fixed inset-0 z-10 overflow-auto bg-slate-950/40 p-4">
       <form role="dialog" aria-label="Custom screens" className="mx-auto my-4 max-w-sm space-y-4 rounded-3xl bg-white p-5 text-slate-800 shadow-xl" onSubmit={e => {

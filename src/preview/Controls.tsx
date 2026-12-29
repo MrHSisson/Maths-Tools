@@ -113,7 +113,7 @@ export function Controls({ landscape, frame, point, move }: {
 
   return <section aria-label="Trackpad controls" onMouseDown={e => e.preventDefault()}
     className={"select-none flex-none max-h-[90dvh] overflow-auto rounded-3xl border border-slate-200 bg-white/95 p-2 shadow-lg " +
-      (landscape ? "absolute bottom-[max(8px,env(safe-area-inset-bottom))] " + (left ? "left-[max(8px,env(safe-area-inset-left))]" : "right-[calc(3.5rem+env(safe-area-inset-right))]") : "mx-2 mb-2")}>
+      (landscape ? "absolute bottom-[max(8px,env(safe-area-inset-bottom))] " + (left ? "left-[max(8px,env(safe-area-inset-left))]" : "right-[calc(4rem+env(safe-area-inset-right))]") : "mx-2 mb-2")}>
     {keys && <div className="mb-2 grid grid-cols-4 gap-1">
       {["Escape","Tab"," ","Enter","ArrowLeft","ArrowUp","ArrowDown","ArrowRight"].map((key,i) =>
         <button key={key} className={keyStyle + " !px-1"} onClick={() => {
