@@ -1,6 +1,6 @@
 # DE correction register
 
-Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
+Status: two agent audit rounds, an agent chain check and a later independent audit (1 blocker, 10 discrepancies, applied). No person has approved it.
 
 Source errors and disagreements that affect how this topic is used. Full lists: [current record](exam-record-current.md), [legacy record](exam-record-legacy.md), [book notes](books-notes.md).
 
@@ -9,7 +9,7 @@ Source errors and disagreements that affect how this topic is used. Full lists: 
 | ID | Where | Problem | What to use | Checked |
 |---|---|---|---|---|
 | S1 | L-25(c) scheme | its cuts (B 2, J 1, K 1; £79 000) leave a path of 25 weeks, not 24; K is called non-critical but is critical | A 1, B 2, J 1, K 1: 24 weeks, £91 000 | every combination tried by script (record and synthesis) |
-| S2 | L-32(f)(ii) scheme | second worker's order puts J before H, but J needs H | H before J | scheme page viewed |
+| S2 | L-32(f)(ii) scheme | withdrawn: the list divides activities between workers and need not be in time order; H still precedes J | allocation feasible | later independent audit, question and scheme pages viewed |
 | S3 | L-18 question and scheme figures | arrows into M point backwards and no arc K to M is drawn, though K's latest finish treats K as preceding M | M follows J, K and L | question page viewed |
 | S4 | L-19(d), L-21(c), L-26(c), L-27(e), L-29(e) scheme charts | the printed Gantt chart does not match the scheme's own network | the network values | legacy record |
 | S5 | L-28(c) scheme | "F and G back 4 days" is misleading | F moved 6 days and G 4 days, or D moved 4 days | legacy record |
@@ -62,3 +62,13 @@ One fresh auditor checked chains.md and styles.md against every question, scheme
 - 8: the lines B to D, D to E and E to F are also not visible in the scheme network, as the legacy record already said; S19 and the chain warning now list them.
 - Of the two optional notes, the L-18 one is applied; the one on To settle 4 (excused arrows) is not.
 - These fixes have not been checked by another agent.
+
+## Later independent audit (29 Dec 2026)
+
+Reviewed main at 9a0a20d3. Each point was checked against its page before applying; B1's figures were recomputed by script.
+
+- **B1 (blocker), roadmap 3.5:** a late start had been excluded from moving earlier latest finishes. A wait after the predecessors and a fixed earliest clock time are now separate cases.
+- **D1, D2:** two book calculations were wrongly called faults (O13-D2, O29-D3); both removed.
+- **D3:** L-32(f)(ii) allocation withdrawn as a scheme error (S2).
+- **D4–D7:** L-21(d)(ii) equivalent answers; L-9(c)(ii) two separate schedules; L-31(e) conditions; C-15(c)(i) spring rolls.
+- **D8–D10:** chain 6 style wording; WE5.1 left in S1 only; earliest starts are lower bounds when levelling.

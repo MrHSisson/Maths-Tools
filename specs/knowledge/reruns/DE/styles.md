@@ -1,6 +1,6 @@
 # DE Critical path analysis: question styles
 
-Status: built by one agent from the chains and the two exam records; checked once by another agent with the chains (no blocker, findings applied; those fixes not yet checked). No person has approved it.
+Status: built by one agent from the chains and the two exam records; checked once by another agent with the chains (no blocker, findings applied; those fixes checked later). No person has approved it.
 
 This is a loose layer on top of the [chains](chains.md), for finding related questions. It is a judgement, not a rule, and it changes nothing in the chains. The first table groups whole chains that look alike. The sections after it gather single parts that come back in different chains, with each part's own marks in square brackets. Marks differ from question to question, so take them from the chain you are building from.
 
@@ -9,7 +9,7 @@ This is a loose layer on top of the [chains](chains.md), for finding related que
 | Style | Shared | Chains | Current questions |
 |---|---|---|---|
 | Short questions, one or two marks | Circle or tick one answer; no network to complete | 1 to 4 | C-10, C-13, C-11, C-8 |
-| Work out the times, then a change | Drawn network; use float or the critical path to say what a change does | 5, 6, 8, 9 | C-1, C-6, C-9, C-16 |
+| Times, then a change | Drawn network with the times to work out (chain 6 gives them already); use float or the critical path to say what a change does | 5, 6, 8, 9 | C-1, C-6, C-9, C-16 |
 | Work out the times, then judge a claim | Drawn network; test a general claim and say when it holds | 7 | C-5 |
 | Work out the times, then a Gantt chart | Drawn network; bars at earliest starts with floats shown | 10, 11 | C-2, C-7 |
 | Build the network from a table, then one question about it | Draw the network with its times, then a claim or a change | 12, 13 | C-3, C-12 |

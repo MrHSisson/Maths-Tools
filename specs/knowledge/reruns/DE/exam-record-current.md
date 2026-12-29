@@ -1,6 +1,6 @@
 # DE Critical path analysis: current exam record and specification
 
-Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
+Status: two agent audit rounds, an agent chain check and a later independent audit (1 blocker, 10 discrepancies, applied). No person has approved it.
 
 Sources: `AS.pdf` (AS Further Mathematics 7366, 2 pages), `spec.pdf` (A level 7367, 1 page), `C.pdf` (questions, 24 pages), `Cm.pdf` (mark schemes and examiner reports, 21 pages). Page numbers are PDF page numbers unless marked printed: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report. All 48 pages of these four files were viewed as page images; `Cm.pdf` p1 is blank.
 

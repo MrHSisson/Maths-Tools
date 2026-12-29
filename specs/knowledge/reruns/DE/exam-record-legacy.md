@@ -1,6 +1,6 @@
 # DE critical path analysis: exam record, legacy pack
 
-Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
+Status: two agent audit rounds, an agent chain check and a later independent audit (1 blocker, 10 discrepancies, applied). No person has approved it.
 
 ## Sources and conventions
 
@@ -40,7 +40,6 @@ Wrong in the scheme (checked by script and by hand):
 - **L-29 (a):** the scheme network prints C's earliest start as 5; it is 1.
 - **L-19 (d), L-21 (c), L-26 (c), L-27 (e), L-29 (e):** the printed cascade chart does not match the scheme's own network (details in the entries).
 - **L-28 (c):** the second method is printed misleadingly ("back 4 days" for F and G); it works only with F moved 6 days and G 4 days, which the small print under the letters says.
-- **L-32 (f)(ii):** the second worker's order as printed puts J before H, but J needs H.
 
 Other printed defects are recorded in entries L-5, L-11, L-12, L-15, L-18, L-19, L-20, L-21, L-23, L-24, L-26, L-27, L-28, L-29, L-30, L-31 and L-32 (some are in the report comment only).
 
@@ -233,9 +232,9 @@ Scheme agrees.
 | a(ii) (2) | latest finishes | backward from 22 | M1 same; A1 | |
 | b (3) | critical paths and minimum time | BEHJ, BDFIJ; 22 | B1 B1 the two paths, no others; B1 22 days | used in c |
 | c(i) (4) | histogram, earliest starts, activities identified | heights: 6 (0-3), 7 (3-5), 5 (5-9), 8 (9-11), 7 (11-12), 6 (12-14), 4 (14-20), 5 (20-22) | B1 one of BEHJ or BDFIJ fitted (withheld if activities not clearly indicated); B1 the other critical path; B1 A and C; B1 F and G with no gaps | used in c(ii) |
-| c(ii) (3) | only 6 workers: explain the overrun, say which activities are delayed, give the least extra time | C cannot start until day 5; E delayed to day 7; F starts day 14; H, I, J move; extra 5 days | E1 the problem at C (starts day 5, E delayed to day 7; or C starts day 12); E1 E to day 7 and F not before day 14; B1 5 days | |
+| c(ii) (3) | only 6 workers: explain the overrun, say which activities are delayed, give the least extra time | C cannot start until day 5; E delayed to day 7; F starts day 14; H, I, J move; extra 5 days | E1 the problem at C (starts day 5, E delayed to day 7; or C starts day 12); E1 E to day 7 and F not before day 14 (C-at-12 schedule: F starts day 14); B1 5 days | |
 
-Valid alternative: the scheme accepts C started at day 12. Own search: 27 days is the least with 6 workers, so extra 5.
+Valid alternative: the scheme accepts C started at day 12, with E running days 5–12 (not 7–14, which would overlap C and need 7 workers) and F starting at day 14. Own search: 27 days is the least with 6 workers, so extra 5.
 Report (p66): a: almost all right. b: a number of even very able candidates added the extra path BDHJ. c(i): quite a few left gaps; most identified activities. c(ii): explanations often muddled; a common mistake was delaying activities such as G that need not move; the best gave new start times for every delayed activity; very few could justify 5 days.
 
 ### L-10 (12 marks) · Q p18-19 · S p20-21 · R p66
@@ -641,7 +640,7 @@ Scheme agrees where legible.
 | d (5) | cascade diagram; minimum number of helpers (one per activity) | 3 helpers | M1 all activities and a suitable time scale; A3, −1 EE; B1 3 (can be earned on its own) | e |
 | e (2) | one helper lost before the start: least delay and how | 1 day: A and B early, then C straight after B | B1 1 day; E1 the method (OE with B and C in sequence instead of together) | |
 
-Valid alternative: any schedule with B and C done one after the other (as printed). Own search: 2 helpers need 48; 1 helper 79.
+Valid alternative: any schedule that keeps to two helpers, does B and C one after the other and still finishes in 48 days, for example B then C straight after A with F from day 28. Own search: 2 helpers need 48; 1 helper 79.
 No start rule is stated for the cascade in (d). Printed defects: no cascade diagram is printed; the scheme network's small figures are broken glyphs and it draws no line from H to I.
 Report (p69): routine question, nearly all marks scored.
 
@@ -661,7 +660,7 @@ Scheme agrees.
 | f(i) (2) | two workers, each solely responsible for their activities: minimum time with reason | 14 days; K held up 1 day | B1; B1 | f(ii) |
 | f(ii) (1) | split | **own:** ACEGK and BDFIHJ | scheme: ACEGK and BDFIJH, B1 | |
 
-Own check: 14 agrees (exhaustive search). **Disagreement:** J needs H, so the second list must run H before J.
+Own check: 14 agrees (exhaustive search). The second worker's list is an allocation, not necessarily in time order: H must still be done before J.
 Printed defects: the table's activity letters are not level with their rows (11 letters, 11 rows); c's codes have no method mark.
 Report (p69): too many candidates computed each time by a full algorithm instead of working on their network.
 

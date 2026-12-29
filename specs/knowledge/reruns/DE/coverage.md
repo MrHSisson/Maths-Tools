@@ -1,6 +1,6 @@
 # DE coverage
 
-Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
+Status: two agent audit rounds, an agent chain check and a later independent audit (1 blocker, 10 discrepancies, applied). No person has approved it.
 
 ## Sources read by the record builders
 
@@ -85,6 +85,6 @@ Every clause DE1 to DE6 has textbook rows and current and legacy entries (catalo
 
 ## Not done
 
-- The fixes from audit round 2 and from the chain check have not been checked. No check or approval by a person.
+- The fixes from audit round 2 and the chain check had a changed-lines check by an agent. A later independent audit checked the current chains, legacy allocations and timing rules; it did not solve all 147 textbook cases or re-view every legacy diagram, and its findings are applied. No check or approval by a person.
 - roadmap, catalogues, cases and the exam records were not part of the chain check.
 - The first-pass drafts and Git history were not opened.

@@ -47,6 +47,14 @@ Keep the split even when a session only touches one.
 Agent: Claude Code
 Notes: see the correction register in each topic folder.
 
+## 2026-12-29: independent audit fixes to the critical path knowledge base
+
+- **Late starts:** the roadmap now separates a wait after the predecessors finish (which can pull earlier latest finishes back) from a fixed earliest clock time (which does not).
+- **Ten smaller fixes:** two book calculations and one mark scheme list are no longer called wrong, and six wording or condition points. No current exam answer changed.
+
+Agent: Claude Code
+Notes: see the DE correction register.
+
 ## 2026-12-28 — Trackpad for Bigger screen preview
 
 In /preview, tap the trackpad to show a cursor. Swipe to move, lift to stop and tap to click. Drag the wheel on the left or tap its arrows to scroll under the cursor. Faster swipes travel farther. The wider pad has a single Drag button that changes to Drop. Tap the pad to drop or use the button. Zoom follows the cursor. On touch phones in landscape, swipe anywhere to move the cursor, tap to click, use two fingers to scroll and pinch to zoom. The chevron hides or restores the toolbar. Select Touch under More to interact directly with the page. The keyboard button sends Escape, Tab, Space, Enter and arrow keys to the page.

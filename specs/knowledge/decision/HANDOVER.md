@@ -122,3 +122,13 @@ State: `/dimensional-analysis-exam` is built (commit 120aafd), developing-tools 
   - **No dedicated legacy question and scheme pair is in the collection.** Say so in the folder; do not treat it as "never examined". Overlap with legacy MFP1 and D1 items was noted in an earlier audit.
   - So builders are two (current exams with specification; textbooks), and audits have two parts.
   - Rough size (a judgement): a third to a half of DA.
+
+## 11. Starting a tool from a topic (a suggestion, not a rule)
+
+The owner expects the open points to be settled when a topic is used to build, not before. It may help to start by:
+
+1. Showing the topic's "To settle" points (end of `../reruns/<code>/chains.md`) with their suggestions, for the parts being built.
+2. Checking the scope and families with the owner.
+3. Checking the chains being built from against their source pages.
+
+This applies to Mechanics (MA to ME) as well as Decision.

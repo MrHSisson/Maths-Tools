@@ -1,6 +1,6 @@
 # DE textbooks: how each chapter opens, sums up and mixes practice
 
-Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
+Status: two agent audit rounds, an agent chain check and a later independent audit (1 blocker, 10 discrepancies, applied). No person has approved it.
 
 ## How the chapters open
 
