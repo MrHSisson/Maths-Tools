@@ -2,7 +2,7 @@
 
 Status: a proposal for Harry to change. Grouped by Claude from the current exam record; a script checked that every current DE question is in exactly one family, not that it is the right one. Two agent audit rounds and a later independent audit, findings applied; not independently approved.
 
-A **family** is one idea a student has to use. A **chain** is one question's order of asks and marks. Current questions decide the families. Chains are given here by entry id; the question chains are in [chains.md](chains.md).
+A **family** is one idea a student has to use. A **chain** is one question's order of asks and marks. Current questions decide the families. Each chain line has its number in [chains.md](chains.md) and its entry id.
 
 ## Coverage: 16 of 16 current DE questions
 
@@ -20,41 +20,55 @@ C-17 in the pack is a spanning tree question (DB) and is left out. Marks are tho
 
 ## One-mark and box asks
 
-- A missing earliest start and latest finish on three activities · C-10 · marks 1 + 1
-- Which statement about critical paths is always true · C-11 · marks 1
-- A duration on a critical chain · C-13 · marks 1
-- Which levelled histogram is correct for two workers (A level) · C-8 · marks 1
+A short question worth one or two marks.
+
+- Chain 1 · A missing earliest start and latest finish on three activities · C-10 · marks 1 + 1
+- Chain 3 · Which statement about critical paths is always true · C-11 · marks 1
+- Chain 2 · A duration on a critical chain · C-13 · marks 1
+- Chain 4 · Which levelled histogram is correct for two workers · C-8 · marks 1 · A level only
 
 ## Claims about critical paths
 
-- Times, minimum time, critical activities; show a claim about adding their durations is false and say when it is true · C-5 · marks 7
+Find the times, then test a claim about the critical activities.
+
+- Chain 7 · Times, minimum time, critical activities; show a claim about adding their durations is false and say when it is true · C-5 · marks 7
 
 ## Effect of a change to the project
 
-- Times, then whether a possible delay to one activity matters · C-1 · marks 5
-- Critical path, then one duration doubled: effect on named activities · C-6 · marks 3 (scheme 4)
-- Times, critical activities, which activity to shorten · C-9 · marks 6
-- Build the network, then one duration increases: new time · C-12 · marks 6
-- Times, which activity to reduce to one hour, a limitation of the model · C-16 · marks 7
+Find the times, then say what a change to one activity does.
+
+- Chain 5 · Times, then whether a possible delay to one activity matters · C-1 · marks 5
+- Chain 6 · Critical path, then one duration doubled: effect on named activities · C-6 · marks 3
+- Chain 8 · Times, critical activities, which activity to shorten · C-9 · marks 6
+- Chain 13 · Build the network, then one duration increases: new time · C-12 · marks 6
+- Chain 9 · Times, which activity to reduce to one hour, a limitation of the model · C-16 · marks 7
 
 ## Build the network and use it
 
-- Draw from a table and comment on a claim about finishing in time · C-3 · marks 6
-- Missing predecessors, times, what to start first, clock time, a second linked project · C-15 · marks 9
+Draw the network or complete the table, then answer in context.
+
+- Chain 12 · Draw from a table and comment on a claim about finishing in time · C-3 · marks 6
+- Chain 14 · Missing predecessors, times, what to start first, clock time, a second linked project · C-15 · marks 9
 
 ## Gantt charts (A level for the chart part)
 
-- Times, one float, Gantt chart · C-2 · marks 6
-- Times, critical path, Gantt chart, then an activity removed · C-7 · marks 8
+Find the times, then draw a Gantt chart. The chart parts are 3 marks each; the other parts are AS content.
 
-The chart parts are 3 marks each; the other parts are AS content.
+- Chain 10 · Times, one float, Gantt chart · C-2 · marks 6 · A level only
+- Chain 11 · Times, critical path, Gantt chart, then an activity removed · C-7 · marks 8 · A level only
 
 ## Histograms and levelling (A level)
 
-- Critical path, histogram, least time with four workers · C-4 · marks 7
-- Build the network, times, critical paths, histogram, effect of two workers · C-14 · marks 10
+Draw a resource histogram and say what a limit on workers does.
+
+- Chain 15 · Critical path, histogram, least time with four workers · C-4 · marks 7 · A level only
+- Chain 16 · Build the network, times, critical paths, histogram, effect of two workers · C-14 · marks 10 · A level only
 
 (With C-8 these are all the current questions with levelling: 18 marks of whole questions, 6 of them levelling: C-4(c) 3, C-8 1, C-14(c)(ii) 2.)
+
+## Notes
+
+- Chain 6: the mark scheme awards one more mark than the paper prints.
 
 ## Legacy-only additions
 

@@ -35,10 +35,13 @@ const oneEach = (l: SpecLink[]): SpecLink[] => l.filter((x, i) => l.findIndex((y
 /** on the Studio, Explain and justify is a "Reason about it" topic on each flows page, listed under the statement it belongs to */
 const reasonLinks = (studio: boolean, ref: string): SpecLink[] => (studio ? FLOW_SCOPES.flatMap((sc) => (sc.reason?.ref === ref ? [{ label: sc.reason.label, href: `${sc.path}?tool=${sc.reason.key}`, live: false, as: sc.course, studio: true }] : [])) : []);
 
-// the blank exam pages by family and chain (Developing-tools mode); DD keeps its existing exam tool beside them
+// the blank exam pages by family and chain (Developing-tools mode); a topic with an exam tool keeps its card beside them
 const EXAM_PLANS: Record<string, ExamPlan> = {
   DA: canvasPlan("DA", "/graphs-exam", true),
+  DB: canvasPlan("DB", "/networks-exam", true),
+  DC: canvasPlan("DC", "/flow-exam-families", true),
   DD: canvasPlan("DD", "/lp-exam-families", true),
+  DE: canvasPlan("DE", "/cpa-exam-families", true),
   DF: canvasPlan("DF", "/game-theory-exam", true),
   DG: canvasPlan("DG", "/binary-operations-exam", true),
 };

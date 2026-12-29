@@ -5,7 +5,6 @@ import { canvasPlan } from "../../shared/examCanvas/plan";
 
 import type { SpecChapter, SpecResource } from "../../shared/components/SpecLanding";
 
-import { EXAM_CATEGORIES } from "../../shared/decision/dimExamBank";
 import type { ExamPlan } from "../../shared/components/ExamPlanTab";
 
 const P = "https://pmt.physicsandmathstutor.com/download/Maths/A-level/";
@@ -194,18 +193,9 @@ export const MECHANICS_EXAM: Record<string, { text: string; ref: MechSubRef }> =
   MA: { text: "A short multi-part question in the style of the paper: state or show dimensions, check a formula, or find the powers in a model.", ref: da("exAny", "Exam-style questions", "exam") },
 };
 
-/** the Exam Questions tab in Developing-tools mode: the categories and types of the exam bank, which DimensionalAnalysisExam opens */
-const CATEGORY_TEXT: Record<string, string> = {
-  catCircle: "One mark, one choice from four.",
-  catConsistent: "Argue that a formula works dimensionally.",
-  catDims: "Find or show dimensions using a given formula.",
-  catPredict: "Find the powers in a model, often after an opening part.",
-};
+/** the Exam Questions tab in Developing-tools mode: the blank exam pages by family and chain */
 export const MECHANICS_EXAM_PLAN: Record<string, ExamPlan> = {
-  MA: {
-    path: "/dimensional-analysis-exam",
-    categories: EXAM_CATEGORIES.map((c) => ({ key: c.key, name: c.label, text: CATEGORY_TEXT[c.key], types: c.types.map(([key, name]) => ({ key, name })) })),
-  },
+  MA: canvasPlan("MA", "/dimensional-analysis-families", true),
   MB: canvasPlan("MB", "/momentum-exam"),
   MC: canvasPlan("MC", "/work-energy-exam"),
   MD: canvasPlan("MD", "/circular-motion-exam"),
