@@ -3,6 +3,7 @@
   background: #090f1c; color: white; font: 500 14px/1.35 system-ui, sans-serif;
   container-type: inline-size; isolation: isolate;
 }
+.camera-board.camera-full { position:fixed; z-index:1900; }  /* under the site's ink (2000+), so it can be drawn on */
 .camera-stage { position:relative; display:flex; flex:1; min-height:0; gap:2px; background:#334155; }
 .camera-pane { position:relative; flex:1; min-width:0; min-height:0; background:#090f1c; overflow:hidden; }
 .camera-pane canvas { display:block; }
@@ -35,7 +36,6 @@
 .camera-zoom { min-width:2.6em; text-align:center; font-size:12px; color:#cbd5e1; }
 .camera-panel { position:absolute; left:50%; bottom:68px; transform:translateX(-50%); z-index:6; max-width:calc(100% - 16px); border:1px solid #334155; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,.45); }
 .camera-panel .camera-control > span { display:inline; }
-.camera-board > .camera-tools:not(.camera-bar) { position:absolute; left:50%; bottom:68px; transform:translateX(-50%); z-index:6; border:1px solid #334155; border-radius:14px; }
 @container (max-width: 540px) {
   .camera-bar { gap:0; padding:3px 4px; }
   .camera-bar .camera-control { min-width:36px; padding:5px; }

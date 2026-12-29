@@ -2961,7 +2961,7 @@
    "id": "visualiser",
    "path": "/visualiser",
    "name": "Visualiser",
-   "description": "Show paper work live, freeze and annotate a frame, or compare two examples side by side.",
+   "description": "Show paper work live, freeze it, or compare two examples side by side.",
    "category": "Classroom",
    "subject": "Classroom",
    "enabled": true,

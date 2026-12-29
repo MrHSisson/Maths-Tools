@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import type { Stroke } from "./components/BoardTools";
 
 const preference = "mt-visualiser-camera";
 export function chooseCamera(devices: Pick<MediaDeviceInfo, "deviceId" | "label">[], preferred: string) {
@@ -23,7 +22,6 @@ export function frameLayout(width: number, height: number, sw: number, sh: numbe
   return { scale, w: w * scale, h: h * scale, dx: limit(view.x, w * scale, width), dy: limit(view.y, h * scale, height) };
 }
 
-export interface CameraShot { image: HTMLCanvasElement; id: number }
 export function useVisualiser(visible: boolean, initial = false) {
   const [presenterMode, setPresenterMode] = useState(initial);
   const [privacy, setPrivacy] = useState(false);
@@ -33,9 +31,7 @@ export function useVisualiser(visible: boolean, initial = false) {
   const [error, setError] = useState("");
   const [view, setView] = useState(initialView);
   const [frozen, setFrozen] = useState<HTMLCanvasElement | null>(null);
-  const [ink, setInk] = useState<Stroke[]>([]);
-  const [shots, setShots] = useState<CameraShot[]>([]);
-  const [reference, setReference] = useState<CameraShot | null>(null);
+  const [reference, setReference] = useState<HTMLCanvasElement | null>(null);
   const active = visible && presenterMode && !privacy;
 
   useEffect(() => {
@@ -109,14 +105,12 @@ export function useVisualiser(visible: boolean, initial = false) {
   useEffect(() => {
     if (presenterMode) return;
     setFrozen(null);
-    setInk([]);
-    setShots([]);
     setReference(null);
     setView(initialView);
     setPrivacy(false);
   }, [presenterMode]);
 
   return { presenterMode, setPresenterMode, privacy, setPrivacy, stream, devices, requestCamera, error,
-    view, setView, frozen, setFrozen, ink, setInk, shots, setShots, reference, setReference };
+    view, setView, frozen, setFrozen, reference, setReference };
 }
 export type VisualiserSession = ReturnType<typeof useVisualiser>;
