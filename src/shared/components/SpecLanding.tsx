@@ -4,6 +4,7 @@ import { ExamPlanTab, type ExamPlan } from "./ExamPlanTab";
 import { Home, ChevronLeft, ChevronRight, Info, FileText, ExternalLink, Lock } from "lucide-react";
 import { PAGE_BG } from "../colors";
 import { useLayoutMode } from "../layoutMode";
+import { usePageScale } from "../pageFit";
 import { useDevMode, unlockDevMode } from "../../devMode";
 
 // A landing page for one specification option (Further Mechanics, Decision): the chapters, each chapter's generators and
@@ -259,6 +260,7 @@ function SectionTabs({ current, has, onPick }: { current: SectionKey; has: Recor
 export function SpecLanding(p: SpecLandingProps): JSX.Element {
   const devMode = useDevMode();
   const { phone } = useLayoutMode();
+  const scale = usePageScale();   // a bigger screen shows the same page enlarged
   // a chapter has an address of its own (#DB), so a link can open straight to it, and opening one is a step in the browser history, so Back returns to the hub's front page
   const viewOf = useCallback((hash: string): View => {
     const id = hash.replace(/^#/, "");
@@ -300,7 +302,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
 
   return (
     <div className="min-h-screen" style={{ background: "linear-gradient(180deg, #eef2ff 0%, #f1f5f9 45%, #e8edf5 100%)" }}>
-      <div className={`mx-auto flex flex-col ${view.kind === "home" ? "max-w-6xl" : showGlance ? "max-w-7xl print:max-w-none print:p-0" : "max-w-3xl"} ${phone ? "px-4 py-4" : "px-8 py-6"}`}>
+      <div className={`mx-auto flex flex-col ${view.kind === "home" ? "max-w-6xl" : showGlance ? "max-w-7xl print:max-w-none print:p-0" : "max-w-3xl"} ${phone ? "px-4 py-4" : "px-8 py-6"} print:![zoom:1]`} style={{ zoom: scale }}>
         {view.kind === "home" ? (
           <button onClick={() => { window.location.href = "/"; }} className="mb-3 inline-flex items-center gap-1.5 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
             <Home size={16} /> Home
@@ -325,7 +327,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
             </div>
             {aboutOpen && <p role="note" className="mt-3 rounded-xl bg-slate-900 p-3 text-sm leading-snug text-white">{p.about}</p>}
 
-            <div className="mt-5 grid content-start gap-4 sm:grid-cols-2 lg:auto-rows-[clamp(160px,calc((100dvh-15rem)/3),210px)] lg:grid-cols-3 lg:pb-2">
+            <div className="mt-5 grid content-start gap-4 sm:grid-cols-2 lg:auto-rows-[clamp(160px,calc((100dvh/var(--page-scale)-15rem)/3),210px)] lg:grid-cols-3 lg:pb-2" style={{ "--page-scale": scale } as React.CSSProperties}>
               {p.chapters.map((c, ci) => {
                 const open = shownTools(c.tools, planning).filter(t => !t.revision), ac = accentOf(ci);
                 return (
