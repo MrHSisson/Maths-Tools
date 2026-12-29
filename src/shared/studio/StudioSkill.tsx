@@ -25,6 +25,8 @@ import MatrixView from "../decision/representations/MatrixView";
 import { Legend, ListCard, RouteCard } from "../decision/DecisionShell";
 import { netOf } from "../decision";
 import { Figure, FigurePanel } from "./figure";
+import { SPLITS, type SplitId } from "./splits";
+import { SplitButton } from "./SplitButton";
 import QuestionText from "../decision/QuestionText";
 import { ProjectButton, ProjectCard } from "./ProjectCard";
 import WorkingPopup from "./WorkingPopup";
@@ -92,6 +94,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const [optsOpen, setOptsOpen] = useState(false);   // the Customise sheet
   const [levelInfoOpen, setLevelInfoOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [splitPick, setSplitPick] = useState<{ sub: string; id: SplitId } | null>(null);   // the picture size the teacher picked, for one topic
   useEffect(() => {
     if (!aboutOpen) return;
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") setAboutOpen(false); };
@@ -292,6 +295,10 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
 
   // ── header pieces (shared by the laptop and phone arrangements)
   // "Topics" goes back to the hub page the student came from (the chapter, on its Practise tab), never to a menu of this tool's topics
+  // the picture stands on the left, as in the working; each kind of picture has its own natural share, and a teacher's pick holds until the topic changes (splitPick)
+  const drawn = !!(problem.gx || problem.network || problem.flow || problem.cpa);
+  const splitId: SplitId = splitPick?.sub === sub ? splitPick.id : problem.mech?.scene ? "11" : drawn ? "21" : "11";   // a drawn network or graph matters most; a mechanics scene, a table or a tableau shares half and half
+  const split = SPLITS.find((x) => x.id === splitId)!;
   const goBack = () => toHub(backHref);
   const backBtn = <button onClick={goBack} aria-label="Back to the topics" title="Back to the topics" className="flex h-9 w-9 items-center justify-center gap-1 rounded-full text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800 lg:w-auto lg:px-3">‹<span className="hidden text-sm font-medium lg:inline">Topics</span></button>;
   const titleBlock = (align: string) => (
@@ -393,12 +400,12 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
         <div className="mt-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
           <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
             <div className="lg:flex lg:min-h-0 lg:flex-1 lg:items-stretch lg:gap-6">
-              <div className="relative min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+              <div className="relative min-w-0 lg:order-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
                 <QuestionText centre={!showFigure} prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-xl xl:text-2xl"} compact={showFigure} flat />
                 {studioExtra && <div className="mt-4">{studioExtra}</div>}
               </div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
-              {showFigure && <div className="relative mt-3 lg:mt-0 lg:h-full lg:w-[46%] lg:shrink-0"><FigurePanel className="!mt-0 lg:h-full">{figureNode}</FigurePanel><ProjectButton corner onClick={() => setProjected(true)} /></div>}
+              {showFigure && <div className={`relative mt-3 lg:order-1 lg:mt-0 lg:h-full lg:shrink-0 ${split.pic}`}><FigurePanel className="!mt-0 lg:h-full">{figureNode}</FigurePanel><SplitButton value={splitId} onPick={(id) => setSplitPick({ sub, id })} /><ProjectButton corner onClick={() => setProjected(true)} /></div>}
             </div>
           {!showFigure && <div className="absolute right-3 top-3"><ProjectButton onClick={() => setProjected(true)} /></div>}
           </section>

@@ -14,6 +14,7 @@ import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
 import StepContent, { tableauAt, withoutTableaus } from "./StepContent";
 import WorkingLayout from "./WorkingLayout";
+import { SPLITS, type SplitId } from "./splits";
 import { BigPicture, SmallPicture, type PicturePart } from "./PicturePair";
 
 const useNarrowWindow = (): boolean => {
@@ -24,15 +25,6 @@ const useNarrowWindow = (): boolean => {
 
 /** The working as a pop-up, the same for an exam part and a skill question: the whole screen on a phone (one list of small steps, finished ones folded), and on a laptop or tablet the working
  *  space on the left with the steps beside it. `toggle` offers the key steps / every step switch when the tool can fold its working. */
-/** how the laptop's width is shared: the picture to the working, in fifths or halves (written out whole so Tailwind sees them) */
-const SPLITS = [
-  { id: "23", label: "2:3", title: "Picture two fifths, working three fifths", pic: "lg:w-[40%]", work: "lg:w-[60%]" },
-  { id: "11", label: "1:1", title: "Picture and working half each", pic: "lg:w-[50%]", work: "lg:w-[50%]" },
-  { id: "32", label: "3:2", title: "Picture three fifths, working two fifths", pic: "lg:w-[60%]", work: "lg:w-[40%]" },
-  { id: "21", label: "2:1", title: "Picture two thirds, working one third", pic: "lg:w-[66%]", work: "lg:w-[34%]" },
-] as const;
-type SplitId = (typeof SPLITS)[number]["id"];
-
 /** the working's view settings in one place: steps or canvas, how a laptop shares its width, and (where a page has it) every step or only the key ones */
 function ViewMenu({ phone, form, onForm, splits, every }: { phone: boolean; form: "steps" | "canvas"; onForm: (f: "steps" | "canvas") => void; splits: { id: SplitId; onPick: (id: SplitId) => void } | null; every?: { every: boolean; onToggle: () => void } }) {
   const [open, setOpen] = useState(false);

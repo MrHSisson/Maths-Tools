@@ -52,7 +52,7 @@ export function ProjectCard({ actions, label, prompt, intro, figure, extra, wide
           <button onClick={onClose} className="inline-flex h-9 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700"><Minimize2 size={16} /> Close</button>
         </div>
         {side
-          ? <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6"><div className="min-h-0 overflow-auto">{text}</div>{fig}</div>
+          ? <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6">{fig}<div className="min-h-0 overflow-auto">{text}</div></div>
           : <div className="flex min-h-0 flex-1 flex-col gap-4"><div className={fig ? "max-h-[48%] shrink-0 overflow-auto" : "min-h-0 flex-1 overflow-auto"}>{text}</div>{fig && <div className="flex min-h-0 flex-1 [&>div]:flex-1">{fig}</div>}</div>}
       </div>
     </div>
