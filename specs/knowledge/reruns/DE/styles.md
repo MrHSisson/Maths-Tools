@@ -1,6 +1,6 @@
 # DE Critical path analysis: question styles
 
-Status: built by one agent from the chains and the two exam records; not yet audited. Not independently approved.
+Status: built by one agent from the chains and the two exam records; checked once by another agent with the chains (no blocker, findings applied; those fixes not yet checked). No person has approved it.
 
 This is a loose layer on top of the [chains](chains.md), for finding related questions. It is a judgement, not a rule, and it changes nothing in the chains. The first table groups whole chains that look alike. The sections after it gather single parts that come back in different chains, with each part's own marks in square brackets. Marks differ from question to question, so take them from the chain you are building from.
 
@@ -37,7 +37,7 @@ Each part is listed once, under its main ask.
 
 **Shared:** A forward pass, then a backward pass from the finishing time.
 
-**Differences:** The current marks are either 2 (all ES, all LF) or 3 (some ES, all ES, all LF). Three current networks have no single last activity (C-5, C-9, C-12). The legacy questions often split the two passes into separate parts.
+**Differences:** The current marks are either 2 (all ES, all LF) or 3 (some ES, all ES, all LF). Four current networks have no single last activity (C-5, C-9, C-12, C-16). The legacy questions often split the two passes into separate parts.
 
 | Where | Parts |
 |---|---|
@@ -168,7 +168,7 @@ Each part is listed once, under its main ask.
 
 ### Choose what to shorten
 
-**Shared:** Only a critical activity can help, and a second path may stop the saving early.
+**Shared:** A cut helps only while the activity is critical. After one cut another path may become critical, and then it must be cut as well.
 
 **Differences:** The current ones allow one activity to change, by a fixed amount or to a fixed length. The legacy ones allow several, at a cost, or one extra worker.
 
@@ -182,12 +182,12 @@ Each part is listed once, under its main ask.
 
 **Shared:** A written reason tied to this project.
 
-**Differences:** A claim about this project (C-3), a general claim (C-5, C-11), a choice (C-15) or a limitation (C-16). No legacy question asks any of these.
+**Differences:** A claim about this project (C-3), a general claim (C-5, C-11), a choice (C-15) or a limitation (C-16). No legacy question asks for a claim to be judged or for a limitation. L-25(c)(ii), L-27(f) and L-30(e)(i) ask for a choice to be justified or explained; they are listed under [Choose what to shorten](#choose-what-to-shorten).
 
 | Where | Parts |
 |---|---|
 | Current | C-3(b) [2], C-5(c)(i) [1], C-5(c)(ii) [1], C-11 [1], C-15(b)(i) [2], C-16(c) [2] |
-| Legacy | none |
+| Legacy | none of claim or limitation; choices to justify are under Choose what to shorten |
 
 ### Give a clock time
 

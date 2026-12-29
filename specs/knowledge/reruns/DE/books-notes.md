@@ -1,6 +1,6 @@
 # DE textbooks: sequence, definitions, conventions, warnings
 
-Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
+Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
 
 Sources and page convention as in cases.md: C5, H4, O13, O29, PDF page positions (printed page: H4 = PDF + 57, O13 = PDF + 408, O29 = PDF + 884; C5 shows none).
 

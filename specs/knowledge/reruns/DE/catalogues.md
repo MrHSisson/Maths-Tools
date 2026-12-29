@@ -1,6 +1,6 @@
 # DE Critical path analysis: catalogues
 
-Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
+Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
 
 C- and L- entries are in [exam-record-current.md](exam-record-current.md) and [exam-record-legacy.md](exam-record-legacy.md); textbook locators are those of [cases.md](cases.md) (PDF pages): C5 Cambridge ch 5, H4 Hodder ch 4 (printed page = PDF + 57), O13 Oxford ch 13 (PDF + 408), O29 Oxford ch 29 (PDF + 884). (J) marks a judgement of this folder.
 

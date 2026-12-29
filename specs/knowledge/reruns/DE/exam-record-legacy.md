@@ -1,6 +1,6 @@
 # DE critical path analysis: exam record, legacy pack
 
-Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
+Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
 
 ## Sources and conventions
 
@@ -76,7 +76,7 @@ Near-duplicate pair: L-1 and L-23 use almost the same network and durations (L-1
 | L-24 | small building project with workers | draw network, passes, floats, histogram | 13 | 37-38 | 46-47 | 68 |
 | L-25 | 12 activities, weeks | passes, speeding up at a cost | 13 | 38-40 | 47-48 | 68 |
 | L-26 | 12 activities, days | passes, Gantt, at most two at once | 11 | 41 | 48-49 | 69 |
-| L-27 | flat interior, trades, half days | draw network, passes, cascade, choose an extra tradesman | 20 | 42-43 | 50-51 | 69 |
+| L-27 | flat interior, trades, days (some half) | draw network, passes, cascade, choose an extra tradesman | 20 | 42-43 | 50-51 | 69 |
 | L-28 | self-build with workers | draw network, passes, histogram, 18-worker levelling | 20 | 43-44 | 52-53 | 69 |
 | L-29 | building from a table | draw network, passes, cascade, histogram, 3 workers | 20 | 44-45 | 54-55 | 69 |
 | L-30 | 11 activities, weeks | draw network, passes, speeding up at a cost | 19 | 45-46 | 56-57 | 69 |
@@ -450,7 +450,7 @@ Scheme network agrees.
 | a(i), a(ii) (2+2) | earliest starts; latest finishes | finish 27 | M1 A1; M1 A1 | |
 | b (1) | non-critical activities | C, D, F, H | B1 | |
 | c (3) | Gantt (cascade) diagram; no start rule stated | earliest starts with floats | M1; A2, −1 EE | |
-| d(i) (2) | two workers: new minimum time | 31 (4 extra) | M1 the extra falls at K, L, M; A1 31 | d(ii) |
+| d(i) (2) | two workers, each able to do any activity in the stated time: new minimum time | 31 (4 extra) | M1 the extra falls at K, L, M; A1 31 | d(ii) |
 | d(ii) (2) | allocation | scheme: A B D F H I K and C E G J L M | B1; B1 OE | |
 
 Own check: 31 agrees (exhaustive search), and the printed split is feasible: A 0-3, B 3-5, C 3-4, D 5-9, E 5-10, F 9-12, G 10-16, H 12-14, I 16-20, J 16-23, K 20-27, L 23-27, M 27-31.
@@ -484,7 +484,7 @@ Scheme agrees.
 | b (4) | ES and LF | finish 30 | M1 A1 forward; M1 A1 back | c, d |
 | c (1) | critical activities | all except E | B1 | |
 | d (4) | Gantt diagram with **latest** starts | only E has float: drawn 8-13 dashed, bar 13-14 | M1 A3F, −1 EE | |
-| e (2) | two workers: minimum overrun | 1 hour | M1 the problem with D, E, F; A1 overrun 1 | |
+| e (2) | two workers, each able to do any activity on their own in the stated time: minimum overrun | 1 hour | M1 the problem with D, E, F; A1 overrun 1 | |
 
 Own check: agrees (31 least; also forced by 61 hours of work for two people).
 Printed defect (J): the diagram draws both B to F and B to C to F, so B is not an immediate predecessor of F in the strict sense; the scheme brackets it. Scheme network arcs have no arrowheads.

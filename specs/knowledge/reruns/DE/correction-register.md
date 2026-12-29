@@ -1,6 +1,6 @@
 # DE correction register
 
-Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
+Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
 
 Source errors and disagreements that affect how this topic is used. Full lists: [current record](exam-record-current.md), [legacy record](exam-record-legacy.md), [book notes](books-notes.md).
 
@@ -26,7 +26,7 @@ Source errors and disagreements that affect how this topic is used. Full lists: 
 | S16 | O29 Gantt-only questions (pp8-10, 19) | no precedences shown; answers depend on unstated rules | give a network or table as well | books record |
 | S17 | L-5(d) scheme chart | says B and D may be interchanged; they cannot (E needs B and starts at day 8) | only I and H swap | scheme page viewed |
 | S18 | L-17 scheme network | the arc from B to F is missing | F follows B | scheme and question pages viewed |
-| S19 | L-27 scheme network | K's latest finish appears as 8½ (poor glyphs) | 9½ | scheme page zoomed |
+| S19 | L-27 scheme network | K's latest finish appears as 8½ (poor glyphs); no lines B to D, D to E, E to F, J to K or J to L | 9½; take the links from the question's table | scheme page zoomed |
 | S20 | L-28 scheme network | I printed as 14 and 28 | ES 28, LF 30 | scheme page viewed |
 | S21 | L-29 scheme network | C's earliest start printed as 5 | 1 | scheme page viewed |
 | S22 | O29 p19 assessment Q6c | 8 workers cannot finish in 90 minutes within the float boxes shown | a longer time, which depends on precedences not shown | chart viewed; exhaustive search |
@@ -53,3 +53,12 @@ Three fresh auditors: no blockers; 14 current, 13 legacy and 10 book discrepanci
 - Books D6: rechecked by exhaustive search (none with latest finishes as shown or 1 day later; 29 days once they move 2).
 - Books D1: the unknown-duration rule now states its condition; C-13 is described separately.
 - The round 2 fixes have not been checked by another agent.
+
+## Chain check and fixes
+
+One fresh auditor checked chains.md and styles.md against every question, scheme, report and specification page, not the textbooks: no blockers, 9 discrepancies ([report](agent-audit/round-chains.md)). Every finding was checked against its source page and applied; none was rejected. Notes:
+
+- 3 and 4: the same kind of given was also added to L-32(f). L-21 is worded as its question is (it does not say "alone").
+- 8: the lines B to D, D to E and E to F are also not visible in the scheme network, as the legacy record already said; S19 and the chain warning now list them.
+- Of the two optional notes, the L-18 one is applied; the one on To settle 4 (excused arrows) is not.
+- These fixes have not been checked by another agent.

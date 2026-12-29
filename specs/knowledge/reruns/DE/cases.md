@@ -1,6 +1,6 @@
 # DE textbook cases: every worked example and exercise question
 
-Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
+Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
 
 Sources: C5 (Cambridge chapter 5, 21 pp), H4 (Hodder chapter 4, 17 pp), O13 and O29 (Oxford chapters 13 and 29, 22 and 20 pp). All 80 pages were viewed as images. Page numbers are PDF positions. Textbook questions carry no marks here. The books print no answers in these extracts, so every result below is this pack's own solution (scripted where numerical), except where it is a printed worked-example value that was checked. Questions are described in our own words. Defect codes (C5-D1 and so on) are defined in books-notes.md.
 

@@ -1,6 +1,6 @@
 # DE Critical path analysis
 
-Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
+Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
 
 AQA Discrete clauses DE1-DE4 (AS 7366) and DE1-DE6 (A level 7367): activity-on-node networks, earliest and latest times, critical paths and float, effects of changes; at A level also Gantt charts, resource histograms and levelling.
 
@@ -11,6 +11,8 @@ AQA Discrete clauses DE1-DE4 (AS 7366) and DE1-DE6 (A level 7367): activity-on-n
 | [roadmap.md](roadmap.md) | the topic as a readable account: scope, ideas in order, rules and their conditions, method choice, examining, mistakes |
 | [catalogues.md](catalogues.md) | book order, scope, vocabulary, formulas with where printed, textbook styles, families over every exam entry, representations, errors, limits |
 | [condensed.md](condensed.md) | current exam question families, one-mark and legacy-only asks apart |
+| [chains.md](chains.md) | each current question's parts, order and marks as a chain, legacy variations, warnings and choices to settle |
+| [styles.md](styles.md) | a loose grouping of chains and parts that look alike |
 | [correction-register.md](correction-register.md) | source errors to apply before using anything |
 | [coverage.md](coverage.md) | what was read, counted and tested, and what was not |
 | [exam-record-current.md](exam-record-current.md) | 17 current-specification entries, C-1 to C-17 (C-17 is DB) |

@@ -1,6 +1,6 @@
 # DE coverage
 
-Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
+Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
 
 ## Sources read by the record builders
 
@@ -75,12 +75,16 @@ What each auditor read and did not check is stated at the end of its report in [
 
 What each auditor read and did not check is stated at the end of its report in [agent-audit/](agent-audit/). The fixer re-viewed only the pages behind the findings and ran two extra scripts (implied arcs in the record entries; O29 29.2 Ex 1c by exhaustive search).
 
+## Chain check
+
+One auditor, chains.md and styles.md: all pages of C.pdf, Cm.pdf, L1.pdf, L1m.pdf and the specification pages; textbook chapters not opened ([report](agent-audit/round-chains.md)). The fixer re-viewed only the pages behind the findings.
+
 ## By clause
 
 Every clause DE1 to DE6 has textbook rows and current and legacy entries (catalogues §2).
 
 ## Not done
 
-- Two rounds of agent audit (current, legacy, books), findings applied; the round 2 fixes are not re-checked. No check by a person.
-- chains.md and styles.md are written; their check against the pages is not done.
+- The fixes from audit round 2 and from the chain check have not been checked. No check or approval by a person.
+- roadmap, catalogues, cases and the exam records were not part of the chain check.
 - The first-pass drafts and Git history were not opened.

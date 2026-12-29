@@ -1,6 +1,6 @@
 # DE Critical path analysis: roadmap
 
-Status: audited twice by agents, findings applied, round 2 fixes not re-checked; not independently approved.
+Status: two agent audit rounds and an agent check of the chains, no blocker found in any; findings applied, the last fixes not yet checked. No person has approved it.
 
 Entry ids: C-1 to C-17 ([current record](exam-record-current.md)), L-1 to L-33 ([legacy record](exam-record-legacy.md)). Textbook pages are PDF positions: C5 (Cambridge ch 5), H4 (Hodder ch 4), O13 and O29 (Oxford chs 13 and 29). (J) marks a judgement of this folder. "Tested" means a rule was tried by script on random activity networks ([coverage.md](coverage.md)); that is evidence, not a proof. Marking is not covered here: see the entries (and chains.md once written).
 

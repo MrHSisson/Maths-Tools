@@ -1,6 +1,6 @@
 # DE Critical path analysis: exam chains
 
-Status: built by one agent from the page images of every question, scheme and report page; not yet audited. Not independently approved.
+Status: built by one agent from the page images of every question, scheme and report page; checked once by another agent (no blocker, 9 discrepancies, applied; those fixes not yet checked). No person has approved it.
 
 - A chain is what one real question did: its parts in order, with their marks. Every chain here rests on **one** current question, because no two current questions share the same asks. Where a wider grouping was possible, the narrower one was taken.
 - Marks are guide marks taken from the papers. They are not backed by the exam board.
@@ -130,7 +130,7 @@ Status: built by one agent from the page images of every question, scheme and re
 
 **Other current forms.** None.
 
-**Legacy variations.** None that match. Legacy delays are by a stated amount (see Legacy-only styles).
+**Legacy variations.** None that match. Most legacy delays are by a stated amount; L-4(d) has an unknown duration and asks how large it can be with the project time unchanged (see Legacy-only styles).
 
 ---
 
@@ -207,7 +207,7 @@ Status: built by one agent from the page images of every question, scheme and re
 
 ## 9. Times, cut one activity to a fixed length, a limitation
 
-**Set-up.** A drawn network of 11 activities for a building project, in hours, with no times filled in. This chain rests on one question.
+**Set-up.** A drawn network of 11 activities for a building project, in hours, with no times filled in. J and K both end the project. This chain rests on one question.
 
 **Network (C-16).** `A5; B4; C2; D3<A,B; E4<B,C; F4<C; G3<D; H6<E; I4<E,F; J2<G,H; K3<H,I`
 
@@ -412,7 +412,7 @@ These 32 legacy questions do not match a current chain. They show other things t
 - **L-6** (13): 12 activities, days. (a) [4] passes: M1 A1 each, one slip condoned. (b) [3] critical paths and time: B1 one of ADHKL, CFIKL, B1 the other and no more, B1 19. (c) [2] activity with the greatest float and its value: M1 theirs, A1 G and 3. (d) [4] cascade diagram, **latest** starts: M1 one of their critical paths, A1 all critical activities, M1 three of B, E, G, J, A1 all with slack.
 - **L-7** (13): 10 activities, days, with workers. (a) [2, 2] passes: M1 A1 each. (b) [1] float of G: B1ft 3. (c) [3] critical paths and time: B1 one of AEHJ, CFHJ, B1 the other and no more, B1 17, stated. (d) [5] histogram, **latest** starts, activities named: M1 one of their critical paths, A1 all critical activities, M1 one of B, D, G, I, A1 two, A1 all with no slack shown.
 - **L-16** (14): 9 activities from a table, days. (a) [3] complete the network: M1 an attempt, A1 up to two slips, A1 right. (b), (c) [2, 2] passes: M1 A1 each. (d) [1] critical path: B1 ABEHI. (e) [2] float of each non-critical activity: M1 one, A1 all (C 4, D 2, F 3, G 3). (f) [4] cascade diagram, **latest** starts: B1ft their critical path, M1 one other activity, A1 two, A1 all.
-- **L-23** (13): 10 activities, hours. (a) [2] precedence table from the network: B2, −1 each error. (b) [4] passes: M1 A1 each. (c) [1] critical activities: B1 all except E. (d) [4] Gantt diagram, **latest** starts: M1 A3F, −1 each error. (e) [2] two workers: M1 the problem is at D, E and F, A1 an overrun of 1 hour.
+- **L-23** (13): 10 activities, hours. (a) [2] precedence table from the network: B2, −1 each error. (b) [4] passes: M1 A1 each. (c) [1] critical activities: B1 all except E. (d) [4] Gantt diagram, **latest** starts: M1 A3F, −1 each error. (e) [2] two workers, each able to do any activity on their own in the stated time: M1 the problem is at D, E and F, A1 an overrun of 1 hour.
 
 ### Activities that take longer or start later
 
@@ -437,16 +437,16 @@ These 32 legacy questions do not match a current chain. They show other things t
 ### Sharing the work between named workers
 
 - **L-20** (12): 11 activities, days, one worker each. (a) [2, 2] passes: M1 A1 each. (b) [1] critical path and time: B1 ACEGK and 26. (c) [1] an activity overruns by 4 days without delaying the project; which could it be: B1 B, D. (d) [3] histogram, no start rule: M1 A2, −1 each error. (e)(i) [2] two workers; new time with a reason: B1 28, E1 the reason. (e)(ii) [1] who does what: B1 ACEGK and BDFIJ, with H given to either.
-- **L-21** (12): 13 activities, days. (a) [2, 2] passes: M1 A1 each. (b) [1] non-critical activities: B1 C, D, F, H. (c) [3] Gantt diagram, no start rule: M1 A2, −1 each error. (d)(i) [2] two workers; new time: M1 the extra comes at K, L, M, A1 31. (d)(ii) [2] who does what: B1 ABDFHIK, B1 CEGJLM, or an equal split.
-- **L-29** (20): 9 activities from a table, days. (a) [4] draw the network: M1 A3, −1 each error. (b), (c) [3, 3] passes: M1 A2 each. (d) [2] critical path and time: B1 ABEHI, B1 19. (e) [4] cascade diagram, earliest starts: M1 A3F, −1 each error. (f) [2] histogram of workers each day: M1 A1. (g) [2] only 3 workers; share the work to finish in the shortest time: M1 A1 ABEHI, CG, DF.
-- **L-31** (19): 9 activities from a table, days. (a) [4] draw the network: M1 all nine, starting at A and D and ending at I, A3, −1 each error. (b) [6] **all four times** (earliest and latest start and finish) and the critical path: M1 A1 earliest, M1 A1 latest, A1F A1F DEFGI. (c) [2] float of **every** activity: B2, −1 each error. (d) [5] cascade diagram and the least number of helpers: M1 all activities and a scale, A3, −1 each error, B1 3. (e) [2] one helper is lost; least delay and how: B1 1 day, E1 C straight after B.
-- **L-32** (17): 11 activities from a table, days. (a) [4] draw the network: M1 A3, −1 each error. (b), (c) [3, 3] passes: M1 A2 for earliest, and "A1A2" printed for latest. (d) [2] critical path and time: B1 ACEGK, B1 13. (e) [2] an activity overruns by 2 days with no effect; which could it be: B1 B, B1 D. (f)(i) [2] two workers; time with a reason: B1 14, B1 K is held up a day. (f)(ii) [1] who does what: B1 ACEGK, and B, D, F, I, H, J.
+- **L-21** (12): 13 activities, days. (a) [2, 2] passes: M1 A1 each. (b) [1] non-critical activities: B1 C, D, F, H. (c) [3] Gantt diagram, no start rule: M1 A2, −1 each error. (d)(i) [2] two workers, each able to do any activity in the stated time; new time: M1 the extra comes at K, L, M, A1 31. (d)(ii) [2] who does what: B1 ABDFHIK, B1 CEGJLM, or an equal split.
+- **L-29** (20): 9 activities from a table, days, one worker for each activity (stated in (f)). (a) [4] draw the network: M1 A3, −1 each error. (b), (c) [3, 3] passes: M1 A2 each. (d) [2] critical path and time: B1 ABEHI, B1 19. (e) [4] cascade diagram, earliest starts: M1 A3F, −1 each error. (f) [2] histogram of workers each day: M1 A1. (g) [2] only 3 workers; share the work to finish in the shortest time: M1 A1 ABEHI, CG, DF.
+- **L-31** (19): 9 activities from a table, days, one helper for each activity (stated in (d)). (a) [4] draw the network: M1 all nine, starting at A and D and ending at I, A3, −1 each error. (b) [6] **all four times** (earliest and latest start and finish) and the critical path: M1 A1 earliest, M1 A1 latest, A1F A1F DEFGI. (c) [2] float of **every** activity: B2, −1 each error. (d) [5] cascade diagram and the least number of helpers: M1 all activities and a scale, A3, −1 each error, B1 3. (e) [2] one helper is lost; least delay and how: B1 1 day, E1 C straight after B.
+- **L-32** (17): 11 activities from a table, days. (a) [4] draw the network: M1 A3, −1 each error. (b), (c) [3, 3] passes: M1 A2 for earliest, and "A1A2" printed for latest. (d) [2] critical path and time: B1 ACEGK, B1 13. (e) [2] an activity overruns by 2 days with no effect; which could it be: B1 B, B1 D. (f)(i) [2] two workers, each completely responsible for the activities they take; time with a reason: B1 14, B1 K is held up a day. (f)(ii) [1] who does what: B1 ACEGK, and B, D, F, I, H, J.
 
 ### Speeding the project up
 
 - **L-25** (13): 12 activities, weeks. (a) [2, 2] passes: M1 A1 each. (b) [1] critical path and time: B1 BEHKL and 27. (c)(i) [2] six activities can be cut, each with a limit and a cost per week; new minimum time: M1 24, A1 the path BEHIL. (c)(ii) [5] for each of the six, whether to cut it, by how much, and why: B1 leave A, C, F, B1 B by 2, B1 J by 1, B1 B1 K by 1 and why. (c)(iii) [1] extra cost: B1 £79 000. **The scheme is wrong in (c)(ii) and (c)(iii)**; see the warnings below.
-- **L-27** (20): 13 activities from a table that names a trade for each, half days. (a) [4] draw the network: M1 A3, −1 each error. (b), (c) [3, 3] passes: M1 A2 each. (d) [2] critical activities and time: B1 all but B, F, G and L, B1 10 days. (e) [3] cascade diagram, earliest starts: M1 A2f. (f) [5] add one worker: an electrician (cuts electrical work by 50%), a plumber (25%) or a joiner (20%); which, and the new time: M1 A1 the electrician's and plumber's savings, M1 the joiner's, A1 the joiner, because electrical work is not critical, A1 9⅗ days.
-- **L-30** (19): 11 activities from a table, weeks. (a) [4] draw the network: M1 A3, −1 each error. (b), (c) [3, 3] passes: M1 A2, and only "M1 A1" printed for (c). (d) [2] critical path and time: BDGIK and 23. (e)(i) [4] E, I and J can be cut at a cost per week, down to a least duration; which, by how much, and why: E1 leave E, E1 I by 2, E1 J by 1, E1 no more because of H. (e)(ii) [1] new time: B1 21. (e)(iii) [2] extra cost: M1 A1 £11 000.
+- **L-27** (20): 13 activities from a table that names a trade for each, days (some half days). (a) [4] draw the network: M1 A3, −1 each error. (b), (c) [3, 3] passes: M1 A2 each. (d) [2] critical activities and time: B1 all but B, F, G and L, B1 10 days. (e) [3] cascade diagram, earliest starts: M1 A2f. (f) [5] add one worker: an electrician (cuts electrical work by 50%), a plumber (25%) or a joiner (20%); which, and the new time: M1 A1 the electrician's and plumber's savings, M1 the joiner's, A1 the joiner, because electrical work is not critical; then cao 9⅗ days (no code letter printed).
+- **L-30** (19): 11 activities from a table, weeks. (a) [4] draw the network: M1 A3, −1 each error. (b), (c) [3, 3] passes: M1 A2, and only "M1 A1" printed for (c). (d) [2] critical path and time: BDGIK and 23; the codes printed are B1, then B1B2, for 2 marks. (e)(i) [4] E, I and J can be cut at a cost per week, down to a least duration; which, by how much, and why: E1 leave E, E1 I by 2, E1 J by 1, E1 no more because of H. (e)(ii) [1] new time: B1 21. (e)(iii) [2] extra cost: M1 A1 £11 000.
 
 ### Network and times, then one more thing
 
@@ -461,7 +461,7 @@ These 32 legacy questions do not match a current chain. They show other things t
 - **L-5(d):** the scheme says B and D can be swapped. They cannot. I and H can.
 - **L-32(f)(ii):** the scheme puts J before H in the second list. H must come first.
 - **L-28(c):** the scheme's main line says F and G move back 4 days. F must move 6 and G 4.
-- **Wrong or missing in the printed networks:** L-17 (no arc from B to F), L-18 (two arrows reversed, no arc from K to M), L-19 (LF of F), L-26 (no arcs E to G or F to H), L-27 (LF of K), L-28 (the times of I), L-29 (ES of C), L-33 (G not joined to the finish).
+- **Wrong or missing in the printed networks:** L-17 (no arc from B to F), L-18 (two arrows reversed and no arc from K to M, in the question's diagram as well as the scheme's), L-19 (LF of F), L-26 (no arcs E to G or F to H), L-27 (LF of K; no lines B to D, D to E, E to F, J to K or J to L), L-28 (the times of I), L-29 (ES of C), L-33 (G not joined to the finish).
 - **Inaccurate printed charts:** L-19, L-21, L-26, L-27, L-29. Redraw them from the network.
 
 ## Questions that belong to other Decision topics

@@ -62,7 +62,7 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["DE", {
     title: "Critical Path Analysis",
-    status: "Built and audited by agents. Not independently approved.",
+    status: "Two agent audit rounds and an agent chain check; no blocker found in any; findings applied, the last fixes not yet checked. Not independently approved: no person has approved it.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
