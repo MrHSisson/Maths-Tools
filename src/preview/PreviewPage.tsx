@@ -136,7 +136,7 @@ export default function PreviewPage() {
   }
 
   return <div className={`fixed inset-0 flex ${landscape ? "flex-row" : "flex-col"}`} style={{ backgroundColor: "#dfe3ea", padding: "env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)" }}>
-    <div ref={stage} data-preview-stage className={"flex min-h-0 min-w-0 flex-1 overflow-auto [scrollbar-width:none]" + (trackpad ? " ml-1 mt-1 mr-5 mb-5" : "")}>
+    <div ref={stage} data-preview-stage className="flex min-h-0 min-w-0 flex-1 overflow-auto [scrollbar-width:none]">
       <div className="relative m-auto shrink-0 overflow-hidden shadow-lift" style={{ width: size.width * scale, height: size.height * scale }}>
         <iframe ref={frame} name={PREVIEW_FRAME} title="Preview" src={start}
           style={{ width: size.width, height: size.height, border: 0, transform: `scale(${scale})`, transformOrigin: "top left", backgroundColor: PAGE_BG }} />
