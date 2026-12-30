@@ -55,7 +55,7 @@ export function parseBrief(text: string): Brief {
       if (tt) { b.title = tt[1].trim(); b.chapter = (tt[2] ?? "").trim(); b.level = (tt[3] ?? "").trim(); }
       continue;
     }
-    const f = line.match(/^(Tests|Question|Subtitle|Sentence|Questions|Stretch|Notes|Picture|Keep as one slide|Statement)[^:]*:\s*(.*)$/);
+    const f = line.match(/^(Tests|Questions|Question|Subtitle|Sentence|Stretch|Notes|Picture|Keep as one slide|Statement)[^:]*:\s*(.*)$/);
     if (f) {
       const v = f[2].trim();
       switch (f[1]) {
