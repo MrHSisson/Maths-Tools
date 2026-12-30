@@ -1,7 +1,7 @@
 // LESSON BRIEF -> DECK. Reads a brief written to docs/design/templates/TEXTBOOK_LESSON_SPEC_TEMPLATE.md and returns the DeckDef, using the shared kit
 // (specs/decks/textbookLesson.ts) and choosing every size itself. No hand-written build script.
 //   npm run deck -- build specs/decks/<id>.brief.md --replace      (pictures in specs/decks/<id>/ as PNG, named as the brief names them)
-// What it decides: Worked Example -> working a line per click; Board Work -> the question only (unless "Show working: yes"); Starter / Goal -> answers a part per click; a Picture -> the diagram pair;
+// What it decides: Worked Example -> working a line per click; Board Work / Starter / Goal -> answers a part per click; a Picture -> the diagram pair;
 // parts -> one slide per part unless "Keep as one slide: yes"; sizes -> the largest the estimates say fit (then `check --layout` confirms with real text).
 import { existsSync, readFileSync } from "node:fs";
 import { S } from "../../src/decks/builder";
@@ -12,7 +12,7 @@ type BPart = { ask: string; steps: string[]; answer?: string };
 type Tag = "Mandatory" | "Support";
 export type BSlide = {
   n: number; kind: string; type: string; title: string; tag?: Tag; tests: string; question: string; stem: string; parts: BPart[]; steps: string[];
-  picture?: string; keepOne: boolean; showWorking: boolean; statement: string; sentence: string; questions: string; stretch: string; subtitle: string; notes: string;
+  picture?: string; keepOne: boolean; statement: string; sentence: string; questions: string; stretch: string; subtitle: string; notes: string;
 };
 export type Brief = { status: string; id: string; title: string; chapter: string; level: string; summary: string; slides: BSlide[] };
 
@@ -36,7 +36,7 @@ const kindOf = (type: string) => {
 export function parseBrief(text: string): Brief {
   const b: Brief = { status: "", id: "", title: "", chapter: "", level: "", summary: "", slides: [] };
   let cur: BSlide | null = null, part: BPart | null = null;
-  const blank = (n: number, type: string, title: string, tag?: Tag): BSlide => ({ n, kind: kindOf(type), type, title, tag, tests: "", question: "", stem: "", parts: [], steps: [], keepOne: false, showWorking: false, statement: "", sentence: "", questions: "", stretch: "", subtitle: "", notes: "" });
+  const blank = (n: number, type: string, title: string, tag?: Tag): BSlide => ({ n, kind: kindOf(type), type, title, tag, tests: "", question: "", stem: "", parts: [], steps: [], keepOne: false, statement: "", sentence: "", questions: "", stretch: "", subtitle: "", notes: "" });
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.replace(/\s+$/, "");
     const h = line.match(/^## Slide (\d+)\s*[—–-]\s*(.+)$/);
@@ -55,7 +55,7 @@ export function parseBrief(text: string): Brief {
       if (tt) { b.title = tt[1].trim(); b.chapter = (tt[2] ?? "").trim(); b.level = (tt[3] ?? "").trim(); }
       continue;
     }
-    const f = line.match(/^(Tests|Questions|Question|Subtitle|Sentence|Stretch|Notes|Picture|Keep as one slide|Show working|Statement)[^:]*:\s*(.*)$/);
+    const f = line.match(/^(Tests|Questions|Question|Subtitle|Sentence|Stretch|Notes|Picture|Keep as one slide|Statement)[^:]*:\s*(.*)$/);
     if (f) {
       const v = f[2].trim();
       switch (f[1]) {
@@ -69,7 +69,6 @@ export function parseBrief(text: string): Brief {
         case "Statement": cur.statement = v; break;
         case "Picture": cur.picture = v.split(/\s+[—–]\s+/)[0].trim().replace(/\.png$/i, ""); break;
         case "Keep as one slide": cur.keepOne = /^yes/i.test(v); break;
-        case "Show working": cur.showWorking = /^yes/i.test(v); break;
       }
       continue;
     }
@@ -179,20 +178,6 @@ export function deckFromBrief(file: string): DeckDef {
     const oneSteps = parts.length === 1 ? parts[0].steps : parts.flatMap((p, i) => p.steps.map((t, j) => (j === 0 ? `(${K.LABELS[i]}) ${t}` : t)));
     const isWorked = s.kind === "worked";
 
-    // Board Work is the question only (Harry writes the working live) unless the brief says "Show working: yes"; the working in the brief is for checking
-    if (s.kind === "board" && !s.showWorking) {
-      const q = K.fullText(stem, parts);
-      if (picName) {
-        const fileP = `specs/decks/${brief.id}/${picName}.png`;
-        if (!existsSync(fileP)) throw new Error(`slide ${s.n}: picture ${fileP} is not there; supply the PNG`);
-        const pic: K.Pic = { name: picName, ...pngSize(fileP) };
-        const combos = [36, 34, 32, 30].flatMap((qSize) => [680, 600, 520, 440].map((pw) => ({ qSize, pw })));
-        out.push(...fit(combos, (c) => [{ ...K.diagramB(pic, id, title, q, [], brf, { ...c, tag }), id }], `slide ${s.n}`, notes));
-      } else {
-        out.push(...fit(range(40, 30), (size) => [K.board(id, title, tag, q, [], brf, size)], `slide ${s.n}`, notes));
-      }
-      continue;
-    }
     if (picName) {
       const fileP = `specs/decks/${brief.id}/${picName}.png`;
       if (!existsSync(fileP)) throw new Error(`slide ${s.n}: picture ${fileP} is not there; supply the PNG`);

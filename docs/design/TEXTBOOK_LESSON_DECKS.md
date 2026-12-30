@@ -17,8 +17,7 @@ Only a brief marked `Status: ready` builds. If a lesson needs something the conv
 | Title | The title slide (subtitle, or the chapter) |
 | Key Point (a statement) | A Key Point card with a blue band; a statement of rows `notation — meaning; …` becomes rows, one per click |
 | Worked Example | The question card, then the working a line per click (last line green) |
-| Board Work | The question (and its picture) only; Harry writes the working live. `Show working: yes` reveals answers a part per click |
-| Starter / Goal / Exercise | The question card, then the answers a part per click |
+| Board Work / Starter / Goal / Exercise | The question card, then the answers a part per click |
 | Any with a Picture | The diagram pair: whole question beside the large picture, then the working beside a smaller picture (round pictures put the question beside them) |
 | Any with parts | One slide per part, unless `Keep as one slide: yes` (a quickfire set shows each part's `Answer:` line, else its working if short, else its last line) |
 | Homework / Exercise with `Questions:` | The homework direction: the exercise, its questions, an optional stretch line |
@@ -38,7 +37,7 @@ Small centred title with a Mandatory / Support pill; the question in a bordered 
 
 1. **One slide per part.** A question with parts (a), (b), (c) is one slide per part, each showing the stem and that part only, with its own working. **Exception: quickfire sets** (a retrieval starter, a "Values" list) and a question whose parts are only a line or two each (Worked Example 7.7) stay on one slide: Harry's call, case by case.
 2. **A diagram question is two slides, plus one per part.** First the question and the large diagram together (so pupils can start); then the same with the diagram smaller and the working beside it, centred in its own window. A round diagram puts the question beside it.
-3. **A textbook worked example is Board Work** unless the brief types it Worked Example, which reveals a line per click.
+3. **Working is always on the slide, hidden until clicked** (Harry writes it himself first). Worked examples and Board Work reveal it a click at a time.
 4. **Every answer is rechecked** from the original working before the deck is built; say so in the patch note.
 5. **Each question slide has a `brief`** (one or two sentences on what it tests).
 

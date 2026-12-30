@@ -52,16 +52,9 @@ The Project dashboard uses the full width of a phone and no longer drags sideway
 Agent: Claude Code
 Notes: Branch claude/modest-cori-2dcmte.
 
-## 2026-12-30 — Lesson briefs: Board Work shows the question only
-
-Deck slides built from a Board Work entry now show just the question and picture, ready to write on. The textbook deck guide also sets out how practice questions and homework are chosen. The Arcs, Sectors and Segments deck now follows it.
-
-Agent: Claude Code
-Notes: Branch claude/adoring-planck-blr4hg. Add "Show working: yes" to a Board Work entry to reveal answers.
-
 ## 2026-12-30 — Arcs, sectors and segments lesson deck
 
-A new unpublished deck, "Arcs, Sectors and Segments", is filed under A-Level > Maths. Its answers were rechecked. The Lesson Brief converter now reads a "Questions:" line correctly, so homework and exercise slides keep their question numbers and stretch question.
+A new unpublished deck, "Arcs, Sectors and Segments", is filed under A-Level > Maths. Its answers were rechecked, and working is revealed on click. The textbook deck guide now records how practice questions and homework are chosen. The Lesson Brief converter now reads a "Questions:" line correctly, so homework and exercise slides keep their question numbers and stretch question.
 
 Agent: Claude Code
 Notes: Branch claude/adoring-planck-blr4hg. The deck's brief and pictures are not in the repo, so edit the shared copy rather than rebuilding it.

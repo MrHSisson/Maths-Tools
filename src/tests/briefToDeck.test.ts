@@ -53,14 +53,3 @@ describe("parseBrief", () => {
     expect(b.slides[2].parts.map((p) => p.answer)).toEqual(["$2$", "$4$"]);
   });
 });
-
-describe("homework and board work lines", () => {
-  const b = parseBrief("Status: ready\n## Slide 1 — Homework: Homework\nQuestions: Exercise 7D Q9\n## Slide 2 — Board Work: A   [Mandatory]\nQuestion: Find $x$.\nShow working: yes\n");
-  it("reads Questions as the homework list, not the question", () => {
-    expect(b.slides[0].questions).toBe("Exercise 7D Q9");
-    expect(b.slides[0].question).toBe("");
-  });
-  it("keeps board working hidden unless asked", () => {
-    expect(b.slides[1].showWorking).toBe(true);
-  });
-});

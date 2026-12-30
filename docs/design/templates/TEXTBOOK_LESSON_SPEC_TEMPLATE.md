@@ -61,7 +61,6 @@ Question: <stem with $maths$>
   Working: ...
 Picture: <filename.png> — wide | round — <what it shows; labelled points>   (attached to this question; no separate picture slide)
 Keep as one slide: yes | no
-Show working: yes | no   (Board Work only; default no)
 Notes: <teaching intent, misconceptions, discussion prompts>
 
 ## Slide 2 — Key Point: <title>      (no Mandatory/Support tag: only question slides have one)
