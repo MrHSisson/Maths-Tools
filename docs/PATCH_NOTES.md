@@ -45,6 +45,13 @@ The A-Level tab no longer shows an empty A-Level Maths section to visitors. It r
 Agent: Claude Code
 Notes: Branch claude/modest-cori-2dcmte.
 
+## 2026-12-30 — Printing keeps the diagrams
+
+Printing a Critical Path question from the new Studio pages now prints the working sheet with its network or chart, such as the forward pass. Printed Network Flows questions now include their network, on both the Studio and the usual pages.
+
+Agent: Claude Code
+Notes: Branch claude/adoring-planck-blr4hg. Checked in a browser by printing one question from each Studio flow page and the forward pass.
+
 ## 2026-12-30 — Dashboard on a phone, phone and laptop preview
 
 The Project dashboard uses the full width of a phone and no longer drags sideways. Playbook cards open with every section closed. A-level Pure is off the feature tracker. The screen preview has a button to switch the same page between phone and laptop. The Layout guide is off the dashboard; the layout options are written up by name in docs/reference/layouts.md.
