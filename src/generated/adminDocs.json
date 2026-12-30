@@ -614,7 +614,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "For checking the site's laptop and tablet layouts from a phone (logged in: the landing menu, or `/preview`). The page is shown at the chosen screen size and shrunk to fit, and Flag saves a note as a Fix on that tool's card in the Project dashboard."
+     "s": "For checking the site's phone, laptop and tablet layouts from a phone (logged in: the landing menu, or `/preview`). The **Phone** / **Laptop** button switches the same page between the two. The page is shown at the chosen screen size and shrunk to fit, and Flag saves a note as a Fix on that tool's card in the Project dashboard."
     }
    ]
   },
@@ -850,7 +850,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** showing a student's paper or a hand-drawn working alongside the question. **How it works:** the working panel can show the live camera. **Where:** Whiteboard, the Visualiser tool and question deck slides with a workspace. On a deck slide the camera is explicitly started, can be switched or stopped, and is released when leaving the slide."
+     "s": "**For:** showing a student's paper or a hand-drawn working alongside the question. **How it works:** the working panel can show the live camera, with Freeze, zoom, Fit or Fill, Compare (the picture on screen moves to the left and the camera stays live beside it) and Full screen; draw on it with the site's pen. **Where:** Whiteboard, the Visualiser tool and question deck slides with a workspace. On a deck slide the camera is explicitly started, can be switched or stopped, and is released when leaving the slide."
     }
    ]
   },
