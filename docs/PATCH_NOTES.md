@@ -38,6 +38,13 @@ On the Knowledge Base tab, A-Level Maths is now the same list of chapters as Fur
 Agent: Claude Code
 Notes: Branch claude/modest-cori-2dcmte.
 
+## 2026-12-30 — A-Level Maths hidden while in development
+
+The A-Level tab no longer shows an empty A-Level Maths section to visitors. It returns by itself once Pure, Statistics or Mechanics is live, and still shows when logged in as admin.
+
+Agent: Claude Code
+Notes: Branch claude/modest-cori-2dcmte.
+
 ## 2026-12-30 — Dashboard on a phone, phone and laptop preview
 
 The Project dashboard uses the full width of a phone and no longer drags sideways. Playbook cards open with every section closed. A-level Pure is off the feature tracker. The screen preview has a button to switch the same page between phone and laptop. The Layout guide is off the dashboard; the layout options are written up by name in docs/reference/layouts.md.
