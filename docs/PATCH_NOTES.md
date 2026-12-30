@@ -31,6 +31,20 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-30 — Knowledge Base: A-Level Maths matches Further Maths
+
+On the Knowledge Base tab, A-Level Maths is now the same list of chapters as Further Maths; the search box, specification links and textbook page references are gone. The two at a glance tables are named Further Maths and A-Level Maths, and the A-Level Maths one starts closed while nothing is recorded.
+
+Agent: Claude Code
+Notes: Branch claude/modest-cori-2dcmte.
+
+## 2026-12-30 — Dashboard on a phone, phone and laptop preview
+
+The Project dashboard uses the full width of a phone and no longer drags sideways. Playbook cards open with every section closed. A-level Pure is off the feature tracker. The screen preview has a button to switch the same page between phone and laptop. The Layout guide is off the dashboard; the layout options are written up by name in docs/reference/layouts.md.
+
+Agent: Claude Code
+Notes: Branch claude/modest-cori-2dcmte.
+
 ## 2026-12-29 — Simpler visualiser: freeze and compare
 
 The camera bar is now Camera, Freeze, zoom, Fill, Compare and Full screen. Compare moves the picture on screen to the left and keeps the camera live beside it. The captures list and the camera's own annotate tool are gone: draw with the site's pen, now on the Visualiser page too. The camera in a Whiteboard or on a slide has a Full screen button.

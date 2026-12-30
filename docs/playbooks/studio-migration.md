@@ -22,4 +22,4 @@ Move Decision Maths and Further Mechanics tools to Studio while preserving what 
 
 ## For agents
 Keep the Studio map in each hub and onStudio in src/projectPlan/catalogue.ts aligned. Separate migration work from later design changes.
-Check the Layout guide under Features in Project dashboard when reviewing pictures and working layouts.
+Review pictures and working layouts in both views with the screen preview (`/preview`); the options are named in `docs/reference/layouts.md`.

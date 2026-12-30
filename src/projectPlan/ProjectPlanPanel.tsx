@@ -1,7 +1,5 @@
-import { ReferenceSearch, ChapterReferences } from "../knowledge/ALevelReferences";
-import { course, chaptersFor } from "../tools/ALevel/course";
 import { FurtherMathsProgress, layerLabels, topicLayers } from "./FurtherMathsProgress";
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, createContext, useContext, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, BookOpen, ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, Wrench, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { structureSections, cardDotRows, chapterDeliverableIds, hubTitles, knowledgeParts, playbookParents, studioRows, chapterMatrix, matrixHubs, regularHubs, furtherHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
@@ -27,7 +25,6 @@ const featureViews = [
   { id: "feature-tracker", label: "Tracker" },
   { id: "feature-guide", label: "Guide" },
   { id: "build-guide", label: "Build guide" },
-  { id: "layout-guide", label: "Layout guide" },
   { id: "techniques-guide", label: "Techniques" },
 ] as const;
 const viewControl = "min-h-11 shrink-0 whitespace-nowrap border-b-2 border-transparent px-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 aria-pressed:border-teal-700 aria-pressed:font-semibold aria-pressed:text-teal-900";
@@ -350,7 +347,10 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
   const cells = rows.flatMap(row => row.cells);
   const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
   const edge = (i: number) => i === READ_COLUMNS || i === layerLabels.length + READ_COLUMNS ? "border-l border-slate-200" : "";
-  return <Collapsible title="Chapters at a glance" label="Chapters at a glance" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">Read &amp; built {done}/{cells.length}</span>}>
+  // the Knowledge Base card shows both courses, so each table says which it is; A-Level Maths starts closed until something is recorded
+  const regular = hubs.every(hub => (regularHubs as string[]).includes(hub));
+  const title = hubs.length > 1 ? `${regular ? "A-Level Maths" : "Further Maths"} at a glance` : "Chapters at a glance";
+  return <Collapsible title={title} label={title} defaultOpen={!regular || done > 0} action={<span className="px-2 text-xs tabular-nums text-slate-600">Read &amp; built {done}/{cells.length}</span>}>
     <table className="w-full table-fixed border-collapse">
       <colgroup><col className="w-[30%] [@container(min-width:480px)]:w-auto" />{columns.map(column => <col key={column.key} className="[@container(min-width:480px)]:w-8" />)}</colgroup>
       <thead>
@@ -944,9 +944,13 @@ function ToolFeatures({ id }: { id: string }) {
   </Collapsible>;
 }
 
+const StartClosed = createContext(false);
+
 /** A heading you can fold: a chevron, the title, and room for a small button at the right. No small print in the header. */
 function Collapsible({ title, label, defaultOpen = true, action, bare = false, children }: { title: string; label: string; defaultOpen?: boolean; action?: ReactNode; bare?: boolean; children: ReactNode }) {
-  const [open, setOpen] = useState(defaultOpen);
+  // on a playbook's card every section starts closed; the lists inside an opened section keep their own start
+  const closed = useContext(StartClosed) && !bare;
+  const [open, setOpen] = useState(defaultOpen && !closed);
   return <section aria-label={label} className={bare ? "border-t border-slate-200 first:border-t-0" : "mt-3 rounded-xl border border-slate-300 bg-white px-2 shadow-card [container-type:inline-size]"}>
     <div className="flex min-h-11 items-center">
       <button type="button" className="flex min-h-11 min-w-0 flex-1 items-center gap-1 text-left" aria-expanded={open} onClick={() => setOpen(value => !value)}>
@@ -1041,7 +1045,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
     </div>
     {action === "add" && !lowest ? <AddItem parent={node.id} plan={plan} save={save} branch close={closeEditor} />
       : action ? <EditItem key={JSON.stringify([node.title, node.overview, node.classification, node.parent, node.needs])}
-        node={node} plan={plan} index={index} save={save} close={closeEditor} organise={action === "organise"} /> : <>
+        node={node} plan={plan} index={index} save={save} close={closeEditor} organise={action === "organise"} /> : <StartClosed.Provider value={!!playbook}>
       {playbook ? <PlaybookIntro book={playbook} /> : <Overview text={node.overview} />}
       <div className="flex flex-wrap items-center gap-x-3">
         {subtoolRoute && <Link className={control} to={subtoolRoute} onClick={close}>Open subtool</Link>}
@@ -1084,7 +1088,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
         </ul>}
       </Part>}
       <ToolFeatures id={node.id} />
-    </>}
+    </StartClosed.Provider>}
   </section>;
 }
 
@@ -1133,37 +1137,31 @@ function PanelDivider({ width, min, max, onResize }: {
 function KnowledgeMenu({ read }: { read: (topic: string) => void }) {
   return <section aria-label="Knowledge Base topics" className="mx-auto w-full max-w-2xl overflow-y-auto overscroll-contain p-4">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Knowledge Base</h3>
-    <h4 className="border-b border-slate-300 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-700">AQA · A-Level Further Maths</h4>
-    {furtherHubs.map(hub => {
-      const { rows } = chapterMatrix([hub]);
-      const available = rows.filter(row => readerTopics.has(row.id.slice(5)));
-      return <Collapsible key={hub} label={hubTitles[hub]} title={hubTitles[hub]} defaultOpen={available.length > 0}
-        action={<span className="pr-1 text-xs text-slate-500">{available.length} available</span>}>
-        <ul className="divide-y divide-slate-200">{rows.map(row => {
-          const code = row.id.slice(5);
-          const ready = readerTopics.has(code);
-          return <li key={row.id}>
-            <button type="button" disabled={!ready} onClick={() => read(code)}
-              className="flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-1 py-2 text-left text-sm font-medium text-teal-800 enabled:hover:bg-teal-50 disabled:font-normal disabled:text-slate-500">
-              {row.chapter}
-              {ready ? <ChevronRight size={16} aria-hidden className="shrink-0" /> : <span className="shrink-0 text-xs">Not available</span>}
-            </button>
-          </li>;
-        })}</ul>
-      </Collapsible>;
-    })}
-    <h4 className="border-b border-slate-300 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-700">AQA · A-Level Maths · 7357</h4>
-    <ReferenceSearch />
-    {course.map(strand => <Collapsible key={strand.id} label={strand.name} title={strand.name}
-      action={<span className="pr-1 text-xs text-slate-500">Source index</span>}>
-      <ul className="divide-y divide-slate-200">{chaptersFor(strand).map(c => <li key={c.id}>
-        <details>
-          <summary className="cursor-pointer px-1 py-3 text-sm font-medium text-teal-800 hover:bg-teal-50">{c.id} · {c.name}</summary>
-          <ChapterReferences chapter={c} />
-        </details>
-      </li>)}</ul>
-    </Collapsible>)}
+    {[["AQA · A-Level Further Maths", furtherHubs], ["AQA · A-Level Maths", regularHubs]].map(([title, hubs]) => <div key={title as string}>
+      <h4 className="border-b border-slate-300 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-700">{title}</h4>
+      {(hubs as string[]).map(hub => <KnowledgeHub key={hub} hub={hub} read={read} />)}
+    </div>)}
   </section>;
+}
+
+/** One strand's topics: a row per chapter, which opens its record when there is one to read. */
+function KnowledgeHub({ hub, read }: { hub: string; read: (topic: string) => void }) {
+  const { rows } = chapterMatrix([hub]);
+  const available = rows.filter(row => readerTopics.has(row.id.slice(5)));
+  return <Collapsible label={hubTitles[hub]} title={hubTitles[hub]} defaultOpen={available.length > 0}
+    action={<span className="pr-1 text-xs text-slate-500">{available.length} available</span>}>
+    <ul className="divide-y divide-slate-200">{rows.map(row => {
+      const code = row.id.slice(5);
+      const ready = readerTopics.has(code);
+      return <li key={row.id}>
+        <button type="button" disabled={!ready} onClick={() => read(code)}
+          className="flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-1 py-2 text-left text-sm font-medium text-teal-800 enabled:hover:bg-teal-50 disabled:font-normal disabled:text-slate-500">
+          {row.chapter}
+          {ready ? <ChevronRight size={16} aria-hidden className="shrink-0" /> : <span className="shrink-0 text-xs">Not available</span>}
+        </button>
+      </li>;
+    })}</ul>
+  </Collapsible>;
 }
 
 export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen, canDock, popup, minWidth, maxWidth, setFullscreen, onResize }: PanelProps) {
@@ -1273,14 +1271,14 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   }, [open, setOpen, fullscreen, setFullscreen, reading]);
 
   const sideBody = (
-      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 [scrollbar-gutter:stable] sm:px-4" key={pathname}>
+      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-3 py-3 [overflow-wrap:anywhere] sm:px-4 sm:[scrollbar-gutter:stable]" key={pathname}>
         {error && <div role="alert" className="mb-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
           {error} <button className="ml-1 underline" onClick={reload}>Reload plan</button>
         </div>}
         {!plan && !error && <p role="status" className="text-sm text-slate-600">Loading project dashboard…</p>}
         {saving && <p role="status" className="mb-2 text-xs text-slate-600">Saving…</p>}
         {plan && <fieldset disabled={saving || loadFailed} className="min-w-0">
-          {features && <nav aria-label="Feature views" className="mb-3 flex gap-2 border-b border-slate-200">
+          {features && <nav aria-label="Feature views" className="mb-3 flex flex-wrap gap-x-2 border-b border-slate-200">
             {featureViews.map(view => <button key={view.id} type="button" className={viewControl}
               aria-pressed={selectedId === view.id} onClick={() => select(view.id)}>{view.label}</button>)}
           </nav>}
@@ -1357,7 +1355,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   return <div className="print:hidden">
     {open && popup && <div className="fixed inset-0 z-[2009] bg-slate-900/40" aria-hidden onClick={() => setOpen(false)} />}
     {open && <aside id="project-plan-panel" aria-label="Project dashboard"
-      className={`fixed z-[2010] flex flex-col ${popup ? "inset-2 overflow-hidden rounded-2xl border border-slate-300" : "inset-y-0 left-0 w-full"} ${panelWidth || fullscreen ? "" : "bg-slate-50 shadow-lift"}`}
+      className={`fixed z-[2010] flex flex-col ${popup ? "inset-x-0 bottom-0 top-2 overflow-hidden rounded-t-2xl border-t border-slate-300" : "inset-y-0 left-0 w-full"} ${panelWidth || fullscreen ? "" : "bg-slate-50 shadow-lift"}`}
       style={panelWidth ? { width: panelWidth, backgroundColor: PAGE_BG } : fullscreen ? { backgroundColor: PAGE_BG } : undefined}>
       <header className="border-b border-slate-200 bg-white px-3 sm:px-4">
         <div className="flex items-center gap-1 pt-1">

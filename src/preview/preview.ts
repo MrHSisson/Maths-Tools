@@ -8,6 +8,7 @@ export const PREVIEW_SIZES = [
   { id: "large", label: "Large screen", width: 1920, height: 1080 },
   { id: "tablet", label: "Tablet sideways", width: 1366, height: 949 },
   { id: "upright", label: "Tablet upright", width: 480, height: 691 },
+  { id: "phone", label: "Phone", width: 390, height: 800 },
 ] as const;
 export type PreviewSize = { id: string; label: string; width: number; height: number };
 

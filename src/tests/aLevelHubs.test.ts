@@ -1,7 +1,6 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Hub from "../shared/components/ALevelHub";
-import { ChapterReferences } from "../knowledge/ALevelReferences";
 import { findPoints, locationLabel, readings } from "../tools/ALevel/navigation";
 import { expect, it, vi } from "vitest";
 import { emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
@@ -89,7 +88,7 @@ it("finds skills and exact book chapters across strands", () => {
   expect(findPoints(" ")).toEqual([]);
 });
 
-it("keeps teacher links and search off every hub grid and the reading list in the Knowledge Base", () => {
+it("keeps teacher links and search off every hub grid", () => {
   for (const strand of course) {
     dev.on = false;   // in development: the page asks for the password, and no chapter shows
     const locked = renderToStaticMarkup(createElement(Hub, { strand }));
@@ -100,10 +99,5 @@ it("keeps teacher links and search off every hub grid and the reading list in th
     expect(home.match(/<h2/g)).toHaveLength(strand.codes.length);
     expect(home).toContain("Not built yet");
     expect(home).not.toMatch(/<a |<input|Cambridge|Overarching themes/);
-    for (const chapter of chaptersFor(strand)) {
-      const refs = renderToStaticMarkup(createElement(ChapterReferences, { chapter }));
-      expect(refs).toContain("AQA-7357-SP-2017.PDF");
-      expect(refs).toContain("Cambridge");
-    }
   }
 });
