@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Controls } from "./Controls";
-import { ChevronRight, ChevronLeft, Maximize, Minimize, Touchpad, MousePointer2, ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, Minus, Plus, MoreHorizontal, X } from "lucide-react";
+import { ChevronRight, ChevronLeft, Maximize, Minimize, Touchpad, MousePointer2, ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, Smartphone, Minus, Plus, MoreHorizontal, X } from "lucide-react";
 import { unlockDevMode, useDevMode } from "../devMode";
 import { useProjectPlan } from "../projectPlan/useProjectPlan";
 import { CATEGORIES } from "../registry";
@@ -185,6 +185,10 @@ export default function PreviewPage() {
         {!landscape && <button className={button + " tabular-nums"} aria-label="Reset zoom" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>}
         <button className={button} aria-label="Zoom in" disabled={zoom >= 4} onClick={() => setZoom(z => Math.min(4, z * 1.25))}><Plus size={18} /></button>
       </div>
+      {/* one tap between the phone's own layout and the laptop's, on the same page */}
+      <button className={button} aria-label={size.id === "phone" ? "Show the laptop view" : "Show the phone view"} onClick={() => choose(size.id === "phone" ? "laptop" : "phone")}>
+        {size.id === "phone" ? <Monitor size={18} /> : <Smartphone size={18} />}{size.id === "phone" ? "Laptop" : "Phone"}
+      </button>
       <button className={button} aria-label="Flag a problem" onClick={() => setFlagging({ path: currentPath() ?? path, view })}><Flag size={18} />Flag</button>
       <button className={button} aria-label="More options" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}><MoreHorizontal size={20} />More</button>
     </nav>}

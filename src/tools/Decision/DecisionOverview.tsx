@@ -1,4 +1,3 @@
-import NetworksGlance from "../../shared/revision/NetworksGlance";
 import GlancePage from "../../shared/revision/GlancePage";
 import { glances } from "../../shared/revision/glances";
 import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/components/SpecLanding";
@@ -46,9 +45,21 @@ const EXAM_PLANS: Record<string, ExamPlan> = {
   DG: canvasPlan("DG", "/binary-operations-exam", true),
 };
 
+/** one line for each chapter's card */
+const SUMMARIES: Record<string, string> = {
+  DA: "The language of graphs: vertices, edges and the types of graph.",
+  DB: "Connecting and travelling a network in the most efficient way.",
+  DC: "How much can get through a network, and what limits it.",
+  DD: "Finding the best outcome when there are limits to work within.",
+  DE: "Planning a project: what must happen first, and how long it takes.",
+  DF: "Choosing the best strategy against an opponent.",
+  DG: "Combining elements by a rule, and the structures that result.",
+};
+
 const buildChapters = (studio: boolean, dev: boolean): SpecChapter[] => DECISION_CHAPTERS.map(({ toolIds, ...c }) => ({
   ...c,
-  glance: studio && c.id === "DB" ? <NetworksGlance /> : dev && glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,   // the others are drafts: Developing-tools mode
+  summary: SUMMARIES[c.id],
+  glance: dev && glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,   // all drafts: Developing-tools mode
   examPlan: EXAM_PLANS[c.id],
   statements: c.statements.map(s => ({ ...s, links: [...oneEach((DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio))), ...reasonLinks(studio, s.ref)] })),
   groups: (DECISION_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map(g => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.filter(r => !(studio && r.tool === "network-flows" && r.sub === "reason")).flatMap(linkOf(studio)) })).filter(g => g.links.length > 0),
@@ -69,7 +80,6 @@ export default function DecisionOverview() {
       public
       title="Decision Maths"
       subtitle="AQA A-level Further Mathematics (Discrete)"
-      about="The Discrete option of AQA 7367, sections DA to DG. Open a part of the specification to find its question generators and the specification statements it covers, with anything beyond AS marked A2. In Developing-tools mode each statement also shows the older AQA D1 and D2 content it draws on."
       chapters={chapters}
       generalResources={DECISION_GENERAL_RESOURCES}
       papers={{ heading: "Older papers and question banks", intro: "The legacy course was two modules, D1 and D2, with a much deeper bank than the current spec.", cardText: "AQA D1 and D2 papers, what is no longer in the spec, and the checked legacy map" }}

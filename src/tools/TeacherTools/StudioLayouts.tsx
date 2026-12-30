@@ -29,8 +29,8 @@ function Seg({ label, value, onPick, options }: { label: string; value: string; 
   );
 }
 
-/** the guide itself (the switches and the real page): the layouts page wraps it, and the Project dashboard shows it under Features */
-export function LayoutGuide() {
+/** the guide itself: the switches and the real page */
+function LayoutGuide() {
   const [count, setCount] = useState<Count>("one");
   const [mobile, setMobile] = useState(false);
   const [form, setForm] = useState("");    // the working's form: each device's own default (canvas on a phone, steps on a laptop), or fixed

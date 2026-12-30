@@ -40,9 +40,9 @@ export default function Visualiser() {
     {help && !fullscreen && <div className={classic ? "max-h-[30vh] overflow-auto bg-slate-800 px-6 py-4 text-sm leading-relaxed" : "max-h-[30vh] overflow-auto border-b border-slate-200 bg-white px-6 py-4 text-sm leading-relaxed text-slate-700"}>
       <div className="mx-auto max-w-3xl space-y-2">
         <p><b className={classic ? "" : "font-semibold text-slate-900"}>Camera</b> remembers your choice on this device. Choose Fit or Fill, or flip the image. Zoom in and drag to move the page.</p>
-        <p><b className={classic ? "" : "font-semibold text-slate-900"}>Freeze</b> holds the page. Annotate freezes automatically. Capture before returning to Live to keep your marks.</p>
-        <p><b className={classic ? "" : "font-semibold text-slate-900"}>Compare</b> pins your latest capture beside the current view. Open another thumbnail in Captures to compare two stills.</p>
-        <p><b className={classic ? "" : "font-semibold text-slate-900"}>Privacy</b> stops the camera and hides both views. Frames stay in this session only. Download individual captures to keep them.</p>
+        <p><b className={classic ? "" : "font-semibold text-slate-900"}>Freeze</b> holds the page still. Live starts the camera moving again.</p>
+        <p><b className={classic ? "" : "font-semibold text-slate-900"}>Compare</b> moves the picture on screen to the left and shows the camera beside it, ready for the next piece of work.</p>
+        <p>Draw on either with the pen tab at the edge of the screen. <b className={classic ? "" : "font-semibold text-slate-900"}>Privacy</b> stops the camera and hides the picture. Nothing is saved.</p>
         <div className={classic ? "max-w-[12rem] rounded-xl bg-white p-3" : "max-w-[12rem] pt-2"}><DesignSwitch compact /></div>
       </div>
     </div>}

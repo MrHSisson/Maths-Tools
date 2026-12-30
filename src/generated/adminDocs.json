@@ -614,7 +614,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "For checking the site's laptop and tablet layouts from a phone (logged in: the landing menu, or `/preview`). The page is shown at the chosen screen size and shrunk to fit, and Flag saves a note as a Fix on that tool's card in the Project dashboard."
+     "s": "For checking the site's phone, laptop and tablet layouts from a phone (logged in: the landing menu, or `/preview`). The **Phone** / **Laptop** button switches the same page between the two. The page is shown at the chosen screen size and shrunk to fit, and Flag saves a note as a Fix on that tool's card in the Project dashboard."
     }
    ]
   },
@@ -850,7 +850,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** showing a student's paper or a hand-drawn working alongside the question. **How it works:** the working panel can show the live camera. **Where:** Whiteboard, the Visualiser tool and question deck slides with a workspace. On a deck slide the camera is explicitly started, can be switched or stopped, and is released when leaving the slide."
+     "s": "**For:** showing a student's paper or a hand-drawn working alongside the question. **How it works:** the working panel can show the live camera, with Freeze, zoom, Fit or Fill, Compare (the picture on screen moves to the left and the camera stays live beside it) and Full screen; draw on it with the site's pen. **Where:** Whiteboard, the Visualiser tool and question deck slides with a workspace. On a deck slide the camera is explicitly started, can be switched or stopped, and is released when leaving the slide."
     }
    ]
   },
@@ -2925,7 +2925,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Keep the Studio map in each hub and onStudio in src/projectPlan/catalogue.ts aligned. Separate migration work from later design changes. Check the Layout guide under Features in Project dashboard when reviewing pictures and working layouts."
+       "s": "Keep the Studio map in each hub and onStudio in src/projectPlan/catalogue.ts aligned. Separate migration work from later design changes. Review pictures and working layouts in both views with the screen preview (`/preview`); the options are named in `docs/reference/layouts.md`."
       }
      ]
     }
@@ -3005,7 +3005,8 @@
       {
        "t": "ul",
        "items": [
-        "Every tool, page and chapter card in the Project dashboard has a Devices row (Desktop, Mobile) of green dots. Generators and the two whiteboard sandboxes (Algebra Tiles, Negative Counters) are desktop only: the sandboxes show a \"needs a larger screen\" notice on a phone (`DesktopOnly`, `src/shared/components/SandboxChrome.tsx`)."
+        "Every tool, page and chapter card in the Project dashboard has a Devices row (Desktop, Mobile) of green dots. Generators and the two whiteboard sandboxes (Algebra Tiles, Negative Counters) are desktop only: the sandboxes show a \"needs a larger screen\" notice on a phone (`DesktopOnly`, `src/shared/components/SandboxChrome.tsx`).",
+        "A page that should grow on a bigger screen (the specification hubs, through `SpecLanding`) takes `usePageScale({ width, height })` (`src/shared/pageFit.ts`) as its content's CSS `zoom`: give it the room the content really needs (not a screen size, which leaves space unused); it is enlarged on a bigger screen and shrunk in a shorter window so it does not scroll (check a window with the browser bars showing, e.g. 1280×650), 1 on the phone. Use it for other menu and overview pages; tools with a stage or a slide have their own fitting."
        ]
       }
      ]

@@ -7,7 +7,7 @@ import { PAGE_BG } from "../../shared/colors";
 const GROUPS: { title: string; blurb: string; ids: string[] }[] = [
   { title: "Labs", blurb: "Judge a layout on real content, at the phone and laptop sizes.", ids: ["toolshell-lab", "studio-lab", "print-elements", "grapher-lab"] },
   { title: "Libraries", blurb: "Browse the building blocks.", ids: ["skills", "techniques"] },
-  { title: "Guides", blurb: "How a page is meant to be laid out.", ids: ["studio-layouts", "tool-shell"] },
+  { title: "Guides", blurb: "How a page is meant to be laid out.", ids: ["tool-shell"] },
 ];
 
 /** The groups of cards on their own, so the Project dashboard can show them in its Workbench view as well as the /workbench page. */

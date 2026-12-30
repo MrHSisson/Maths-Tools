@@ -135,25 +135,25 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Pure Mathematics',
     subject: 'A-Level',
     tools: [
-      { id: 'a-level-pure', path: '/a-level-pure', name: 'Pure Mathematics', description: 'Proof, algebra, geometry, calculus and vectors. Chapters A–J.', load: () => import('./tools/ALevel/Pure') },
-      { hub: 'a-level-pure', id: 'factor-theorem', path: '/factor-theorem', name: 'Factor Theorem', description: 'Factorise and solve polynomials using the factor theorem — Year 12 (x − c) and Year 13 (ax − b)', load: () => import('./tools/Algebra/FactorTheorem') },
-      { hub: 'a-level-pure', id: 'solving-trig-equations', path: '/solving-trig-equations', name: 'Solving Trig Equations', description: 'Solve sin, cos and tan equations in a given range, in degrees or radians, with a graph that builds up the solutions step by step', load: () => import('./tools/Algebra/SolvingTrigEquations') },
-      { hub: 'a-level-pure', id: 'partial-fractions', path: '/partial-fractions', name: 'Partial Fractions', description: 'Split a fraction p(x)/q(x) into two or three partial fractions, including repeated factors and dividing first when the numerator is too big', load: () => import('./tools/Algebra/PartialFractions') },
-      { hub: 'a-level-pure', id: 'binomial-expansion', path: '/binomial-expansion', name: 'Binomial Expansion', description: 'Expand (a + bx)ⁿ for negative and fractional n, expand fractions (with and without partial fractions), state and overlap ranges of validity, find unknown constants and approximate', load: () => import('./tools/Algebra/BinomialExpansion') },
+      { id: 'a-level-pure', path: '/a-level-pure', name: 'Pure Mathematics', description: 'Proof, algebra, geometry, calculus and vectors. Chapters A–J.', enabled: false, load: () => import('./tools/ALevel/Pure') },
+      { hub: 'a-level-pure', id: 'factor-theorem', path: '/factor-theorem', name: 'Factor Theorem', description: 'Factorise and solve polynomials using the factor theorem — Year 12 (x − c) and Year 13 (ax − b)', enabled: false, load: () => import('./tools/Algebra/FactorTheorem') },
+      { hub: 'a-level-pure', id: 'solving-trig-equations', path: '/solving-trig-equations', name: 'Solving Trig Equations', description: 'Solve sin, cos and tan equations in a given range, in degrees or radians, with a graph that builds up the solutions step by step', enabled: false, load: () => import('./tools/Algebra/SolvingTrigEquations') },
+      { hub: 'a-level-pure', id: 'partial-fractions', path: '/partial-fractions', name: 'Partial Fractions', description: 'Split a fraction p(x)/q(x) into two or three partial fractions, including repeated factors and dividing first when the numerator is too big', enabled: false, load: () => import('./tools/Algebra/PartialFractions') },
+      { hub: 'a-level-pure', id: 'binomial-expansion', path: '/binomial-expansion', name: 'Binomial Expansion', description: 'Expand (a + bx)ⁿ for negative and fractional n, expand fractions (with and without partial fractions), state and overlap ranges of validity, find unknown constants and approximate', enabled: false, load: () => import('./tools/Algebra/BinomialExpansion') },
     ],
   },
   {
     name: 'A-Level Statistics',
     subject: 'A-Level',
     tools: [
-      { id: 'a-level-statistics', path: '/a-level-statistics', name: 'Statistics', description: 'Sampling, data, probability, distributions and hypothesis testing. Chapters K–O.', load: () => import('./tools/ALevel/Statistics') },
+      { id: 'a-level-statistics', path: '/a-level-statistics', name: 'Statistics', description: 'Sampling, data, probability, distributions and hypothesis testing. Chapters K–O.', enabled: false, load: () => import('./tools/ALevel/Statistics') },
     ],
   },
   {
     name: 'A-Level Mechanics',
     subject: 'A-Level',
     tools: [
-      { id: 'a-level-mechanics', path: '/a-level-mechanics', name: 'Mechanics', description: 'Units, motion, forces and moments. Chapters P–S.', load: () => import('./tools/ALevel/Mechanics') },
+      { id: 'a-level-mechanics', path: '/a-level-mechanics', name: 'Mechanics', description: 'Units, motion, forces and moments. Chapters P–S.', enabled: false, load: () => import('./tools/ALevel/Mechanics') },
     ],
   },
   {
@@ -232,7 +232,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Classroom',
     subject: 'Classroom',
     tools: [
-      { id: 'visualiser', path: '/visualiser', name: 'Visualiser', description: 'Show paper work live, freeze and annotate a frame, or compare two examples side by side.', load: () => import('./tools/TeacherTools/Visualiser') },
+      { id: 'visualiser', path: '/visualiser', name: 'Visualiser', description: 'Show paper work live, freeze it, or compare two examples side by side.', load: () => import('./tools/TeacherTools/Visualiser') },
       { id: 'name-wheel', path: '/name-wheel', name: 'Name Wheel', description: 'Spin a wheel to pick a name at random, with extra entries per name, four colour sets, three spin styles (classic wheel, carnival reel, sliding case strip) and a list of who has been picked. The list stays on this device.', load: () => import('./tools/TeacherTools/NameWheel') },
       { id: 'advent-calendar', path: '/advent-calendar', name: 'Advent Calendar', description: 'A 24-door advent calendar (4 rows of 6) with a pupil name, set door by door, (or a greeting) behind each door. The names stay on this device.', enabled: false, load: () => import('./tools/TeacherTools/AdventCalendar') },
     ],

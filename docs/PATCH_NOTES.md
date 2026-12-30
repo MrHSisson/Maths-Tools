@@ -31,6 +31,54 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-30 — Knowledge Base: A-Level Maths matches Further Maths
+
+On the Knowledge Base tab, A-Level Maths is now the same list of chapters as Further Maths; the search box, specification links and textbook page references are gone. The two at a glance tables are named Further Maths and A-Level Maths, and the A-Level Maths one starts closed while nothing is recorded.
+
+Agent: Claude Code
+Notes: Branch claude/modest-cori-2dcmte.
+
+## 2026-12-30 — A-Level Maths hidden while in development
+
+The A-Level tab no longer shows an empty A-Level Maths section to visitors. It returns by itself once Pure, Statistics or Mechanics is live, and still shows when logged in as admin.
+
+Agent: Claude Code
+Notes: Branch claude/modest-cori-2dcmte.
+
+## 2026-12-30 — Dashboard on a phone, phone and laptop preview
+
+The Project dashboard uses the full width of a phone and no longer drags sideways. Playbook cards open with every section closed. A-level Pure is off the feature tracker. The screen preview has a button to switch the same page between phone and laptop. The Layout guide is off the dashboard; the layout options are written up by name in docs/reference/layouts.md.
+
+Agent: Claude Code
+Notes: Branch claude/modest-cori-2dcmte.
+
+## 2026-12-29 — Simpler visualiser: freeze and compare
+
+The camera bar is now Camera, Freeze, zoom, Fill, Compare and Full screen. Compare moves the picture on screen to the left and keeps the camera live beside it. The captures list and the camera's own annotate tool are gone: draw with the site's pen, now on the Visualiser page too. The camera in a Whiteboard or on a slide has a Full screen button.
+
+Agent: Claude Code
+Notes: Branch claude/modest-cori-2dcmte.
+
+## 2026-12-29 — Studio questions: picture on the left, with sizes
+
+On a laptop the Studio question page puts the picture on the left, as the working does, with the question on the right. A button on the picture's corner offers 2:3, 1:1, 3:2 and 2:1; drawn networks and graphs start at 2:1, other pictures at 1:1. The enlarged question is now the same card filling the screen, with the same sizes and New question; the working and answer open over it.
+
+Agent: Claude Code
+Notes: `src/shared/studio/splits.ts`, `SplitButton.tsx`.
+
+## 2026-12-29 — Overview pages fill the screen
+
+The Decision Maths hub (and the other specification hubs) front page now fills the window: larger on a big screen, slightly smaller on a short one so it does not scroll. The phone layout is unchanged.
+
+The hub cards are redrawn: a small colour dot, the title and one line on the topic, four across when there are more than six. The (i) is gone, and Home and the title sit in a top bar.
+
+Every At a Glance page is Developing-tools only, and Networks now uses the same layout as the rest.
+
+A-level Pure, Statistics and Mechanics (and the four Pure generators) are Developing-tools only, and their cards have a line each.
+
+Agent: Claude Code
+Notes: `usePageScale()` in `src/shared/pageFit.ts`.
+
 ## 2026-12-29: exam family pages for all twelve topics
 
 - **New hidden pages:** Networks, Network Flows, Critical Path and Dimensional Analysis now have an exam families page, so every Decision and Mechanics topic has one. Each has a slot for every family and chain, with no questions built. Developing-tools mode only.

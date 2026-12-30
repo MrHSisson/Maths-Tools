@@ -14,6 +14,7 @@ import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
 import StepContent, { tableauAt, withoutTableaus } from "./StepContent";
 import WorkingLayout from "./WorkingLayout";
+import { SPLITS, type SplitId } from "./splits";
 import { BigPicture, SmallPicture, type PicturePart } from "./PicturePair";
 
 const useNarrowWindow = (): boolean => {
@@ -24,15 +25,6 @@ const useNarrowWindow = (): boolean => {
 
 /** The working as a pop-up, the same for an exam part and a skill question: the whole screen on a phone (one list of small steps, finished ones folded), and on a laptop or tablet the working
  *  space on the left with the steps beside it. `toggle` offers the key steps / every step switch when the tool can fold its working. */
-/** how the laptop's width is shared: the picture to the working, in fifths or halves (written out whole so Tailwind sees them) */
-const SPLITS = [
-  { id: "23", label: "2:3", title: "Picture two fifths, working three fifths", pic: "lg:w-[40%]", work: "lg:w-[60%]" },
-  { id: "11", label: "1:1", title: "Picture and working half each", pic: "lg:w-[50%]", work: "lg:w-[50%]" },
-  { id: "32", label: "3:2", title: "Picture three fifths, working two fifths", pic: "lg:w-[60%]", work: "lg:w-[40%]" },
-  { id: "21", label: "2:1", title: "Picture two thirds, working one third", pic: "lg:w-[66%]", work: "lg:w-[34%]" },
-] as const;
-type SplitId = (typeof SPLITS)[number]["id"];
-
 /** the working's view settings in one place: steps or canvas, how a laptop shares its width, and (where a page has it) every step or only the key ones */
 function ViewMenu({ phone, form, onForm, splits, every }: { phone: boolean; form: "steps" | "canvas"; onForm: (f: "steps" | "canvas") => void; splits: { id: SplitId; onPick: (id: SplitId) => void } | null; every?: { every: boolean; onToggle: () => void } }) {
   const [open, setOpen] = useState(false);
@@ -73,7 +65,9 @@ function ViewMenu({ phone, form, onForm, splits, every }: { phone: boolean; form
   );
 }
 
-export default function WorkingPopup({ problem, shown, parts, title, prompt, steps, model, onClose, toggle, onShowQuestion }: {
+export default function WorkingPopup({ problem, shown, parts, title, prompt, steps, model, onClose, toggle, onShowQuestion, onTop = false }: {
+  /** opened from the large question, so it lies over it */
+  onTop?: boolean;
   /** opens the Enlarged Question (question, givens and picture) over the working; the Question button and the picture both use it */
   onShowQuestion?: () => void;
   problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; parts?: (st: SolveStep | undefined) => PicturePart[] | null;
@@ -129,7 +123,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   const canvasForm = form === "canvas";
   const split = SPLITS.find((x) => x.id === (splitPick ?? (mech?.scene ? "11" : diagram ? "21" : noPicture ? "23" : "32")))!;   // a page's own proportion: a mechanics scene half and half, a drawn picture two thirds, a written page (a tableau, a formulation) three fifths
   return (
-    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
+    <div className={`fixed inset-0 ${onTop ? "z-[62]" : "z-50"} flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3`} onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl [&_.step-badge]:!hidden" style={{ "--new-ink": "#0f172a" } as CSSProperties}>
         <div className={`flex items-center justify-between gap-3 border-b border-slate-200 ${phone ? "py-1.5 pl-4 pr-2" : "px-4 py-3"}`}>
           <div className={phone ? "shrink-0 text-sm font-semibold" : "min-w-0 flex-1 text-sm font-semibold"}>{title}</div>

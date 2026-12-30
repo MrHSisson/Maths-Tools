@@ -67,7 +67,8 @@ export function ToolsSection({ phone, onOpen, compact = false }: {
   const featureOptions = FEATURES;
   // The Project dashboard's feature tracker lists only the standard ToolShell tools: Depth, representations,
   // calibration and the rest do not exist for Decision, Studio pages, sandboxes or workshop pages.
-  const scoped = useMemo(() => TOOLS.filter(t => t.kind === kind && (!compact || t.shell === "ToolShell")), [kind, compact]);
+  const scoped = useMemo(() => TOOLS.filter(t => t.kind === kind && (!compact || t.shell === "ToolShell")
+    && !(t.kind === "tool" && t.category === "Pure Mathematics")), [kind, compact]);   // A-level Pure is not tracked here
   const strands = useMemo(() => [...new Set(scoped.map(t => t.category))], [scoped]);
   const shells = useMemo(() => [...new Set(scoped.map(t => t.shell))], [scoped]);
   const kindCounts = useMemo(() => Object.fromEntries(KINDS.map(k => [k.key, TOOLS.filter(t => t.kind === k.key).length])) as Record<Kind, number>, []);

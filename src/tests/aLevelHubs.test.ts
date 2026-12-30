@@ -1,14 +1,16 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Hub from "../shared/components/ALevelHub";
-import { ChapterReferences } from "../knowledge/ALevelReferences";
 import { findPoints, locationLabel, readings } from "../tools/ALevel/navigation";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
 import { ALL_TOOLS } from "../registry";
 import { chapterMatrix, regularHubs, withCatalogue } from "../projectPlan/catalogue";
 import { topicLayers } from "../projectPlan/FurtherMathsProgress";
 import { chaptersFor, course, generators, specification } from "../tools/ALevel/course";
+
+const dev = vi.hoisted(() => ({ on: false }));
+vi.mock("../devMode", async (real) => ({ ...await real<object>(), useDevMode: () => dev.on }));
 
 it("indexes the 7357 chapters once with their 7356 boundaries", () => {
   const chapters = course.flatMap(chaptersFor);
@@ -86,16 +88,16 @@ it("finds skills and exact book chapters across strands", () => {
   expect(findPoints(" ")).toEqual([]);
 });
 
-it("keeps teacher links and search off every hub grid and the reading list in the Knowledge Base", () => {
+it("keeps teacher links and search off every hub grid", () => {
   for (const strand of course) {
+    dev.on = false;   // in development: the page asks for the password, and no chapter shows
+    const locked = renderToStaticMarkup(createElement(Hub, { strand }));
+    expect(locked).toContain('type="password"');
+    expect(locked).not.toContain("<h2");
+    dev.on = true;
     const home = renderToStaticMarkup(createElement(Hub, { strand }));
     expect(home.match(/<h2/g)).toHaveLength(strand.codes.length);
-    expect(home).toContain("Coming Soon");
+    expect(home).toContain("Not built yet");
     expect(home).not.toMatch(/<a |<input|Cambridge|Overarching themes/);
-    for (const chapter of chaptersFor(strand)) {
-      const refs = renderToStaticMarkup(createElement(ChapterReferences, { chapter }));
-      expect(refs).toContain("AQA-7357-SP-2017.PDF");
-      expect(refs).toContain("Cambridge");
-    }
   }
 });
