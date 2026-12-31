@@ -30,3 +30,20 @@
 | Large data set questions | End of most exercises |
 
 Stem-and-leaf appears in Hodder only as support; the book says AQA does not examine it. Regression calculations are excluded.
+
+## Hodder Year 1 exam practice, chapter 15 (20 questions)
+
+Read as extracted text only: **figures not seen, mark schemes not available** (the file is too large to download and the text stops before them).
+
+| Question | Asked (marks) |
+|---|---|
+| 1–2 | Handle missing and trace values; when a mean makes sense (2 each) |
+| 3–5 | Mode or median against mean from shapes; three averages (1–2) |
+| 6–8, 17 | Describe correlation, estimate, extrapolation, causation; pie chart error |
+| 9–10 | Standard deviation from summaries or data, with outliers (3–4) |
+| 11, 16 | Percentiles and comparison from cumulative graphs |
+| 12 | Estimate a count from histogram and table (6) |
+| 13, 18–20 | Compare two groups with calculated measures (4–10), including outliers |
+| 14–15 | Match or choose a graph (2–3) |
+
+The book says a box plot need not be constructed, and stem-and-leaf diagrams are not expected knowledge.

@@ -49,3 +49,7 @@ Read all 15 pages (SHA-256 dc0947a9fe7a55e9). Both books are now covered.
 | Exercise 14.2 1–17 | Name the method; sampling fraction; stratified numbers; criticise a company survey; design a sampling strategy |
 
 Differences from Cambridge: adds self-selecting sampling, sampling frame and fraction, and data cleaning. No printed errors noticed.
+
+## Hodder Year 1 exam practice, chapter 14 (10 questions, text only, no mark scheme)
+
+Advantage and disadvantage of systematic and quota sampling; define simple random sampling; example of a cluster sample; name a population; bias and missing values when sampling a large data set; describe a stratified sample; tell cluster from quota selection; criticise a shop-worker's opportunity sample (3 marks); stratified counts from an age table (3 marks). The questions use another board's large data set, so AQA's own data set must be substituted when teaching.
