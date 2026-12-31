@@ -23,23 +23,34 @@ const isExam = (id: string) => /exam/.test(id);
 /** A seed in the address, so both screens open the same question and a flag can bring it back. */
 const newSeed = () => Math.floor(Math.random() * 4294967296);
 
+type View = "both" | "laptop" | "phone";
+/** How the page is set out: which panels are open and which screens are shown. */
+interface Layout { list: boolean; verdict: boolean; view: View }
+const LAYOUT_KEY = "mt-audit-layout";
+const loadLayout = (): Layout => {
+  const d: Layout = { list: true, verdict: true, view: "both" };
+  try { return { ...d, ...(JSON.parse(localStorage.getItem(LAYOUT_KEY) ?? "{}") as Partial<Layout>) }; } catch { return d; }
+};
+
 const load = (): Store => { try { return JSON.parse(localStorage.getItem(KEY) ?? "{}") as Store; } catch { return {}; } };
 
-function Screen({ spec, src, big, onBig, frame }: { spec: (typeof SCREENS)[number]; src: string; big: boolean; onBig: (on: boolean) => void; frame: (el: HTMLIFrameElement | null) => void }) {
+function Screen({ spec, src, big, onBig, frame, hidden, alone }: { spec: (typeof SCREENS)[number]; src: string; big: boolean; hidden: boolean; alone: boolean; onBig: (on: boolean) => void; frame: (el: HTMLIFrameElement | null) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.5);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const fit = () => setScale(Math.min(el.clientWidth / spec.w, big ? el.clientHeight / spec.h : 1));
+    // Enlarged, or the only screen shown: as large as fits the window. Side by side: as wide as its column.
+    const fit = () => setScale(Math.min(el.clientWidth / spec.w, big ? el.clientHeight / spec.h : alone ? Math.max(420, window.innerHeight - 170) / spec.h : 1, big ? Infinity : 1));
     const ro = new ResizeObserver(fit);
     ro.observe(el);
+    window.addEventListener("resize", fit);
     fit();
-    return () => ro.disconnect();
-  }, [big, spec]);
+    return () => { ro.disconnect(); window.removeEventListener("resize", fit); };
+  }, [big, spec, alone]);
   // The frame stays in the same place in the page when enlarged, so the question on it is not lost.
   return (
-    <div className={big ? "fixed inset-0 z-50 flex flex-col gap-2 bg-slate-900/90 p-4" : "flex min-w-0 flex-col gap-2"} style={big ? undefined : { flex: spec.id === "laptop" ? "1 1 0" : "0 0 250px" }}>
+    <div className={big ? "fixed inset-0 z-50 flex flex-col gap-2 bg-slate-900/90 p-4" : "flex min-w-0 flex-col gap-2"} style={big ? undefined : { display: hidden ? "none" : undefined, flex: alone || spec.id === "laptop" ? "1 1 0" : "0 0 250px" }}>
       <div className="flex items-center justify-between gap-2">
         <span className={`text-sm font-semibold ${big ? "text-white" : "text-slate-600"}`}>{spec.label}</span>
         <button type="button" onClick={() => onBig(!big)} className="rounded-full border border-slate-300 bg-white px-3 py-1 text-sm font-semibold text-slate-700">{big ? "Close" : "Enlarge"}</button>
@@ -60,6 +71,12 @@ export default function AuditPage() {
   const [pick, setPick] = useState({ id: "cpa-times", sub: "forward", seed: newSeed() });
   const [open, setOpen] = useState("cpa-times");
   const [big, setBig] = useState<string | null>(null);
+  const [layout, setLayout] = useState<Layout>(loadLayout);
+  const arrange = (patch: Partial<Layout>) => {
+    const next = { ...layout, ...patch };
+    setLayout(next);
+    try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(next)); } catch { /* private mode */ }
+  };
   const frames = useRef<Record<string, HTMLIFrameElement | null>>({});
 
   // Each tool lists its own sub-tools; a tool that does not is audited as one row.
@@ -94,10 +111,17 @@ export default function AuditPage() {
   const done = (t: string) => (subs[t]?.length ? subs[t] : [{ key: "" }]).filter((s) => { const m = store[`${t}/${s.key}`]?.marks ?? {}; return CHECKS.every((c) => m[c] === "pass"); }).length;
   const pill = (on: boolean) => `whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-semibold ${on ? "border-blue-900 bg-blue-900 text-white" : "border-slate-300 bg-white text-slate-700"}`;
 
+  const strip = "shrink-0 border-slate-300 bg-white px-2 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 lg:border-x lg:[writing-mode:vertical-rl]";
+  const hide = "rounded-lg border border-slate-300 px-2 text-sm font-semibold text-slate-600";
+
   return (
     <div className="flex min-h-screen flex-col bg-[#f8f9fb] text-slate-900 lg:h-screen lg:flex-row lg:overflow-hidden">
-      <nav className="shrink-0 overflow-auto border-r border-slate-300 bg-white p-3 lg:w-64">
-        <a href="/" className="text-sm font-semibold text-blue-900">← Home</a>
+      {!layout.list && <button type="button" className={strip} onClick={() => arrange({ list: true })} aria-label="Show the list of tools">» Tools</button>}
+      <nav className={`shrink-0 overflow-auto border-r border-slate-300 bg-white p-3 lg:w-64 ${layout.list ? "" : "hidden"}`}>
+        <div className="flex items-center justify-between">
+          <a href="/" className="text-sm font-semibold text-blue-900">← Home</a>
+          <button type="button" className={hide} onClick={() => arrange({ list: false })} aria-label="Hide the list of tools">«</button>
+        </div>
         <h1 className="py-2 text-2xl font-semibold">Audit</h1>
         <div className="flex gap-2 pb-3">
           <button type="button" className={pill(!exam)} onClick={() => setExam(false)}>Sub-tools</button>
@@ -121,23 +145,32 @@ export default function AuditPage() {
       </nav>
 
       <main className="min-w-0 flex-1 overflow-auto p-4">
-        <p className="text-xs text-slate-500">{tool.name} · Studio design</p>
-        <h2 className="mb-3 text-2xl font-semibold">{label}</h2>
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="text-xs text-slate-500">{tool.name} · Studio design</p>
+            <h2 className="text-2xl font-semibold">{label}</h2>
+          </div>
+          <div className="flex gap-2" role="group" aria-label="Screens shown">
+            {(["laptop", "phone", "both"] as const).map((v) => (
+              <button key={v} type="button" aria-pressed={layout.view === v} className={`${pill(layout.view === v)} capitalize`} onClick={() => arrange({ view: v })}>{v}</button>
+            ))}
+          </div>
+        </div>
         <div className="flex items-start gap-3">
           {SCREENS.map((s) => (
-            <Screen key={s.id} spec={s} src={src} big={big === s.id} onBig={(on) => setBig(on ? s.id : null)} frame={(el) => { frames.current[s.id] = el; }} />
+            <Screen key={s.id} spec={s} src={src} hidden={layout.view !== "both" && layout.view !== s.id} alone={layout.view === s.id} big={big === s.id} onBig={(on) => setBig(on ? s.id : null)} frame={(el) => { frames.current[s.id] = el; }} />
           ))}
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" className={pill(false)} onClick={() => goTo("phone", here("laptop"))}>Show the laptop's question on the phone</button>
-          <button type="button" className={pill(false)} onClick={() => flag("laptop")}>Flag the laptop's question</button>
-          <button type="button" className={pill(false)} onClick={() => flag("phone")}>Flag the phone's question</button>
+          {layout.view === "both" && <button type="button" className={pill(false)} onClick={() => goTo("phone", here("laptop"))}>Show the laptop's question on the phone</button>}
+          {layout.view !== "phone" && <button type="button" className={pill(false)} onClick={() => flag("laptop")}>Flag the laptop's question</button>}
+          {layout.view !== "laptop" && <button type="button" className={pill(false)} onClick={() => flag("phone")}>Flag the phone's question</button>}
         </div>
         {entry.flags.length > 0 && (
           <ul className="mt-3 flex flex-col gap-1 text-sm">
             {entry.flags.map((f, i) => (
               <li key={f} className="flex items-center gap-3">
-                <button type="button" className="font-semibold text-blue-900" onClick={() => goTo("laptop", f)}>Flagged question {i + 1}</button>
+                <button type="button" className="font-semibold text-blue-900" onClick={() => goTo(layout.view === "phone" ? "phone" : "laptop", f)}>Flagged question {i + 1}</button>
                 <button type="button" className="text-slate-500" onClick={() => update({ flags: entry.flags.filter((x) => x !== f) })}>Remove</button>
               </li>
             ))}
@@ -158,8 +191,12 @@ export default function AuditPage() {
         </section>
       </main>
 
-      <aside className="shrink-0 overflow-auto border-l border-slate-300 bg-white p-4 lg:w-80">
-        <h3 className="mb-2 font-semibold">Your verdict</h3>
+      {!layout.verdict && <button type="button" className={strip} onClick={() => arrange({ verdict: true })} aria-label="Show your verdict">« Verdict</button>}
+      <aside className={`shrink-0 overflow-auto border-l border-slate-300 bg-white p-4 lg:w-80 ${layout.verdict ? "" : "hidden"}`}>
+        <div className="mb-2 flex items-center justify-between">
+          <h3 className="font-semibold">Your verdict</h3>
+          <button type="button" className={hide} onClick={() => arrange({ verdict: false })} aria-label="Hide your verdict">»</button>
+        </div>
         {CHECKS.map((c) => (
           <div key={c} className="flex items-center justify-between gap-2 py-1.5">
             <span className="text-sm">{c}</span>
