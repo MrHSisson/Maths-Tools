@@ -28,8 +28,8 @@ export interface CpaSheetInput {
   /** a sheet the student works on directly: the figure takes the rest of the page (no fixed picture heights), and `fill` are write-in lines under it */
   work?: boolean;
   fill?: string[];
-  /** a working sheet on a landscape page: a wide network is printed the right way up, not turned on a portrait page */
-  landscape?: boolean;
+  /** a working sheet whose network is wider than tall: it runs across the portrait page at this height, instead of filling the page */
+  figMm?: number;
   /** the model working, one line per step: printed after the answer sheet, on a page of its own that may run on */
   working?: string[];
 }
@@ -81,9 +81,7 @@ const CSS = `
   table.prec.up { position: absolute; top: 2.5mm; left: 2.5mm; width: auto; background: #fff; font-size: 10pt; }
   table.prec.up th { width: auto; text-align: center; padding: 1mm 3mm; white-space: normal; }
   table.prec.up td { padding: 0.8mm 3mm; font-style: normal; text-align: center; }
-  @page land { size: A4 landscape; margin: 10mm; }
-  .sheet.work.land { page: land; height: 189mm; }
-  .sheet.land .fig.work { border: 0; }
+  .sheet.work .fig.work.across { flex: 0 0 auto; border: 0; }
   .working { font-size: 11pt; line-height: 1.35; }
   .working ol { margin: 2mm 0 0 6mm; padding: 0; }
   .working li { margin-bottom: 1.5mm; break-inside: avoid; }
@@ -96,7 +94,7 @@ function sheetHtml(s: CpaSheetInput, numbering?: string): string {
   const workers = s.workers && s.workers.length > 0
     ? `<table class="workers"><tr><th>Activity</th>${s.workers.map((w) => `<td>${esc(w.id)}</td>`).join("")}</tr><tr><th>Workers</th>${s.workers.map((w) => `<td class="n">${w.n}</td>`).join("")}</tr></table>`
     : "";
-  const figs = s.figures.map((f) => `<div class="cap">${esc(f.caption)}</div><div class="fig ${f.kind}${f.tall ? " tall" : ""}">${f.svg}</div>`).join("");
+  const figs = s.figures.map((f) => `<div class="cap">${esc(f.caption)}</div><div class="fig ${f.kind}${f.tall ? " tall" : ""}${s.figMm ? ` across" style="height:${s.figMm}mm` : ""}">${f.svg}</div>`).join("");
   const fill = s.fill && s.fill.length > 0 ? `<div class="fill">${s.fill.map((l) => `<div class="row"><span>${esc(l)}</span><span class="line"></span></div>`).join("")}</div>` : "";
   const lines = (s.answer ?? []).filter((l) => l.trim() !== "");   // a drawn answer (the network) has no words: no empty "Answer 1." under it
   const answer = lines.length > 0
@@ -105,7 +103,7 @@ function sheetHtml(s: CpaSheetInput, numbering?: string): string {
   const working = s.working?.length
     ? `<section class="sheet working">${frameHeader(s.title, s.subtitle, { tag: "working", who: false })}${numbering ? `<div class="meta">${esc(numbering)}</div>` : ""}<ol>${s.working.map((l) => `<li>${esc(l.replace(/\$/g, ""))}</li>`).join("")}</ol></section>`
     : "";
-  return `<section class="sheet${s.answerSheet ? " ans" : ""}${s.work ? " work" : ""}${s.landscape ? " land" : ""}">${frameHeader(s.title, s.subtitle, { tag: s.answerSheet ? "answers" : undefined, who: !s.answerSheet })}${numbering ? `<div class="meta">${esc(numbering)}</div>` : ""}
+  return `<section class="sheet${s.answerSheet ? " ans" : ""}${s.work ? " work" : ""}">${frameHeader(s.title, s.subtitle, { tag: s.answerSheet ? "answers" : undefined, who: !s.answerSheet })}${numbering ? `<div class="meta">${esc(numbering)}</div>` : ""}
     <div class="prompt">${esc(s.prompt)}</div>${workers}${figs}${fill}${answer}</section>${working}`;
 }
 
