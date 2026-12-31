@@ -1,6 +1,6 @@
 # E radian measure: catalogues
 
-Status: Textbook knowledge base built by agents from page images; round 1 audit (0 blockers, 8 discrepancies) applied; round 2 not done; not independently approved. No exam record.
+Status: Textbook knowledge base built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved. Textbooks only: no exam record.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md).
 
@@ -72,7 +72,7 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapte
 | unit circle | C p2; H p4 | |
 | quadrant; anticlockwise positive, clockwise negative | H pp.3, 5; C p3 | |
 | CAST diagram | H p5 | |
-| exact value | C pp.3-4; H p5 | "surd form (e.g. √2) or as a fraction" (H) |
+| exact value | C pp.3-4; H p5 | "surd form (e.g. √2) or as a fraction" (H); the books also give exact angles, arcs and areas as multiples of π (H p8; C p33) |
 | period, asymptote, rotational symmetry | H pp.4-5; period also C p17 | cos is "symmetrical about y-axis" (H p4) |
 | amplitude | C p17 | |
 | central value | C p19 | the mean of greatest and least |
@@ -119,7 +119,7 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapte
 | F19 | Chord = 2r sin(θ/2), or cosine rule | H p9 (Q7, a "show that"); C p31 | |
 | F20 | Minor segment = sector − triangle = ½r²(θ − sin θ) | C pp.31-33; H pp.8-9 | the same expression gives the major segment for θ > π (J) |
 | F21 | Segment perimeter r(θ + 2 sin(θ/2)) | H p9 (Q7) | |
-| F22 | θ small, radians: sin θ ≈ θ, tan θ ≈ θ, cos θ ≈ 1 − θ²/2 | C p36 (KP7.11), p40; H pp.11-12, 14, 15 | "very good" for ±0.1 (H); "given in your formula book" (C p36, not checked) |
+| F22 | θ small, radians: sin θ ≈ θ, tan θ ≈ θ, cos θ ≈ 1 − θ²/2 | C p36 (KP7.11), p40; H pp.11-12, 14, 15 | H: "very good" for ±0.1 (p12), range in the key points (p15); "given in your formula book" (C p36, not checked) |
 
 Used but not stated as facts in these sources: sin² θ + cos² θ = 1 (used in C Ex7B Q10, MP19, MP20; cited at H p12); arcsin x + arccos x = π/2 (set as a task, C Ex7B Q14b).
 
@@ -214,7 +214,7 @@ Read from the "Asked" and "Conditions" columns of cases.md.
 | Ask | Rows | Which |
 |---|---:|---|
 | Show that (question rows) | 17 | C Ex7A Q11, Q12; Ex7B Q10a; MP8b(ii), MP20a, MP23b; Ex7E Q4, Q5a; Ex7F Q13b(i); H Ex2.2 Q6, Q7(i), Q7(ii); Ex2.3 Q8(i), Q8(iii); HQ Q9(i), Q11(i), Q11(ii) |
-| Prove or disprove | 5 | C Proof3, Proof4 (printed proofs); Ex7B Q12, Q14a; H Ex2.1 Q5 |
+| Prove or disprove | 7 | C Proof3, Proof4, H proof (sin, tan), H proof (cos) (printed proofs and derivations); Ex7B Q12, Q14a; H Ex2.1 Q5 |
 | Explain or give a reason | 7 | C MP15a, MP22a, MP22b; Ex7F Q13b(ii); H Ex2.3 Q7 (why), Q8(ii); H discussion (radians) |
 | Deduce | 2 | H Ex2.3 Q8(iv); HQ Q13(ii) |
 
@@ -266,7 +266,7 @@ Most rows work in radians. These give or ask for degrees, apart from the convers
 | Three worked answers side by side | find the error | C p6, p12, pp.13-14 |
 | Photograph | context only | C p1; H p1 (compass, two scales) |
 
-What a figure must get right (J): which side of the centre the angle is marked (minor or reflex); solid against dashed edges; which region is shaded; whether it is to scale. Two Cambridge figures are drawn visibly off their labels (C p33, p43) and three are wrong in substance (C-D9, C-D14, C-D21).
+What a figure must get right (J): which side of the centre the angle is marked (minor or reflex); solid against dashed edges; which region is shaded; whether it is to scale. Some Cambridge figures are drawn visibly off their labels (C p33, p34, p41, p42, p43; see books-notes) and four are wrong in substance (C-D1, C-D9, C-D14, C-D21).
 
 ## 7. Errors and pitfalls, with sources
 
@@ -326,11 +326,13 @@ No examiner reports are among the sources, so nothing here is evidence of how of
 | C-D17, C-D19 | p34, p44: angle sign missing |
 | C-D18 | p43: stray comma |
 | C-D21 | p18: x-axis mark −1 should be −π/2 |
+| C-D22 | p20: "and" for "when" |
 | H-D3 | p14: exact equality θ = sin θ = tan θ only at 0; after rounding, 0.24 for θ tested at 2 d.p. |
 | H-D4 | p10: garden data slightly inconsistent |
 | H-D5 | HQ p1: a limit written with ≈ |
 | H-D8 | HS p4: "hypotenuse" of an equilateral triangle |
 | H-D9 | HS p5: 99.04 then 99.07 |
+| H-D10 | HS p6: unmatched bracket in the Q10(ii) guidance |
 
 Faults of the supplied copies, not of the books: HQ p1 is a scan that lost some characters (HS supplies them); the HS mark scheme stops during Q13(i); C pp.9 and 24 are blank.
 
@@ -354,5 +356,5 @@ Faults of the supplied copies, not of the books: HQ p1 is a scan that lost some 
 - One chapter from each of two books, plus one practice sheet. A third textbook series, review exercises elsewhere in these books, Support Sheet 7, Extension Sheet 7, "Gateway to A Level" section Z and answer pages were not supplied.
 - The AQA specification and formula booklet were not sources: scope rests on the repository's statement summaries.
 - Textbook answers in cases.md have no publisher check (the chapters print none).
-- Built by agents; round 1 audit applied, round 2 not done; not independently approved.
+- Built and audited by agents; both audit rounds applied, no blockers found in either; not independently approved.
 - Nothing here designs a tool.

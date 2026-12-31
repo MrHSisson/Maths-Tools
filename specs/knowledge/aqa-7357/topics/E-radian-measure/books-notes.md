@@ -1,6 +1,6 @@
 # E radian measure: textbook notes
 
-Status: built by one agent from page images; round 1 audit applied; round 2 not done; not independently approved.
+Status: built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved. Textbooks only: no exam record.
 
 Sources: C (Cambridge Year 2 ch.7, 44 pages), H (Hodder Year 2 ch.2, 15 pages), HQ (Hodder exam practice ch.2, 2 pages), HS (its solutions and mark scheme, 6 pages). Page numbers are PDF pages within each file. The rows behind these notes are in [cases.md](cases.md). Judgements are marked (J). Books are compared, not overruled.
 
@@ -27,7 +27,7 @@ Do not copy these printed answers or data. Each was checked on a zoomed image an
 |---|---|---|---|
 | C-D1 | 5, WE7.4a figure | The right-hand end of the curve is labelled sin(θ − π) = 0.6. | The statement wanted is sin(π − θ) = 0.6; sin(θ − π) is −0.6. |
 | C-D2 | 6, WiO 7.1 solution 3 | cos 4.51 = −0.202. | cos 4.51 = −0.201 (and −0.2 without rounding θ). The solution is one of the deliberately flawed ones, but this figure is also off. |
-| C-D3 | 12, WE7.5 side note | "Evaluate the arcsin terms on the right-hand side." | One of the two terms is arccos. |
+| C-D3 | 12, WE7.5 side note | "Evaluate the arcsin terms on the RHS." | One of the two terms is arccos. |
 | C-D4 | 15, Ex7B Q6c(i) | "tan θ = −2/3 or −π ⩽ θ ⩽ π". | "for", not "or". |
 | C-D5 | 20, WE7.10b | t = 3.64 and 8.34 (3 s.f.), repeated in the closing sentence. | 3.649 → 3.65; 8.351 → 8.35. The printed working with 1.91 and 4.37 also gives 3.65 and 8.35. |
 | C-D6 | 27, WE7.13 | A = 7.63 cm². | 7.61 cm² unrounded (early rounding of r). |
@@ -46,6 +46,7 @@ Do not copy these printed answers or data. Each was checked on a zoomed image an
 | C-D19 | 44, MP22a | "the size of O₁AB" with no angle sign or hat. | Angle O₁AB. |
 | C-D20 | 17, WE7.7a | "Horizontal stretch with scale factor 1/3" for y = 4cos(x/3). | Scale factor 3: the period goes from 2π to 6π, as the figure and part b show. |
 | C-D21 | 18, WE7.8a figure | The x-axis mark left of the origin is labelled −1. | −π/2 (it is one π/2 spacing from O). |
+| C-D22 | 20, WE7.11 | "θ = 2π and t = 3", under a line that has "when". | "when t = 3". Minor; no value affected. |
 
 ### Hodder chapter, practice and solutions
 
@@ -60,6 +61,7 @@ Do not copy these printed answers or data. Each was checked on a zoomed image an
 | H-D7 | HS 4-5, Q14 | Angle of the outer arc 2π − 2θ = 3.60 rad; perimeter 40.2 cm; area 73.9 cm². | The angle ABC at the larger centre is an angle at the circumference of the smaller circle, so the outer arc subtends 2 × angle ABC < π at its centre. Radius 10 and width 4: 37.2 cm, 47.4 cm². Radius 10 and arc 15: 35.5 cm, 41.6 cm². |
 | H-D8 | HS 4, Q13(i) | "The hypotenuse of each equilateral triangle". | An equilateral triangle has no hypotenuse; its side is meant. |
 | H-D9 | HS 5, Q14(ii) | Segment area 99.04, then "99.07 − 25.13". | The two should match (this is inside the wrong solution of H-D7). |
+| H-D10 | HS 6, Q10(ii) guidance | "12 − 2 × 3) = 6" has an unmatched bracket. | 12 − 2 × 3 = 6. Minor; no value affected. |
 
 ### Faults of these copies (not counted as book errors)
 
@@ -69,7 +71,7 @@ Do not copy these printed answers or data. Each was checked on a zoomed image an
 
 ### Figures that are not to scale (J), no data affected
 
-C p33 Ex7E Q1b(i) and (ii): angles drawn noticeably smaller than labelled. C p43 MP16: OA drawn about 2.6 radii, data say 2.
+C p33 Ex7E Q1b(i) and (ii): angles drawn noticeably smaller than labelled. C p34 Ex7E Q5: angle PAQ labelled 45°, drawn about 60°. C p41 MP5: angle labelled π/6 (30°), drawn about 38°. C p41 MP7: angle given as 1.4 rad (80°), drawn about 104°. C p42 MP8: angle labelled 0.5 rad (29°), drawn about 46°. C p43 MP16: OA drawn about 2.6 radii, data say 2.
 
 ### Wording to watch (not defects)
 
@@ -106,7 +108,7 @@ Starts from why there are 360 degrees, then defines 1 radian by an arc equal to 
 | Sector area ½r²θ | θ in radians | C p26 (KP7.10); H p7, p15 |
 | Perimeter of a sector rθ + 2r | radians | C p27; H p8 |
 | Segment = sector − triangle = ½r²(θ − sin θ) | radians | C p31-33; H p8, p9 (Q7) |
-| sin θ ≈ θ, cos θ ≈ 1 − θ²/2, tan θ ≈ θ | small θ in radians; C says they are in the formula book; H gives "very good" for −0.1 ⩽ θ ⩽ 0.1 | C p36 (KP7.11); H p11-12, p15 |
+| sin θ ≈ θ, cos θ ≈ 1 − θ²/2, tan θ ≈ θ | small θ in radians; C says they are in the formula book; H: "very good" for −0.1 ⩽ θ ⩽ 0.1 (p12), and that range in the key points (p15) | C p36 (KP7.11); H p11-12, p15 |
 
 ## Warnings the books give
 
@@ -115,7 +117,7 @@ Starts from why there are 360 degrees, then defines 1 radian by an arc equal to 
 | Put the calculator in radian mode; be able to switch | C p3; H p2, p5 |
 | Working in degrees by converting is inefficient; work in radians | H p5 |
 | A multiple of π is assumed to be in radians | H p3 |
-| Exact means surd or fraction | H p5 |
+| Exact means surd or fraction (for angles, arcs and areas the books also accept multiples of π, H p8, C p33) | H p5 |
 | The inverse composed the other way only returns x on the restricted domain | C p12 |
 | Trigonometric equations can have more than one solution | C p12 |
 | Arc and sector formulae only work in radians | C p26; H p11 |
@@ -136,7 +138,7 @@ The work-it-out boxes also show these errors: treating cos as additive, early ro
 | Arc length letter | l (p25) | rθ, and s in Table 2.2 (p9) |
 | tan 30° form | 1/√3 in KP7.2 (p4), √3/3 in the checklist (p39) | √3/3 (p15) |
 | Exact value table | Includes π in KP7.2, not in the checklist | Stops at π/2 (p15), though the outcomes list π (p14) |
-| Range of the small-angle results | Only "small"; uses 0.4 (p36) and up to 1.4 to show failure (p39) | "Very good" for −0.1 ⩽ θ ⩽ 0.1 (p12, p15) |
+| Range of the small-angle results | Only "small"; uses 0.4 (p36) and up to 1.4 to show failure (p39) | "Very good" for −0.1 ⩽ θ ⩽ 0.1 (p12); the same range in the key points (p15) |
 | Deriving sin θ ≈ θ | Sector against isosceles triangle (p35) | Triangle, sector, tangent triangle, giving tan too (p11); tan not derived in C |
 | Deriving cos θ ≈ 1 − θ²/2 | Arc against chord, cosine rule (p35-36) | Arc against hypotenuse, Pythagoras (p12) |
 | Formula book | Says the three approximations are given (p36) | Silent |

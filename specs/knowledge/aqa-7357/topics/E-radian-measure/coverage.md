@@ -1,6 +1,6 @@
 # E radian measure: coverage
 
-Status: Textbook knowledge base built by agents from page images; round 1 audit (0 blockers, 8 discrepancies) applied; round 2 not done; not independently approved. No exam record.
+Status: Textbook knowledge base built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved. Textbooks only: no exam record.
 
 ## Pages viewed
 
@@ -38,4 +38,5 @@ Present: C worked examples 7.1-7.18, work-it-out 7.1-7.3, proofs 3 and 4, Before
 - No item is left unsolved. Three have no single clean answer from the printed data: C Ex7D Q17 (circle not given), H Ex2.2 Q10 (data slightly inconsistent) and HQ Q14 (data contradictory).
 - No exam papers, chains or styles: textbooks only. The AQA specification and formula booklet were not sources; scope rests on the chapter E statement summaries in `../../chapters.json`.
 - The earlier first-pass folder for this topic and its history were not opened.
-- Round 1 audit (agent, textbooks) applied: [report](agent-audit/round1-books.md), which states what it checked. Round 2 not done. Not independently approved.
+- Round 1 audit (agent, textbooks) applied: [report](agent-audit/round1-books.md), which states what it checked.
+- Round 2 audit (fresh-context agent, textbooks) applied: [report](agent-audit/round2-books.md). It reports all 67 pages viewed and all 274 rows compared with print; it did not test whether the round 1 fixes were applied. Not independently approved.

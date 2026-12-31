@@ -48,7 +48,7 @@ export function FurtherMathsProgress({ id }: { id: string }) {
     </ul>
     <details key={id} className="text-xs text-slate-600">
       <summary className="cursor-pointer py-1">Records and checks</summary>
-      {chapterByCode.has(code) && <p>Specification indexed · <a className="text-teal-800 underline" href={specification(chapterByCode.get(code)!.statements[0].page)} target="_blank" rel="noreferrer">AQA 7357</a>. Textbooks and exam evidence have not been indexed for this chapter.</p>}
+      {chapterByCode.has(code) && <p>Specification indexed · <a className="text-teal-800 underline" href={specification(chapterByCode.get(code)!.statements[0].page)} target="_blank" rel="noreferrer">AQA 7357</a>. {readerTopics.has(code) ? "The Knowledge Base has textbook records for part of this chapter only; no exam evidence is indexed." : "Textbooks and exam evidence have not been indexed for this chapter."}</p>}
       {t && <p>{t.chapters} textbook PDFs · {t.current} current and {t.legacy} legacy pairs · {inventory.inventoryDate}</p>}
       {t?.gap && <p>{t.gap}</p>}
       <div className="flex flex-wrap gap-x-3">{cells.flatMap(cell => cell.paths).map(path => <RecordLink key={path} path={path} />)}</div>

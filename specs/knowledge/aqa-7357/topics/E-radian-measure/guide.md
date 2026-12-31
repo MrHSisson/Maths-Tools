@@ -1,6 +1,6 @@
 # E radian measure: entry page
 
-Status: **Textbook knowledge base built by agents from page images; round 1 audit (0 blockers, 8 discrepancies) applied; round 2 not done; not independently approved. No exam record.** Nothing here designs a tool or claims that one can be built from it.
+Status: **Textbook knowledge base built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved. Textbooks only: no exam record.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA A-level Mathematics 7357, chapter E (Trigonometry). On the wording in the [chapter index](../../chapters.json), radians, arc length, sector area, small-angle approximations and inverse functions are A level, not AS. Details in [roadmap.md 1.1](roadmap.md).
 
@@ -31,7 +31,7 @@ AQA A-level Mathematics 7357, chapter E (Trigonometry). On the wording in the [c
 
 ## Before relying on it
 
-- Round 1 audit applied ([report](agent-audit/round1-books.md)); round 2 not done. No person has approved it.
+- Both audit rounds applied, by agents, with no blockers found in either ([round 1](agent-audit/round1-books.md), [round 2](agent-audit/round2-books.md)). No person has approved it.
 - **Several printed answers and data are wrong**, including the Hodder practice solution to Q14. Read [catalogues.md 8.1](catalogues.md) before copying anything.
 - Textbooks only: it says nothing about how AQA examines the topic.
 - One point to check against the AQA documents: what the formula booklet gives (roadmap section 6).
@@ -45,4 +45,4 @@ AQA A-level Mathematics 7357, chapter E (Trigonometry). On the wording in the [c
 | HQ | Hodder exam practice, chapter 2 questions | 2 | 863cd40fa8ae9fda |
 | HS | Worked solutions and mark scheme for HQ (scheme incomplete) | 6 | 4713e49ffc87c62e |
 
-The earlier first pass of this topic is kept in [E-radian-measure-first-pass](../E-radian-measure-first-pass/guide.md) as a superseded draft. Do not build from it. It was not opened while this folder was made.
+The earlier first pass of this topic is kept in `E-radian-measure-first-pass` as a superseded draft. Do not build from it. It was not opened while this folder was made.

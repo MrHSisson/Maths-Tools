@@ -13,7 +13,7 @@ import "./reader.css";
 
 type Page = {
   topic: string; title: string; id: string; markdown: string; sections: [string, string][];
-  qualification: string; status: string; sources: string;
+  qualification: string; status: string; sources?: string;
 };
 const address = (page: Page, section: string) => "/knowledge?" + new URLSearchParams({ topic: page.topic, section });
 
@@ -78,7 +78,7 @@ function Article({ page, hash, openSection }: { page: Page } & Navigation) {
     <article data-section={page.id} className={showSources ? undefined : "kb-hide-sources"}>
       <small><span>{page.topic}</span> {page.qualification}</small>
       <h1>{page.title}</h1>
-      <p className="kb-status">{page.status} <a href={page.sources} target="_blank" rel="noreferrer">Private source index</a></p>
+      <p className="kb-status">{page.status} {page.sources && <a href={page.sources} target="_blank" rel="noreferrer">Private source index</a>}</p>
       <label className="kb-sources">
         <input type="checkbox" checked={showSources} onChange={event => setShowSources(event.target.checked)} />
         Show source references

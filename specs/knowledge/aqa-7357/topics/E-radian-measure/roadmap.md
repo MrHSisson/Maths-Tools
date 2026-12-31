@@ -1,6 +1,6 @@
 # E radian measure: the combined textbook
 
-Status: Textbook knowledge base built by agents from page images; round 1 audit (0 blockers, 8 discrepancies) applied; round 2 not done; not independently approved. No exam record.
+Status: Textbook knowledge base built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved. Textbooks only: no exam record.
 
 This is the readable account of the topic, put together from two textbook chapters and one practice sheet with its solutions. Lookup tables, counts, diagrams and printed defects are in [catalogues.md](catalogues.md). The individual questions are in [cases.md](cases.md).
 
@@ -66,7 +66,7 @@ The order is Cambridge's (J). Hodder runs: radians, conversion, graphs, quadrant
 
 - Derived from half an equilateral triangle (C WE7.3; H Ex2.1 Q4) and an isosceles right-angled triangle (H Ex2.1 Q5).
 - Printed as a table at C p4 (with π), C p39 and H p15 (both without π).
-- **Exact** means a surd or fraction (H p5).
+- **Exact** means a surd or fraction (H p5), or a multiple of π for angles, arcs and areas (H p8; C p33).
 - Level (owner's decision, 1.1): exact values in degrees are GCSE knowledge; in radians they are A level.
 - Other quadrants and negative angles come from symmetry (C Ex7A Q9; H Ex2.1 Q6).
 
@@ -158,7 +158,7 @@ For **small** θ **in radians**:
 - tan θ ≈ θ
 - cos θ ≈ 1 − θ²/2
 
-(C p36; H p11-12, p15.) Cambridge says these are given in the formula book (p36); that was not checked against AQA material. Hodder calls them very good for −0.1 ≤ θ ≤ 0.1 (p12, p15). Cambridge gives no range: it uses 0.4 (WE7.16, percentage error 0.115%) and shows the error growing badly for larger values (Ex7F Q6b).
+(C p36; H p11-12, p15.) Cambridge says these are given in the formula book (p36); that was not checked against AQA material. Hodder calls them very good for −0.1 ≤ θ ≤ 0.1 (p12); its key points give that range as where the approximations can be used (p15). Cambridge gives no range: it uses 0.4 (WE7.16, percentage error 0.115%) and shows the error growing badly for larger values (Ex7F Q6b).
 
 **Why they hold.** Both books compare nearly equal areas or lengths; this shows the idea and is not a rigorous proof (J).
 
@@ -193,7 +193,7 @@ For **small** θ **in radians**:
 | Domains and ranges of inverses | table in 2.5 | C p10-11 |
 | Amplitude a, period 2π/b | a, b > 0 (J) | C p17 |
 | Central value d, from d − a to d + a | a > 0 (J) | C p40 |
-| Small-angle results | θ small, in radians | C p36; H p11-12 |
+| Small-angle results | θ small, in radians; H p15 states ±0.1 | C p36; H p11-12, p15 |
 | Binomial expansion, for quotients and roots | bracket in the form (1 + u) with u small | C p37-38; recap C BYS5 |
 
 ## 4. Choosing a method (J)

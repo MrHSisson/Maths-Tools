@@ -1,7 +1,7 @@
 // Public navigation metadata only. The chapter list itself comes from the Project dashboard.
-// Each topic reads the rebuilt records in specs/knowledge/reruns/<code>/; a section id is its file name.
-// The same folder's sources.json supplies the qualification and source link.
-type Topic = { title: string; status: string; sections: [string, string][] };
+// Each topic reads the records in specs/knowledge/reruns/<code>/, or in `folder` if it has one; a section id is its file name.
+// The same folder's sources.json supplies the qualification and, where there is one, the source link.
+type Topic = { title: string; status: string; sections: [string, string][]; folder?: string };
 
 const start: [string, string][] = [["roadmap", "Roadmap"], ["catalogues", "Lookup tables"]];
 const end: [string, string][] = [["coverage", "What was read"], ["correction-register", "Corrections"], ["guide", "About these records"]];
@@ -76,5 +76,12 @@ export const readerTopics = new Map<string, Topic>([
     title: "Binary Operations",
     status: "Built and audited by agents; the last check found no blocker. Later Codex audit findings fixed and rechecked by agents. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
+  }],
+  // A-level 7357: keyed by the chapter letter so the dashboard's chapter row opens it. It covers radian measure only, not all of chapter E.
+  ["E", {
+    title: "Trigonometry: radian measure",
+    status: "Textbooks only, with no exam record; radian measure only, not all of chapter E. Built and audited by agents; both audit rounds applied, no blockers found in either. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/E-radian-measure",
+    sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
 ]);

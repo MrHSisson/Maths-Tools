@@ -28,7 +28,7 @@ These pointers do not certify what a section covers. Use the AQA documents for b
 
 | Topic | Folder | State |
 |---|---|---|
-| Radian measure (E) | [topics/E-radian-measure](topics/E-radian-measure/guide.md) | Textbook knowledge base built by agents from page images; round 1 audit applied, round 2 not done; not independently approved; no exam record |
+| Radian measure (E) | [topics/E-radian-measure](topics/E-radian-measure/guide.md) | Textbook knowledge base built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved; textbooks only, no exam record. In the Knowledge Base reader |
 | Radian measure (E), superseded draft | [topics/E-radian-measure-first-pass](topics/E-radian-measure-first-pass/guide.md) | Superseded first pass: do not build from it |
 | Further trigonometry (E) | [topics/E-further-trigonometry](topics/E-further-trigonometry/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
 | Conditional probability (M) | [topics/M-conditional-probability](topics/M-conditional-probability/guide.md) | Textbook extraction only, one reader, not audited; no exam record |

@@ -1,6 +1,6 @@
 # E radian measure: textbook cases
 
-Status: built by one agent from page images; round 1 audit applied; round 2 not done; not independently approved.
+Status: built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved. Textbooks only: no exam record.
 
 Sources (page numbers are PDF pages within each file):
 

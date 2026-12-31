@@ -1,6 +1,6 @@
 # E radian measure: correction register
 
-Status: Textbook knowledge base built by agents from page images; round 1 audit (0 blockers, 8 discrepancies) applied; round 2 not done; not independently approved. No exam record.
+Status: Textbook knowledge base built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved. Textbooks only: no exam record.
 
 Defects printed **in the sources** are listed in [books-notes.md](books-notes.md) and [catalogues.md section 8](catalogues.md). This register is for faults found **in this folder**.
 
@@ -27,6 +27,20 @@ Round 1, textbooks ([report](agent-audit/round1-books.md)): 0 blockers, 8 discre
 | R1-6 | Discrepancy | roadmap 1 table | Hodder equation work incomplete | Added Ex2.1 Q1, Q10 and Ex2.3 Q7 |
 | R1-7 | Discrepancy | cases H Ex2.3 Q6; H-D3 | 0.24 holds only for θ tested at 2 d.p. | Condition stated in cases, books-notes, catalogues 8.2 and roadmap 6 |
 | R1-8 | Discrepancy | books-notes, Ex7C Q6 | Locator p.22 only | pp.21-22 |
+
+Round 2, textbooks ([report](agent-audit/round2-books.md)): 0 blockers, 7 discrepancies. Each was checked against the source page (rendered again) before applying. None rejected.
+
+| ID | Grade | Where | Finding | Handling |
+|---|---|---|---|---|
+| R2-1 | Discrepancy | roadmap 2.11 and 3; books-notes; catalogues F22 | "Very good" for ±0.1 cited to H p12 and p15; only p12 says it | p12 cited for "very good", p15 for the range in the key points |
+| R2-2 | Discrepancy | catalogues 6; books-notes | Figures drawn off their labels listed incompletely | Added C p34, p41 (two) and p42; dropped the count |
+| R2-3 | Discrepancy | catalogues 6 | C-D1 left out of the figures wrong in substance | Added; count now four |
+| R2-4 | Discrepancy | catalogues 5.3 | Hodder's two printed derivations not counted under "Prove or disprove" | Added; count now 7 |
+| R2-5 | Discrepancy | books-notes; catalogues 8.2 | Two small print slips not listed | Added as C-D22 and H-D10 |
+| R2-6 | Discrepancy | books-notes, C-D3 | Quotation not verbatim | Quoted as printed ("RHS") |
+| R2-7 | Discrepancy | roadmap 2.3; books-notes; catalogues 3 | "Exact means a surd or fraction" too narrow as a definition | Multiples of π added for angles, arcs and areas, apart from the H p5 wording |
+
+Also changed when the folder was published to the reader: the guide's link to the first-pass folder is now plain text, so it cannot open this topic's guide in its place.
 
 ## Owner's decisions
 
