@@ -1,6 +1,6 @@
 # E further trigonometry: correction register
 
-Status: round 1 audit ([report](agent-audit/round1-books.md): 0 blockers, 11 discrepancies) applied, all 11 accepted. Round 2 not done; not independently approved.
+Status: two audit rounds applied, no blockers found, not reviewed by the owner. Round 1 ([report](agent-audit/round1-books.md)): 0 blockers, 11 discrepancies, all accepted. Round 2 ([report](agent-audit/round2-books.md)): 0 blockers, 9 discrepancies, all checked against the pages and accepted.
 
 Defects printed in the sources are listed in [books-notes.md](books-notes.md) and [catalogues 8](catalogues.md). This register is for faults found in this folder.
 
@@ -24,6 +24,16 @@ Defects printed in the sources are listed in [books-notes.md](books-notes.md) an
 | R1-D9 | roadmap 2.2 | sin 3A, cos 3A, tan 3A cited as catalogues F9 | F8-F9 | Yes |
 | R1-D10 | roadmap 2.10 | Sun's path photograph missing from contexts | Added | Yes |
 | R1-D11 | catalogues F12; roadmap 2.3; books-notes differences table | "An α can always be found" with no exception | Printed claim kept, with the zero-coefficient case marked (J) | Yes |
+| R2-D1 | catalogues 2, reciprocal values and proofs rows | AS "no" outright, against roadmap 1.1 | "No, except the rows listed in roadmap 1.1 (J)" | Yes |
+| R2-D2 | catalogues 2, modelling row | Left out supporting algebra and the rows with no unit | Both added | Yes |
+| R2-D3 | roadmap 1.1 | Q6 Q6 missing from the rows needing only AS or GCSE content | Added | Yes |
+| R2-D4 | cases files; cases.md level note | Six exact-radian rows untagged (C Ex8A Q5b, Q5c, C Ex8C Q9, C WE8.10b, Q8 Q9(ii), H8 Ex8.1 Q11(ii)); note said every row was tagged | Six tagged; "every" removed from the note, which still says the decision covers every such row | Yes |
+| R2-D5 | roadmap 6; books-notes; coverage | Only S8 said to have mark scheme gaps | S6 has none for Q6 Q14(iii) (S6 p7); added in all three | Yes |
+| R2-D6 | books-notes copy faults; cases-practice Q6 Q14(ii); coverage | Said S6 gives the intended statements | S6 never prints the Q14(ii) interval; −π/2 marked as inferred from its roots | Yes |
+| R2-D7 | cases-practice Q8 Q9(ii) | "A true minimum exists only when k² > 13" (false at k = √13) | f is defined on the whole interval only when k² > 13; minimum then 1/(k + √13) | Yes |
+| R2-D8 | roadmap 4, equation step 6 | "Rewrite in sin and cos at the end" | Sin, cos or tan, first or once the ratio is found | Yes |
+| R2-D9 | books-notes; catalogues 8.2; cases-hodder H6 Ex6.1 Q12 | Three printed slips not listed | Added as C-D18, C-D19, H-D24 | Yes |
+| R2-note | roadmap 2.3; catalogues F12 | "No question in the sources has a zero coefficient" | "No R-form question" (C Ex8A Q1(d) expands to one) | Yes |
 
 ## Owner's decisions
 

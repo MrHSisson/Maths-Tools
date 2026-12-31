@@ -1,6 +1,6 @@
 # E further trigonometry: Hodder exam practice cases
 
-Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
+Status: built by one agent from page images; two audit rounds applied, no blockers found, not reviewed by the owner.
 
 Row rules, source codes, defect codes and level notes: [cases.md](cases.md). Defects are listed in [books-notes.md](books-notes.md). Questions are described in our own words. Textbook questions carry no marks: the allocations these sheets print are not recorded.
 
@@ -58,7 +58,7 @@ Rows: Q6 0, Q8 7 (total 7).
 | Q8 Q8(i) | Q8 p1; S8 p2 | cos x − sin x | Write as R cos(x + α) | 0 ≤ α ≤ 180° | - | √2 cos(x + 45°). S8 right |
 | Q8 Q8(ii) | Q8 p1; S8 p2 | The same | Minimum value | - | - | −√2. S8 right |
 | Q8 Q9(i) | Q8 p1; S8 p3 | 2 sin x − 3 cos x | Write as R sin(x − α), R exact | Printed '0 < x < π/2'; α is meant (H-D13) | - | √13 sin(x − 0.983). S8 right |
-| Q8 Q9(ii) | Q8 p1; S8 p3 | f(x) = 1/(k + 2 sin x − 3 cos x) | Coordinates of the minimum, in k | 0 < x < 2π; no condition on k | Reciprocal of an R form; a true minimum exists only when k² > 13, otherwise the denominator reaches zero | x = 2.55, value 1/(k + √13). S8 gives the value only, not the coordinates (H-D14) |
+| Q8 Q9(ii) | Q8 p1; S8 p3 | f(x) = 1/(k + 2 sin x − 3 cos x) | Coordinates of the minimum, in k | 0 < x < 2π; no condition on k. Exact radian values are A level (owner's decision) | Reciprocal of an R form; f is defined on the whole interval only when k² > 13, and the minimum is then 1/(k + √13) | x = 2.55, value 1/(k + √13). S8 gives the value only, not the coordinates (H-D14) |
 | Q8 Q9(iii) | Q8 p1; S8 p3 | Minimum value ½ | Find k | Hence | With this k the function is unbounded, so ½ is only a local minimum (H-D15) | k = 2 − √13 (as a local minimum). S8's k is this |
 | Q8 Q13(i) | Q8 p1; S8 p4 | √3 cos x + sin x | Write as R cos(x − α) | No range stated | - | 2 cos(x − 30°). S8 right |
 
@@ -76,7 +76,7 @@ Rows: Q6 10, Q8 5 (total 15).
 | Q6 Q9 | Q6 p1; S6 p2 | sin(3x − π/6) = 1 | Solve | −π < x ≤ π. Exact radian values are A level (owner's decision) | Three periods | −4π/9, 2π/9, 8π/9. S6 right |
 | Q6 Q11 | Q6 p1; S6 p3 | cot x = sec x | Value(s) of cosec x as (a + √b)/c | a, b, c integers | Quadratic in sin x; one root rejected | (1 + √5)/2. S6 right |
 | Q6 Q13(ii) | Q6 p2; S6 p4 | That fraction = tan θ − sec²θ | Solve (hence) | 0 ≤ θ ≤ 2π. Exact radian values are A level (owner's decision) | One factor gives excluded values | 0, 2π. S6 right |
-| Q6 Q14(ii) | Q6 p2; S6 p4 | cosec²(4θ + π) = 2cot(4θ + π) | Solve (hence) | −π/2 ≤ θ ≤ π/2 (the minus sign is lost in this copy). Exact radian values are A level (owner's decision) | Shifted, compressed argument | −7π/16, −3π/16, π/16, 5π/16. S6 right |
+| Q6 Q14(ii) | Q6 p2; S6 p4 | cosec²(4θ + π) = 2cot(4θ + π) | Solve (hence) | −π/2 ≤ θ ≤ π/2 (the minus sign is lost in this copy; the lower end is inferred from S6's four roots). Exact radian values are A level (owner's decision) | Shifted, compressed argument | −7π/16, −3π/16, π/16, 5π/16. S6 right |
 | Q6 Q14(iii) | Q6 p2; S6 p4 | cosec²(5θ) tan(5θ) = 2 (equals sign lost in this copy) | Number of solutions | 0 ≤ θ ≤ π/2 | Rewrite as part (i) and count | 3. S6 right |
 | Q8 Q5 | Q8 p1; S8 p2 | tan 3θ = tan θ | Solve | 0 ≤ θ ≤ π. Exact radian values are A level (owner's decision) | General solution of tan; one candidate undefined | 0, π. S8 wrong: it also gives π/2, where neither side exists (H-D12) |
 | Q8 Q8(iii) | Q8 p1; S8 p2 | cos x − sin x = 0.1 | Solve | 0 ≤ x ≤ 360° | - | 40.9°, 229.1°. S8 right |

@@ -30,7 +30,7 @@ These pointers do not certify what a section covers. Use the AQA documents for b
 |---|---|---|
 | Radian measure (E) | [topics/E-radian-measure](topics/E-radian-measure/guide.md) | Textbook knowledge base built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved; textbooks only, no exam record. In the Knowledge Base reader |
 | Radian measure (E), superseded draft | [topics/E-radian-measure-first-pass](topics/E-radian-measure-first-pass/guide.md) | Superseded first pass: do not build from it |
-| Further trigonometry (E) | [topics/E-further-trigonometry](topics/E-further-trigonometry/guide.md) | Textbook knowledge base built by agents from page images; not yet audited; not independently approved; no exam record |
+| Further trigonometry (E) | [topics/E-further-trigonometry](topics/E-further-trigonometry/guide.md) | Textbook knowledge base built and audited by agents from page images; two audit rounds applied, no blockers found; not reviewed by the owner; textbooks only, no exam record. In the Knowledge Base reader |
 | Further trigonometry (E), superseded draft | [topics/E-further-trigonometry-first-pass](topics/E-further-trigonometry-first-pass/guide.md) | Superseded first pass: do not build from it |
 | Conditional probability (M) | [topics/M-conditional-probability](topics/M-conditional-probability/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
 | Statistical distributions (N) | [topics/N-statistical-distributions](topics/N-statistical-distributions/guide.md) | Textbook extraction only, one reader, not audited; no exam record |

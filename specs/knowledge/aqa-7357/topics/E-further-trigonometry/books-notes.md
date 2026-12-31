@@ -1,5 +1,7 @@
 # E further trigonometry: books notes
 
+Status: built by agents; two audit rounds applied, no blockers found, not reviewed by the owner.
+
 Textbooks only. Pages are PDF pages within each file. Source codes are in [cases.md](cases.md). Every defect below was checked on a zoomed or full-size page image.
 
 ## Read first
@@ -37,6 +39,8 @@ The defects most likely to mislead a reader or a later build:
 | C-D15 | C2 p12 | Mixed practice 13b(ii): "the smallest value of x", with no domain | "smallest positive value" |
 | C-D16 | C2 p12 | Mixed practice 15: the observer "sits on the floor", then part e asks where they "should stand" | One posture |
 | C-D17 | C2 p5 | Tip: "The inverse trigonometric functions follow the same conventions", about sec²x | "reciprocal" (inverse functions are a different thing, and the confusion matters here) |
+| C-D18 | C1 p9 | WE8.7a side note: replace cos²x with 1 − sin²x | cos²A and sin²A: the working is in A |
+| C-D19 | C2 p1 | WE8.9b working starts from 0 < x < 2π | 0 ≤ x ≤ 2π, as the question states. No root is affected |
 
 ## Printed defects, Hodder chapters
 
@@ -58,6 +62,7 @@ The defects most likely to mislead a reader or a later build:
 | H-D20 | H8 p4 | "so it is terms of just one trigonometric ratio" | "so it is in terms of" |
 | H-D21 | H8 p14 | Summary exercise Q3(iii): sin²(θ + 45) | θ + 45° |
 | H-D23 | H6 p10 | Exercise 6.2 Q6(ii): tan x/sec x ≡ sin θ | One letter on both sides |
+| H-D24 | H6 p5 | Exercise 6.1 Q12(v): sec(x + 30) | x + 30°, the same slip as H-D21 |
 
 ## Printed defects, Hodder exam practice and solutions
 
@@ -71,11 +76,11 @@ The defects most likely to mislead a reader or a later build:
 | H-D16 | S8 p4 | Q14: also gives θ = ±π/2 from "cos θ = 0" | Only −π/6 and 5π/6. The factor cos θ was introduced by writing 3 sin θ as cos θ × 3 tan θ |
 | H-D22 | S6 p6 | Mark scheme guidance: "pass throug the origin" | "through" |
 
-The S8 file has no mark scheme for Q8 13(ii) or Q14 (its scheme stops at 13(i), S8 p6). Whether that is the printed book or this copy is not known.
+The S8 file has no mark scheme for Q8 13(ii) or Q14 (its scheme stops at 13(i), S8 p6). S6's mark scheme also stops early, at Q14(ii) (S6 p7): there is none for Q6 Q14(iii), though the worked solution is on S6 p4. Whether either gap is in the printed book or only in these copies is not known.
 
 ## Faults of these copies (not counted as book errors)
 
-The scan of Q6 p2 has lost minus signs, ≡ and = signs: in Q13 (sec²θ − 2, tan θ − 1, ≡), the lower end of the interval in Q14(ii) (−π/2) and the "= 2" in Q14(iii). S6 gives the intended statements.
+The scan of Q6 p2 has lost minus signs, ≡ and = signs: in Q13 (sec²θ − 2, tan θ − 1, ≡), the lower end of the interval in Q14(ii) (−π/2) and the "= 2" in Q14(iii). S6 gives the intended statements of Q13 and Q14(iii). It never prints the interval of Q14(ii): the lower end −π/2 is inferred from the four roots S6 prints, which all fall inside it, while the next values either side (−11π/16 and 9π/16) fall outside.
 
 ## Notes on definitions and conditions (not printed errors)
 

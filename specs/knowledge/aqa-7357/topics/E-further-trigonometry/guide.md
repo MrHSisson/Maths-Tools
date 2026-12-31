@@ -1,6 +1,6 @@
 # E further trigonometry: entry page
 
-**Textbook knowledge base built by agents from page images; round 1 audit applied, round 2 not done, not independently approved. No exam record.**
+**Textbook knowledge base built by agents from page images; two audit rounds applied, no blockers found, not reviewed by the owner. No exam record.**
 
 AQA A-level Mathematics 7357, chapter E "Trigonometry" (the further part: compound and double angle formulae, the single-sinusoid form, reciprocal and inverse functions, identities and equations). On the wording of the [chapter index](../../chapters.json), most of it is **A level, not AS**; tan = sin/cos, sin² + cos² = 1 and solving trigonometric equations are AS, but not equations in radians or those needing A level identities (roadmap 1.1).
 
@@ -34,7 +34,7 @@ AQA A-level Mathematics 7357, chapter E "Trigonometry" (the further part: compou
 
 ## Before relying on it
 
-- One [audit round](agent-audit/round1-books.md) has been applied; the second has not been done.
+- Two audit rounds ([first](agent-audit/round1-books.md), [second](agent-audit/round2-books.md)) have been applied; neither found a blocker. The owner has not reviewed the folder.
 - There is no exam record: nothing says how AQA examines this topic.
 - Some books' worked answers are wrong. Read [books-notes.md](books-notes.md) "Read first".
 - The AQA specification and formula booklet were not sources.

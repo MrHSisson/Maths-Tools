@@ -1,6 +1,6 @@
 # E further trigonometry: coverage
 
-Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
+Status: built by one agent from page images; two audit rounds applied, no blockers found, not reviewed by the owner.
 
 ## Pages viewed
 
@@ -40,8 +40,8 @@ Doubtful signs, brackets, ranges and labels were zoomed at 170 to 220 dpi.
 - Named by the books but not in the files: Cambridge chapter 7 (inverse functions, small angles), "Focus on… Proof 1", Support Sheet 8 and Extension Sheet 8; Hodder's earlier chapters.
 - Open-ended items have no single answer: the opening prompts in both Hodder chapters, and H8 Activity 8.3, whose values depend on the curves chosen.
 - Sketches and drawings are described by their key features; no graph was drawn.
-- The S8 file has no mark scheme for Q8 13(ii) or Q14.
-- Q6 p2 is a damaged scan (lost minus, ≡ and = signs); the statements were read with the help of S6.
+- The S8 file has no mark scheme for Q8 13(ii) or Q14, and the S6 file has none for Q6 Q14(iii).
+- Q6 p2 is a damaged scan (lost minus, ≡ and = signs); the statements were read with the help of S6; the lower end of the Q14(ii) interval is inferred from S6's roots.
 - The groupings by main ask are judgements (J), and a row with two skills sits in one group only.
 
 ## Synthesis

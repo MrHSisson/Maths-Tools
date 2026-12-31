@@ -1,6 +1,6 @@
 # E further trigonometry: Hodder chapter cases
 
-Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
+Status: built by one agent from page images; two audit rounds applied, no blockers found, not reviewed by the owner.
 
 Row rules, source codes, defect codes and level notes: [cases.md](cases.md). Defects are listed in [books-notes.md](books-notes.md). Questions are described in our own words.
 
@@ -40,7 +40,7 @@ Rows: H6 5, H8 8 (total 13).
 |---|---|---|---|---|---|---|
 | H6 Ex6.1 Q7 | H6 p5 | sec x, cosec x, cot x | Domain and range of each | Degrees or radians not stated | Three functions | sec: x ≠ 90° + 180n°, f ≤ −1 or f ≥ 1; cosec: x ≠ 180n°, same range; cot: x ≠ 180n°, all reals |
 | H6 Ex6.1 Q11 | H6 p5 | sec 3x; 3 cot x; cosec x − 3; 3 + sec(x/3) | Range as inequality, period, sketch | 0° ≤ x ≤ 360° | Stretches and translations; the last has period 1080° | sec 3x: f ≤ −1 or ≥ 1, 120°. 3cot x: all reals, 180°. cosec x − 3: f ≤ −4 or ≥ −2, 360°. 3 + sec(x/3): f ≤ 2 or ≥ 4, 1080° |
-| H6 Ex6.1 Q12 | H6 p5 | y = sec x to −2sec x, −sec 2x, 2 + sec(−x), 2sec(x/2), −sec(x + 30), 2 − sec x | State the transformations | - | Combined transformations | (i) stretch ×2 in y and reflect in x-axis. (ii) stretch ×½ in x, reflect in x-axis. (iii) reflect in y-axis (no change), up 2. (iv) stretch ×2 in x and y. (v) left 30, reflect in x-axis. (vi) reflect in x-axis, up 2 |
+| H6 Ex6.1 Q12 | H6 p5 | y = sec x to −2sec x, −sec 2x, 2 + sec(−x), 2sec(x/2), −sec(x + 30), 2 − sec x | State the transformations | - | Combined transformations; (v) is printed without the degree sign (H-D24) | (i) stretch ×2 in y and reflect in x-axis. (ii) stretch ×½ in x, reflect in x-axis. (iii) reflect in y-axis (no change), up 2. (iv) stretch ×2 in x and y. (v) left 30, reflect in x-axis. (vi) reflect in x-axis, up 2 |
 | H6 Ex6.1 Q13 | H6 p5 | 2 + sec x; −cot x; cosec 2x; sec(x + 30°) | Sketch | 0° ≤ x ≤ 360° | Key asymptotes and turning points | Asymptotes 90, 270 (turns (0,3), (180,1), (360,3)); 0, 180, 360 (increasing, zeros 90, 270); every 90° (turns at 45, 135, 225, 315 with y = 1, −1, 1, −1); 60, 240 (turns (150,−1), (330,1)) |
 | H6 Ex6.1 Q14(i) | H6 p5 | Graphs of sin x and a + b cosec cx (figure) | Find a, b, c | 0° ≤ x ≤ 360° | Read a reciprocal graph | a = 1, b = −1, c = 2 |
 | H8 Ex8.1 Q12(vi) | H8 p6 | The model | Sketch | 0 ≤ t ≤ 60. Exact radian values are A level (owner's decision) | Endpoints are not turning points | From −0.5, zero at 2π, max 1 at 8π, zero at 14π, ends near −0.97 |
@@ -194,7 +194,7 @@ Rows: H6 0, H8 8 (total 8).
 | H8 E8.2 | H8 p4 | cos(π/3 − θ), θ small | Approximate | Radians. Exact radian values are A level (owner's decision) | Expand then small angles | 1/2 + (√3/2)θ − θ²/4. Printed right |
 | H8 Ex8.1 Q10 | H8 p5 | 2cos(π/3 + θ); sin(α + θ) sin θ with α not small; tan(π/4 − θ) | Approximate, ignoring θ³ | Radians. Exact radian values are A level (owner's decision) | A fixed non-small angle in the second; quotient in the third | 1 − √3θ − θ²/2; θ sin α + θ² cos α; 1 − 2θ + 2θ² |
 | H8 Ex8.1 Q11(i) | H8 p5 | sin θ[sin(π/6 + θ) − sin π/6]; 1 − cos 2θ | Approximate, ignoring θ³ | Radians. Exact radian values are A level (owner's decision) | Leading term is θ² | (√3/2)θ²; 2θ² |
-| H8 Ex8.1 Q11(ii) | H8 p5 | Their quotient | Limit as θ → 0 | Hence | Limit from approximations | √3/4 |
+| H8 Ex8.1 Q11(ii) | H8 p5 | Their quotient | Limit as θ → 0 | Hence. Exact radian values are A level (owner's decision) | Limit from approximations | √3/4 |
 | H8 Ex8.1 Q13(i-ii) | H8 p6 | sin(x + h), h small | Expand, then use small-angle results | Radians | First-principles build | sin x cos h + cos x sin h ≈ sin x(1 − h²/2) + h cos x |
 | H8 Ex8.1 Q13(iii-iv) | H8 p6 | The same | (sin(x + h) − sin x)/h and its limit | h → 0 | Gradient of sine | ≈ cos x − (h/2) sin x; limit cos x |
 | H8 Ex8.1 Q13(v) | H8 p6 | The limit | Explain its meaning | - | Link to differentiation | The derivative of sin x is cos x (x in radians) |

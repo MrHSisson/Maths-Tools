@@ -1,5 +1,7 @@
 # E further trigonometry: chapter openings and ends
 
+Status: built by agents; two audit rounds applied, no blockers found, not reviewed by the owner.
+
 Textbooks only. Pages are PDF pages within each file.
 
 ## Cambridge Year 2, chapter 8 (C1, C2)

@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { GET } from "../../api/knowledge";
 import { devCookie } from "../../api/_devSession";
-import { readerTopics } from "../../api/_knowledgeTopics";
+import { chapterTopics, readerTopics } from "../../api/_knowledgeTopics";
 import { isCitation } from "../knowledge/citations";
 
 afterEach(() => vi.unstubAllEnvs());
@@ -36,6 +36,8 @@ it("only opens registered topics, with or without a section", async () => {
   expect(await (await get("topic=MB&section=catalogues", cookie)).json()).toMatchObject({ topic: "MB", id: "catalogues" });
   expect(await (await get("topic=DA", cookie)).json()).toMatchObject({ topic: "DA", id: "roadmap", qualification: "AQA Further Mathematics 7366 and 7367" });
   expect(await (await get("topic=E", cookie)).json()).toMatchObject({ topic: "E", id: "roadmap", qualification: "AQA A-level Mathematics 7357" });
+  expect(await (await get("topic=E-further&section=cases-practice", cookie)).json()).toMatchObject({ topic: "E-further", id: "cases-practice", title: "Trigonometry: further trigonometry" });
+  expect(chapterTopics("E")).toEqual(["E", "E-further"]);
   for (const topic of ["DZ", "constructor", "../MC", ""])
     expect((await get("topic=" + topic, cookie)).status).toBe(404);
 });

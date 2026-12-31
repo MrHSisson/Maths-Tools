@@ -4,7 +4,7 @@ import { ArrowLeft, BookOpen, ArrowRight, Check, ChevronDown, ChevronRight, Home
 import { Link, useLocation } from "react-router-dom";
 import { structureSections, cardDotRows, chapterDeliverableIds, hubTitles, knowledgeParts, playbookParents, studioRows, chapterMatrix, matrixHubs, regularHubs, furtherHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
-import { readerTopics } from "../../api/_knowledgeTopics";
+import { chapterTopics, readerTopics } from "../../api/_knowledgeTopics";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
 import { ToolsSection } from "../admin/ToolsSection";
@@ -993,7 +993,6 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
   close: () => void; readTopic: (topic: string) => void;
 }) {
   const topic = node.id === "playbook:knowledge-base" ? "MC" : node.id.startsWith("spec:") ? node.id.slice(5) : "";
-  const reader = readerTopics.get(topic);
   const [action, setAction] = useState<"edit" | "organise" | "add">();
   const editButton = useRef<HTMLButtonElement>(null);
   function closeEditor() {
@@ -1067,7 +1066,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
-      {reader && <button type="button" onClick={() => readTopic(topic)} className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-left text-sm font-semibold text-teal-800 hover:bg-teal-50"><BookOpen size={17} />Read {topic} · {reader.title}<ChevronRight className="ml-auto" size={16} /></button>}
+      {chapterTopics(topic).map(key => <button key={key} type="button" onClick={() => readTopic(key)} className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-left text-sm font-semibold text-teal-800 hover:bg-teal-50"><BookOpen size={17} />Read {topic} · {readerTopics.get(key)!.title}<ChevronRight className="ml-auto" size={16} /></button>)}
       {playbook?.id === "knowledge-base" && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && <PlaybookBody book={playbook} />}
       {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}
@@ -1147,18 +1146,20 @@ function KnowledgeMenu({ read }: { read: (topic: string) => void }) {
 /** One strand's topics: a row per chapter, which opens its record when there is one to read. */
 function KnowledgeHub({ hub, read }: { hub: string; read: (topic: string) => void }) {
   const { rows } = chapterMatrix([hub]);
-  const available = rows.filter(row => readerTopics.has(row.id.slice(5)));
+  const available = rows.flatMap(row => chapterTopics(row.id.slice(5)));
   return <Collapsible label={hubTitles[hub]} title={hubTitles[hub]} defaultOpen={available.length > 0}
     action={<span className="pr-1 text-xs text-slate-500">{available.length} available</span>}>
     <ul className="divide-y divide-slate-200">{rows.map(row => {
-      const code = row.id.slice(5);
-      const ready = readerTopics.has(code);
+      const keys = chapterTopics(row.id.slice(5));
+      // a chapter with more than one record lists them under its name, one row each
+      const several = keys.length > 1;
       return <li key={row.id}>
-        <button type="button" disabled={!ready} onClick={() => read(code)}
-          className="flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-1 py-2 text-left text-sm font-medium text-teal-800 enabled:hover:bg-teal-50 disabled:font-normal disabled:text-slate-500">
-          {row.chapter}
-          {ready ? <ChevronRight size={16} aria-hidden className="shrink-0" /> : <span className="shrink-0 text-xs">Not available</span>}
-        </button>
+        {several && <p className="px-1 pt-2 text-sm font-medium text-slate-900">{row.chapter}</p>}
+        {(keys.length ? keys : [""]).map(key => <button key={key} type="button" disabled={!key} onClick={() => read(key)}
+          className={"flex min-h-11 w-full items-center justify-between gap-2 rounded-md py-2 pr-1 text-left text-sm font-medium text-teal-800 enabled:hover:bg-teal-50 disabled:font-normal disabled:text-slate-500 " + (several ? "pl-4" : "pl-1")}>
+          {several ? readerTopics.get(key)!.title : row.chapter}
+          {key ? <ChevronRight size={16} aria-hidden className="shrink-0" /> : <span className="shrink-0 text-xs">Not available</span>}
+        </button>)}
       </li>;
     })}</ul>
   </Collapsible>;

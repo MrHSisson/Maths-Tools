@@ -77,11 +77,21 @@ export const readerTopics = new Map<string, Topic>([
     status: "Built and audited by agents; the last check found no blocker. Later Codex audit findings fixed and rechecked by agents. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
-  // A-level 7357: keyed by the chapter letter so the dashboard's chapter row opens it. It covers radian measure only, not all of chapter E.
+  // A-level 7357: keyed by the chapter letter so the dashboard's chapter row opens it. A further topic of the same chapter adds a suffix ("E-further").
   ["E", {
     title: "Trigonometry: radian measure",
     status: "Textbooks only, with no exam record; radian measure only, not all of chapter E. Built and audited by agents; both audit rounds applied, no blockers found in either. Not independently approved.",
     folder: "specs/knowledge/aqa-7357/topics/E-radian-measure",
     sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
+  ["E-further", {
+    title: "Trigonometry: further trigonometry",
+    status: "Textbooks only, with no exam record. Built and audited by agents; two audit rounds applied, no blockers found. Not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/E-further-trigonometry",
+    sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions: index"], ["cases-cambridge", "Textbook questions: Cambridge"], ["cases-hodder", "Textbook questions: Hodder"],
+      ["cases-practice", "Textbook questions: exam practice"], ["books-notes", "Textbook notes"], ...end],
+  }],
 ]);
+
+/** The topics of one chapter, in menu order. */
+export const chapterTopics = (code: string) => [...readerTopics.keys()].filter(key => key.split("-")[0] === code);

@@ -1,6 +1,6 @@
 # E further trigonometry: Cambridge cases
 
-Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
+Status: built by one agent from page images; two audit rounds applied, no blockers found, not reviewed by the owner.
 
 Row rules, source codes, defect codes and level notes: [cases.md](cases.md). Defects are listed in [books-notes.md](books-notes.md). Questions are described in our own words.
 
@@ -106,7 +106,7 @@ Rows: C 21 (total 21).
 | C Ex8A Q6b | C1 p5 | 2cos x cos 25° + 2 sin x sin 25° | Single function, its maximum and the smallest positive x | Degrees | Factor 2 and subtraction form | 2cos(x − 25°); maximum 2 at x = 25° |
 | C WE8.9a | C2 p1 | 3 sin x + 4 cos x | Write as R cos(x − α) | - | Form is named | 5 cos(x − 0.644). Right |
 | C WE8.10a | C2 p2 | 4 sin x − 6 cos x | Write as R sin(x − θ) | R > 0, θ from 0 to π/2 | Surd R; variable θ (side note says α, C-D9) | 2√13 sin(x − 0.983). Right |
-| C WE8.10b | C2 p2 | The same expression | Maximum value and the smallest positive x | - | Maximum is R | 2√13 at x = 2.55. Right |
+| C WE8.10b | C2 p2 | The same expression | Maximum value and the smallest positive x | Exact radian values are A level (owner's decision) | Maximum is R | 2√13 at x = 2.55. Right |
 | C Ex8C Q1 | C2 p3 | 4 sin x + 6 cos x; cos x + 3 sin x | Write as R sin(x + α) | R > 0, 0 < α < π/2 | Second has terms in the other order | 2√13 sin(x + 0.983); √10 sin(x + 0.322) |
 | C Ex8C Q2 | C2 p3 | 2 sin θ − 2 cos θ; sin θ − √3 cos θ | Write as R sin(θ − a) | R > 0, 0 < a < 90° | Degrees; exact answers (angle letter printed a) | 2√2 sin(θ − 45°); 2 sin(θ − 60°) |
 | C Ex8C Q3 | C2 p3 | √6 cos x − √2 sin x; 5 cos x − 5 sin x | Write as R cos(x + θ) | R > 0, 0 < θ < π/2. Exact radian values are A level (owner's decision) | Surd coefficients; exact | 2√2 cos(x + π/6); 5√2 cos(x + π/4) |
@@ -130,8 +130,8 @@ Rows: C 35 (total 35).
 
 | ID | Page | Given | Asked | Conditions | What differs | My result |
 |---|---|---|---|---|---|---|
-| C Ex8A Q5b | C1 p5 | tan(θ − π/4) = 6 tan θ | Find the two values of tan θ | - | Leads to a quadratic in tan θ | tan θ = −1/2 or −1/3 |
-| C Ex8A Q5c | C1 p5 | The same equation | Solve (hence) | 0 < θ < π | Both roots obtuse | θ = 2.68, 2.82 rad |
+| C Ex8A Q5b | C1 p5 | tan(θ − π/4) = 6 tan θ | Find the two values of tan θ | Exact radian values are A level (owner's decision) | Leads to a quadratic in tan θ | tan θ = −1/2 or −1/3 |
+| C Ex8A Q5c | C1 p5 | The same equation | Solve (hence) | 0 < θ < π. Exact radian values are A level (owner's decision) | Both roots obtuse | θ = 2.68, 2.82 rad |
 | C Ex8A Q8b | C1 p5 | sin(x + π/6) + sin(x − π/6) = 3 cos x | Solve (hence) | 0 ≤ x ≤ π. Exact radian values are A level (owner's decision) | Left side becomes √3 sin x | x = π/3 |
 | C Ex8A Q9b | C1 p6 | cos 3x + cos x = 3 cos 2x | Solve (hence) | x from 0 to 2π. Exact radian values are A level (owner's decision) | Use x + y = 3x, x − y = x; factorise, do not divide | cos 2x = 0: π/4, 3π/4, 5π/4, 7π/4 |
 | C WE8.4 | C1 p7-8 | 6 sin x cos x = 1 | Solve | −π < x < π | Recognise sin 2x; interval doubles; four roots | x = 0.170, 1.40, −2.97, −1.74. Printed working right (side note repeats 'that', C-D3) |
@@ -146,7 +146,7 @@ Rows: C 35 (total 35).
 | C Ex8B Q9b | C1 p11 | tan α tan 2α = 1 | Solve, answers in terms of π | α in (0, π). Exact radian values are A level (owner's decision) | Exact angles | π/6, 5π/6 |
 | C WE8.9b | C2 p1-2 | 3 sin x + 4 cos x = 2 | Solve (hence) | x from 0 to 2π | Shifted interval | 1.80, 5.77. Answers right; the shift is printed as 0.664 in three places on text and graph (C-D8) |
 | C Ex8C Q7b | C2 p3 | 4 cos x − 5 sin x = 0 | Smallest positive x | Hence | A single root | x = 0.675 |
-| C Ex8C Q9 | C2 p3 | 2 sin x − cos x = 2 | All roots to 3 s.f. | x in [0, 2π] | No form given: choose R form | 1.57 (exactly π/2), 2.50 |
+| C Ex8C Q9 | C2 p3 | 2 sin x − cos x = 2 | All roots to 3 s.f. | x in [0, 2π]. Exact radian values are A level (owner's decision) | No form given: choose R form | 1.57 (exactly π/2), 2.50 |
 | C Ex8C Q10 | C2 p3 | sin 2x + cos 2x = 1 | Solve | −π ≤ x ≤ π. Exact radian values are A level (owner's decision) | R form with a double angle; interval ends count | −π, −3π/4, 0, π/4, π |
 | C WE8.11 | C2 p5-6 | 2tan²x + 3/cos x = 0 | Solve | −π < x < π. Exact radian values are A level (owner's decision) | Write as sec; tan² = sec² − 1; reject cos x = 2 | x = ±2π/3. Working right; final line prints 2π/3 − 2π/3 (C-D12) |
 | C Ex8D Q4 | C2 p7 | sec x = 2, 3; cosec x = 1.5, 2.7; cot x = 5, 0.5; sec 2x = 3; cosec 2x = 4 | Solve to 3 s.f. | x in [0, 2π] | Last two have a double angle (four roots) | 1.05, 5.24; 1.23, 5.05; 0.730, 2.41; 0.379, 2.76; 0.197, 3.34; 1.11, 4.25; 0.615, 2.53, 3.76, 5.67; 0.126, 1.44, 3.27, 4.59 |
