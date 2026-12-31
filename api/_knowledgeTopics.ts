@@ -78,6 +78,12 @@ export const readerTopics = new Map<string, Topic>([
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
   // A-level 7357: keyed by the chapter letter so the dashboard's chapter row opens it. A further topic of the same chapter adds a suffix ("E-further").
+  ["E-overview", {
+    title: "Trigonometry: overview, AS and A2",
+    status: "Written from the three audited textbook records; not yet audited; not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/E-trigonometry-overview",
+    sections: [["overview", "Overview"], ["guide", "About this page"]],
+  }],
   ["E-year-1", {
     title: "Trigonometry: Year 1",
     status: "Textbooks only, with no exam record. Built and audited by agents; two audit rounds applied; round 2 found one blocker, fixed (recheck pending). Not reviewed by the owner. Not independently approved.",

@@ -45,6 +45,13 @@ The Knowledge Base reader now also has Year 1 trigonometry (A-level chapter E: a
 Agent: Claude Code
 Notes: Reader and menu checked at 1366x768 and 390x800 with a stand-in login and dashboard. Not yet checked on a deployment.
 
+## 2026-12-31 — Trigonometry overview, AS and A2, in the Knowledge Base
+
+The Knowledge Base reader now has a short overview of all of A-level trigonometry (chapter E) across both years, listed first under Trigonometry: the topic on one screen, what is known from GCSE, what AS introduces and A2 adds, the specification points, what depends on what, mistakes and printed textbook errors to watch, and the gaps. It is written from the three textbook records, has not been audited and has not been reviewed by the owner.
+
+Agent: Claude Code
+Notes: Reader checked at 390x800 with a stand-in login. Not yet checked on a deployment.
+
 ## 2026-12-31 — A-level records organised by specification letter
 
 Each A-level chapter card in the Project dashboard now lists the Cambridge and Hodder chapters that make up that part of the specification, and which have a record.

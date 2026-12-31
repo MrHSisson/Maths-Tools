@@ -11,7 +11,7 @@ export async function GET(req: Request) {
   const topic = params.get("topic") ?? "MC";
   const entry = readerTopics.get(topic);
   if (!entry) return new Response(null, { status: 404, headers });
-  const id = params.get("section") ?? "roadmap";
+  const id = params.get("section") ?? entry.sections[0][0];
   if (!entry.sections.some(([key]) => key === id)) return new Response(null, { status: 404, headers });
   const folder = entry.folder ?? `specs/knowledge/reruns/${topic}`;
   const [markdown, record] = await Promise.all([

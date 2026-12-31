@@ -40,6 +40,7 @@ Main letters are a judgement from chapter titles and the section index ([navigat
 
 | Topic | Folder | State |
 |---|---|---|
+| Trigonometry overview, AS and A2 (E) | [topics/E-trigonometry-overview](topics/E-trigonometry-overview/guide.md) | Planning summary of the three audited chapter E records below, not a textbook record of its own; not yet audited; not reviewed by the owner. In the Knowledge Base reader |
 | Radian measure (E) | [topics/E-radian-measure](topics/E-radian-measure/guide.md) | Textbook knowledge base built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved; textbooks only, no exam record. In the Knowledge Base reader |
 | Radian measure (E), superseded draft | [topics/E-radian-measure-first-pass](topics/E-radian-measure-first-pass/guide.md) | Superseded first pass: do not build from it |
 | Further trigonometry (E) | [topics/E-further-trigonometry](topics/E-further-trigonometry/guide.md) | Textbook knowledge base built and audited by agents from page images; two audit rounds applied, no blockers found; not reviewed by the owner; textbooks only, no exam record. In the Knowledge Base reader |
