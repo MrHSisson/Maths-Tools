@@ -1,8 +1,10 @@
 # E radian measure: entry page
 
-Status: **Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.** Nothing here designs a tool or claims that one can be built from it.
+Status: **Textbook knowledge base built by agents from page images; round 1 audit (0 blockers, 8 discrepancies) applied; round 2 not done; not independently approved. No exam record.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA A-level Mathematics 7357, chapter E (Trigonometry). On the wording in the [chapter index](../../chapters.json), radians, arc length, sector area, small-angle approximations and inverse functions are A level, not AS. Details in [roadmap.md 1.1](roadmap.md).
+
+**Owner's decision (given in conversation, 31 December 2026; not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is not taught until A2 (the second year), so exact values in radians are A level.
 
 | File | Job |
 |---|---|
@@ -29,10 +31,10 @@ AQA A-level Mathematics 7357, chapter E (Trigonometry). On the wording in the [c
 
 ## Before relying on it
 
-- Not audited. No person has approved it.
+- Round 1 audit applied ([report](agent-audit/round1-books.md)); round 2 not done. No person has approved it.
 - **Several printed answers and data are wrong**, including the Hodder practice solution to Q14. Read [catalogues.md 8.1](catalogues.md) before copying anything.
 - Textbooks only: it says nothing about how AQA examines the topic.
-- Two points to check against the AQA documents: whether exact values count as AS, and what the formula booklet gives (roadmap section 6).
+- One point to check against the AQA documents: what the formula booklet gives (roadmap section 6).
 
 ## Sources (private, not in Git)
 

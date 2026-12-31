@@ -1,6 +1,6 @@
 # E radian measure: textbook cases
 
-Status: built by one agent from page images; not audited; not independently approved.
+Status: built by one agent from page images; round 1 audit applied; round 2 not done; not independently approved.
 
 Sources (page numbers are PDF pages within each file):
 
@@ -19,7 +19,7 @@ Row rule: one row for each worked example, exercise question, mixed practice que
 
 | Group | C | H | HQ | All |
 |---|---|---|---|---|
-| Prior-knowledge checks (AS recap) | 5 | 0 | 0 | 5 |
+| Prior-knowledge checks (recap) | 5 | 0 | 0 | 5 |
 | Radians: converting angles and placing them on a circle | 8 | 5 | 2 | 15 |
 | Exact values: state, derive or combine | 5 | 5 | 1 | 11 |
 | Related angles: symmetry and periodicity | 8 | 3 | 0 | 11 |
@@ -33,13 +33,13 @@ Row rule: one row for each worked example, exercise question, mixed practice que
 | Small-angle approximations | 30 | 23 | 2 | 55 |
 | **Total** | 188 | 64 | 22 | 274 |
 
-## Prior-knowledge checks (AS recap)
+## Prior-knowledge checks (recap)
 
 Rows: C 5, H 0, HQ 0 (total 5).
 
 | ID | Page | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|---|
-| C BYS1 | 1 | An obtuse angle in degrees | Exact sine | - | Degrees; AS recall | sin 120° = √3/2 |
+| C BYS1 | 1 | An obtuse angle in degrees | Exact sine | - | Degrees; recall (GCSE, owner's decision; the book cites its Year 1 chapter 10) | sin 120° = √3/2 |
 | C BYS2 | 1 | cos 2x equal to a half | Solve | 0° < x < 360° | Degrees; doubled angle | 30°, 150°, 210°, 330° |
 | C BYS3 | 1 | Triangle sides 3, 4, 6 cm | Smallest angle | - | Cosine rule; unit of the answer not stated | Opposite the 3 cm side: cos = 43/48, 26.4° |
 | C BYS4 | 1 | y = cos x, a translation in degrees and a vertical stretch | New equation | Translation 30° in +x, factor 2 | Transformations | y = 2cos(x − 30°) |
@@ -110,9 +110,9 @@ Rows: C 20, H 2, HQ 0 (total 22).
 | ID | Page | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|---|
 | C Ex7A Q5 | 7 | sin x and cos x over four intervals | Sketch | Intervals in multiples of π | Negative start values | Standard curves; sin on [−π/2, π/2] rises from −1 to 1; cos on [−π, 2π] starts and ends at −1 and 1 |
-| C WE7.7a | 17 | y = 4cos(x/3) | Sketch | 0 ≤ x ≤ 6π | One full stretched period | Maxima at 0 and 6π, minimum −4 at 3π. Printed figure right |
+| C WE7.7a | 17 | y = 4cos(x/3) | Sketch | 0 ≤ x ≤ 6π | One full stretched period | Maxima at 0 and 6π, minimum −4 at 3π. Printed figure right; the printed horizontal stretch factor 1/3 is wrong, it is 3 (C-D20) |
 | C WE7.7b | 17 | Same function | Amplitude and period | Write down | Period 2π/b with b below 1 | 4 and 6π. Printed working right |
-| C WE7.8a | 17-18 | y = sin(x − π/3) + 2 | Sketch | 0 to 2π | Translation in both directions | Right π/3, up 2. Printed figure right (drawn a little left of x = 0) |
+| C WE7.8a | 17-18 | y = sin(x − π/3) + 2 | Sketch | 0 to 2π | Translation in both directions | Right π/3, up 2. Printed curves right (drawn a little left of x = 0); the axis mark −1 should be −π/2 (C-D21) |
 | C WE7.8b | 18 | Same function | Maximum and minimum points | - | Shift the known turning points | (5π/6, 3), (11π/6, 1). Printed working right |
 | C WE7.9 | 18-19 | Graph with labelled turning points, y = a sin bx + d | Find a, b, d | - | Three constants from turning points | a = 3, b = 2, d = 1. Printed working right |
 | C Ex7C Q1 | 20 | Four sine or cosine functions | Amplitude and period | x in radians | Includes sin πx (period a number) | 3, π/2; 1, 4π; 1, 2π/3; 2, 2 |
@@ -381,7 +381,7 @@ Rows: C 30, H 23, HQ 2 (total 55).
 | H Ex2.3 Q4(ii) | 13 | Same over 4θ sin θ | Limit | Hence | - | 1/8 |
 | H Ex2.3 Q5(i)-(ii) | 14 | 1 − cos 4θ; tan² 2θ | Approximate expressions | 4θ, 2θ small | - | 8θ²; 4θ² |
 | H Ex2.3 Q5(iii) | 14 | Their quotient | Limit | Hence | - | 2 |
-| H Ex2.3 Q6 | 14 | θ = sin θ = tan θ | Largest θ, to 2 d.p., by trial and improvement | Exact equality only holds at 0 (H-D3) | Read as "equal when rounded to 2 d.p." | 0.24 |
+| H Ex2.3 Q6 | 14 | θ = sin θ = tan θ | Largest θ, to 2 d.p., by trial and improvement | Exact equality only holds at 0 (H-D3) | Read as "equal when rounded to 2 d.p." | 0.24, testing θ at 2 d.p. values (with θ free, a narrow window near 0.2683 also rounds all three to 0.27) |
 | H Ex2.3 Q7 (root) | 14 | cos x + sin x + tan x = 1.2 | Smallest positive root by approximation | Radians | Quadratic from approximations | x² − 4x + 0.4 = 0, x ≈ 0.103 |
 | H Ex2.3 Q7 (why) | 14 | Same | Why no second root this way | Explain | Validity | Other root 3.90 is not small |
 | H Ex2.3 Q8(i) | 14 | Bent fencing blade as an arc, angle 2θ, radius r (figures) | Show CD = r(1 − cos θ) | Show that | Modelled geometry | OC = r cos θ |
