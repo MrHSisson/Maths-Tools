@@ -31,3 +31,4 @@ These pointers do not certify what a section covers. Use the AQA documents for b
 | Radian measure (E) | [topics/E-radian-measure](topics/E-radian-measure/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
 | Further trigonometry (E) | [topics/E-further-trigonometry](topics/E-further-trigonometry/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
 | Conditional probability (M) | [topics/M-conditional-probability](topics/M-conditional-probability/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
+| Statistical distributions (N) | [topics/N-statistical-distributions](topics/N-statistical-distributions/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
