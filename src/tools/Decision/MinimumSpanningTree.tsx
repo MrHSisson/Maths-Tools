@@ -1,4 +1,5 @@
 import { treeSkill } from "../../shared/decision/mstSkills";
+import { useDevMode } from "../../devMode";
 import { tieCycle } from "../../shared/decision/mst";
 import {
   DecisionShell,
@@ -196,7 +197,10 @@ export const minimumSpanningTreeProps: DecisionShellProps = {
 };
 
 export default function App() {
-  return <DecisionShell {...minimumSpanningTreeProps} />;
+  // Spanning trees and Constrained trees are new since December and not audited yet: Developing-tools mode only
+  const dev = useDevMode();
+  const props = minimumSpanningTreeProps;
+  return <DecisionShell {...props} config={dev ? props.config : { ...props.config, subTools: SUB_TOOLS.filter((t) => t.key !== "trees" && t.key !== "constraints") }} />;
 }
 
 // CI contract surface — discovered by src/tests/decision.test.ts.

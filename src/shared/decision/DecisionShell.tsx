@@ -1,4 +1,5 @@
 import { holds, levelForOptions, levelOption, offeredAt, optionValue, profileOptions, resolvedOptions } from "./options";
+import { getDevMode } from "../../devMode";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { homeTarget } from "../homeTarget";
 import { Home, Menu, X, RotateCw, ChevronDown, ChevronLeft, ChevronRight, RefreshCw, Maximize2, Minimize2, PictureInPicture2, FastForward, Move, SlidersHorizontal, Eye } from "lucide-react";
@@ -20,6 +21,7 @@ import { generateSeeded, generateFromSeed, replaySeeded } from "../seededGenerat
 import { PinButton } from "../components/PinButton";
 import { STAGE_H } from "./layout";
 import { printSheets } from "./printExam";
+import { skillPrintFigure, skillPrintWorking } from "./skillPrintFigure";
 import { examPrintInputs } from "./examPrintInputs";
 import { usePrintBasket, decisionRecipe, hasBasketPrint } from "./usePrintBasket";
 import { savedId } from "../savedLists";
@@ -495,8 +497,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     };
     const skillQuestions = await Promise.all(skillProblems.map(async (pr) => ({
       prompt: pr.prompt, answer: pr.answer?.text ?? "", space: sp ? ("l" as const) : roomFor(pr.dim?.kind),
-      figure: sp?.figure ? await html(sp.figure(pr)) : undefined,
-      working: sp?.working ? await html(sp.working(pr, solve ? solve(pr) : [])) : undefined,
+      figure: await html(sp?.figure ? sp.figure(pr) : skillPrintFigure(pr, renderCanvas)),
+      working: await html(sp?.working ? sp.working(pr, solve ? solve(pr) : []) : skillPrintWorking(solve ? solve(pr) : [])),
     })));
     const skill = skillProblems.length ? { title: config.pageTitle, subtitle, layout: { perPage: !!sp?.perPage, fill: !!sp?.fill, space: sp?.noBox ? ("none" as const) : sp?.dots ? ("dots" as const) : ("auto" as const) }, questions: skillQuestions } : null;
     let inputs: Parameters<typeof printSheets>[0] = [];
@@ -535,7 +537,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
           {menuOpen && <MenuDropdown onClose={() => setMenuOpen(false)} onOpenInfo={() => setInfoOpen(true)} keeper={isPhone ? undefined : keeper} printables={isPhone ? [] : [
-            ...(config.printTemplates ? [{ label: "Print templates…", hint: "Blank grids and boxes to plot histograms and Gantt charts", onClick: () => setPrintOpen(true) }] : []),
+            ...(config.printTemplates && getDevMode() ? [{ label: "Print templates…", hint: "Blank grids and boxes to plot histograms and Gantt charts", onClick: () => setPrintOpen(true) }] : []),
             ...basket.menuItems,
           ]}  />}
         </div>

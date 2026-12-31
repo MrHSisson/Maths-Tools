@@ -1,5 +1,6 @@
 // Classic design: the Decision shell as it stood on 8 December 2026, before the layout and top-bar tweaks that led to the Studio design. Only the shell is old: the questions, working,
 // pictures and exam pages are the shared, current ones (so a change to a generator shows in both designs). Kept in step with DecisionShell only where a tool needs it.
+import { getDevMode } from "../../devMode";
 import { holds, levelForOptions, levelOption, offeredAt, optionValue, profileOptions, resolvedOptions } from "./options";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { homeTarget } from "../homeTarget";
@@ -21,6 +22,7 @@ import { generateSeeded, generateFromSeed, replaySeeded } from "../seededGenerat
 import { PinButton } from "../components/PinButton";
 import { STAGE_H } from "./layout";
 import { printSheets } from "./printExam";
+import { skillPrintFigure, skillPrintWorking } from "./skillPrintFigure";
 import { usePrintBasket, decisionRecipe, hasBasketPrint } from "./usePrintBasket";
 import { savedId } from "../savedLists";
 import { useLayoutMode } from "../layoutMode";
@@ -494,8 +496,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     };
     const skillQuestions = await Promise.all(skillProblems.map(async (pr) => ({
       prompt: pr.prompt, answer: pr.answer?.text ?? "", space: sp ? ("l" as const) : roomFor(pr.dim?.kind),
-      figure: sp?.figure ? await html(sp.figure(pr)) : undefined,
-      working: sp?.working ? await html(sp.working(pr, solve ? solve(pr) : [])) : undefined,
+      figure: await html(sp?.figure ? sp.figure(pr) : skillPrintFigure(pr, renderCanvas)),
+      working: await html(sp?.working ? sp.working(pr, solve ? solve(pr) : []) : skillPrintWorking(solve ? solve(pr) : [])),
     })));
     const skill = skillProblems.length ? { title: config.pageTitle, subtitle, layout: { perPage: !!sp?.perPage, fill: !!sp?.fill, space: sp?.noBox ? ("none" as const) : sp?.dots ? ("dots" as const) : ("auto" as const) }, questions: skillQuestions } : null;
     let inputs: Parameters<typeof printSheets>[0] = [];
@@ -544,7 +546,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
             {menuOpen ? <X size={narrow ? 22 : 28} /> : <Menu size={narrow ? 22 : 28} />}
           </button>
           {menuOpen && <MenuDropdown onClose={() => setMenuOpen(false)} onOpenInfo={() => setInfoOpen(true)} keeper={isPhone ? undefined : keeper} printables={isPhone ? [] : [
-            ...(config.printTemplates ? [{ label: "Print templates…", hint: "Blank grids and boxes to plot histograms and Gantt charts", onClick: () => setPrintOpen(true) }] : []),
+            ...(config.printTemplates && getDevMode() ? [{ label: "Print templates…", hint: "Blank grids and boxes to plot histograms and Gantt charts", onClick: () => setPrintOpen(true) }] : []),
             ...basket.menuItems,
           ]}  />}
         </div>

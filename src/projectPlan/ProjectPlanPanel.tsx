@@ -1360,6 +1360,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
       <header className="border-b border-slate-200 bg-white px-3 sm:px-4">
         <div className="flex items-center gap-1 pt-1">
           <h2 className="mr-auto text-lg font-semibold">Project dashboard</h2>
+          <a href="/audit" className="mr-1 whitespace-nowrap rounded-full bg-blue-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-800">Audit tools</a>
           {pathname !== "/" && <Link to="/" className={iconButton} aria-label="Site home"><Home size={17} /></Link>}
           {canDock && <button type="button" className={iconButton}
             aria-label={fullscreen ? "Return to side panel" : "Expand Project dashboard to full screen"}

@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import { solveCpa } from "./cpaSolve";
 import ActivityNodeView from "./representations/ActivityNodeView";
 import GanttView from "./representations/GanttView";
 import HistogramView from "./representations/HistogramView";
@@ -14,11 +15,9 @@ import type { CpaSheetFigure, CpaSheetInput } from "./printCpa";
 export const CPA_SHEET_TABS = ["network", "table", "forward", "backward", "full", "floatPaths", "unknown", "change", "reason", "cascade", "histogram", "level", "alloc", "shorten", "reasonA"];
 
 // ── The working sheets: draw the network, forward pass, backward pass, full analysis ──────────────────────────────────────────────────────
-// One A4 portrait page each, laid out for the student to write on. The network is the whole figure: drawn as large as the page allows, and
-// turned a quarter turn when that makes it bigger (the long side of the page then carries the width of the network). The header and the
-// write-in lines stay upright. Layout maths here mirrors the CSS in printCpa.ts (190mm wide, 276mm high, 10mm margins).
+// One A4 portrait page each, laid out for the student to write on. A network wider than it is tall runs across the page, the right way up, only
+// as tall as its shape needs; otherwise (and for the drawing sheet, with its table and dotted space) the figure takes the rest of the page.
 
-const PAGE_W = 190, PAGE_H = 276;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const WORK_TITLE: Record<string, string> = { cpaNetwork: "Drawing the network", cpaForward: "Forward pass", cpaBackward: "Backward pass", cpaFull: "Full analysis" };
 
@@ -63,21 +62,17 @@ async function buildWorkSheetInput(p: DecisionProblem, answers: boolean): Promis
     : d.kind === "cpaForward" ? [`Minimum completion time (${d.unit})`]
       : d.kind === "cpaFull" ? ["Critical activities", d.criticalPaths.length > 1 ? "Critical paths" : "Critical path", `Minimum completion time (${d.unit})`]
         : undefined;
-  // a drawing space has the table in its top corner; the page left for a figure is what the header and write-in lines leave
-  const promptMm = Math.ceil(p.prompt.length / 100) * 5 + 2;
-  const availH = PAGE_H - 16 - promptMm - 10 - (fill?.length ?? 0) * 8.5 - (answers ? 14 : 0);
   const layout = enlargedLayout(d.layout);
   const { width: lw, height: lh } = layout;
-  const up = Math.min(PAGE_W / lw, availH / lh), turned = Math.min(availH / lw, PAGE_W / lh);
-  const rotate = !drawing && turned > up * 1.03;   // the drawing space stays upright (its table is read the right way up); the other sheets turn when that makes the network bigger
+  // a wide network runs across the portrait page, the right way up, only as tall as its shape needs (190mm is the page inside its margins)
+  const figMm = !drawing && lw > lh ? Math.round((190 * lh) / lw) : undefined;
   const { renderToStaticMarkup } = await import("react-dom/server");
   const svg = drawing ? "" : renderToStaticMarkup(createElement(ActivityNodeView, { acts: d.acts as CpaActivity[], layout, view }));
-  const turn = rotate ? " (turn the page a quarter turn clockwise)" : "";
   const fig: CpaSheetFigure = drawing
     ? { caption: "Draw the activity network in the dotted space, including Start and End", svg: `<div class="drawin"><div class="space">${precedenceDown(d)}</div></div>`, kind: "draw" }
-    : { caption: answers && d.kind === "cpaNetwork" ? "The activity network" : `The activity network: each box is the activity, then earliest start | duration | latest finish${turn}`, svg, kind: "work", rotate };
+    : { caption: answers && d.kind === "cpaNetwork" ? "The activity network" : `The activity network: each box is the activity, then earliest start | duration | latest finish`, svg, kind: "work" };
   const level = p.level ? ` · Level ${p.level}` : "";
-  return { title: "Critical Path Analysis", subtitle: `${WORK_TITLE[d.kind]}${level}`, prompt: p.prompt, figures: [fig], work: true, ...(fill ? { fill } : {}), answerSheet: answers, ...(answers ? { answer: [p.answer.text] } : {}) };
+  return { title: "Critical Path Analysis", subtitle: `${WORK_TITLE[d.kind]}${level}`, prompt: p.prompt, figures: [fig], work: true, figMm, ...(fill ? { fill } : {}), answerSheet: answers, ...(answers ? { answer: [p.answer.text] } : {}) };
 }
 
 async function buildCpaSheetInput(p: DecisionProblem, answers: boolean): Promise<CpaSheetInput | null> {
@@ -253,5 +248,5 @@ export function levelAxisT(unlimited: number, answer: number): number {
 export async function buildCpaSheet(p: DecisionProblem, answers: boolean): Promise<import("./printCpa").CpaSheetInput[] | null> {
   const q = await buildCpaSheetInput(p, false);
   if (!q) return null;
-  return answers ? [await buildCpaSheetInput(p, true) as CpaSheetInput] : [q];
+  return answers ? [{ ...(await buildCpaSheetInput(p, true) as CpaSheetInput), working: solveCpa(p).map((s) => s.caption).filter(Boolean) }] : [q];
 }

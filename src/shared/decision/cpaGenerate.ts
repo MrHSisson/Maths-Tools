@@ -1,5 +1,5 @@
 // The Critical Path question generator, on its own (no React, no page) so it can run in a Web Worker as well as in the page (see cpaAsync.ts).
-import { generateCpa, type CpaKind, type LevelSize } from "./cpa";
+import { generateCpa, singularUnits, type CpaKind, type LevelSize } from "./cpa";
 import { generateCpaExam, type CpaChain } from "./cpaExam";
 import type { DecisionProblem, GenerateContext } from "./types";
 
@@ -19,6 +19,11 @@ export const CHART_SUBS = new Set(["cascade", "histogram", "level", "alloc", "sh
 const pickOf = (v: string | undefined, fallback: string): string => { const xs = (v || fallback).split(",").filter(Boolean); return xs[Math.floor(Math.random() * xs.length)] ?? fallback; };
 
 export function generate(level: number, ctx?: GenerateContext): DecisionProblem {
+  const p = generateRaw(level, ctx);
+  return { ...p, prompt: singularUnits(p.prompt), answer: { ...p.answer, text: singularUnits(p.answer.text) } };
+}
+
+function generateRaw(level: number, ctx?: GenerateContext): DecisionProblem {
   const sub = ctx?.subTool ?? "full";
   const o = ctx?.options ?? {};
   // every multi option arrives as a comma list of what is ticked; each question draws one of them

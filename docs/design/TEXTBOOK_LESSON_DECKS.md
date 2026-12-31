@@ -37,9 +37,18 @@ Small centred title with a Mandatory / Support pill; the question in a bordered 
 
 1. **One slide per part.** A question with parts (a), (b), (c) is one slide per part, each showing the stem and that part only, with its own working. **Exception: quickfire sets** (a retrieval starter, a "Values" list) and a question whose parts are only a line or two each (Worked Example 7.7) stay on one slide: Harry's call, case by case.
 2. **A diagram question is two slides, plus one per part.** First the question and the large diagram together (so pupils can start); then the same with the diagram smaller and the working beside it, centred in its own window. A round diagram puts the question beside it.
-3. **Worked examples reveal a line per click.** Board work reveals its answers a part per click.
+3. **Working is always on the slide, hidden until clicked** (Harry writes it himself first). Worked examples and Board Work reveal it a click at a time.
 4. **Every answer is rechecked** from the original working before the deck is built; say so in the patch note.
 5. **Each question slide has a `brief`** (one or two sentences on what it tests).
+
+## Extra questions and homework (Harry, 2026-12-30)
+
+- **Pattern:** model (the textbook worked example, as Board Work), then optional practice, then homework. Nothing is practised before it is taught.
+- **Practice** changes one thing from its model, with the same method: **Values** (numbers only, sparingly), **Context** (new scenario) or **Goal** (different end goal). Type it Board Work and put the style in `Notes:`.
+- **Tags:** the model is always Mandatory. Agree each practice question's Mandatory or Support with Harry. No hints on a Support question that tests whether a skill carries over.
+- **Invented questions** (not printed in the textbook) must not copy or give away an exercise question. Recheck the answer, note `Invented` in `Notes:` and report each one to Harry.
+- **Keep it lean:** no slides for trivial variants; a practice question gets no diagram slide of its own; a harder skill that goes straight to homework needs no practice.
+- **One Homework slide** at the end, direction only: whole questions or whole lettered ranges. It covers every skill modelled, with at most one or two harder questions. No separate exercise or checkpoint slides.
 
 ## Publishing
 

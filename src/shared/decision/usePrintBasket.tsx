@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { getDevMode } from "../../devMode";
 import PrintBasket from "./PrintBasket";
 import { printCpaSheets, type CpaSheetInput } from "./printCpa";
 import { decodeBasket, encodeBasket, previewOf, type BasketItem } from "./printBasket";
@@ -9,7 +10,8 @@ import type { PrintMode } from "../types";
 import type { DecisionProblem, DecisionShellProps, GenerateContext } from "./types";
 
 /** a tool can print saved questions when it has Critical-Path-style sheets, a skill worksheet or exam-style papers */
-export const hasBasketPrint = (config: DecisionShellProps["config"]): boolean => !!(config.questionSheet || config.skillSheet || config.examSheet);
+// Decision and Mechanics printing is for Developing-tools mode until each tool is audited (2026-12-31)
+export const hasBasketPrint = (config: DecisionShellProps["config"]): boolean => getDevMode() && !!(config.questionSheet || config.skillSheet || config.examSheet);
 
 // The print basket as the shell uses it: the page that prints the saved questions, the action the toolbar control offers and the menu item.
 // The saved questions themselves live in the question keeper (the current named list, kept on the device and able to mix tools); a saved

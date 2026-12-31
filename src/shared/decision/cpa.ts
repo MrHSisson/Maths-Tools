@@ -33,6 +33,9 @@ interface CpaTimes {
   projectTime: number;
 }
 
+/** "1 days" → "1 day" (and the same for weeks, hours, minutes and workers) in any sentence built from a number and a unit. */
+export const singularUnits = (text: string): string => text.replace(/(?<![\d.])1 (day|week|hour|minute|worker)s\b/g, "1 $1");
+
 // ── The graph with Start and End added ───────────────────────────────────────
 
 /** Every activity plus Start (before the ones with nothing before them) and End (after the ones nothing follows), in an order where
@@ -1134,6 +1137,14 @@ const CPA_CONTEXTS = [
   { what: "preparing a school play", unit: "days" },
   { what: "launching a website", unit: "days" },
   { what: "refitting a kitchen", unit: "hours" },
+  { what: "building a house extension", unit: "weeks" },
+  { what: "organising a music festival", unit: "weeks" },
+  { what: "moving an office", unit: "days" },
+  { what: "planning a wedding", unit: "weeks" },
+  { what: "servicing an aircraft", unit: "hours" },
+  { what: "developing a new product", unit: "weeks" },
+  { what: "preparing an art exhibition", unit: "days" },
+  { what: "resurfacing a road", unit: "days" },
 ];
 // worded projects whose durations are in minutes, for the clock-time questions
 const CLOCK_CONTEXTS = [
@@ -1706,7 +1717,7 @@ function generateCpaOnce(level: CpaLevel, kind: CpaKind, opts: CpaGenOptions = {
         { code: "E1", text: `(i) Compares the sum of the critical durations (${sum}) with the minimum completion time ${T}, and concludes the claim is ${sum === T ? "true" : "false"} for this network` },
         { code: "E1", text: "(ii) Explains that the claim is true for a network with all the critical activities on a single critical path" },
       ];
-      const model = [`(i) The critical activities are ${list(critIds)}. Their durations add up to ${sum}, but the minimum completion time is ${T}. ${sum === T ? `${sum} = ${T}, so the claim is true for this network` : `${sum} ≠ ${T}, so the claim is false`}.`, "(ii) It is true when all the critical activities are on a single critical path (there is only one critical path), because then the activities on it follow one another end to end."];
+      const model = [`(i) The critical activities are ${list(critIds)}. Their durations add up to ${sum}, ${sum === T ? "and" : "but"} the minimum completion time is ${T}. ${sum === T ? `${sum} = ${T}, so the claim is true for this network` : `${sum} ≠ ${T}, so the claim is false`}.`, "(ii) It is true when all the critical activities are on a single critical path (there is only one critical path), because then the activities on it follow one another end to end."];
       data.extra = { reason: { type: "glyn", marks, model, sumCritical: sum } };
       prompt = `The activity network represents ${subject}. The times are in ${unit}. Glyn claims that the minimum completion time of a project can be found by adding together the durations of all the critical activities. (i) Decide whether Glyn's claim is correct for this network, giving a reason. (ii) Describe a situation in which Glyn's claim would be true.`;
       answerText = model.join(" ");

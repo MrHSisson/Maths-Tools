@@ -14,8 +14,6 @@ export interface CpaSheetFigure {
   kind: "network" | "gantt" | "hist" | "work" | "draw" | "response";
   /** a tall drawing chart (Gantt or histogram), or its accompanying network */
   tall?: boolean;
-  /** `work` and `draw` figures: turned a quarter turn (anticlockwise) so the long side of the portrait page carries the width of the network; the student turns the page to read it */
-  rotate?: boolean;
 }
 export interface CpaSheetInput {
   title: string;
@@ -30,6 +28,10 @@ export interface CpaSheetInput {
   /** a sheet the student works on directly: the figure takes the rest of the page (no fixed picture heights), and `fill` are write-in lines under it */
   work?: boolean;
   fill?: string[];
+  /** a working sheet whose network is wider than tall: it runs across the portrait page at this height, instead of filling the page */
+  figMm?: number;
+  /** the model working, one line per step: printed after the answer sheet, on a page of its own that may run on */
+  working?: string[];
 }
 
 const CSS = `
@@ -68,10 +70,6 @@ const CSS = `
   .responsein table.prec.up { position: static; width: 100%; }
   .responsein table.prec td { min-height: 8mm; padding: 2mm; }
   .ruled { flex: 1; min-height: 0; margin-top: 2mm; background: repeating-linear-gradient(to bottom, transparent 0, transparent 7.7mm, #cbd5e1 7.7mm, #cbd5e1 8mm); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .fig.rot { position: relative; display: block; container-type: size; }
-  /* turned a quarter turn anticlockwise: its top is the left edge of the page, so the student turns the page clockwise to read it */
-  .fig.rot .rotin { position: absolute; left: 0; top: 100cqh; width: 100cqh; height: 100cqw; transform-origin: 0 0; transform: rotate(-90deg); }
-  .fig.rot .rotin svg { display: block; }
   .drawin { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 3mm; }
   table.prec { border-collapse: collapse; width: 100%; font-size: 10.5pt; }
   table.prec th { width: 1%; background: #1e3a8a; color: #fff; padding: 1mm 2mm; border: 0.3mm solid #1e3a8a; text-align: left; white-space: nowrap; }
@@ -83,6 +81,10 @@ const CSS = `
   table.prec.up { position: absolute; top: 2.5mm; left: 2.5mm; width: auto; background: #fff; font-size: 10pt; }
   table.prec.up th { width: auto; text-align: center; padding: 1mm 3mm; white-space: normal; }
   table.prec.up td { padding: 0.8mm 3mm; font-style: normal; text-align: center; }
+  .sheet.work .fig.work.across { flex: 0 0 auto; border: 0; }
+  .working { font-size: 11pt; line-height: 1.35; }
+  .working ol { margin: 2mm 0 0 6mm; padding: 0; }
+  .working li { margin-bottom: 1.5mm; break-inside: avoid; }
   .fill { margin-top: 2mm; font-size: 10pt; }
   .fill .row { display: flex; align-items: flex-end; gap: 2mm; height: 8.5mm; }
   .fill .row .line { flex: 1; border-bottom: 0.3mm solid #111827; height: 6mm; }
@@ -92,16 +94,17 @@ function sheetHtml(s: CpaSheetInput, numbering?: string): string {
   const workers = s.workers && s.workers.length > 0
     ? `<table class="workers"><tr><th>Activity</th>${s.workers.map((w) => `<td>${esc(w.id)}</td>`).join("")}</tr><tr><th>Workers</th>${s.workers.map((w) => `<td class="n">${w.n}</td>`).join("")}</tr></table>`
     : "";
-  const figs = s.figures.map((f) => `<div class="cap">${esc(f.caption)}</div>${f.rotate
-    ? `<div class="fig ${f.kind} rot"><div class="rotin">${f.svg}</div></div>`
-    : `<div class="fig ${f.kind}${f.tall ? " tall" : ""}">${f.svg}</div>`}`).join("");
+  const figs = s.figures.map((f) => `<div class="cap">${esc(f.caption)}</div><div class="fig ${f.kind}${f.tall ? " tall" : ""}${s.figMm ? ` across" style="height:${s.figMm}mm` : ""}">${f.svg}</div>`).join("");
   const fill = s.fill && s.fill.length > 0 ? `<div class="fill">${s.fill.map((l) => `<div class="row"><span>${esc(l)}</span><span class="line"></span></div>`).join("")}</div>` : "";
   const lines = (s.answer ?? []).filter((l) => l.trim() !== "");   // a drawn answer (the network) has no words: no empty "Answer 1." under it
   const answer = lines.length > 0
     ? `<div class="answer"><b>Answer</b><ol>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ol></div>`
     : "";
+  const working = s.working?.length
+    ? `<section class="sheet working">${frameHeader(s.title, s.subtitle, { tag: "working", who: false })}${numbering ? `<div class="meta">${esc(numbering)}</div>` : ""}<ol>${s.working.map((l) => `<li>${esc(l.replace(/\$/g, ""))}</li>`).join("")}</ol></section>`
+    : "";
   return `<section class="sheet${s.answerSheet ? " ans" : ""}${s.work ? " work" : ""}">${frameHeader(s.title, s.subtitle, { tag: s.answerSheet ? "answers" : undefined, who: !s.answerSheet })}${numbering ? `<div class="meta">${esc(numbering)}</div>` : ""}
-    <div class="prompt">${esc(s.prompt)}</div>${workers}${figs}${fill}${answer}</section>`;
+    <div class="prompt">${esc(s.prompt)}</div>${workers}${figs}${fill}${answer}</section>${working}`;
 }
 
 /** the HTML of one or more sheets (exported so it can be tested without a window) */

@@ -4,7 +4,7 @@
 // starts compared and the smallest taken), then the float and the critical path. Every number is read from cpaTimes (cpa.ts).
 // ═══════════════════════════════════════════════════════════════════════════
 
-import { END, START, clockTime, floorSentence, type CutFloor, cpaEdges, histBaseAt, cpaList, cpaTimes, criticalActivities, fullGraph, successorsOf, type CpaViewState } from "./cpa";
+import { END, START, clockTime, floorSentence, type CutFloor, cpaEdges, histBaseAt, cpaList, cpaTimes, criticalActivities, fullGraph, singularUnits, successorsOf, type CpaViewState } from "./cpa";
 import type { DecisionProblem, SolveStep } from "./types";
 
 const beat = (caption: string, view: CpaViewState, phase?: string, extra?: Partial<SolveStep>): SolveStep => ({
@@ -12,6 +12,10 @@ const beat = (caption: string, view: CpaViewState, phase?: string, extra?: Parti
 });
 
 export function solveCpa(p: DecisionProblem): SolveStep[] {
+  return solveKind(p).map((s) => ({ ...s, caption: singularUnits(s.caption) }));
+}
+
+function solveKind(p: DecisionProblem): SolveStep[] {
   const d = p.cpa!;
   switch (d.kind) {
     case "cpaNetwork": return solveNetwork(p);
@@ -111,7 +115,7 @@ function backwardPass(d: NonNullable<DecisionProblem["cpa"]>, all: ReturnType<ty
       ));
     } else {
       steps.push(beat(
-        `${a.id} is followed by ${cpaList(ss)}. They must start by ${ss.map((s) => `${s}: ${t.lf[s]} − ${dur[s]} = ${t.ls[s]}`).join(", ")}. ${a.id} must finish before the first of them: the smallest, ${t.lf[a.id]}.`,
+        `${a.id} is followed by ${cpaList(ss)}. Their latest starts are ${ss.map((s) => `${s}: ${t.lf[s]} − ${dur[s]} = ${t.ls[s]}`).join(", ")}. ${a.id} must finish before the first of them: the smallest, ${t.lf[a.id]}.`,
         snap({ current: a.id, compare: ss }), `Latest finish of ${a.id}`,
       ));
     }
@@ -354,7 +358,7 @@ function solveChange(p: DecisionProblem): SolveStep[] {
     steps.push(beat(
       a.id === END
         ? `End: ${pr.map((q) => `${q} finishes at ${nt.ef[q]}`).join(", ")}. The largest is ${nt.es[END]}, so the minimum completion time ${word(old, nt.es[END])} from ${old} to ${nt.es[END]} ${d.unit}.`
-        : `${a.id} follows ${cpaList(pr)}, which finish at ${pr.map((q) => `${es[q]} + ${dur(q)} = ${nt.ef[q]}`).join(" and ")}. The largest is ${nt.es[a.id]}, so the earliest start of ${a.id} ${word(old, nt.es[a.id])} from ${old} to ${nt.es[a.id]}.`,
+        : `${a.id} follows ${cpaList(pr)}, which ${pr.length > 1 ? "finish" : "finishes"} at ${pr.map((q) => `${es[q]} + ${dur(q)} = ${nt.ef[q]}`).join(" and ")}. The largest is ${nt.es[a.id]}, so the earliest start of ${a.id} ${word(old, nt.es[a.id])} from ${old} to ${nt.es[a.id]}.`,
       snap({ durLabels: labels, current: a.id, compare: pr }), `New earliest start of ${a.id}`,
     ));
   }
@@ -373,7 +377,7 @@ function solveChange(p: DecisionProblem): SolveStep[] {
         ? `Backward pass again: End's latest finish is the new minimum completion time, ${nt.projectTime}.`
         : ss.length === 1 && ss[0] === END
           ? `${a.id} is followed only by End, so its latest finish ${word(old, nt.lf[a.id])} from ${old} to ${nt.lf[a.id]}.`
-          : `${a.id} is followed by ${cpaList(ss)}, which must start by ${ss.map((q) => `${q}: ${lf[q]} − ${dur(q)} = ${nt.ls[q]}`).join(", ")}. The smallest is ${nt.lf[a.id]}, so the latest finish of ${a.id} ${word(old, nt.lf[a.id])} from ${old} to ${nt.lf[a.id]}.`,
+          : `${a.id} is followed by ${cpaList(ss)}. ${ss.length > 1 ? "Their latest starts are" : "Its latest start is"} ${ss.map((q) => `${q}: ${lf[q]} − ${dur(q)} = ${nt.ls[q]}`).join(", ")}. The smallest is ${nt.lf[a.id]}, so the latest finish of ${a.id} ${word(old, nt.lf[a.id])} from ${old} to ${nt.lf[a.id]}.`,
       snap({ durLabels: labels, current: a.id, compare: a.id === END ? undefined : ss }), a.id === END ? "Backward pass" : `New latest finish of ${a.id}`,
     ));
   }
@@ -528,12 +532,12 @@ function solveUnknownOff(p: DecisionProblem): SolveStep[] {
   ));
   const preds = byId.get(u.id)!.preds;
   steps.push(beat(
-    `Earliest start of ${u.id}: it follows ${cpaList(preds)}, which finish at ${preds.map((q) => `${t.es[q]} + ${dur(q)} = ${t.ef[q]}`).join(" and ")}. The largest is ${t.es[u.id]}, so ${u.id} cannot start before ${t.es[u.id]}. (None of this depends on x.)`,
+    `Earliest start of ${u.id}: it follows ${cpaList(preds)}, which ${preds.length > 1 ? "finish" : "finishes"} at ${preds.map((q) => `${t.es[q]} + ${dur(q)} = ${t.ef[q]}`).join(" and ")}. The largest is ${t.es[u.id]}, so ${u.id} cannot start before ${t.es[u.id]}. (None of this depends on x.)`,
     { es: esShown, durLabels: labels, current: u.id, compare: preds }, "Forward pass",
   ));
   const ss = succ[u.id];
   steps.push(beat(
-    `Latest finish of ${u.id}: it is followed by ${cpaList(ss)}, which must start by ${ss.map((q) => `${q}: ${t.lf[q]} − ${dur(q)} = ${t.ls[q]}`).join(", ")}. The smallest is ${t.lf[u.id]}, so ${u.id} must finish by ${t.lf[u.id]}.`,
+    `Latest finish of ${u.id}: it is followed by ${cpaList(ss)}. ${ss.length > 1 ? "Their latest starts are" : "Its latest start is"} ${ss.map((q) => `${q}: ${t.lf[q]} − ${dur(q)} = ${t.ls[q]}`).join(", ")}. The smallest is ${t.lf[u.id]}, so ${u.id} must finish by ${t.lf[u.id]}.`,
     { es: esShown, lf: lfShown, durLabels: labels, current: u.id, compare: ss }, "Backward pass",
   ));
   steps.push(beat(

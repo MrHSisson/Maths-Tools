@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type Reac
 import { Controls } from "./Controls";
 import { ChevronRight, ChevronLeft, Maximize, Minimize, Touchpad, MousePointer2, ArrowLeft, Flag, Home, LogOut, Maximize2, Monitor, MoveHorizontal, RotateCw, Search, Smartphone, Minus, Plus, MoreHorizontal, X } from "lucide-react";
 import { unlockDevMode, useDevMode } from "../devMode";
+import { useAuditStore } from "../audit/useAuditStore";
 import { useProjectPlan } from "../projectPlan/useProjectPlan";
 import { CATEGORIES } from "../registry";
 import { PAGE_BG } from "../shared/colors";
@@ -9,6 +10,7 @@ import { coarsePointer, PREVIEW_FRAME } from "../shared/layoutMode";
 import { addFlag, customSize, framedPath, PREVIEW_SIZES, scaleOf, sizeOf, type Fit, type PreviewSize } from "./preview";
 
 const tools = CATEGORIES.flatMap(category => category.tools);
+const subOf = (path: string) => new URLSearchParams(path.split("?")[1]).get("tool");
 const toolAt = (path: string) => tools.find(t => t.path.toLowerCase() === path.split(/[?#]/)[0].replace(/\/$/, "").toLowerCase());
 
 const button = "flex h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-slate-700 active:bg-slate-100 disabled:opacity-35";
@@ -34,6 +36,22 @@ function Picker({ label, icon, value, onPick, children }: { label: string; icon:
 
 export default function PreviewPage() {
   const params = useRef(new URLSearchParams(window.location.search));
+  const audit = useRef(params.current.get("audit")?.split("|"));   // opened from /audit: "tool|sub-tool|seed"
+  const { store, save: saveAudit } = useAuditStore(!!audit.current);
+  const [flagged, setFlagged] = useState(false);
+  function flagForAudit() {
+    const at = currentPath() ?? path;
+    const id = `${audit.current![0]}/${subOf(at) ?? audit.current![1]}`;   // the sub-tool on screen, which may have been changed in here
+    const entry = store[id] ?? { marks: {}, note: "", flags: [] };
+    if (!entry.flags.includes(at)) saveAudit(id, { ...entry, flags: [...entry.flags, at] });
+    setFlagged(true);
+    window.setTimeout(() => setFlagged(false), 2000);
+  }
+  const leave = () => {
+    if (!audit.current) { window.location.href = path; return; }
+    const [tool, sub, seed] = audit.current, at = currentPath() ?? path;
+    window.location.href = `/audit?${new URLSearchParams({ tool, sub: subOf(at) ?? sub, seed, ...(at.startsWith("/studio-") ? { at } : {}) })}`;
+  };
   const [start, setStart] = useState(() => framedPath(params.current.get("path")));
   const [path, setPath] = useState(start);
   const [size, setSize] = useState<PreviewSize>(() => sizeOf(params.current.get("size")));
@@ -113,7 +131,7 @@ export default function PreviewPage() {
     return () => window.clearInterval(timer);
   }, []);
   useEffect(() => {
-    window.history.replaceState(window.history.state, "", `/preview?${new URLSearchParams({ size: size.id, path, view: admin ? "admin" : "public" })}`);
+    window.history.replaceState(window.history.state, "", `/preview?${new URLSearchParams({ size: size.id, path, view: admin ? "admin" : "public", ...(audit.current ? { audit: audit.current.join("|") } : {}) })}`);
   }, [size, path, admin]);
 
   const go = (to: string) => frame.current?.contentWindow?.location.assign(to);
@@ -163,10 +181,11 @@ export default function PreviewPage() {
   return <div className={`fixed inset-0 flex ${landscape ? "flex-row" : "flex-col"}`} style={{ backgroundColor: "#dfe3ea", padding: "env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)" }}>
     <div ref={stage} data-preview-stage className="flex min-h-0 min-w-0 flex-1 overflow-auto [scrollbar-width:none]">
       <div className="relative m-auto shrink-0 overflow-hidden shadow-lift" style={{ width: size.width * scale, height: size.height * scale }}>
-        <iframe key={String(admin)} data-preview-view={admin ? "admin" : "public"} ref={frame} name={PREVIEW_FRAME} title="Preview" src={start}
+        <iframe key={String(admin)} data-audit={audit.current ? "" : undefined} data-preview-view={admin ? "admin" : "public"} ref={frame} name={PREVIEW_FRAME} title="Preview" src={start}
           style={{ width: size.width, height: size.height, border: 0, transform: `scale(${scale})`, transformOrigin: "top left", backgroundColor: PAGE_BG }} />
       </div>
     </div>
+    {audit.current && !landscape && <p className="pointer-events-none fixed inset-x-0 top-4 text-center text-sm font-semibold text-slate-600">Turn your phone sideways for a bigger laptop screen</p>}
     {trackpad && <MousePointer2 ref={cursor} data-cursor className="pointer-events-none fixed z-[2] fill-indigo-700 text-white drop-shadow-md" size={25} />}
 
     {trackpad && !editing && flagging === undefined && <Controls key={String(admin) + landscape} landscape={landscape}
@@ -189,7 +208,8 @@ export default function PreviewPage() {
       <button className={button} aria-label={size.id === "phone" ? "Show the laptop view" : "Show the phone view"} onClick={() => choose(size.id === "phone" ? "laptop" : "phone")}>
         {size.id === "phone" ? <Monitor size={18} /> : <Smartphone size={18} />}{size.id === "phone" ? "Laptop" : "Phone"}
       </button>
-      <button className={button} aria-label="Flag a problem" onClick={() => setFlagging({ path: currentPath() ?? path, view })}><Flag size={18} />Flag</button>
+      {audit.current && <button className={button} aria-label="Back to the audit" onClick={leave}><ArrowLeft size={18} />Audit</button>}
+      <button className={button + (flagged ? " bg-amber-100 text-amber-800" : "")} aria-label="Flag a problem" onClick={() => audit.current ? flagForAudit() : setFlagging({ path: currentPath() ?? path, view })}><Flag size={18} />{flagged ? "Saved" : "Flag"}</button>
       <button className={button} aria-label="More options" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}><MoreHorizontal size={20} />More</button>
     </nav>}
 
@@ -249,7 +269,7 @@ export default function PreviewPage() {
         <button className={button} onClick={() => { menu.current?.close(); go("/"); }}><Home size={18} />Site home</button>
         <button className={button} onClick={() => { menu.current?.close(); frame.current?.contentWindow?.location.reload(); }}><RotateCw size={18} />Reload</button>
       </div>
-      <button className={option + " mt-2 w-full !bg-indigo-50 !text-indigo-800"} onClick={() => { window.location.href = path; }}><LogOut size={18} />Leave the preview</button>
+      <button className={option + " mt-2 w-full !bg-indigo-50 !text-indigo-800"} onClick={leave}><LogOut size={18} />{audit.current ? "Back to the audit" : "Leave the preview"}</button>
     </dialog>
 
     {editing && <div className="fixed inset-0 z-10 overflow-auto bg-slate-950/40 p-4">

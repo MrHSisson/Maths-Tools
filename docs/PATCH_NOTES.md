@@ -31,6 +31,32 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-31 — Printed answers show the working, and networks run across the page
+
+Printing a Decision question now gives its step-by-step working with the answers. Critical Path networks run across the portrait page, the right way up, instead of being turned on their side to fill it.
+
+Agent: Claude Code
+Notes: Branch claude/adoring-planck-blr4hg. Critical Path working prints on its own page after the answer sheet.
+
+## 2026-12-31 — Classic design for everyone while tools are audited
+
+Everyone now sees the Classic design, on phones too. The New and Studio views, printing on Decision and Mechanics tools, and the Spanning trees and Constrained trees sub-tools are available only in Developing-tools mode until they are checked.
+
+Agent: Claude Code
+Notes: Branch claude/adoring-planck-blr4hg.
+
+## 2026-12-31 — A first version of the audit page
+
+A new page for checking Decision and Mechanics tools one sub-tool at a time: the Studio design running live on a laptop and a phone screen, notes from the knowledge base beside it, flags for particular questions and three Pass or Fix calls for the teacher with the rest checked beforehand. Developing-tools mode only; the side panels fold away and you can show laptop, phone or both; verdicts are shared between devices. It works on a phone too, with the laptop view opening in the preview viewer. It opens from a button at the top of the Project dashboard.
+
+Agent: Claude Code
+Notes: Branch claude/adoring-planck-blr4hg. Prototype at /audit; knowledge notes written only for Times, Float and Critical Paths.
+
+
+Forward pass now draws from 12 project settings instead of 4, and on phones the Studio pages have one bottom bar, so New question no longer covers Reveal answer.
+
+All 15 Critical Path sub-tools now carry pre-check results and knowledge notes. Small wording faults in the working were fixed (“1 days”, “A, which finish”), and the phone audit and its laptop view were tested end to end.
+
 ## 2026-12-30 — Knowledge Base: A-Level Maths matches Further Maths
 
 On the Knowledge Base tab, A-Level Maths is now the same list of chapters as Further Maths; the search box, specification links and textbook page references are gone. The two at a glance tables are named Further Maths and A-Level Maths, and the A-Level Maths one starts closed while nothing is recorded.
@@ -45,12 +71,26 @@ The A-Level tab no longer shows an empty A-Level Maths section to visitors. It r
 Agent: Claude Code
 Notes: Branch claude/modest-cori-2dcmte.
 
+## 2026-12-30 — Printing keeps the diagrams
+
+Printing a Critical Path question from the new Studio pages now prints the working sheet with its network or chart, such as the forward pass. Printed Network Flows questions now include their network, on both the Studio and the usual pages.
+
+Agent: Claude Code
+Notes: Branch claude/adoring-planck-blr4hg. Checked in a browser by printing one question from each Studio flow page and the forward pass.
+
 ## 2026-12-30 — Dashboard on a phone, phone and laptop preview
 
 The Project dashboard uses the full width of a phone and no longer drags sideways. Playbook cards open with every section closed. A-level Pure is off the feature tracker. The screen preview has a button to switch the same page between phone and laptop. The Layout guide is off the dashboard; the layout options are written up by name in docs/reference/layouts.md.
 
 Agent: Claude Code
 Notes: Branch claude/modest-cori-2dcmte.
+
+## 2026-12-30 — Arcs, sectors and segments lesson deck
+
+A new unpublished deck, "Arcs, Sectors and Segments", is filed under A-Level > Maths. Its answers were rechecked, and working is revealed on click. The textbook deck guide now records how practice questions and homework are chosen. The Lesson Brief converter now reads a "Questions:" line correctly, so homework and exercise slides keep their question numbers and stretch question.
+
+Agent: Claude Code
+Notes: Branch claude/adoring-planck-blr4hg. The deck's brief and pictures are not in the repo, so edit the shared copy rather than rebuilding it.
 
 ## 2026-12-29 — Simpler visualiser: freeze and compare
 

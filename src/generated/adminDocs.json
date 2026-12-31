@@ -619,6 +619,16 @@
    ]
   },
   {
+   "title": "Audit page (prototype)",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "For checking Decision and Mechanics tools (Developing-tools mode, `/audit`, or **Audit tools** on the Project dashboard). It shows one sub-tool at a time, running live on a laptop and a phone screen. Accuracy, variation and coverage are checked beforehand and listed; you make three calls (looks right on laptop and phone, diagrams clear, prints well), add a note or flag a question, then go to the next. Each sub-tool is to check, to fix or done. Marks are shared by all your devices; on a phone it shows one thing at a time."
+    }
+   ]
+  },
+  {
    "title": "Controls — what a teacher can change",
    "level": 2,
    "blocks": [

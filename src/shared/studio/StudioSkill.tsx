@@ -9,6 +9,8 @@ import { useRecentQuestions, questionFingerprint } from "../recentQuestions";
 import { PinButton } from "../components/PinButton";
 import { usePrintBasket, decisionRecipe, hasBasketPrint } from "../decision/usePrintBasket";
 import { printSheets } from "../decision/printExam";
+import { skillPrintFigure, skillPrintWorking } from "../decision/skillPrintFigure";
+import { printCpaSheets } from "../decision/printCpa";
 import { examPrintInputs } from "../decision/examPrintInputs";
 import { savedId } from "../savedLists";
 import type { PrintMode } from "../types";
@@ -173,8 +175,8 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     };
     const questions = await Promise.all(skillQs.map(async (x) => ({
       prompt: x.prompt, answer: x.answer?.text ?? "", space: "l" as const,
-      figure: sp?.figure ? await html(sp.figure(x)) : undefined,
-      working: sp?.working ? await html(sp.working(x, solve(x))) : undefined,
+      figure: await html(sp?.figure ? sp.figure(x) : skillPrintFigure(x, renderCanvas)),
+      working: await html(sp?.working ? sp.working(x, solve(x)) : skillPrintWorking(solve(x))),
     })));
     const skill = skillQs.length ? { title: config.pageTitle, subtitle, layout: { perPage: !!sp?.perPage, fill: !!sp?.fill, space: sp?.noBox ? ("none" as const) : sp?.dots ? ("dots" as const) : ("auto" as const) }, questions } : null;
     const inputs = exam.length ? await examPrintInputs(exam, renderCanvas, config.pageTitle, subtitle) : [];
@@ -185,7 +187,16 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     if (!problem) return;
     const win = window.open("", "_blank");
     if (!win) { alert("Please allow popups to use the PDF export."); return; }
-    void printRef.current([problem], mode, win, tools.find((t) => t.key === sub)?.label);
+    // a topic with a working sheet (the Critical Path networks and charts) prints that sheet, which is where its diagram is, as the saved-questions print does
+    const sheet = sub && config.questionSheet?.tabs.includes(sub) ? config.questionSheet : undefined;
+    if (!sheet) { void printRef.current([problem], mode, win, tools.find((t) => t.key === sub)?.label); return; }
+    void (async () => {
+      try {
+        const q = mode !== "answers" ? (await sheet.build(problem, false)) ?? [] : [];
+        const ans = mode !== "questions" ? (await sheet.build(problem, true)) ?? [] : [];
+        if (q.length + ans.length) printCpaSheets([...q, ...ans], win); else win.close();
+      } catch { win.close(); alert("Sorry, that could not be printed."); }
+    })();
   };
 
   // no topic in the address (a hub tool card, an old link): open the first topic in place rather than a menu of this tool's topics, because the hub is where topics are chosen
@@ -417,10 +428,6 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
             </div>
           {!showFigure && <div className="absolute right-3 top-3"><ProjectButton close={projected} onClick={() => setProjected(!projected)} /></div>}
           </section>
-          {/* phone: the actions in a row under the card; laptop and tablet: they float (below) */}
-          <div className="mt-3 flex flex-wrap items-center gap-3 lg:hidden">
-            {workingBtn}{answerBtn}
-          </div>
         </div>
       </main>
 
@@ -458,10 +465,10 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
         onShowQuestion={workingOnTop && projected ? () => setWorking(false) : () => setProjected(true)}
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}
 
-      {/* laptop and tablet: the actions float at the bottom right, so the card can use the whole screen above them; the phone keeps the row under the card and one floating New question */}
+      {/* laptop and tablet: the actions float at the bottom right, so the card can use the whole screen above them; the phone has one bar across the bottom, (the page's bottom padding keeps the card clear of it) */}
       <div className="fixed bottom-4 left-4 z-20 hidden lg:flex">{workingBtn}</div>
       <div className="fixed bottom-4 right-4 z-20 hidden items-center gap-2 lg:flex">{answerBtn}{newBtn}</div>
-      <div className="fixed bottom-4 right-4 z-20 lg:hidden">{newBtn}</div>
+      <div data-phone-actions="" className="fixed inset-x-0 bottom-0 z-20 flex items-center gap-1.5 border-t border-slate-200 bg-white/95 p-2 lg:hidden [&>button]:flex-1 [&>button]:justify-center [&>button]:gap-1 [&>button]:whitespace-nowrap [&>button]:px-1 [&>button]:text-xs max-[379px]:[&_svg]:hidden">{workingBtn}{answerBtn}{newBtn}</div>
     </div>
   );
 }

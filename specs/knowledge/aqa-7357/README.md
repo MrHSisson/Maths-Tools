@@ -23,3 +23,15 @@ The public hubs and Project plan read the same chapter data. The shared Practise
 [Navigation](navigation.json) maps AQA points to provisional reading suggestions for Cambridge A Level Mathematics for AQA Student Books 1 and 2. Labels are short descriptions for search. The 176 numbered section starts and two additional practice locations use one-based original PDF pages in Harry’s copies. A location can support several points. Book 2 chapter 17 section 2, for example, links parametric modelling C4 with projectile trajectories Q5. The private Cambridge index translates these pages to working parts and contains answer and solution locators.
 
 These pointers do not certify what a section covers. Use the AQA documents for boundaries. Book numbers do not determine AS scope. Keep the PDFs and private file IDs out of site data. No formal Layer 1b or Layer 2 decision follows from adding a pointer.
+
+## Topic extractions
+
+| Topic | Folder | State |
+|---|---|---|
+| Radian measure (E) | [topics/E-radian-measure](topics/E-radian-measure/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
+| Further trigonometry (E) | [topics/E-further-trigonometry](topics/E-further-trigonometry/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
+| Conditional probability (M) | [topics/M-conditional-probability](topics/M-conditional-probability/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
+| Statistical distributions (N) | [topics/N-statistical-distributions](topics/N-statistical-distributions/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
+| Hypothesis testing (O) | [topics/O-hypothesis-testing](topics/O-hypothesis-testing/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
+| Sampling (K) | [topics/K-sampling](topics/K-sampling/guide.md) | Textbook extraction only, not audited; no exam record |
+| Data presentation (L) | [topics/L-data-presentation](topics/L-data-presentation/guide.md) | Textbook extraction only, not audited; no exam record |

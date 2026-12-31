@@ -4,12 +4,12 @@ import LandingPage from './components/LandingPage';
 import { ToolErrorBoundary } from './components/ToolErrorBoundary';
 import { useDevMode } from './devMode';
 import ProjectWorkspace from './projectPlan/ProjectWorkspace';
-import { ALL_TOOLS, PAGES } from './registry';
+import { ALL_TOOLS, CLASSIC_ROUTE, PAGES } from './registry';
 import { InkOverlay } from './shared/components/InkOverlay';
 import { usePhoneDevice, useLayoutMode, useTabletViewport } from './shared/layoutMode';
 import { cpaRedirect } from './shared/decision/cpaHomes';
 import { PAGE_BG } from './shared/colors';
-import { useDesign } from './shared/designMode';
+import { inAuditFrame, useDesign } from './shared/designMode';
 
 // Routes are generated from the registry. Each tool is lazy-loaded so it
 // builds as its own chunk — the landing page stays small and a tool's code
@@ -32,6 +32,8 @@ const WorksheetStudio = lazy(() => import("./worksheets/Studio"));
 const DeckPage = lazy(() => import('./decks/DeckPage'));
 const DecksPage = lazy(() => import('./components/DecksPage'));
 const PreviewPage = lazy(() => import('./preview/PreviewPage'));
+const AuditPage = lazy(() => import('./audit/AuditPage'));
+const AuditLogin = lazy(() => import('./audit/AuditPage').then((m) => ({ default: m.AuditLogin })));
 
 function LoadingFallback() {
   return (
@@ -88,21 +90,28 @@ function CriticalPathRedirect() {
   return <Navigate to={cpaRedirect(search)} replace />;
 }
 
+// A Studio page's own address opens the Classic page of its tool unless the design in force is New (which only Developing-tools mode can choose).
+function StudioRoute({ to, children }: { to: string; children: JSX.Element }) {
+  const { search } = useLocation();
+  return useDesign() === 'new' ? children : <Navigate to={{ pathname: to, search }} replace />;
+}
+
 function App() {
   const devMode = useDevMode();
   useTabletViewport();   // a touch tablet is laid out as the mobile view (upright) or the desktop view (sideways), scaled to the screen
   // the phone preview is only a frame round the site: no dashboard or ink of its own (the framed page has them)
   const { pathname } = useLocation();
   if (pathname === '/preview') return <ToolErrorBoundary><Suspense fallback={<LoadingFallback />}><PreviewPage /></Suspense></ToolErrorBoundary>;
+  if (pathname === '/audit') return <ToolErrorBoundary><Suspense fallback={<LoadingFallback />}>{devMode ? <AuditPage /> : <AuditLogin />}</Suspense></ToolErrorBoundary>;
   return (
     <ToolErrorBoundary>
-      <ProjectWorkspace enabled={devMode}>
+      <ProjectWorkspace enabled={devMode && !inAuditFrame()}>
         <InkLayer />
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
             <Route path="/" element={<LandingPage />} />
             {TOOL_ROUTES.map(({ path, Component }) => (
-              <Route key={path} path={path} element={<Component />} />
+              <Route key={path} path={path} element={CLASSIC_ROUTE[path] ? <StudioRoute to={CLASSIC_ROUTE[path]}><Component /></StudioRoute> : <Component />} />
             ))}
             <Route path="/knowledge" element={<KnowledgeReader />} />
             <Route path="/representations" element={<Representations />} />
