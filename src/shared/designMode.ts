@@ -1,13 +1,13 @@
 import { useSyncExternalStore } from "react";
-import { useLayoutMode } from "./layoutMode";
+import { useDevMode } from "../devMode";
 
 /**
  * "Design": the new look (the ToolShell restyle, the quiet page chrome) or the Classic one it replaces.
  * Kept per device (localStorage), shared across tabs, and read by every shell through useDesign() / useRestyle().
- * The menu's New | Classic switch (`DesignSwitch`) sets it. Flipping DEFAULT_DESIGN changes it for everyone who has not chosen.
+ * The menu's New | Classic switch (`DesignSwitch`, Developing-tools mode only) sets it.
  */
 export type Design = "new" | "classic";
-const DEFAULT_DESIGN: Design = "new";
+const DEFAULT_DESIGN: Design = "classic";
 
 const KEY = "mt-design";
 const EVT = "mt-design-change";
@@ -25,8 +25,9 @@ const subscribe = (cb: () => void): (() => void) => {
   return () => { window.removeEventListener(EVT, cb); window.removeEventListener("storage", cb); };
 };
 const useStoredDesign = (): Design => useSyncExternalStore(subscribe, getDesign, () => DEFAULT_DESIGN);
-/** The design in force: the device's choice on a laptop. A phone (or a tablet held upright) is always New: the Studio design is the phone layout, and Classic is a laptop alternative. */
+/** The design in force. Everyone gets Classic (2026-12-31: the New design waits until each tool is audited); Developing-tools mode can switch
+ *  to New, on any screen, and the choice is kept on that device. */
 export const useDesign = (): Design => {
   const stored = useStoredDesign();
-  return useLayoutMode().phone ? "new" : stored;
+  return useDevMode() ? stored : "classic";
 };

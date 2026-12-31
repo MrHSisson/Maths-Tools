@@ -1,4 +1,5 @@
 import { holds, levelForOptions, levelOption, offeredAt, optionValue, profileOptions, resolvedOptions } from "./options";
+import { getDevMode } from "../../devMode";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { homeTarget } from "../homeTarget";
 import { Home, Menu, X, RotateCw, ChevronDown, ChevronLeft, ChevronRight, RefreshCw, Maximize2, Minimize2, PictureInPicture2, FastForward, Move, SlidersHorizontal, Eye } from "lucide-react";
@@ -536,7 +537,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
           {menuOpen && <MenuDropdown onClose={() => setMenuOpen(false)} onOpenInfo={() => setInfoOpen(true)} keeper={isPhone ? undefined : keeper} printables={isPhone ? [] : [
-            ...(config.printTemplates ? [{ label: "Print templates…", hint: "Blank grids and boxes to plot histograms and Gantt charts", onClick: () => setPrintOpen(true) }] : []),
+            ...(config.printTemplates && getDevMode() ? [{ label: "Print templates…", hint: "Blank grids and boxes to plot histograms and Gantt charts", onClick: () => setPrintOpen(true) }] : []),
             ...basket.menuItems,
           ]}  />}
         </div>

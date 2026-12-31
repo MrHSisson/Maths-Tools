@@ -1,5 +1,6 @@
 // Classic design: the Decision shell as it stood on 8 December 2026, before the layout and top-bar tweaks that led to the Studio design. Only the shell is old: the questions, working,
 // pictures and exam pages are the shared, current ones (so a change to a generator shows in both designs). Kept in step with DecisionShell only where a tool needs it.
+import { getDevMode } from "../../devMode";
 import { holds, levelForOptions, levelOption, offeredAt, optionValue, profileOptions, resolvedOptions } from "./options";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { homeTarget } from "../homeTarget";
@@ -545,7 +546,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
             {menuOpen ? <X size={narrow ? 22 : 28} /> : <Menu size={narrow ? 22 : 28} />}
           </button>
           {menuOpen && <MenuDropdown onClose={() => setMenuOpen(false)} onOpenInfo={() => setInfoOpen(true)} keeper={isPhone ? undefined : keeper} printables={isPhone ? [] : [
-            ...(config.printTemplates ? [{ label: "Print templates…", hint: "Blank grids and boxes to plot histograms and Gantt charts", onClick: () => setPrintOpen(true) }] : []),
+            ...(config.printTemplates && getDevMode() ? [{ label: "Print templates…", hint: "Blank grids and boxes to plot histograms and Gantt charts", onClick: () => setPrintOpen(true) }] : []),
             ...basket.menuItems,
           ]}  />}
         </div>

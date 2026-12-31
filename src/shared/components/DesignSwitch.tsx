@@ -1,5 +1,5 @@
 import { CLASSIC_ROUTE } from "../../registry";
-import { useLayoutMode } from "../layoutMode";
+import { useDevMode } from "../../devMode";
 import { setDesign, useDesign, type Design } from "../designMode";
 
 /** Choose a design. A Studio page is the New design of a tool whose own route opens the Classic one, so turning to Classic there goes to that route. */
@@ -12,7 +12,7 @@ function choose(v: Design) {
 /** The New | Classic switch, for a menu. `compact` drops the explanation (for a tool's own menu). */
 export function DesignSwitch({ compact = false }: { compact?: boolean }) {
   const design = useDesign();
-  if (useLayoutMode().phone) return null;   // the choice is for a laptop: a phone always gets the New (Studio) design
+  if (!useDevMode()) return null;   // the choice is only offered in Developing-tools mode
   const options: Array<[Design, string]> = [["new", "New"], ["classic", "Classic"]];
   return (
     <div>

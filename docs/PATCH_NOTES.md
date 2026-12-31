@@ -38,6 +38,13 @@ Printing a Decision question now gives its step-by-step working with the answers
 Agent: Claude Code
 Notes: Branch claude/adoring-planck-blr4hg. Critical Path working prints on its own page after the answer sheet.
 
+## 2026-12-31 — Classic design for everyone while tools are audited
+
+Everyone now sees the Classic design, on phones too. The New and Studio views, printing on Decision and Mechanics tools, and the Spanning trees and Constrained trees sub-tools are available only in Developing-tools mode until they are checked.
+
+Agent: Claude Code
+Notes: Branch claude/adoring-planck-blr4hg.
+
 ## 2026-12-30 — Knowledge Base: A-Level Maths matches Further Maths
 
 On the Knowledge Base tab, A-Level Maths is now the same list of chapters as Further Maths; the search box, specification links and textbook page references are gone. The two at a glance tables are named Further Maths and A-Level Maths, and the A-Level Maths one starts closed while nothing is recorded.

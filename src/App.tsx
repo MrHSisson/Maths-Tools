@@ -4,7 +4,7 @@ import LandingPage from './components/LandingPage';
 import { ToolErrorBoundary } from './components/ToolErrorBoundary';
 import { useDevMode } from './devMode';
 import ProjectWorkspace from './projectPlan/ProjectWorkspace';
-import { ALL_TOOLS, PAGES } from './registry';
+import { ALL_TOOLS, CLASSIC_ROUTE, PAGES } from './registry';
 import { InkOverlay } from './shared/components/InkOverlay';
 import { usePhoneDevice, useLayoutMode, useTabletViewport } from './shared/layoutMode';
 import { cpaRedirect } from './shared/decision/cpaHomes';
@@ -88,6 +88,12 @@ function CriticalPathRedirect() {
   return <Navigate to={cpaRedirect(search)} replace />;
 }
 
+// A Studio page's own address opens the Classic page of its tool unless the design in force is New (which only Developing-tools mode can choose).
+function StudioRoute({ to, children }: { to: string; children: JSX.Element }) {
+  const { search } = useLocation();
+  return useDesign() === 'new' ? children : <Navigate to={{ pathname: to, search }} replace />;
+}
+
 function App() {
   const devMode = useDevMode();
   useTabletViewport();   // a touch tablet is laid out as the mobile view (upright) or the desktop view (sideways), scaled to the screen
@@ -102,7 +108,7 @@ function App() {
           <Routes>
             <Route path="/" element={<LandingPage />} />
             {TOOL_ROUTES.map(({ path, Component }) => (
-              <Route key={path} path={path} element={<Component />} />
+              <Route key={path} path={path} element={CLASSIC_ROUTE[path] ? <StudioRoute to={CLASSIC_ROUTE[path]}><Component /></StudioRoute> : <Component />} />
             ))}
             <Route path="/knowledge" element={<KnowledgeReader />} />
             <Route path="/representations" element={<Representations />} />
