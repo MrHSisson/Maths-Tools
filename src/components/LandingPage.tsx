@@ -306,7 +306,7 @@ export default function LandingPage(): JSX.Element {
                 <div className="absolute right-0 top-full mt-2 z-50 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-2xl border border-slate-300 shadow-lift p-4 flex flex-col gap-4">
                   <ViewSwitch />
                   <DesignSwitch />
-                  <div className="border-t border-slate-200 pt-3">
+                  {!phone && <div className="border-t border-slate-200 pt-3">
                     <button onClick={() => setLayoutOpen((o) => !o)} aria-expanded={layoutOpen} className="w-full flex items-center justify-between gap-3 text-left">
                       <span className="flex items-center gap-2 font-semibold text-slate-800 text-sm"><Columns size={16} className="text-slate-500" /> Two-sided layouts</span>
                       {layoutOpen ? <ChevronDown size={16} className="text-slate-400" /> : <ChevronRight size={16} className="text-slate-400" />}
@@ -324,8 +324,8 @@ export default function LandingPage(): JSX.Element {
                         <p className="text-xs text-slate-500 mt-2 leading-snug">Which side the question sits on in the Whiteboard and the Worked Example. Each tool's menu also has Swap Sides.</p>
                       </div>
                     )}
-                  </div>
-                  <div className="border-t border-slate-200 pt-3">
+                  </div>}
+                  <div className="border-t border-slate-200 pt-3 first:border-0 first:pt-0">
                     {devMode ? (
                       <div className="flex flex-col gap-2">
                         {window.name !== PREVIEW_FRAME && (
