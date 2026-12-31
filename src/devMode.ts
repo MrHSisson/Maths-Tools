@@ -12,7 +12,25 @@ function publicPreview() {
   return typeof window !== "undefined" && window.frameElement?.getAttribute("data-preview-view") === "public";
 }
 
-export const getDevMode = () => active && !publicPreview();
+// "View site as: Public": a signed-in admin sees what everyone else sees, on this device. Server permissions are unchanged.
+// A preview frame or an audit frame that asks for the admin view keeps it.
+const viewKey = "mt-view-public";
+function viewingAsPublic() {
+  if (typeof window === "undefined") return false;
+  const frame = window.frameElement;
+  if (frame?.getAttribute("data-preview-view") === "admin" || frame?.hasAttribute?.("data-audit")) return false;
+  try { return localStorage.getItem(viewKey) === "1"; } catch { return false; }
+}
+
+export function setViewAsPublic(on: boolean) {
+  try {
+    if (on) localStorage.setItem(viewKey, "1"); else localStorage.removeItem(viewKey);
+  } catch { /* Storage is unavailable. */ }
+  window.dispatchEvent(new Event(event));
+}
+
+export const getDevMode = () => active && !publicPreview() && !viewingAsPublic();
+const getSignedIn = () => active && !publicPreview();
 
 function update(next: boolean) {
   active = next;
@@ -31,6 +49,7 @@ async function refresh() {
 
 function storageChanged(event: StorageEvent) {
   if (event.key === signalKey) void refresh();
+  if (event.key === viewKey) window.location.reload();
 }
 
 async function changeSession(body: { password: string } | { lock: true }): Promise<string | null> {
@@ -44,6 +63,7 @@ async function changeSession(body: { password: string } | { lock: true }): Promi
     const result = await response.json();
     if (!response.ok) return result.error ?? "Could not update Developing tools access.";
     ++requestVersion;
+    setViewAsPublic(false);
     update(result.active === true);
     try { localStorage.setItem(signalKey, crypto.randomUUID()); } catch { /* Storage is unavailable. */ }
     return null;
@@ -75,3 +95,5 @@ function subscribe(notify: () => void) {
 }
 
 export const useDevMode = () => useSyncExternalStore(subscribe, getDevMode, () => false);
+/** Signed in as admin, whichever view is chosen: for the view switch itself. */
+export const useSignedIn = () => useSyncExternalStore(subscribe, getSignedIn, () => false);

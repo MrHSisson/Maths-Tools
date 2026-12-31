@@ -1,29 +1,46 @@
-# Radian measure (AQA 7357, chapter E)
+# E radian measure: entry page
 
-**Status: textbook extraction only.** Built by one reader in one pass, not audited, not independently approved. There is **no exam record and no exam chains**: no 7357 papers were supplied. Nothing here is generator-ready.
+Status: **Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.** Nothing here designs a tool or claims that one can be built from it.
 
-| File | What it holds |
+AQA A-level Mathematics 7357, chapter E (Trigonometry). On the wording in the [chapter index](../../chapters.json), radians, arc length, sector area, small-angle approximations and inverse functions are A level, not AS. Details in [roadmap.md 1.1](roadmap.md).
+
+| File | Job |
 |---|---|
-| [roadmap.md](roadmap.md) | The ideas in teaching order, the two books side by side, where students go wrong |
-| [cases.md](cases.md) | Every worked example and exercise question: given, asked, what differs |
-| [books-notes.md](books-notes.md) | Printed errors, disagreements between the books, coverage |
+| [roadmap.md](roadmap.md) | The readable layer: scope, ideas in teaching order, every formula with conditions, choosing a method, errors, open points |
+| [catalogues.md](catalogues.md) | The lookup layer: where each book starts, scope, vocabulary, facts with where printed, question styles counted over all 274 rows, diagrams, errors, printed defects |
+| [cases.md](cases.md) | 274 rows from worked examples, exercises, mixed practice, prompts and practice questions (Cambridge 188, Hodder chapter 64, Hodder practice 22) |
+| [books-notes.md](books-notes.md) | Book by book: order, definitions, warnings, differences, printed defects |
+| [chapter-ends.md](chapter-ends.md) | How each chapter opens and closes |
+| [coverage.md](coverage.md) | What was read, what was checked, what was not |
+| [correction-register.md](correction-register.md) | Faults found in this folder |
 
-## Sources (private Drive, not in Git)
+## Where to find an answer
 
-| ID | Source | PDF pages in file | SHA-256 (first 16) |
-|---|---|---|---|
-| C | Cambridge A Level Mathematics for AQA, Year 2, chapter 7 "Radian measure" | 44 (original pp 173–216) | 1da8c1eb3dbabf24 |
-| H | Hodder AQA A-level Mathematics, Year 2, chapter 2 "Trigonometry" | 15 (original pp 22–36, printed 12–26) | 6a90be3c0fbcc7a3 |
-| HQ | Hodder Exam Practice, Year 2, chapter 2, questions | 2 (original pp 7–8) | 863cd40fa8ae9fda |
-| HS | Hodder Exam Practice, worked solutions and mark scheme | 6 (original pp 57–62) | 4713e49ffc87c62e |
+| Question | Go to |
+|---|---|
+| Where does each textbook start, and in what order? | catalogues section 1 |
+| Is it AS or A level? | roadmap 1.1; catalogues section 2 |
+| What is a formula's condition, and where is it printed? | roadmap section 3; catalogues section 4 |
+| What is the key vocabulary and notation? | catalogues section 3 |
+| What kinds of question do the books ask? | catalogues section 5 |
+| What diagrams are used? | catalogues section 6 |
+| What goes wrong? | roadmap section 5; catalogues section 7 |
+| Which printed answers are wrong? | catalogues section 8 |
 
-Page references below are the page's place in that file (C p13), not the printed number.
+## Before relying on it
 
-## Specification
+- Not audited. No person has approved it.
+- **Several printed answers and data are wrong**, including the Hodder practice solution to Q14. Read [catalogues.md 8.1](catalogues.md) before copying anything.
+- Textbooks only: it says nothing about how AQA examines the topic.
+- Two points to check against the AQA documents: whether exact values count as AS, and what the formula booklet gives (roadmap section 6).
 
-E1 (radians, arcs, sectors), E2 (small angles), E3 (exact values, graphs), E4 in part (inverse functions, Cambridge only), E7 in part (equations in radians), E9 in part (modelling). Specification wording: [chapters.json](../../chapters.json).
+## Sources (private, not in Git)
 
-## Starting points
+| Code | Source | PDF pages | SHA-256 (first 16) |
+|---|---|---:|---|
+| C | Cambridge Year 2, chapter 7 "Radian measure" | 44 | 1da8c1eb3dbabf24 |
+| H | Hodder Year 2, chapter 2 "Trigonometry" (printed pp.12-26) | 15 | 6a90be3c0fbcc7a3 |
+| HQ | Hodder exam practice, chapter 2 questions | 2 | 863cd40fa8ae9fda |
+| HS | Worked solutions and mark scheme for HQ (scheme incomplete) | 6 | 4713e49ffc87c62e |
 
-- **Cambridge**: section 1 radians (p2), 2 inverse functions and equations (p10), 3 modelling (p17), 4 arcs and sectors (p25), 5 triangles and circles (p30), 6 small angles (p34), checklist (p40), mixed practice (p41).
-- **Hodder**: 1 radians (p1), 2 circular measure (p6), 3 small angles (p11), key points (p15).
+The earlier first pass of this topic is kept in [E-radian-measure-first-pass](../E-radian-measure-first-pass/guide.md) as a superseded draft. Do not build from it. It was not opened while this folder was made.

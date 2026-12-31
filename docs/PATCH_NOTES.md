@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-31 — View the site as Admin or Public
+
+Logged in, the landing and tool menus now have an **Admin | Public** switch, on phone and laptop. Public shows the site as a visitor sees it, without logging out.
+
+Agent: Claude Code
+Notes: Checked on an emulated 390px phone with a stand-in login.
+
 ## 2026-12-31 — Printed answers show the working, and networks run across the page
 
 Printing a Decision question now gives its step-by-step working with the answers. Critical Path networks run across the portrait page, the right way up, instead of being turned on their side to fill it.

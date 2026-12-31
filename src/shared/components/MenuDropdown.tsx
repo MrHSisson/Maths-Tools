@@ -4,6 +4,7 @@ import type { QuestionKeeperMenu } from "../questionKeeper";
 import { setSwapSides, useSwapSides, useLayoutMode } from "../layoutMode";
 import { useRestyle } from "../useRestyle";
 import { DesignSwitch } from "./DesignSwitch";
+import { ViewSwitch } from "./ViewSwitch";
 
 const CLAMP2 = { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as const, overflow: "hidden" };
 
@@ -93,7 +94,8 @@ export const MenuDropdown = ({
           <span className={`text-xs font-semibold ${swapped ? "text-blue-900" : "text-gray-400"}`}>{swapped ? "On" : "Off"}</span>
         </button>}
         <div className="border-t border-gray-100 my-1" />
-        <div className="px-4 py-2"><DesignSwitch compact /></div>
+        <div className="px-4 py-2 empty:hidden"><ViewSwitch /></div>
+        <div className="px-4 py-2 empty:hidden"><DesignSwitch compact /></div>
         {printables && printables.length > 0 && (<>
           <div className="border-t border-gray-100 my-1" />
           <div className="px-4 pt-1.5 pb-0.5 text-[11px] font-semibold uppercase tracking-wide text-gray-400">Printables</div>

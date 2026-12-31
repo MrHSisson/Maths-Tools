@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Monitor, Calculator, ChevronDown, ChevronRight, Columns, Info, KeyRound, LogOut, Menu, Search, X } from 'lucide-react';
 import { CATEGORIES } from '../registry';
-import { useDevMode, lockDevMode, unlockDevMode } from '../devMode';
+import { useDevMode, useSignedIn, lockDevMode, unlockDevMode } from '../devMode';
+import { ViewSwitch } from '../shared/components/ViewSwitch';
 import { PREVIEW_FRAME, setSwapSides, useSwapSides, useLayoutMode } from '../shared/layoutMode';
 
 // Top-level tabs, in display order. Categories declare their subject in the
@@ -227,6 +228,7 @@ export default function LandingPage(): JSX.Element {
 
   const navigate = useNavigate();
   const devMode = useDevMode();
+  const signedIn = useSignedIn();
   const [menuOpen, setMenuOpen] = useState(false);
   const [layoutOpen, setLayoutOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -298,12 +300,13 @@ export default function LandingPage(): JSX.Element {
                 className={`relative w-11 h-11 rounded-xl flex items-center justify-center text-white transition-colors ${menuOpen ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
               >
                 {menuOpen ? <X size={24} /> : <Menu size={24} />}
-                {devMode && <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-400 border border-blue-900" />}
+                {signedIn && <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-400 border border-blue-900" />}
               </button>
               {menuOpen && (
                 <div className="absolute right-0 top-full mt-2 z-50 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-2xl border border-slate-300 shadow-lift p-4 flex flex-col gap-4">
+                  <ViewSwitch />
                   <DesignSwitch />
-                  <div className="border-t border-slate-200 pt-3">
+                  {!phone && <div className="border-t border-slate-200 pt-3">
                     <button onClick={() => setLayoutOpen((o) => !o)} aria-expanded={layoutOpen} className="w-full flex items-center justify-between gap-3 text-left">
                       <span className="flex items-center gap-2 font-semibold text-slate-800 text-sm"><Columns size={16} className="text-slate-500" /> Two-sided layouts</span>
                       {layoutOpen ? <ChevronDown size={16} className="text-slate-400" /> : <ChevronRight size={16} className="text-slate-400" />}
@@ -321,8 +324,8 @@ export default function LandingPage(): JSX.Element {
                         <p className="text-xs text-slate-500 mt-2 leading-snug">Which side the question sits on in the Whiteboard and the Worked Example. Each tool's menu also has Swap Sides.</p>
                       </div>
                     )}
-                  </div>
-                  <div className="border-t border-slate-200 pt-3">
+                  </div>}
+                  <div className="border-t border-slate-200 pt-3 first:border-0 first:pt-0">
                     {devMode ? (
                       <div className="flex flex-col gap-2">
                         {window.name !== PREVIEW_FRAME && (
@@ -334,7 +337,7 @@ export default function LandingPage(): JSX.Element {
                           <LogOut size={16} /> Log out of admin
                         </button>
                       </div>
-                    ) : (
+                    ) : signedIn ? null : (
                       <button type="button" onClick={() => { setUnlockOpen((o) => !o); setPassword(''); setPasswordError(""); }}
                         className="flex w-full items-center gap-2 rounded-lg px-1 py-1 text-left text-sm font-semibold text-slate-800 hover:text-blue-900">
                         <KeyRound size={16} className="text-slate-500" /> Admin log in
