@@ -33,6 +33,7 @@ const DeckPage = lazy(() => import('./decks/DeckPage'));
 const DecksPage = lazy(() => import('./components/DecksPage'));
 const PreviewPage = lazy(() => import('./preview/PreviewPage'));
 const AuditPage = lazy(() => import('./audit/AuditPage'));
+const AuditLogin = lazy(() => import('./audit/AuditPage').then((m) => ({ default: m.AuditLogin })));
 
 function LoadingFallback() {
   return (
@@ -101,7 +102,7 @@ function App() {
   // the phone preview is only a frame round the site: no dashboard or ink of its own (the framed page has them)
   const { pathname } = useLocation();
   if (pathname === '/preview') return <ToolErrorBoundary><Suspense fallback={<LoadingFallback />}><PreviewPage /></Suspense></ToolErrorBoundary>;
-  if (pathname === '/audit') return <ToolErrorBoundary><Suspense fallback={<LoadingFallback />}>{devMode ? <AuditPage /> : <NotFound />}</Suspense></ToolErrorBoundary>;
+  if (pathname === '/audit') return <ToolErrorBoundary><Suspense fallback={<LoadingFallback />}>{devMode ? <AuditPage /> : <AuditLogin />}</Suspense></ToolErrorBoundary>;
   return (
     <ToolErrorBoundary>
       <ProjectWorkspace enabled={devMode && !inAuditFrame()}>

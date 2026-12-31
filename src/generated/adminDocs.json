@@ -624,7 +624,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "For checking Decision and Mechanics tools (Developing-tools mode, `/audit`, or the **Audit tools** button at the top of the Project dashboard). Every sub-tool is listed; choosing one runs its Studio page live on a laptop and a phone screen, either of which can be enlarged. Show laptop, phone or both, and fold away the tool list or the verdict panel to give the screens more room. Beside it are notes from the knowledge base and a Pass or Fix verdict, and any question can be flagged and reopened. Verdicts are saved on that device only."
+     "s": "For checking Decision and Mechanics tools (Developing-tools mode, `/audit`, or the **Audit tools** button at the top of the Project dashboard). Every sub-tool is listed; choosing one runs its Studio page live on a laptop and a phone screen, either of which can be enlarged. Show laptop, phone or both, and fold away the tool list or the verdict panel to give the screens more room. Beside it are notes from the knowledge base and a Pass or Fix verdict, and any question can be flagged and reopened. Verdicts are shared by all your devices. On a phone it shows one thing at a time (the tool, your verdict, or what is expected), and Laptop view opens the same question in the phone’s laptop preview."
     }
    ]
   },
