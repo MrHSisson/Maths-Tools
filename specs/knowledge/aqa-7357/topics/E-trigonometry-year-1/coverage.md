@@ -1,0 +1,44 @@
+# E trigonometry Year 1: coverage
+
+Status: built by one agent from page images; not audited; not independently approved.
+
+## Pages viewed
+
+Every page was rendered at 95 dpi and viewed as an image; doubtful signs, numbers, ranges, labels and graphs were enlarged.
+
+| Source | Pages in file | Pages viewed |
+|---|---|---|
+| C10 Cambridge chapter 10 | 30 | 30 |
+| C11 Cambridge chapter 11 | 18 | 18 |
+| H6 Hodder chapter 6 | 31 | 31 |
+| Q6 Hodder exam practice questions | 2 | 2 |
+| S6 Hodder worked solutions | 6 | 6 |
+| **Total** | 87 | 87 |
+
+The SHA-256 starts of all five files matched those given (listed in [cases.md](cases.md)). The pages were judged from the images. A text extraction was used only to find where a few terms occur.
+
+## Counts
+
+329 rows: C10 125, C11 66, H6 120, Q6 18. The tables by group and by level are in [cases.md](cases.md); a script compared them with the rows.
+
+## Checks on the answers
+
+- Equations: 89 rows with lists of solutions were compared by script with a numerical root finder over each stated interval. They agreed. One equation with a flat triple root at 0 (C10 Ex10G Q6) was settled by factorising. The other equation rows (single values, counts, "hence" steps with no solutions) were checked by hand.
+- Triangle, bearing and area answers, including both cases where the sine rule allows two: recomputed by script.
+- Identities and simplifications: tested by script at random angles. The only failures were the two misprinted Cambridge statements (CD-2, CD-5), whose corrections pass.
+- Sketches, proofs, reasoning and descriptive answers: by hand only.
+- Worked examples and the S6 solutions: each result cell says whether the print is right.
+
+## Not read, not solved
+
+- Nothing in the five files was left unread.
+- The two Hodder opening prompts (H6 DP1a, DP1b) are open questions; the record gives one possible method for each.
+- Questions that ask for a sketch or a marked diagram are answered in words.
+- Not seen: the extension and support sheets and the separate proof section that Cambridge points to, any textbook answers, any exam paper or examiner report. No exam record and no chains were built.
+- No second pass and no audit.
+
+## Judgements a reader should check
+
+- The level tags marked (J), and the two level judgements set out in [cases.md](cases.md).
+- The grouping of rows by main ask.
+- The choice of reading where a question is faulty (CD-19, CD-21, CD-22, HD-6).
