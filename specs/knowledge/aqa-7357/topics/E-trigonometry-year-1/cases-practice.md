@@ -1,8 +1,8 @@
 # E trigonometry Year 1: Hodder exam practice rows
 
-Status: built by one agent from page images; not audited; not independently approved.
+Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
 
-Row rules, level tags and counts are in [cases.md](cases.md). Pages are PDF pages within each file. † = needs an exact value in degrees, known from GCSE (owner's decision).
+Row rules, level tags and counts are in [cases.md](cases.md). Pages are PDF pages within each file. † = rests on a standard exact value in degrees, known from GCSE (owner's decision); defined in [cases.md](cases.md).
 
 ## Q6: exam practice, chapter 6 (answers checked against S6)
 
@@ -12,7 +12,7 @@ Rows: Q6 3 (total 3).
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| Q6 Q2 | Q6 p1; S6 p1 | Right triangle, opposite 1.5, hypotenuse 3 cm | θ in degrees | - | Find an angle | GCSE | 30°. S6 right |
+| Q6 Q2 | Q6 p1; S6 p1 | Right triangle, opposite 1.5, hypotenuse 3 cm | θ in degrees | - | Find an angle | GCSE † | 30°. S6 right |
 | Q6 Q9 | Q6 p1; S6 p2 | Equilateral triangle of side 15 cm | Exact height | - | sin 60° | GCSE † | 15√3/2 cm. S6 right |
 | Q6 Q10 | Q6 p2; S6 p3 | Regular octagon of side 5 cm | Distance h between opposite sides | Figure | Two corner triangles plus a side | GCSE (J) | 5 + 5√2 = 12.1 cm. S6 right |
 

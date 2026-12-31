@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: the combined textbook
 
-Status: Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.
+Status: Textbook knowledge base built by agents from page images; round 1 audit applied, round 2 not done, not independently approved. No exam record.
 
 The readable account of Year 1 trigonometry, put together from two Cambridge chapters, one Hodder chapter and a Hodder practice sheet with its solutions. Lookup tables, counts, diagrams and printed defects are in [catalogues.md](catalogues.md). The individual questions are in the three cases files listed in [cases.md](cases.md).
 
@@ -44,7 +44,7 @@ The wording below is the statement summary in the repository's [chapter index](.
 | Already known from GCSE | New in AS | A level (A2) only |
 |---|---|---|
 | Right-angled ratios and Pythagoras | Sine, cosine and tangent defined for any angle (E1) | Radians, arc length, sector area |
-| Exact values in degrees (owner's decision) | Symmetry and period relations between values; counting solutions from a graph (E3) | Exact values in radians (owner's decision) |
+| Standard exact values in degrees (owner's decision); the step to a negative, obtuse or larger angle is AS (J) | Symmetry and period relations between values; counting solutions from a graph (E3) | Exact values in radians (owner's decision) |
 | The sine rule, cosine rule and area ½ab sin C (**the AS specification lists them again**, E1) | tan θ = sin θ / cos θ and sin²θ + cos²θ = 1, and the idea of an identity (E5) | sec, cosec, cot and their identities |
 | Bearings, angles of elevation and depression | Another ratio exactly from one, with the sign from the quadrant (E5) | The inverse functions as functions: graphs, domains, ranges (E4) |
 | Using the calculator's inverse keys to find an angle | Every solution of an equation over an interval, including quadratics and multiple angles (E7) | Compound and double angle formulae; the single-wave form |
@@ -56,7 +56,8 @@ The wording below is the statement summary in the repository's [chapter index](.
 Other points on the level.
 
 - **What the books call GCSE.** Hodder puts a "You will have met this at GCSE" box on sections 1, 2, 4 and 5 (H6 p2, p6, p20, p28), and none on solving equations. The box on section 2 covers a section whose unit circle, identities and any-angle definitions Cambridge presents as new (C10 p2); those are treated as AS here (J). Cambridge names right-angled trigonometry, Pythagoras and bearings as GCSE (C10 p1, C11 p1) and says C11 revisits results readers may know from GCSE (C11 p1). The GCSE specification was not a source.
-- **Exact values inside AS work.** The value is GCSE (owner's decision); using it for 210° or −405°, or for every root of an equation, is AS. Rows that need one are marked † in the cases files.
+- **Exact values inside AS work (J).** The standard value is GCSE (owner's decision). Where a symmetry or any-angle step is needed to reach it (a negative, obtuse or over-90° angle, such as 120°, 210° or −405°), the step is new in AS and the standard value is still GCSE. Rows where an exact value is all that makes them more than GCSE are tagged AS (J), including triangle rows built on 120° or 150°. Finding every root of an equation is AS in any case (E7). This reading is an open point (section 6).
+- **The † mark** (J, this folder's definition): the intended working rests on a standard value of sin, cos or tan (at 0°, 30°, 45°, 60°, 90°, or an angle related to one by symmetry or period), giving an exact answer, a special solution such as 0°, 45° or 120°, or a whole-number answer. Plain graph sketches, reading a graph's features, symmetry relations between unspecified values and decimal calculator questions are not marked.
 - **The range of the calculator's answer** is needed to solve equations (AS), though the inverse functions themselves are E4. One row is tagged A level (J): showing that sin⁻¹(sin x) is not always x (C10 Ex10D Q11).
 - **Trigonometry in triangle problems** (bearings, surveys, sailing) is E1 with GCSE skills (J), although E9, "in context", has no AS page.
 - **Proofs of the sine, cosine and area rules** are printed (H6 p20-23, p28) or pointed to (C11 p2, p7); E1 says "use" (J).
@@ -81,7 +82,7 @@ The order is the books' own, put side by side (J).
 
 - Angles are measured from the positive x-axis, anticlockwise positive (C10 p2; H6 p6).
 - A point goes round the circle of radius 1: its coordinates are (cos θ, sin θ) (C10 p2; H6 p7). Hodder defines tan θ = y/x and derives tan θ = sin θ/cos θ (H6 p7); Cambridge defines tan that way and checks it against opposite over adjacent (C10 p7).
-- Signs by quadrant: (sin, cos, tan) are + + +, then + − −, − − +, − + − (H6 Act6.1). The CAST diagram is Hodder's memory aid (H6 p7, p12); Cambridge reads signs from graphs.
+- Signs by quadrant: (sin, cos, tan) are + + +, then + − −, − − +, − + − (H6 Act6.1). The CAST diagram is Hodder's memory aid (H6 p7, p12); Cambridge gives no quadrant diagram: its coordinate definitions (C10 p2) fix the signs, which can also be read from the graphs.
 
 ### 2.3 Graphs, periods and symmetry
 
@@ -144,7 +145,7 @@ Cambridge names three tactics: spot a quadratic in disguise, take everything to 
 Vertices are capitals; each side takes the small letter of the opposite vertex (C11 p2; H6 p20).
 
 - **Sine rule** a/sin A = b/sin B = c/sin C: needs one side with its opposite angle, and one more fact (C11 p2; H6 p20-21). To find an angle put the sines on top (C11 p3; H6 p21).
-- **Second answer:** when the sine rule finds an angle, try 180° − θ too and keep it if the angle sum still works: two triangles, one, or none (C11 p3-5, KP11.2; H6 p22). A word such as "obtuse" picks one (C11 p5; MP11 Q6a, Q9).
+- **Second answer:** when the sine rule finds an angle, try 180° − θ too and keep it if the angle sum still works (C11 p3-5, KP11.2; H6 p22). There can be two triangles, one, or none (J on the test): if sin θ would exceed 1 there is no triangle (C11 Ex11A Q7); otherwise test **both** θ and 180° − θ against the angle sum, since with an obtuse known angle even the calculator's θ can fail. A word such as "obtuse" picks one (C11 p5; MP11 Q6a, Q9).
 - **Cosine rule** a² = b² + c² − 2bc cos A: two sides and the included angle give the third side; cos A = (b² + c² − a²)/(2bc) gives an angle from three sides, with no second answer (C11 p7-8; H6 p22-23). When the known angle is opposite a known side and another side is unknown, it gives a quadratic with up to two lengths (C11 WE11.6).
 - **Area** = ½ab sin C, with C **between** a and b (C11 p12; H6 p28). Otherwise find a side or the included angle first (C11 WE11.9b). From an area, sin C has two angles (C11 WE11.8).
 - Dividing the three area forms by ½abc gives the sine rule (H6 Act6.3).
@@ -174,7 +175,7 @@ Conditions marked (J) are not printed with the formula.
 | Principal values: sin⁻¹ −90° to 90°; cos⁻¹ 0° to 180°; tan⁻¹ strictly −90° to 90° | sin⁻¹ and cos⁻¹ need an input from −1 to 1 (J) | H6 p14 |
 | Further solutions | table in 2.5 | C10 p12-14; H6 p30 |
 | a/sin A = b/sin B = c/sin C | any triangle | C11 p2; H6 p20 |
-| Second angle 180° − θ | only if the angle sum stays under 180° | C11 p3-5; H6 p22 |
+| Angles from the sine rule, θ and 180° − θ | none if sin θ > 1; each of the two only if its angle sum with the known angle stays under 180° (J) | C11 p3-5; H6 p22 |
 | a² = b² + c² − 2bc cos A | any triangle; A opposite a | C11 p7; H6 p22 |
 | cos A = (b² + c² − a²)/(2bc) | any triangle | C11 p8; H6 p22 |
 | Area = ½ab sin C | C between a and b | C11 p12; H6 p28 |
@@ -188,7 +189,7 @@ Everything here is judgement, drawn from the worked examples, except where a pag
 1. Right angle: the three ratios or Pythagoras.
 2. A side and its opposite angle are both known: sine rule.
 3. Two sides and the angle between them: cosine rule for the third side. Three sides: cosine rule for an angle.
-4. Two sides and an angle not between them: sine rule, testing a second answer; or the cosine rule as a quadratic in the third side (C11 WE11.6; S6 Q15 shows both ways).
+4. Two sides and an angle not between them: sine rule, stopping if sin θ > 1 and otherwise testing both θ and 180° − θ; or the cosine rule as a quadratic in the third side (C11 WE11.6; S6 Q15 shows both ways).
 5. Area: two sides and the included angle; get what is missing first.
 6. Several triangles: start in the one where three facts are known and carry the shared side across (C11 WE11.7).
 7. An angle that may be near 90°: find another angle by the sine rule first, or use the cosine rule, so no choice between θ and 180° − θ is needed (S6 Q16 gives this advice).
@@ -223,7 +224,7 @@ Hodder's "which rule" table (H6 p23) has the two cosine-rule formulae in each ot
 | Using the area formula with an angle that is not between the sides | C11 p12 |
 | Graphing software left out of degrees | H6 p9 |
 
-Flawed solutions to mark: a tangent equation with the interval not widened and the period added after dividing (C10 p18); a sine rule with sides paired wrongly and a second angle not tested (C11 p5). A wrong cosine-rule answer to diagnose: (b² + c² − 2bc) multiplied by cos A (H6 Ex6.4 Q1).
+Flawed solutions to mark: for one tangent equation, one solution does not widen the interval (A) and a separate one adds the period after dividing (B) (C10 p18); for one sine rule, one solution pairs the sides wrongly (2) and a separate one does not test the second angle and keeps an impossible 128° (3) (C11 p5). A wrong cosine-rule answer to diagnose: (b² + c² − 2bc) multiplied by cos A (H6 Ex6.4 Q1).
 
 ### 5.2 Slips the books themselves make
 
@@ -232,7 +233,8 @@ Two solutions dropped from a final answer (HD-5); a sine and cosine relation wit
 ### 5.3 Traps built into the questions (J)
 
 - Cancelling sin x (C10 Ex10G Q6) or cos θ (H6 WE6.9).
-- A quadratic root outside −1 to 1 (C10 WE10.14, WE10.16, Ex10F Q6).
+- A quadratic root outside −1 to 1 (C10 WE10.14, WE10.16).
+- A factor that can never be zero: cos 2θ = 2/√3 after factorising, with no quadratic (C10 Ex10F Q6).
 - Only one square root taken (C10 WE10.13; Q6 Q14).
 - A first root outside the interval (C10 WE10.7; Q6 Q4, Q5).
 - The wrong sign for the quadrant (C10 Ex10C Q9; H6 Ex6.2 Q9).
@@ -245,6 +247,7 @@ Two solutions dropped from a final answer (HD-5); a sine and cosine relation wit
 |---|---|
 | What is given in the exam | Neither Year 1 book says what is in the formula book. Hodder says the two identities and the three triangle results must be known (H6 p31). The formula booklet was not a source |
 | Identity proofs at AS | E8 has no AS page; see 1.1 |
+| For the owner: exact values beyond 90° (J) | "All of the exact trig values should be known in degrees from GCSE" is read here as: the standard value is GCSE, and the symmetry or any-angle step to a negative, obtuse or larger angle is new in AS. Is that right, including for the triangle rows with 120° or 150° (C11 Ex11B Q8, Ex11C Q5, Q6, MP11 Q1, Q8), which a calculator would also let a GCSE student do? |
 | Which side a balloon string leans | C11 Ex11A Q6 has two answers, 23.3 m and 13.1 m (CD-22) |
 | Why there are no roots | H6 Ex6.3 Q13: the "hence" equation has none; the book does not say so |
 | Missing interval or units | C10 Ex10G Q10b, MP10 Q14c-iv (CD-11, CD-12); C10 MP10 Q9 gives no unit for x |

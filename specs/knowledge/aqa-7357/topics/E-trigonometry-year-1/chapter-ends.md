@@ -1,6 +1,6 @@
 # E trigonometry Year 1: how the chapters open and close
 
-Status: built by one agent from page images; not audited; not independently approved.
+Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
 
 Pages are PDF pages within each file. Described in this pass's own words.
 
@@ -64,7 +64,7 @@ Pages are PDF pages within each file. Described in this pass's own words.
 
 **Along the way.** Discussion points, three activities, notes, technology boxes, and exercise markers for difficulty and problem solving.
 
-**Close (p30-31).** "Learning outcomes" (the list follows the wording of the AS specification), "Key points" (the unit circle; a table of solving steps for sin, cos and tan; the two identities; the three triangle formulae) and "Future uses" (graph transformations in chapter 8; more equations and identities in the A-level book; gradients and areas). No mixed exercise closes the chapter in these pages.
+**Close (p30-31).** "Learning outcomes" (a list of what the reader should now be able to do), "Key points" (the unit circle; a table of solving steps for sin, cos and tan; the two identities; the three triangle formulae) and "Future uses" (graph transformations in chapter 8; more equations and identities in the A-level book; gradients and areas). No mixed exercise closes the chapter in these pages.
 
 ## Hodder exam practice (Q6, S6)
 

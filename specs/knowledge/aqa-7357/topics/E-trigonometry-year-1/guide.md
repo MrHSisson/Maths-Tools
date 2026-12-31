@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: entry page
 
-**Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.**
+**Textbook knowledge base built by agents from page images; round 1 audit applied, round 2 not done, not independently approved. No exam record.**
 
 AQA A-level Mathematics 7357, chapter E "Trigonometry", the Year 1 part: any-size angles, the graphs of sine, cosine and tangent, the two identities, equations, and the sine rule, cosine rule and area of a triangle. Degrees throughout.
 
@@ -12,12 +12,12 @@ On the wording of the [chapter index](../../chapters.json); the full table is [r
 |---|---|---|
 | Right-angled ratios, Pythagoras, bearings, elevation | Sine, cosine and tangent of any angle; symmetry and periods | Radians, arc length, sector area |
 | Sine rule, cosine rule, ½ab sin C (the AS specification lists them again) | tan = sin/cos and sin² + cos² = 1 | Reciprocal and inverse functions; small angles |
-| Exact values in degrees (owner's decision) | Equations over an interval, including quadratics and multiple angles | Compound and double angles; the single-wave form |
+| Standard exact values in degrees (owner's decision) | Equations over an interval, including quadratics and multiple angles | Compound and double angles; the single-wave form |
 | The shapes of the graphs (J) | The second answer of the sine rule (J) | Proof of identities (E8); vectors, motion and forces (E9) |
 
 **E8 (prove identities) has no AS page, yet the Year 1 books do ask for identity proofs with the two AS identities.** Those rows are tagged AS as a judgement (J).
 
-**Owner's decision (not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE, and radian measure is A2.
+**Owner's decision (not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE, and radian measure is A2. **Reading applied here (J):** where reaching a value needs a symmetry or any-angle step (negative, obtuse or over 90°), that step is new in AS while the standard value it leads to is GCSE. This is an [open point for the owner](roadmap.md) (section 6).
 
 ## The files
 
@@ -49,7 +49,7 @@ The A level parts are in [radian measure](../E-radian-measure/guide.md) and [fur
 
 ## Before relying on it
 
-- Not audited. Nobody but the agents that wrote it has checked it.
+- One audit round (books) has been run and applied: [report](agent-audit/round1-books.md), [register](correction-register.md). Round 2 is not done.
 - There is no exam record: nothing says how AQA examines this topic.
 - Some books' worked answers and summary boxes are wrong. Read [books-notes.md](books-notes.md) "Read first".
 - The AQA specification, the GCSE specification and the formula booklet were not sources.

@@ -1,8 +1,8 @@
 # E trigonometry Year 1: Hodder chapter rows
 
-Status: built by one agent from page images; not audited; not independently approved.
+Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
 
-Row rules, level tags and counts are in [cases.md](cases.md). Pages are PDF pages within each file. † = needs an exact value in degrees, known from GCSE (owner's decision).
+Row rules, level tags and counts are in [cases.md](cases.md). Pages are PDF pages within each file. † = rests on a standard exact value in degrees, known from GCSE (owner's decision); defined in [cases.md](cases.md).
 
 ## H6: chapter 6, trigonometry
 
@@ -42,11 +42,11 @@ Rows: H6 9 (total 9).
 | H6 WE6.1 | p3 | cos 60° sin 30° + cos² 30° | Value without a calculator | - | Combine exact values | GCSE † | 1. Print right |
 | H6 D45 | p3 | Right isosceles triangle with legs 1 | Worked derivation of ratios at 45° | - | Second special triangle | GCSE † | Right |
 | H6 D090 | p3-4 | Very thin right triangle | Worked argument for ratios at 0° and 90° | Limit, in words | Values at the ends of the range | GCSE (J) † | Right |
-| H6 Dtan90 | p4 | Table of tan near 90° | Worked argument that tan 90° is undefined; check the table | Calculator | Idea of "tends to" | GCSE (J) | First two entries right; the last three are wrong: printed 527.96, 5279.6, 52796, should be 572.96, 5729.6, 57296 (HD-2) |
+| H6 Dtan90 | p4 | Table of tan near 90° | Worked argument that tan 90° is undefined; check the table | Calculator | Idea of "tends to" | GCSE (J) † | First two entries right; the last three are wrong: printed 527.96, 5279.6, 52796, should be 572.96, 5729.6, 57296 (HD-2) |
 | H6 Ex6.1 Q4 | p6 | Six expressions in 0°, 30°, 45°, 60°, 90° | Exact values without a calculator | Surd or fraction | Includes squares and a quotient | GCSE † | 3/2, 1/3, 1/2, √3, 3, 3√3/2 |
 | H6 Ex6.2 Q3 | p13 | sin, cos, tan of 60° and of −60° | Exact values | No calculator | Negative angle | AS (J) † | √3/2, 1/2, √3; −√3/2, 1/2, −√3 |
-| H6 Ex6.2 Q4 | p13 | 120°, ±210° and ±405° (nine values) | Exact values | No calculator | All quadrants and more than one turn | AS † | √3/2, −1/2, −√3; sin(−210°) = 1/2, cos 210° = −√3/2, tan 210° = √3/3; √2/2, √2/2, 1 |
-| H6 Ex6.3 Q1 | p19 | Twelve signed ratios | Match them into groups of three equal values | No calculator | Signs outside and inside | AS † | √3/2: sin 60, −cos 210, −sin 300. √3: tan 60, −tan 120, tan 240. −1/2: cos 120, −sin 150, −cos 300. −√3/3: tan 150, −tan 210, tan 330 |
+| H6 Ex6.2 Q4 | p13 | 120°, ±210° and ±405° (nine values) | Exact values | No calculator | All quadrants and more than one turn | AS (J) † | √3/2, −1/2, −√3; sin(−210°) = 1/2, cos 210° = −√3/2, tan 210° = √3/3; √2/2, √2/2, 1 |
+| H6 Ex6.3 Q1 | p19 | Twelve signed ratios | Match them into groups of three equal values | No calculator | Signs outside and inside | AS (J) † | √3/2: sin 60, −cos 210, −sin 300. √3: tan 60, −tan 120, tan 240. −1/2: cos 120, −sin 150, −cos 300. −√3/3: tan 150, −tan 210, tan 330 |
 
 ### Graphs, symmetry, periods and the unit circle
 
@@ -102,7 +102,7 @@ Rows: H6 7 (total 7).
 | H6 DP116 | p18 | y = tan 2x | Sketch with software and discuss why there are four roots | 0° to 360° | Graph of a multiple angle | AS | Period 90°, one root per branch: four |
 | H6 Ex6.3 Q8(i)-(iii) | p19 | cos(θ − 10°), tan(θ + 20°), sin(θ + 15°) equal to exact values | Solve | 0° to 360° | Shift | AS † | 70, 310; 10, 190; 30, 120 |
 | H6 Ex6.3 Q8(iv)-(ix) | p19 | tan 3θ, sin ½θ, cos 2θ, cos 3θ, sin 2θ, tan 3θ equal to exact values | Solve | 0° to 360° | Multiple and half angles; last has both ends | AS † | 10, 70, 130, 190, 250, 310; 120, 240; 60, 120, 240, 300; 20, 100, 140, 220, 260, 340; 120, 150, 300, 330; 0, 60, 120, 180, 240, 300, 360 |
-| H6 Ex6.3 Q9 | p19 | tan 5θ = 1 | Solve | 0° to 90° | Large multiplier on a short interval | AS | 9, 45, 81 |
+| H6 Ex6.3 Q9 | p19 | tan 5θ = 1 | Solve | 0° to 90° | Large multiplier on a short interval | AS † | 9, 45, 81 |
 | H6 Ex6.3 Q12(i)-(ii) | p19 | sin(2θ − 30°) = √3/2; 1 − 2tan 2θ = 0 | Solve | 0° to 360° | Stretch with shift | AS † | 45, 75, 225, 255; 13.3, 103.3, 193.3, 283.3 |
 | H6 Ex6.3 Q12(iii)-(iv) | p20 | cos 3θ − sin 3θ = 0; √3 sin 2θ + cos 2θ = 0 | Solve | 0° to 360° | Divide to tan of a multiple | AS † | 15, 75, 135, 195, 255, 315; 75, 165, 255, 345 |
 
@@ -115,13 +115,13 @@ Rows: H6 10 (total 10).
 | H6 WE6.8 | p16 | 2sin²θ + sin θ = 1 | Solve | 0° to 360° | Factorise a quadratic in sin | AS † | 30, 150, 270. Print right |
 | H6 WE6.9 | p17 | cos θ + 2 = 2sin²θ | Solve | 0° to 360° | Identity then common factor | AS † | 90, 120, 240, 270. Printed final answer is only 120 and 240 (HD-5) |
 | H6 Ex6.3 Q6(iii)-(iv) | p19 | tan²x = 3; cos²x = 1 | Solve | 0° to 360° | Both square roots | AS † | 60, 120, 240, 300; 0, 180, 360 |
-| H6 Ex6.3 Q6(v)-(vi) | p19 | 3tan²x − 10tan x + 3 = 0; cos²x − x − 2 = 0 as printed | Solve | 0° to 360° | Factorising quadratics | AS | 18.4, 71.6, 198.4, 251.6. (vi) is missing "cos" (HD-6); read as cos²x − cos x − 2 = 0: 180 |
-| H6 Ex6.3 Q7 (i)-(iii), (v)-(vi) | p19-20 | Five equations mixing a square of one function with the other | Solve | 0° to 360° ((i) is written in θ, HD-7) | Swap with sin² + cos² = 1 | AS † | 60, 180, 300; 0, 90, 270, 360; 0, 180, 360; 60, 300; 120, 240 |
+| H6 Ex6.3 Q6(v)-(vi) | p19 | 3tan²x − 10tan x + 3 = 0; cos²x − x − 2 = 0 as printed | Solve | 0° to 360° | Factorising quadratics | AS † | 18.4, 71.6, 198.4, 251.6. (vi) is missing "cos" (HD-6); read as cos²x − cos x − 2 = 0: 180 |
+| H6 Ex6.3 Q7 (i)-(iii), (v)-(vi) | p19 | Five equations mixing a square of one function with the other | Solve | 0° to 360° ((i) and (vi) are written in θ, HD-7) | Swap with sin² + cos² = 1 | AS † | 60, 180, 300; 0, 90, 270, 360; 0, 180, 360; 60, 300; 120, 240 |
 | H6 Ex6.3 Q7(iv) | p19 | sin²x = 2cos²x | Solve | 0° to 360° | Divide to tan² | AS | 54.7, 125.3, 234.7, 305.3 |
 | H6 Ex6.3 Q10 | p19 | Curves y = cos x and y = tan x cross at A and B | Coordinates of A and B | From a figure, 0° to 180° | Equation becomes a quadratic in sin x | AS | (38.2°, 0.786), (141.8°, −0.786) |
 | H6 Ex6.3 Q11(ii)-(iii) | p19 | tan x + 1/tan x = 2; tan x/2 = 1/tan x | Solve | 0° to 360° | Multiply by tan x | AS † | 45, 225; 54.7, 125.3, 234.7, 305.3 |
 | H6 Ex6.3 Q12(v)-(vi) | p20 | 4sin²½θ − 4sin½θ + 1 = 0; cos²2θ − cos 2θ − 2 = 0 | Solve | 0° to 360° | Quadratic in a half or double angle | AS † | 60, 300; 90, 270 |
-| H6 Ex6.3 Q13 (solve) | p20 | That sum = tan x | Hence solve | 0° to 360° | The candidates make tan x undefined | AS (J) | No solutions: it reduces to cos x = 0, where tan x does not exist |
+| H6 Ex6.3 Q13 (solve) | p20 | That sum = tan x | Hence solve | 0° to 360° | The candidates make tan x undefined | AS (J) † | No solutions: it reduces to cos x = 0, where tan x does not exist |
 
 ### Proofs, derivations, show-that and reasoning
 
@@ -129,7 +129,7 @@ Rows: H6 21 (total 21).
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| H6 Ex6.1 Q1 | p5 | The claim sin θ ≥ 1 | Always, sometimes or never true, with reason | θ not restricted | Range of sine over all angles | AS (J) | Sometimes: true only when sin θ = 1, at θ = 90° + 360°n |
+| H6 Ex6.1 Q1 | p5 | The claim sin θ ≥ 1 | Always, sometimes or never true, with reason | θ not restricted | Range of sine over all angles | AS (J) † | Sometimes: true only when sin θ = 1, at θ = 90° + 360°n |
 | H6 Ex6.1 Q3(iii) | p5 | The same | Use them to show sin²Q + cos²Q = 1 and tan Q = sin Q/cos Q | - | First meeting with the identities, on numbers | AS (J) | Both hold |
 | H6 Ex6.1 Q5 | p6 | Four numerical statements with exact values | Show each without a calculator | - | Show-that with exact values | GCSE † | All four hold |
 | H6 Ex6.1 Q6(ii) | p6 | The same | Show AC = 5(√3 − 1) cm | - | Subtract two exact lengths | GCSE † | Holds |
@@ -142,7 +142,7 @@ Rows: H6 21 (total 21).
 | H6 Ex6.2 Q6(iii) | p13 | The same | Can all three be equal? Explain | - | sin α = tan α forces sin α = 0 | AS (J) | No |
 | H6 Ex6.2 Q7(i) | p13 | y = sin x | Sketch and use it to show sin x = sin(180° − x) | - | Explain from symmetry | AS (J) | Reflection in x = 90° |
 | H6 Ex6.2 Q12 | p13 | Four identities from 1 − cos²θ ≡ sin²θ to tan²θ ≡ 1/cos²θ − 1 | Prove each | Where defined | Short one- or two-step proofs | AS (J) | All four hold |
-| H6 Ex6.2 Q14 | p13 | Four harder identities with fractions | Prove each and give the θ where it fails | - | Asks for excluded values | AS (J) | All hold. Excluded: (i) sin²θ = 1/2 (45° + 90°n); (ii) and (iii) 90°n; (iv) 90° + 180°n |
+| H6 Ex6.2 Q14 | p13 | Four harder identities with fractions | Prove each and give the θ where it fails | - | Asks for excluded values | AS (J) † | All hold. Excluded: (i) sin²θ = 1/2 (45° + 90°n); (ii) and (iii) 90°n; (iv) 90° + 180°n |
 | H6 Ex6.3 Q13 (prove) | p20 | cos x/sin x + sin x/cos x | Prove it equals 1/(sin x cos x) | Where defined | Common denominator | AS (J) | Holds |
 | H6 D-sine | p20-21 | Perpendicular height, acute and obtuse cases | Worked proof of the sine rule | Two diagrams | Uses sin(180° − B) = sin B | AS (J) | Right |
 | H6 D-cos | p22-23 | Perpendicular height, two cases | Worked proof of the cosine rule | Two diagrams | Pythagoras twice | AS (J) | Right |
@@ -188,7 +188,7 @@ Rows: H6 11 (total 11).
 | H6 Ex6.5 Q1 | p29 | Four area expressions | Which does not give an area | Usual notation | Angle must be between the sides | GCSE | ½ab sin A |
 | H6 Ex6.5 Q2 | p29 | Triangle with all sides and angles marked | Choose the correct area calculation | Multiple choice | Included angle | GCSE | B |
 | H6 Ex6.5 Q3 | p29 | Four triangles | Area | From diagrams | Last needs the third angle of an isosceles triangle | GCSE | 7.21, 8.45, 6.77, 6.13 cm² |
-| H6 Ex6.5 Q4(i) | p29 | Flower bed with two 3 m sides at 30° | Area | - | Context | GCSE | 2.25 m² |
+| H6 Ex6.5 Q4(i) | p29 | Flower bed with two 3 m sides at 30° | Area | - | Context | GCSE † | 2.25 m² |
 | H6 Ex6.5 Q4(ii) | p29 | Soil 15 cm deep | Volume of soil | m³ | Unit change then prism | GCSE | 0.3375 m³ |
 | H6 Ex6.5 Q5 | p29 | XY = 4.6, YZ = 6.9 cm, area 7.3 cm² | Two possible angles XYZ | - | Area formula backwards | AS (J) | 27.4° or 152.6° |
 | H6 Ex6.5 Q6 | p29 | Icosahedron with 3 cm edges | Surface area | - | Twenty equilateral triangles | GCSE † | 45√3 = 77.9 cm² |

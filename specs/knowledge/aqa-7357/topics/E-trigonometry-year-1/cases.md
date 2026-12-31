@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: textbook cases
 
-Status: built by one agent from page images; not audited; not independently approved.
+Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
 
 Textbooks only: no exam record and no chains.
 
@@ -30,11 +30,11 @@ Defect codes, listed in [books-notes.md](books-notes.md): CD = Cambridge, HD = H
 
 ## Level tags
 
-Judged from the wording and AS page references of chapter E in [chapters.json](../../chapters.json). (J) marks a tag that wording does not settle: 98 of 329 rows.
+Judged from the wording and AS page references of chapter E in [chapters.json](../../chapters.json). (J) marks a tag that wording does not settle: 100 of 329 rows.
 
 | Tag | Used for |
 |---|---|
-| GCSE | Revision: right-angled triangles, Pythagoras, calculator values, exact values in degrees, basic graph reading, the sine rule, the cosine rule, ½ab sin C, bearings and elevation |
+| GCSE | Revision: right-angled triangles, Pythagoras, calculator values, standard exact values in degrees (not the step to a negative, obtuse or over-90° angle, which is AS), basic graph reading, the sine rule, the cosine rule, ½ab sin C, bearings and elevation |
 | AS | Year 1 content: ratios of any angle, symmetry and periods (E1, E3), tan = sin/cos and sin² + cos² = 1 (E5), equations over an interval (E7), and two possible triangles (J) |
 | A level | Beyond AS on that wording: one row, on the range of the inverse sine (E4) (J) |
 
@@ -43,7 +43,7 @@ Two judgements to check before these tags are relied on:
 - Identity proofs that use only the two AS identities are tagged AS (J). Statement E8 (prove identities) has no AS page reference in chapters.json.
 - The sine rule, the cosine rule and ½ab sin C are tagged GCSE although E1 gives them an AS page reference: they are met first at GCSE.
 
-**Owner's decision** (not a statement taken from either book): all exact values of sin, cos and tan in degrees are known from GCSE, and radian measure is A2. Rows that need an exact value are marked † in the level column.
+**Owner's decision** (not a statement taken from either book): all exact values of sin, cos and tan in degrees are known from GCSE, and radian measure is A2. Where a symmetry or any-angle step is needed to reach a value (negative, obtuse, over 90°), the step is new in AS while the standard value is GCSE; rows tagged on this reading are AS (J), and it is an open point for the owner ([roadmap 6](roadmap.md)). † in the level column marks a row whose intended working rests on a standard value (at 0°, 30°, 45°, 60°, 90° or an angle related by symmetry or period) giving an exact answer, a special solution or a whole-number answer; plain sketches, graph features, relations between unspecified values and decimal calculator questions are not marked (J).
 
 Seen while reading every page: no row needs radians, sec, cosec or cot, the compound-angle or double-angle formulae, or small-angle approximations. Arguments such as 2x appear in equations and identities without any double-angle formula.
 
@@ -70,7 +70,7 @@ Seen while reading every page: no row needs radians, sec, cosec or cot, the comp
 
 | Level | C10 | C11 | H6 | Q6 | All |
 |---|---|---|---|---|---|
-| GCSE | 11 | 43 | 57 | 7 | 118 |
-| AS | 113 | 23 | 63 | 11 | 210 |
+| GCSE | 9 | 40 | 57 | 7 | 113 |
+| AS | 115 | 26 | 63 | 11 | 215 |
 | A level | 1 | 0 | 0 | 0 | 1 |
 | **Total** | 125 | 66 | 120 | 18 | 329 |

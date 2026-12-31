@@ -1,6 +1,6 @@
 # E trigonometry Year 1: notes on the books
 
-Status: built by one agent from page images; not audited; not independently approved.
+Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
 
 Sources and codes are in [cases.md](cases.md). Pages are PDF pages within each file. Everything is described in this pass's own words.
 
@@ -49,9 +49,9 @@ Sources and codes are in [cases.md](cases.md). Pages are PDF pages within each f
 
 | Matter | Cambridge | Hodder |
 |---|---|---|
-| Unit circle definition | sine and cosine as the distance of the point above the horizontal axis and to the right of the vertical axis (C10 p2); signs are left to the picture | sine and cosine as the y and x coordinates of the point (H6 p7) |
+| Unit circle definition | sine and cosine as the distance of the point above the horizontal axis and to the right of the vertical axis, named in the same key point as its y and x coordinates, which fixes the signs (C10 p2) | sine and cosine as the y and x coordinates of the point (H6 p7); the two books agree |
 | Tangent | tan = sin/cos is the definition, checked against opposite over adjacent (C10 p7; checklist p28) | tan = y/x is the definition and the identity is derived (H6 p7) |
-| Signs by quadrant | read from graphs; no quadrant diagram seen | CAST diagram offered as a memory aid (H6 p7, p12) |
+| Signs by quadrant | fixed by the coordinate definitions (KP10.1) and read from graphs; no quadrant diagram seen | CAST diagram offered as a memory aid (H6 p7, p12) |
 | Exact values | used without a derivation in these chapters | derived from two special triangles and limits (H6 p2-4) |
 | Principal value | the idea appears (where the calculator answer lies) without the name (C10 p12-14) | named and its ranges listed (H6 p14) |
 | Proofs of the triangle rules | not given; the sine and cosine rules point to a separate proof section (C11 p2, p7); none for the area formula | sine, cosine and area rules all proved (H6 p20-23, p28) |
@@ -108,7 +108,7 @@ Each was checked on a page image, enlarged where a symbol or number was in doubt
 | HD-4 | H6 p15, Fig 6.22 | Curve labelled y = 3 tan θ, cut by the line at −1/3 | y = tan θ with that line |
 | HD-5 | H6 p17, Example 6.9 | Final answer 120° or 240° | 90°, 120°, 240°, 270° |
 | HD-6 | H6 p19, Ex6.3 Q6(vi) | cos²x − x − 2 = 0 | cos²x − cos x − 2 = 0 |
-| HD-7 | H6 p19, Ex6.3 Q7(i) | Equation in θ, interval in x | One letter (minor) |
+| HD-7 | H6 p19, Ex6.3 Q7(i) and (vi) | Equation in θ, interval in x | One letter (minor) |
 | HD-8 | H6 p23, Table 6.2 | "Three sides, want an angle" shows the form for a side, and "two sides and the included angle, want the side" shows the form for an angle | The two formulae swapped back |
 | HD-9 | H6 p30, Fig 6.52 | A length 124 with no unit | m (minor) |
 | HD-10 | H6 p31, Key point 3(ii) | cos θ² | cos²θ |
@@ -123,6 +123,8 @@ Each was checked on a page image, enlarged where a symbol or number was in doubt
 | SD-2 | S6 p3, Q12 | One solution without its degree sign | −165° (minor) |
 | SD-3 | S6 p5, Q18 | "we can shown"; no mark scheme entry for Q18 | "we can show" (minor) |
 | SD-4 | S6 p6, Q14 scheme | A comma missing between two solutions | (minor) |
+| SD-5 | S6 p6, Q16 scheme | The cosine-rule line starts "AC =" before 9² + 16² − … | AC² = … (the worked solution on p4 is right) |
+| SD-6 | S6 p6, Q16 scheme | The special-case note speaks of the sine rule used to find B directly; B is the given 50° | A (as the worked solution on p4 says) |
 
 ### Noted, not counted as defects
 

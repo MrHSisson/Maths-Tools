@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: catalogues
 
-Status: Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.
+Status: Textbook knowledge base built by agents from page images; round 1 audit applied, round 2 not done, not independently approved. No exam record.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md).
 
@@ -39,26 +39,26 @@ The practice sheet has 18 questions (Q6, 2 pages; solutions and mark scheme S6, 
 
 ## 2. Scope
 
-The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapter E of the [chapter index](../../chapters.json). The GCSE, AS and A level columns are counts of the level tags in the cases files, made by script; the tags are judgements where marked (J) there (98 of 329 rows).
+The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapter E of the [chapter index](../../chapters.json). The GCSE, AS and A level columns are counts of the level tags in the cases files, made by script; the tags are judgements where marked (J) there (100 of 329 rows).
 
 | Row group (as in the cases files) | Index reference | GCSE | AS | A level | All | † | What decides it |
 |---|---|---:|---:|---:|---:|---:|---|
 | Prior-knowledge checks and opening prompts | none | 9 | 1 | 0 | 10 | 0 | the books' own recap |
-| Right-angled triangles and Pythagoras | none | 14 | 0 | 0 | 14 | 5 | GCSE work |
-| Values: exact and calculator values | E3 | 9 | 3 | 0 | 12 | 8 | owner's decision for degrees; three exact-value rows at obtuse, reflex or negative angles are AS, calculator values GCSE (J) |
-| Graphs, symmetry, periods, unit circle | E1, E3 | 4 | 22 | 0 | 26 | 0 | wording; drawing the plain graphs counted as GCSE (J) |
+| Right-angled triangles and Pythagoras | none | 14 | 0 | 0 | 14 | 6 | GCSE work |
+| Values: exact and calculator values | E3 | 9 | 3 | 0 | 12 | 9 | owner's decision for standard values; three rows needing negative, obtuse or reflex angles are AS (J), calculator values GCSE (J) |
+| Graphs, symmetry, periods, unit circle | E1, E3 | 3 | 23 | 0 | 26 | 2 | wording; drawing the plain graphs counted as GCSE (J); values read at negative or large angles AS (J) |
 | Identities: other ratios, rewriting, simplifying | E5 | 0 | 23 | 0 | 23 | 0 | wording |
-| Equations: one function of the angle | E7, E5 | 0 | 31 | 0 | 31 | 8 | wording |
-| Equations: multiple, shifted or squared angle | E7 | 0 | 28 | 0 | 28 | 17 | wording ("multiple angles") |
-| Equations: factorising, quadratics, identity first | E7, E5 | 0 | 48 | 0 | 48 | 15 | wording ("quadratics") |
-| Proofs, derivations, show-that, reasoning | E5; E8 has no AS page | 6 | 30 | 1 | 37 | 5 | (J) |
+| Equations: one function of the angle | E7, E5 | 0 | 31 | 0 | 31 | 9 | wording |
+| Equations: multiple, shifted or squared angle | E7 | 0 | 28 | 0 | 28 | 20 | wording ("multiple angles") |
+| Equations: factorising, quadratics, identity first | E7, E5 | 0 | 48 | 0 | 48 | 31 | wording ("quadratics") |
+| Proofs, derivations, show-that, reasoning | E5; E8 has no AS page | 7 | 29 | 1 | 37 | 7 | (J) |
 | Sine rule, including the ambiguous case | E1 | 12 | 10 | 0 | 22 | 1 | rule GCSE and listed again in AS; second answer AS (J) |
-| Cosine rule | E1 | 21 | 4 | 0 | 25 | 3 | rule GCSE and listed again in AS |
-| Area of a triangle | E1 | 22 | 8 | 0 | 30 | 6 | formula GCSE and listed again in AS; two angles from an area AS (J) |
+| Cosine rule | E1 | 19 | 6 | 0 | 25 | 7 | rule GCSE and listed again in AS; exact obtuse-angle work AS (J) |
+| Area of a triangle | E1 | 19 | 11 | 0 | 30 | 9 | formula GCSE and listed again in AS; two angles from an area, and exact obtuse-angle work, AS (J) |
 | Bearings, elevation, several triangles | E1 (E9 has no AS page) | 21 | 2 | 0 | 23 | 0 | GCSE skills (J) |
-| **All** | | **118** | **210** | **1** | **329** | **68** | |
+| **All** | | **113** | **215** | **1** | **329** | **101** | |
 
-† = the row needs an exact value in degrees, GCSE by the owner's decision.
+† = the row rests on a standard exact value in degrees, GCSE by the owner's decision; defined in [roadmap 1.1](roadmap.md). The step to a negative, obtuse or over-90° angle is AS (J).
 
 **In the sources but not named in E1 to E9** (J):
 
@@ -121,7 +121,7 @@ Conditions are set out in [roadmap.md section 3](roadmap.md); this table records
 | F16 | Principal value ranges | H6 p14 | |
 | F17 | Four steps for a changed angle | C10 p17 (KP10.13), p28 | |
 | F18 | Sine rule | C11 p2 (KP11.1); H6 p20, p31 | |
-| F19 | Two possible angles θ and 180° − θ | C11 p5 (KP11.2); H6 p22 | check the angle sum |
+| F19 | Two possible angles θ and 180° − θ | C11 p5 (KP11.2); H6 p22 | check the angle sum for both; none if sin θ > 1 ([roadmap 2.8](roadmap.md)) |
 | F20 | Cosine rule | C11 p7 (KP11.3); H6 p22 | |
 | F21 | Cosine rule for an angle | C11 p8 (KP11.4); H6 p22 | rows swapped in Table 6.2 (HD-8) |
 | F22 | Area = ½ab sin C | C11 p12 (KP11.5); H6 p28, p31 | H6 proves ½bc sin A |
@@ -314,7 +314,7 @@ Every code is in one of the two tables below; full wording is in [books-notes.md
 | HD-1 | H6 p2 | hypotenuse "1" for 2 in the side note |
 | HD-3 | H6 p14, Fig 6.20 | axis label 270° for 540° |
 | HD-6 | H6 p19, Ex6.3 Q6(vi) | "cos" missing: cos²x − x − 2 = 0 |
-| HD-7 | H6 p19, Ex6.3 Q7(i) | equation in θ, interval in x (Q7(vi) is written in θ too, seen at synthesis) |
+| HD-7 | H6 p19, Ex6.3 Q7(i) and (vi) | equations in θ, interval in x |
 | HD-9 | H6 p30, Fig 6.52 | length with no unit |
 | HD-10 | H6 p31 | cos θ² for cos²θ |
 | HD-11 | H6 p11 | degree sign on θ in sin θ = y |
@@ -322,6 +322,8 @@ Every code is in one of the two tables below; full wording is in [books-notes.md
 | SD-2 | S6 p3, Q12 | degree sign missing |
 | SD-3 | S6 p5, Q18 | "we can shown"; no mark scheme entry |
 | SD-4 | S6 p6, Q14 | comma missing |
+| SD-5 | S6 p6, Q16 scheme | "AC =" for AC² on the cosine-rule line |
+| SD-6 | S6 p6, Q16 scheme | special-case note says angle B where A is meant |
 
 ### 8.3 Differences between the sources
 
@@ -331,7 +333,7 @@ No point was found where the books state opposite mathematics, other than throug
 |---|---|
 | Order | unit circle first (C); right-angled ratios and exact values first (H) |
 | Tangent | defined as sin/cos (C); defined as y/x and the identity derived (H) |
-| Signs | from graphs (C); CAST offered too (H) |
+| Signs | fixed by the coordinate definitions in both (C10 p2; H6 p7); CAST memory aid in H only |
 | Exact values | used (C); derived (H) |
 | Principal value | idea without the name (C); named, with ranges (H) |
 | Proofs of the triangle rules | referred elsewhere, none for area (C); all three printed (H) |
@@ -343,4 +345,4 @@ No point was found where the books state opposite mathematics, other than throug
 - The AQA specification, the GCSE specification and the formula booklet were not sources; scope rests on the statement summaries in the chapter index, the books' own GCSE boxes and the owner's decision.
 - Cambridge's proof section, support and extension sheets and answer pages were not supplied.
 - Answers in the cases files are this folder's own, checked numerically in part; a numerical check is not a proof.
-- Built by agents; not yet audited; not independently approved.
+- Built by agents; round 1 audit applied, round 2 not done, not independently approved.

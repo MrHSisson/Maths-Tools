@@ -1,8 +1,8 @@
 # E trigonometry Year 1: Cambridge rows
 
-Status: built by one agent from page images; not audited; not independently approved.
+Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
 
-Row rules, level tags and counts are in [cases.md](cases.md). Pages are PDF pages within each file. † = needs an exact value in degrees, known from GCSE (owner's decision).
+Row rules, level tags and counts are in [cases.md](cases.md). Pages are PDF pages within each file. † = rests on a standard exact value in degrees, known from GCSE (owner's decision); defined in [cases.md](cases.md).
 
 ## C10: chapter 10, trigonometric functions and equations
 
@@ -36,7 +36,7 @@ Rows: C10 16 (total 16).
 | C10 WE10.1 | p3-4 | sin x = 0.6 | Values of sin(180° − x) and sin(180° + x) | Degrees | Read from symmetry of the sine curve, no value of x needed | AS | 0.6 and −0.6. Print right (the sketch in part b is drawn badly, CD-4) |
 | C10 WE10.2 | p5 | cos 20° = c | Two x with cos x = −c | 0° to 360° | Uses symmetry about 180° | AS | 160°, 200°. Print right; a label on the sketch is wrong (CD-3) |
 | C10 WE10.3 | p5-6 | sin x = 0.4 | Values of cos(90 − x) and cos(90 + x) | Degree signs omitted | Unit circle with a second point | AS | 0.4 and −0.4. Print right |
-| C10 Ex10A Q2 | p7 | sin 90°, sin 360°, cos 0°, cos(−180°), sin(−90°), cos 450° | Values from the graphs | Degrees | Read intercepts, maxima and minima | GCSE (J) | 1, 0, 1, −1, −1, 0 |
+| C10 Ex10A Q2 | p7 | sin 90°, sin 360°, cos 0°, cos(−180°), sin(−90°), cos 450° | Values from the graphs | Degrees | Read intercepts, maxima and minima | AS (J) † | 1, 0, 1, −1, −1, 0 |
 | C10 Ex10A Q3 | p7 | cos 40° = 0.766 | cos 400°, cos 320°, cos(−220°), cos 140° | No calculator implied | Period and symmetry of cosine | AS | 0.766, 0.766, −0.766, −0.766 |
 | C10 Ex10A Q4 | p7 | sin 130° = 0.766 | sin 490°, sin 50°, sin(−130°), sin 230° | No calculator implied | Period and symmetry of sine, from an obtuse starting value | AS | 0.766, 0.766, −0.766, −0.766 |
 | C10 Ex10A Q5 | p7 | y = sin x and y = cos x | Sketch each on two given intervals | 0° to 180° and 90° to 360° (sin); −180° to 180° and 0° to 270° (cos) | Part-intervals, not a full period | GCSE (J) | sin: arch from 0 to 0 through (90°, 1); from (90°, 1) down through 180° to (270°, −1) and up to (360°, 0). cos: (−180°, −1), (0, 1), (180°, −1); (0, 1) to (180°, −1) to (270°, 0) |
@@ -48,7 +48,7 @@ Rows: C10 16 (total 16).
 | C10 Ex10B Q5 | p8 | tan(x + 360°) − tan(180° − x) | Simplify | - | Sign change under subtraction | AS | 2 tan x |
 | C10 Ex10B Q7 | p8 | tan x = t; tan(360° − x)/tan(270° − x) | Express in t | - | Two relations combined | AS | −t² |
 | C10 MP10 Q1 | p29 | cos(x + 180°) = a | cos x (multiple choice) | - | One symmetry relation | AS | B: −a |
-| C10 MP10 Q9 | p29 | Graph of y = a sin(bx) with maximum at (2, 5) | Find a and b | Units of x not stated | Read amplitude and period from one point | AS (J) | a = 5; b = 45 in degrees (π/4 if radians) |
+| C10 MP10 Q9 | p29 | Graph of y = a sin(bx) with maximum at (2, 5) | Find a and b | Units of x not stated | Read amplitude and period from one point | AS (J) † | a = 5; b = 45 in degrees (π/4 if radians) |
 
 ### Identities: values of other ratios, rewriting, simplifying
 
@@ -89,7 +89,7 @@ Rows: C10 18 (total 18).
 | C10 Ex10D Q2 | p15 | Twelve equations in sin, cos, tan with exact values, positive and negative | All x | 0° to 360° | Exact values, all quadrants | AS † | 30, 150; 45, 135; 60, 300; 30, 330; 45, 225; 60, 240; 240, 300; 210, 330; 135, 225; 180; 150, 330; 135, 315 |
 | C10 Ex10D Q3 | p15 | sin x = 0.45, 0.7; cos x = −0.75, −0.2; tan θ = 1/3, 4/3; sin t = −2/3, −1/4 | Solve | Four different intervals, up to 720° or from −180°; 1 d.p. | Interval varies; two letters | AS | 26.7, 153.3; 44.4, 135.6; ±138.6; ±101.5; 18.4, 198.4, 378.4, 558.4; 53.1, 233.1, 413.1, 593.1; −138.2, −41.8, 221.8, 318.2; −165.5, −14.5, 194.5, 345.5 |
 | C10 Ex10D Q4 | p15 | 2sin θ + 1 = 1.2; 4sin x + 3 = 2; 3cos x − 1 = 1/3; 5cos x + 2 = 4.7; 3tan t − 1 = 4; 5tan t − 3 = 8 | Solve | Strict intervals, three different | Rearrange first | AS | 5.7, 174.3; −14.5, 194.5; 63.6, 296.4; 57.3, 302.7; −121.0, 59.0; 65.6, 245.6 |
-| C10 Ex10D Q5 | p15 | 2sin x + 1 = 0 | All x | −180° to 180° | Both solutions negative | AS | −150°, −30° |
+| C10 Ex10D Q5 | p15 | 2sin x + 1 = 0 | All x | −180° to 180° | Both solutions negative | AS † | −150°, −30° |
 | C10 Ex10D Q6 | p15 | 3tan x + 5 = 0 | Solve | 0 to 360 | Negative tangent in a positive interval | AS | 121.0, 301.0 |
 | C10 Ex10D Q7 | p15 | 2cos x = √3 | Solve | [−360°, 360°] | Two full turns | AS † | ±30°, ±330° |
 | C10 WE10.17 | p25 | sin θ + √3 cos θ = 0 | Solve | −360° < θ < 360° | Divide to get tan; nothing is squared | AS † | −240, −60, 120, 300. Print right |
@@ -106,10 +106,10 @@ Rows: C10 19 (total 19).
 |---|---|---|---|---|---|---|---|
 | C10 D4 | p16 | sin x = 0.6 and sin 2x = 0.6 | Worked text: count the solutions from the graphs | 0° to 360° | Why 2x doubles the number of roots | AS | Right: two, then four |
 | C10 WE10.10 | p16-17 | 3sin 2x + 1 = 0 | Solve | [0°, 360°], 3 s.f. | Substitute A = 2x, widen to 720° | AS | 99.7, 170, 280, 350. Final list right; two lines of working and a graph label are wrong (CD-6) |
-| C10 WIO10 | p18 | tan 3x = 1 with three offered solutions | Choose the right one and name the errors | −180° < x < 180° | Errors: interval not widened; period added after dividing by 3 | AS | C is right: −165, −105, −45, 15, 75, 135. One line of C has a sign slip (CD-7) |
+| C10 WIO10 | p18 | tan 3x = 1 with three offered solutions | Choose the right one and name the errors | −180° < x < 180° | Errors: A does not widen the interval; B adds the period after dividing by 3 | AS † | C is right: −165, −105, −45, 15, 75, 135. One line of C has a sign slip (CD-7) |
 | C10 WE10.11 | p18-19 | 3cos(2x + 10°) = 2 | Solve | −180° to 180°, 1 d.p. | Shift and stretch together | AS | −160.9, −29.1, 19.1, 150.9. Working right; the sketch is wrong (CD-8) |
 | C10 WE10.12 | p19-20 | 3tan(θ/2 − 30°) = √3 | Solve | 0° to 720° | Half angle with shift; exact | AS † | 120°, 480°. Print right |
-| C10 Ex10E Q1 | p20 | sin 2x = 0.7; sin 3x = −0.2; cos 3x = −0.4; cos 4x = 1; tan 4x = 1.5; tan 2x = −2 | Solve | 0° to 360°, 3 s.f. | Multiple angles, up to eight roots | AS | 22.2, 67.8, 202, 248; 63.8, 116, 184, 236, 304, 356; 37.9, 82.1, 158, 202, 278, 322; 0, 90, 180, 270, 360; 14.1, 59.1, 104, 149, 194, 239, 284, 329; 58.3, 148, 238, 328 |
+| C10 Ex10E Q1 | p20 | sin 2x = 0.7; sin 3x = −0.2; cos 3x = −0.4; cos 4x = 1; tan 4x = 1.5; tan 2x = −2 | Solve | 0° to 360°, 3 s.f. | Multiple angles, up to eight roots | AS † | 22.2, 67.8, 202, 248; 63.8, 116, 184, 236, 304, 356; 37.9, 82.1, 158, 202, 278, 322; 0, 90, 180, 270, 360; 14.1, 59.1, 104, 149, 194, 239, 284, 329; 58.3, 148, 238, 328 |
 | C10 Ex10E Q2 | p20 | sin(θ + 40°), sin(θ − 25°), cos(θ − 50°), cos(θ + 10°), tan(θ − 45°), tan(θ + 60°) set equal to constants | Solve | −180° to 180°, 3 s.f. | Shifted arguments | AS | −25.5, 126; −106, −23.6; −156, −104; −82.5, 62.5; −71.6, 108; −132, 48.4 |
 | C10 Ex10E Q3 | p20 | tan 3x = √3 | Exact solutions | 0° < x < 180° | Exact multiple angle | AS † | 20°, 80°, 140° |
 | C10 Ex10E Q4 | p20 | 2cos 2x + 1 = 0 | Solve | [−180, 180] | Rearrange then multiple angle | AS † | ±60°, ±120° |
@@ -130,43 +130,43 @@ Rows: C10 37 (total 37).
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| C10 Ex10D Q8 | p15 | sin θ (3cos θ − 2) = 0 | All θ | 0° to 360° | Already factorised; ends count | AS | 0, 48.2, 180, 311.8, 360 |
-| C10 Ex10D Q9 | p15 | (tan x + 1)(5sin x − 2) = 0 | Solve | [−360°, 360°] | Two functions, two turns: eight roots | AS | −336.4, −225, −203.6, −45, 23.6, 135, 156.4, 315 |
+| C10 Ex10D Q8 | p15 | sin θ (3cos θ − 2) = 0 | All θ | 0° to 360° | Already factorised; ends count | AS † | 0, 48.2, 180, 311.8, 360 |
+| C10 Ex10D Q9 | p15 | (tan x + 1)(5sin x − 2) = 0 | Solve | [−360°, 360°] | Two functions, two turns: eight roots | AS † | −336.4, −225, −203.6, −45, 23.6, 135, 156.4, 315 |
 | C10 WE10.13 | p21 | cos²θ = 4/9 | Solve | [0°, 360°], 1 d.p. | Keep both square roots | AS | 48.2, 131.8, 228.2, 311.8. Print right |
 | C10 WE10.14 | p22 | 3sin²x − 5sin x + 1 = 0 | Solve | 0° < x < 360° | Formula; one root impossible | AS | 13.4°, 167°. Print right |
-| C10 WE10.15 | p22-23 | 3sin x cos x = 2sin x | Solve | −180° to 180° | Factorise, do not divide by sin x | AS | −180, −48.2, 0, 48.2, 180. Print right |
+| C10 WE10.15 | p22-23 | 3sin x cos x = 2sin x | Solve | −180° to 180° | Factorise, do not divide by sin x | AS † | −180, −48.2, 0, 48.2, 180. Print right |
 | C10 Ex10F Q1a | p23 | 3sin²x = 2; 3tan²x = 5 | Solve | 0° to 360°, 3 s.f. | Square root, two signs | AS | 54.7, 125, 235, 305; 52.2, 128, 232, 308 |
-| C10 Ex10F Q1b-c | p23 | tan²x − tan x − 6 = 0; 3cos²x + cos x − 2 = 0; 4cos²x − 11cos x + 6 = 0; 5sin²x + 6sin x − 8 = 0 | Solve | 0° to 360°, 3 s.f. | Factorise; some factors give no root | AS | 71.6, 117, 252, 297; 48.2, 180, 312; 41.4, 319; 53.1, 127 |
-| C10 Ex10F Q1d | p23 | 3sin²x + sin x = 0; 4tan²x + 5tan x = 0 | Solve | 0° to 360°, 3 s.f. | Common factor; ends of the interval count | AS | 0, 180, 199, 341, 360; 0, 129, 180, 309, 360 |
-| C10 Ex10F Q2 | p23 | 2sin θ − 5sin θ cos θ = 0; 4cos θ + 5sin θ cos θ = 0; 4sin θ cos θ = cos θ; 3sin θ = 5sin θ cos θ | Solve | −180° to 180°, 3 s.f. | Factorise, never cancel | AS | 0, ±66.4, ±180; ±90, −127, −53.1; ±90, 14.5, 166; 0, ±53.1, ±180 |
+| C10 Ex10F Q1b-c | p23 | tan²x − tan x − 6 = 0; 3cos²x + cos x − 2 = 0; 4cos²x − 11cos x + 6 = 0; 5sin²x + 6sin x − 8 = 0 | Solve | 0° to 360°, 3 s.f. | Factorise; some factors give no root | AS † | 71.6, 117, 252, 297; 48.2, 180, 312; 41.4, 319; 53.1, 127 |
+| C10 Ex10F Q1d | p23 | 3sin²x + sin x = 0; 4tan²x + 5tan x = 0 | Solve | 0° to 360°, 3 s.f. | Common factor; ends of the interval count | AS † | 0, 180, 199, 341, 360; 0, 129, 180, 309, 360 |
+| C10 Ex10F Q2 | p23 | 2sin θ − 5sin θ cos θ = 0; 4cos θ + 5sin θ cos θ = 0; 4sin θ cos θ = cos θ; 3sin θ = 5sin θ cos θ | Solve | −180° to 180°, 3 s.f. | Factorise, never cancel | AS † | 0, ±66.4, ±180; ±90, −127, −53.1; ±90, 14.5, 166; 0, ±53.1, ±180 |
 | C10 Ex10F Q3 | p24 | 2sin x cos x = cos x | All x | (−360°, 360°) | Eight roots over two turns | AS † | −330, −270, −210, −90, 30, 90, 150, 270 |
 | C10 Ex10F Q4a | p24 | 2sin²x − 3sin x = 2 | Exact value of sin x | - | Reject the value beyond 1 | AS | sin x = −1/2 |
 | C10 Ex10F Q4b | p24 | The same | Hence solve | 0 < x < 360° | Hence step | AS † | 210°, 330° |
 | C10 Ex10F Q5 | p24 | tan²x = tan x + 12 | Solve | −180° to 180°, 1 d.p. | Rearrange to a quadratic in tan | AS | −104.0, −71.6, 76.0, 108.4 |
-| C10 Ex10F Q6 | p24 | 2sin 2θ = √3 sin 2θ cos 2θ | All θ | 0° < θ < 360° | Factorise sin 2θ; the other factor is impossible | AS (J) | 90, 180, 270 (cos 2θ = 2/√3 gives nothing) |
+| C10 Ex10F Q6 | p24 | 2sin 2θ = √3 sin 2θ cos 2θ | All θ | 0° < θ < 360° | Factorise sin 2θ; the other factor is impossible | AS (J) † | 90, 180, 270 (cos 2θ = 2/√3 gives nothing) |
 | C10 Ex10F Q7 | p24 | 3cos²3x + 7cos 3x + 2 = 0 | Solve | [0°, 180°] | Quadratic in a multiple angle | AS | 36.5, 83.5, 156.5 |
 | C10 WE10.16 | p24 | 2sin²θ + 3cos θ = 1 | All θ | [−180°, 180°] | Swap sin² for 1 − cos² | AS | ±106°. Print right |
-| C10 WE10.18 | p25-26 | 4sin 2x = tan 2x | Solve | 0° to 180° | tan as sin over cos, then factorise | AS | 0, 37.8, 90, 142, 180. Roots right; two side notes are wrong (CD-9) |
-| C10 Ex10G Q2 | p27 | Four equations mixing sin²x and cos²x with a constant | Solve with sin² + cos² = 1 | [0°, 360°] | One substitution then a square root | AS | 45, 135, 225, 315; 54.7, 125.3, 234.7, 305.3; 45, 135, 225, 315; 0, 180, 360 |
+| C10 WE10.18 | p25-26 | 4sin 2x = tan 2x | Solve | 0° to 180° | tan as sin over cos, then factorise | AS † | 0, 37.8, 90, 142, 180. Roots right; two side notes are wrong (CD-9) |
+| C10 Ex10G Q2 | p27 | Four equations mixing sin²x and cos²x with a constant | Solve with sin² + cos² = 1 | [0°, 360°] | One substitution then a square root | AS † | 45, 135, 225, 315; 54.7, 125.3, 234.7, 305.3; 45, 135, 225, 315; 0, 180, 360 |
 | C10 Ex10G Q5 | p27 | sin x + sin²x/cos x = 0 | Solve | 0° to 360° | Multiply by cos x, factorise | AS † | 0, 135, 180, 315, 360 |
-| C10 Ex10G Q6 | p27 | sin x tan x = sin²x | Solve | −180° to 180° | Factorise; do not cancel sin x | AS | −180, 0, 180 |
+| C10 Ex10G Q6 | p27 | sin x tan x = sin²x | Solve | −180° to 180° | Factorise; do not cancel sin x | AS † | −180, 0, 180 |
 | C10 Ex10G Q7 | p27 | 5sin²θ = 4cos²θ | Solve | −180° to 180°, 0.1° | Divide to tan², two signs | AS | ±41.8, ±138.2 |
 | C10 Ex10G Q8 | p27 | 2cos²t − sin t − 1 = 0 | Solve | 0° to 360° | Quadratic in sin t | AS † | 30, 150, 270 |
 | C10 Ex10G Q9 | p27 | 4cos²x − 5sin x − 5 = 0 | All x | −180° < x < 180° | Quadratic in sin x | AS † | −165.5, −90, −14.5 |
 | C10 Ex10G Q10a | p27 | cos²t + 5cos t = 2sin²t | Exact cos t | - | One root rejected | AS | cos t = 1/3 |
 | C10 Ex10G Q10b | p27 | The same | Hence solve | No interval printed (CD-11) | Cannot list roots without an interval | AS | All roots: t = ±70.5° + 360°n; in 0° to 360°: 70.5, 289.5 |
 | C10 Ex10G Q11a | p27 | 6sin²x + cos x = 4 | Exact values of cos x | Interval printed for t, not x (CD-10) | Two valid values | AS | 2/3 and −1/2 |
-| C10 Ex10G Q11b | p27 | The same | Hence solve | 0° to 360°, 3 s.f. | Four roots | AS | 48.2, 120, 240, 312 |
-| C10 Ex10G Q12b | p27 | The same | Hence solve | −180° < x < 180° | Quadratic in tan | AS | −153.4, −135, 26.6, 45 |
+| C10 Ex10G Q11b | p27 | The same | Hence solve | 0° to 360°, 3 s.f. | Four roots | AS † | 48.2, 120, 240, 312 |
+| C10 Ex10G Q12b | p27 | The same | Hence solve | −180° < x < 180° | Quadratic in tan | AS † | −153.4, −135, 26.6, 45 |
 | C10 MP10 Q5 | p29 | 7sin²θ = 9cos²θ | Solve | −180° to 180°, 3 s.f. | tan², two signs | AS | ±48.6, ±131 |
 | C10 MP10 Q7b | p29 | The same | Hence solve | [0°, 360°] | Common factor | AS † | 90, 120, 240, 270 |
-| C10 MP10 Q10 | p29 | 6sin²x + cos x = 4 | Solve | 0° to 360°, 3 s.f. | Same equation as Ex10G Q11 | AS | 48.2, 120, 240, 312 |
+| C10 MP10 Q10 | p29 | 6sin²x + cos x = 4 | Solve | 0° to 360°, 3 s.f. | Same equation as Ex10G Q11 | AS † | 48.2, 120, 240, 312 |
 | C10 MP10 Q13 | p30 | 6cos²2x = sin 2x + 4 | All x | −90° < x < 90° | Quadratic in sin 2x | AS † | −69.1, −20.9, 15, 75 |
 | C10 MP10 Q14a | p30 | 4x² − kx + 1 = 0 has a repeated root | Find k | - | Discriminant; two values despite "the value" (CD-12) | AS | k = ±4 |
 | C10 MP10 Q14c-i | p30 | f(θ) = 4cos²θ − 4cos θ + 1 | Number of values of cos θ giving zero | k = 4 | Repeated root | AS | One (cos θ = 1/2) |
 | C10 MP10 Q14c-ii | p30 | The same | All θ | [−360°, 360°] | From the single value | AS † | ±60, ±300 |
 | C10 MP10 Q14c-iii | p30 | x = 1 solves 4x² − kx + 1 = 0 | Find k | - | Substitute a root | AS | k = 5 |
-| C10 MP10 Q14c-iv | p30 | f with k = 5 | Number of solutions of f(θ) = 0 | No interval printed for this part (CD-12) | cos θ = 1 or 1/4 | AS | Infinitely many; on [−360°, 360°] as in c(ii): 7 |
+| C10 MP10 Q14c-iv | p30 | f with k = 5 | Number of solutions of f(θ) = 0 | No interval printed for this part (CD-12) | cos θ = 1 or 1/4 | AS † | Infinitely many; on [−360°, 360°] as in c(ii): 7 |
 
 ### Proofs, derivations, show-that and reasoning
 
@@ -176,7 +176,7 @@ Rows: C10 12 (total 12).
 |---|---|---|---|---|---|---|---|
 | C10 Ex10A Q7 | p7 | cos(180° + x) + cos(180° − x) = k cos x | Prove, finding k | - | Two symmetry relations | AS (J) | k = −2 |
 | C10 Ex10A Q8 | p7 | cos x = a; sin(x − 90°) = ka | Show, finding k | - | Shift relation between sine and cosine | AS (J) | sin(x − 90°) = −cos x, so k = −1 |
-| C10 D2 | p7-8 | tan x defined as sin x / cos x | Worked derivation: agrees with opposite over adjacent | Acute angle in a right triangle | Links the new definition to GCSE | GCSE (J) | Right: (o/h)/(a/h) = o/a |
+| C10 D2 | p7-8 | tan x defined as sin x / cos x | Worked derivation: agrees with opposite over adjacent | Acute angle in a right triangle | Links the new definition to GCSE | AS (J) | Right: (o/h)/(a/h) = o/a |
 | C10 D1 | p9 | Point P on the unit circle | Worked derivation of sin²x + cos²x ≡ 1 | Pythagoras in the triangle OAP | Proof of the main identity | AS | Right. The identity sign prints as a small ring (CD-1) |
 | C10 Ex10C Q12 | p11 | 2tan²2x − 2/cos²2x = k | Show, stating k | Printed for all x; fails where cos 2x = 0 | Argument 2x, no double-angle formula needed | AS (J) | k = −2 |
 | C10 Ex10D Q10 | p15 | tan⁻¹x compared with sin⁻¹x / cos⁻¹x | Disprove by counterexample | - | Inverse notation is not a power | AS (J) † | x = 0.5: tan⁻¹ gives 26.6°, the quotient is 30/60 = 0.5 |
@@ -223,8 +223,8 @@ Rows: C11 3 (total 3).
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
 | C11 MP11 Q5a | p16 | AB = 6, BC = 15 cm, angle A = 150° | Show θ = angle C is 11.5° | Nearest 0.1°; marked as an AQA 2010 question | Show-that with the sine rule | GCSE (J) | sin θ = 0.2, θ = 11.54° |
-| C11 MP11 Q12b | p18 | BC = MB | Show cos θ = 3x/20 | - | Equate two cosine-rule expressions | AS (J) | Holds |
-| C11 MP11 Q14a | p18 | AB = 5, BC = 10, CA = x, angle A = θ | Show x² − 20x cos θ + 75 = 0 | The printed result does not follow (CD-21) | Cosine rule rearranged | AS (J) | The data give x² − 10x cos θ − 75 = 0. The printed form needs AB = 10, BC = 5 |
+| C11 MP11 Q12b | p18 | BC = MB | Show cos θ = 3x/20 | - | Equate two cosine-rule expressions | GCSE (J) | Holds |
+| C11 MP11 Q14a | p18 | AB = 5, BC = 10, CA = x, angle A = θ | Show x² − 20x cos θ + 75 = 0 | The printed result does not follow (CD-21) | Cosine rule rearranged | GCSE (J) | The data give x² − 10x cos θ − 75 = 0. The printed form needs AB = 10, BC = 5 |
 
 ### Sine rule, including the ambiguous case
 
@@ -236,7 +236,7 @@ Rows: C11 14 (total 14).
 | C11 WE11.2 | p3 | Sides 14 and 17 cm, angle 67° opposite the 17 | Find θ opposite the 14 | - | Sine rule for an angle; one solution | GCSE | 49.3°. Print right |
 | C11 D1 | p3 | The triangle of WE11.2 | Worked discussion: third angle, and why 130.7° is rejected | Angle sum | First look at the ambiguous case | AS | 63.7°; one triangle only. Right |
 | C11 WE11.3 | p4 | Sides 14 and 17 cm, angle 47° opposite the 14 | Find θ opposite the 17 | Nearest degree | Ambiguous case: two triangles | AS | 63° or 117°. Print right |
-| C11 WIO11.1 | p5 | AB = 10, AC = 12 cm, angle B = 70°; three offered solutions | Choose the right one and name the errors | - | Errors: sides paired wrongly; second angle not tested | AS | Solution 1 is right: C = 51.5° only |
+| C11 WIO11.1 | p5 | AB = 10, AC = 12 cm, angle B = 70°; three offered solutions | Choose the right one and name the errors | - | Errors: solution 2 pairs the sides wrongly; solution 3 does not test the second angle and keeps 128° | AS | Solution 1 is right: C = 51.5° only |
 | C11 Ex11A Q1 | p5 | Four triangles, two angles and one side | Find the lettered sides | From diagrams | Including an obtuse angle | GCSE | x = 6.04, y = 14.4, a = 10.6, b = 23.3 cm |
 | C11 Ex11A Q2 | p6 | Six triangles, two sides and a non-included angle | Find the lettered angles, testing for two answers | From diagrams | Two of the six are ambiguous; one needs the angle sum | AS | x = 49.7; y = 59.2; z = 74.6 or 105.4; w = 62.0 or 118.0; a = 50.9; b = 54.4 (degrees) |
 | C11 Ex11A Q3 | p6 | Angle B = 130°, AC = 12.8 cm, BC = 6 cm | Find all other sides and angles | - | Obtuse given angle, one triangle | GCSE (J) | A = 21.0°, C = 29.0°, AB = 8.09 cm |
@@ -260,17 +260,17 @@ Rows: C11 18 (total 18).
 | C11 Ex11B Q1 | p10 | Four triangles, two sides and the included angle | Find the third sides | Two diagrams have no letter (CD-17) | Acute and obtuse included angles | GCSE | 5.37, 3.44, 8.00, 11.3 cm |
 | C11 Ex11B Q2 | p11 | Four triangles, three sides | Find the lettered angles | From diagrams | Some obtuse | GCSE | A = 60.6°, B = 120°, C = 81.5°, D = 99.9° |
 | C11 Ex11B Q3 | p11 | PQR with sides 8, 12, 7; ABC with sides 4.5, 6.2, 3.7 | Largest angle of the first, smallest of the second | - | Choose the side first | GCSE | 106.1°; 36.2° |
-| C11 Ex11B Q7 | p12 | AB = x − 3, BC = x + 3, AC = 8, angle A = 60° | Find x | - | Algebraic sides; the square terms cancel | GCSE (J) | x = 4.4 |
-| C11 Ex11B Q8 | p12 | Longest side 3x − 2, others x − 2 and x + 2, largest angle 120° | Find x | - | Algebraic sides | GCSE (J) | No valid x: the equation gives x = 0 or 2 and x = 2 makes a side zero (CD-18) |
-| C11 Ex11B Q9 | p12 | KL = 4, LM = 7 cm, angle K = 45° | Exact KM | - | Quadratic with one positive root, surds | GCSE (J) | 2√2 + √41 cm |
+| C11 Ex11B Q7 | p12 | AB = x − 3, BC = x + 3, AC = 8, angle A = 60° | Find x | - | Algebraic sides; the square terms cancel | GCSE (J) † | x = 4.4 |
+| C11 Ex11B Q8 | p12 | Longest side 3x − 2, others x − 2 and x + 2, largest angle 120° | Find x | - | Algebraic sides | AS (J) † | No valid x: the equation gives x = 0 or 2 and x = 2 makes a side zero (CD-18) |
+| C11 Ex11B Q9 | p12 | KL = 4, LM = 7 cm, angle K = 45° | Exact KM | - | Quadratic with one positive root, surds | GCSE (J) † | 2√2 + √41 cm |
 | C11 Ex11C Q3 (side) | p14 | LM = 12, MN = 7 cm, angle M = 135° | Find LN | - | Side first | GCSE | 17.7 cm |
 | C11 MP11 Q6b | p17 | The same | Length AB | 2 s.f. | Cosine rule with the obtuse angle | GCSE (J) | 9.7 cm |
-| C11 MP11 Q8 | p17 | AB = 2√3, AC = 10, angle A = 150° | Exact BC | - | Surd arithmetic | GCSE (J) † | 2√43 |
+| C11 MP11 Q8 | p17 | AB = 2√3, AC = 10, angle A = 150° | Exact BC | - | Surd arithmetic | AS (J) † | 2√43 |
 | C11 MP11 Q10a | p17 | Sides 10, 8, 7 cm | Exact cos B | - | Fraction | GCSE | 23/32 |
 | C11 MP11 Q12a | p18 | AB = 5, AC = x, angle A = θ, M the midpoint of AC | MB² in x and θ | Cosine rule | Letters only | GCSE (J) | 25 + x²/4 − 5x cos θ |
 | C11 MP11 Q12c | p18 | x = 5 | Find θ with MB = BC | - | Substitute | GCSE (J) | 41.4° |
 | C11 MP11 Q14b | p18 | The printed equation | Range of cos θ giving real roots | Discriminant | Uses the discriminant | AS | For the printed equation: cos θ ≥ √3/2 or ≤ −√3/2. For the data as given: all θ |
-| C11 MP11 Q14c | p18 | The same | Set of θ for which the triangle exists | Hence | Positive roots only | AS (J) | With AB = 10, BC = 5: 0° < θ ≤ 30°. With the printed data every θ from 0° to 180° works |
+| C11 MP11 Q14c | p18 | The same | Set of θ for which the triangle exists | Hence | Positive roots only | AS (J) † | With AB = 10, BC = 5: 0° < θ ≤ 30°. With the printed data every θ from 0° to 180° works |
 
 ### Area of a triangle
 
@@ -284,11 +284,11 @@ Rows: C11 17 (total 17).
 | C11 Ex11C Q2 | p14 | Two sides and the area (95 cm², 24 cm²) | Two possible values of each angle | From diagrams | Area formula backwards | AS (J) | 81.7° or 98.3°; 60.9° or 119.1° |
 | C11 Ex11C Q3 (area) | p14 | The same | Find the area | - | Area from the same data | GCSE | 29.7 cm² |
 | C11 Ex11C Q4 | p14 | Equilateral triangle of area 25√3 cm² | Side length | - | Area formula with sin 60° | GCSE † | 10 cm |
-| C11 Ex11C Q5 | p14 | Sides x + 3 and x, angle 150°, area 10 | Find x | - | Quadratic from the area | GCSE (J) | x = 5 |
-| C11 Ex11C Q6 | p15 | Sides 2x − 3 and x + 4, angle 120°, area 39√3 | Find x | - | Surds cancel to a quadratic | GCSE (J) † | x = 8 |
+| C11 Ex11C Q5 | p14 | Sides x + 3 and x, angle 150°, area 10 | Find x | - | Quadratic from the area | AS (J) † | x = 5 |
+| C11 Ex11C Q6 | p15 | Sides 2x − 3 and x + 4, angle 120°, area 39√3 | Find x | - | Surds cancel to a quadratic | AS (J) † | x = 8 |
 | C11 Ex11C Q7 | p15 | PQ = 8, RQ = 7 cm, angle P = 60° | Exact difference of the two areas | - | Ambiguous case through to area | AS † | PR = 3 or 5; areas 6√3, 10√3; difference 4√3 cm² |
-| C11 MP11 Q1 | p16 | Two triangles of equal area: sides x, x at 30°; x − 2, x + 3 at 150° | Find x (multiple choice) | - | sin 30° = sin 150° | GCSE (J) † | D: 6 |
-| C11 MP11 Q3 | p16 | Sides x and x + 2, angle 30°, area 12 cm² | Find x | - | Quadratic, one root rejected | GCSE | x = 6 |
+| C11 MP11 Q1 | p16 | Two triangles of equal area: sides x, x at 30°; x − 2, x + 3 at 150° | Find x (multiple choice) | - | sin 30° = sin 150° | AS (J) † | D: 6 |
+| C11 MP11 Q3 | p16 | Sides x and x + 2, angle 30°, area 12 cm² | Find x | - | Quadratic, one root rejected | GCSE † | x = 6 |
 | C11 MP11 Q5b | p16 | The same | Area | 3 s.f. | Third angle first | GCSE | 14.3 cm² |
 | C11 MP11 Q6a | p17 | AC = 5, BC = 6, area 12.5 cm², angle ACB obtuse | Find angle ACB | 0.1°; marked as an AQA 2013 question; diagram disagrees (CD-19) | Choose the obtuse value | AS (J) | 123.6° from the words |
 | C11 MP11 Q7 | p17 | Angles 45° and 60°, side 10 opposite the 45° | Exact area (multiple choice) | - | Needs sin 75° or a split into two right triangles | AS (J) † | C: (25/2)(3 + √3) |
