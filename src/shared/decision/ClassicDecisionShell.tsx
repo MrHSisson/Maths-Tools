@@ -21,7 +21,7 @@ import { generateSeeded, generateFromSeed, replaySeeded } from "../seededGenerat
 import { PinButton } from "../components/PinButton";
 import { STAGE_H } from "./layout";
 import { printSheets } from "./printExam";
-import { skillPrintFigure } from "./skillPrintFigure";
+import { skillPrintFigure, skillPrintWorking } from "./skillPrintFigure";
 import { usePrintBasket, decisionRecipe, hasBasketPrint } from "./usePrintBasket";
 import { savedId } from "../savedLists";
 import { useLayoutMode } from "../layoutMode";
@@ -496,7 +496,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     const skillQuestions = await Promise.all(skillProblems.map(async (pr) => ({
       prompt: pr.prompt, answer: pr.answer?.text ?? "", space: sp ? ("l" as const) : roomFor(pr.dim?.kind),
       figure: await html(sp?.figure ? sp.figure(pr) : skillPrintFigure(pr, renderCanvas)),
-      working: sp?.working ? await html(sp.working(pr, solve ? solve(pr) : [])) : undefined,
+      working: await html(sp?.working ? sp.working(pr, solve ? solve(pr) : []) : skillPrintWorking(solve ? solve(pr) : [])),
     })));
     const skill = skillProblems.length ? { title: config.pageTitle, subtitle, layout: { perPage: !!sp?.perPage, fill: !!sp?.fill, space: sp?.noBox ? ("none" as const) : sp?.dots ? ("dots" as const) : ("auto" as const) }, questions: skillQuestions } : null;
     let inputs: Parameters<typeof printSheets>[0] = [];

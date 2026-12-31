@@ -9,7 +9,7 @@ import { useRecentQuestions, questionFingerprint } from "../recentQuestions";
 import { PinButton } from "../components/PinButton";
 import { usePrintBasket, decisionRecipe, hasBasketPrint } from "../decision/usePrintBasket";
 import { printSheets } from "../decision/printExam";
-import { skillPrintFigure } from "../decision/skillPrintFigure";
+import { skillPrintFigure, skillPrintWorking } from "../decision/skillPrintFigure";
 import { printCpaSheets } from "../decision/printCpa";
 import { examPrintInputs } from "../decision/examPrintInputs";
 import { savedId } from "../savedLists";
@@ -176,7 +176,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     const questions = await Promise.all(skillQs.map(async (x) => ({
       prompt: x.prompt, answer: x.answer?.text ?? "", space: "l" as const,
       figure: await html(sp?.figure ? sp.figure(x) : skillPrintFigure(x, renderCanvas)),
-      working: sp?.working ? await html(sp.working(x, solve(x))) : undefined,
+      working: await html(sp?.working ? sp.working(x, solve(x)) : skillPrintWorking(solve(x))),
     })));
     const skill = skillQs.length ? { title: config.pageTitle, subtitle, layout: { perPage: !!sp?.perPage, fill: !!sp?.fill, space: sp?.noBox ? ("none" as const) : sp?.dots ? ("dots" as const) : ("auto" as const) }, questions } : null;
     const inputs = exam.length ? await examPrintInputs(exam, renderCanvas, config.pageTitle, subtitle) : [];
