@@ -609,6 +609,16 @@
    ]
   },
   {
+   "title": "View site as",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "For seeing what a visitor sees without logging out. Logged in, the landing page menu and each tool's menu have **Admin | Public**. Public hides everything that needs admin; the amber dot on the landing menu stays, and the menu switches back. Kept on this device."
+    }
+   ]
+  },
+  {
    "title": "Bigger screen preview",
    "level": 3,
    "blocks": [
