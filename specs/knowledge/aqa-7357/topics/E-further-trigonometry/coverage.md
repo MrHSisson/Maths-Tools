@@ -43,3 +43,13 @@ Doubtful signs, brackets, ranges and labels were zoomed at 170 to 220 dpi.
 - The S8 file has no mark scheme for Q8 13(ii) or Q14.
 - Q6 p2 is a damaged scan (lost minus, ≡ and = signs); the statements were read with the help of S6.
 - The groupings by main ask are judgements (J), and a row with two skills sits in one group only.
+
+## Synthesis
+
+The writer of [roadmap.md](roadmap.md), [catalogues.md](catalogues.md) and [guide.md](guide.md) was a second agent. This was not an audit.
+
+- All 69 pages were viewed again at 90 dpi, with zooms on H6 p2 and C2 p4, and pages behind figures, vocabulary and rules were viewed once more.
+- The eight SHA-256 starts matched.
+- Row results were spot-recomputed by hand, not all of them; no wrong result was found among those tried.
+- The formulas and exact values added in the synthesis were checked numerically.
+- Counts, the placing of all 323 rows in one question style each, and the defect codes listed in catalogues 8 were checked by script. The styles and the degree or radian tags are this writer's judgement.
