@@ -33,3 +33,7 @@ Read all 22 pages (SHA-256 0b81ed055ef4033a). This replaces "not yet read" above
 | Exercise 16.1 question 18 (printed 366–367) | P(X = r) = 0.2 on its own line, then k(4r − r²) | P(X = 0) = 0.2 (then k = 0.08) |
 | Printed 360 | Refers to table 16.15 for two-dice scores | Table 16.7 |
 | Printed 361 and 363 | Two examples both numbered 16.8 | Numbering slip |
+
+## Hodder Year 1 exam practice, chapter 16
+
+13 questions read as text only; **no figures or mark schemes**. They cover single and combined events, expected frequency, selections without replacement, at least one, set notation, a sample space distribution and showing two events are not independent.
