@@ -16,3 +16,7 @@
 ## Coverage
 
 Read as page images: C all 25, H all 19, Q all 3; S all 6, which hold the worked solutions for 1–11 and the mark scheme for 1–9; the mark scheme for 10–11 is not in the supplied pages. Not read: support and extension sheets, "Focus on" pages, answers, any AQA paper. Exercise answers were not supplied, so exercise questions are unchecked. One reading, not an audit.
+
+## Cambridge Year 1 chapter 21, section 1 (added)
+
+Read as part of the whole chapter (21 pages, SHA-256 8774c913458e98ab). It gives the groundwork for this topic: mutually exclusive events add (key point 21.1), independent events multiply (21.2), complement (21.3), "at least one" by complement (WE21.4), and two tables with equal margins but different overlap to motivate conditional probability. Exercise 21A covers these with a two-way table and dependence checks. No printed errors noticed. Hodder's Year 1 probability chapter (16) is not yet read.

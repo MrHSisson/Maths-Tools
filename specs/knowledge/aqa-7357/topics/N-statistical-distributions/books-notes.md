@@ -21,3 +21,15 @@
 ## Coverage
 
 Read as page images: C all 31, H all 25, Q all 3, S all 10. Not read: support and extension sheets, "Focus on" pages, answers, any AQA paper. Exercise answers were not supplied, so exercise questions are unchecked. Worked examples were checked numerically where a number is printed, not line by line. One reading, not an audit.
+
+## Year 1 binomial (added)
+
+| Where | Printed | Correct |
+|---|---|---|
+| Hodder exam practice Ch17 mark scheme 8(iv) | ½(1 − 0.629) | ½(1 − 0.2629); the answer 0.3686 is right |
+| Same, mark scheme 10(ii) | P(X = 4) = 1.3125 × 10⁻⁶ | 1.33 × 10⁻⁶ (the solution gives 1.3275 × 10⁻⁶) |
+| Cambridge Y1 Ch21 Mixed practice 7 and 8(iii) | Option labels A, B, C, A; parts labelled A, D | Lettering slips only |
+
+**Order and level.** Cambridge places binomial inside its probability chapter and uses calculator functions first, formula second. Hodder builds it from arrangements to the binomial expansion, then expectation np. Neither introduces variance here.
+
+**Coverage.** Page images: Cambridge Y1 Ch21 all 21 pages (SHA-256 8774c913458e98ab); Hodder Y1 Ch17 all 11 (67dba95a6a02f5ed); exam practice questions 2 (875860f5a4c1f8ee) and solutions 4 (197129f1f883972f). Exercise answers not supplied. Checked numerically in places only. One reader, not audited.
