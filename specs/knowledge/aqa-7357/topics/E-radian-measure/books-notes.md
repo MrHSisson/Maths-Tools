@@ -42,6 +42,7 @@ Do not copy these printed answers or data. Each was checked on a zoomed image an
 | C-D16 | 20, Ex7C Q2b | The sub-label "i" is missing before y = sin 2x; the next graph is labelled "ii". | Label b(i). |
 | C-D17 | 34, Ex7E Q5 stem | "PAQ = 45°" with no angle sign or hat. | Angle PAQ. |
 | C-D18 | 43, MP13c | "sketch the graph of, y = f(x)". | Stray comma. |
+| C-D19 | 44, MP22a | "the size of O₁AB" with no angle sign or hat. | Angle O₁AB. |
 
 ### Hodder chapter, practice and solutions
 
@@ -159,7 +160,7 @@ Both Cambridge arguments rest on "nearly equal" areas or lengths, which shows th
 | arc, minor arc, major arc, subtends | C p25 |
 | sector, minor sector, major sector | C p26; H p7 (smaller or larger than a semicircle) |
 | chord, segment | C p31; H p7 |
-| minor and major segment | H p7 |
+| minor and major segment | H p7; C p33 prints "minor segments" |
 | hat notation for an angle | C p32 |
 | small-angle approximations | C p36; H p11 |
 | θ → 0, lim | H p13 |

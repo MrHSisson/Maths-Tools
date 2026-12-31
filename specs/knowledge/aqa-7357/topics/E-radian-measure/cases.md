@@ -62,7 +62,7 @@ Rows: C 8, H 5, HQ 2 (total 15).
 | H prompt (opener) | 1 | A flight 1° off course after 10 km | Distance from the intended position | Posed before radians are taught | Motivating question; no method given | About 175 m (2 × 10 sin 0.5° km, or 10 × π/180 = 0.175 km) |
 | H E2.1(i) | 3 | 30°, 315°, 29° | Express in radians | Exact where simple, else 3 s.f. | Multiply by π/180 | π/6, 7π/4, 0.506. Printed working right |
 | H E2.1(ii) | 3 | π/12, 8π/3, 1.2 radians | Express in degrees | - | Includes an angle over one turn | 15°, 480°, 68.8°. Printed working right |
-| H Ex2.1 Q2 | 5 | Ten angles in degrees, some over one turn, one decimal (7.2°) | Express in radians | In terms of π where appropriate | Long drill | π/4, π/2, 2π/3, 5π/12, 5π/3, 23π/180, 5π/2, 209π/180, 5π/6, π/25 |
+| H Ex2.1 Q2 | 5 | Ten angles in degrees, one over one turn (450°), one decimal (7.2°) | Express in radians | In terms of π where appropriate | Long drill | π/4, π/2, 2π/3, 5π/12, 5π/3, 23π/180, 5π/2, 209π/180, 5π/6, π/25 |
 | H Ex2.1 Q3 | 5 | Ten angles in radians, with and without π | Express in degrees | Approximate where needed | 2 and 0.5 radians have no π | 18, 135, 114.6, 80, 540, 240, 28.6, 450, 420, 540/7 ≈ 77.1 |
 | HQ Q2(i) | 1 | 315° | Convert to radians | - | Same value as H E2.1 | 7π/4. HS right |
 | HQ Q2(ii) | 1 | A mixed number times π (the numerator of the fraction is lost in this copy; HS reads 2 4/9) | Convert to degrees | Reading of the number taken from HS | Mixed-number multiple of π | 22π/9 = 440°. HS right |
@@ -250,7 +250,7 @@ Rows: C 17, H 12, HQ 4 (total 33).
 | C Ex7D Q13 | 28 | Sector perimeter 28 cm, 1.6 rad (figure) | Area | - | Perimeter to radius first | r = 70/9; area 48.4 cm² |
 | C Ex7D Q16 | 29 | Angle 162°, area 180 cm² | Radius | - | Degrees given | 11.3 cm |
 | C Ex7D Q18 | 29 | Perimeter 12 cm, angle 0.4 | Radius | - | p = r(2 + θ) | 5 cm |
-| C Ex7D Q19 | 29 | Sector radius 6 cm, angle 45°, a triangle of height 3 cm removed (figure) | Shaded area | - | Sector minus a non-isosceles triangle | 9π/2 − 9 = 5.14 cm² |
+| C Ex7D Q19 | 29 | Sector radius 6 cm, angle 45°, a triangle of height 3 cm removed (figure) | Shaded area | - | Sector minus a triangle with one corner part-way along a radius | 9π/2 − 9 = 5.14 cm² |
 | C Ex7D Q20 | 29 | Perimeter 7 cm, area 3 cm² | Possible radii | - | Simultaneous equations, two answers | r = 1.5 or 2 |
 | C Ex7D Q21 | 29-30 | Radius 5 cm; major minus minor sector = 15 cm² | Angle | - | Difference of sectors | π − 0.6 = 2.54 rad |
 | C Ex7D Q22 | 30 | Sector rolled into a cone of height 12, diameter 18 (figure) | Sector angle | - | Slant height is the radius; arc is the base circle | 6π/5 = 3.77 rad |
@@ -262,7 +262,7 @@ Rows: C 17, H 12, HQ 4 (total 33).
 | H E2.2(i) | 8 | Sector angle 2π/3, radius 6 cm (figure) | Exact arc, perimeter and area | Exact | Three results | 4π cm; 4π + 12 cm; 12π cm². Printed working right |
 | H Ex2.2 Q2(b) | 9 | The two sectors of Q2 | Perimeter | - | Add two radii | π + 6 cm; 7π + 8 cm |
 | H Ex2.2 Q2(c) | 9 | The two sectors of Q2 | Area | - | - | 3π/2 cm²; 14π cm² |
-| H Ex2.2 Q3 | 9 | Table of r, θ, arc s, area A with two entries given per row | Complete the table | - | Five different pairs given | (θ 0.5, A 4); (r 1.5, A 3π/8); (θ 0.8, s 4); (r 1.875, A 1.41); (r 2√3, s 4√3π/3 ≈ 7.26) |
+| H Ex2.2 Q3 | 9 | Table of r, θ, arc s, area A with two entries given per row | Complete the table | - | Four different pairs given; (θ, s) comes twice | (θ 0.5, A 4); (r 1.5, A 3π/8); (θ 0.8, s 4); (r 1.875, A 1.41); (r 2√3, s 4√3π/3 ≈ 7.26) |
 | H Ex2.2 Q4(i) | 9 | Cricket: 100° sector, boundary 80 yards | Length of boundary to patrol | - | Context in degrees | 139.6 yards |
 | H Ex2.2 Q4(ii) | 9 | Same | Area to cover | - | - | 5585 square yards |
 | H Ex2.2 Q5(i) | 9 | Radius 6 cm, sector perimeter 5π + 12 (figure) | Exact sector area | Exact | Angle from the perimeter first | θ = 5π/6; 15π cm² |
