@@ -29,3 +29,4 @@ These pointers do not certify what a section covers. Use the AQA documents for b
 | Topic | Folder | State |
 |---|---|---|
 | Radian measure (E) | [topics/E-radian-measure](topics/E-radian-measure/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
+| Further trigonometry (E) | [topics/E-further-trigonometry](topics/E-further-trigonometry/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
