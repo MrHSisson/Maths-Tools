@@ -42,3 +42,12 @@ The SHA-256 starts of all five files matched those given (listed in [cases.md](c
 - The level tags marked (J), and the two level judgements set out in [cases.md](cases.md).
 - The grouping of rows by main ask.
 - The choice of reading where a question is faulty (CD-19, CD-21, CD-22, HD-6).
+
+## Synthesis
+
+The writer of [roadmap.md](roadmap.md), [catalogues.md](catalogues.md) and [guide.md](guide.md) was a second agent. This was not an audit.
+
+- All 87 pages were viewed again, rendered at 80 dpi; no doubtful mark was enlarged.
+- The five SHA-256 starts matched.
+- Row results were not all recomputed; a selection was checked by hand and no wrong result was found among those tried.
+- The row counts by group, book and level, the placing of all 329 rows in one question style each, and the 46 defect codes listed in catalogues 8 were checked by script. The styles are this writer's judgement.

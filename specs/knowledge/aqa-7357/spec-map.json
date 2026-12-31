@@ -91,6 +91,7 @@
  "records": [
   {"folder": "E-radian-measure", "state": "audited", "chapters": ["Cambridge Y2 ch7", "Hodder Y2 ch2"]},
   {"folder": "E-further-trigonometry", "state": "audited", "chapters": ["Cambridge Y2 ch8", "Hodder Y2 ch6", "Hodder Y2 ch8"]},
+    {"folder": "E-trigonometry-year-1", "state": "draft", "chapters": ["Cambridge Y1 ch10", "Cambridge Y1 ch11", "Hodder Y1 ch6"]},
   {"folder": "K-sampling", "state": "draft", "chapters": ["Cambridge Y1 ch22", "Hodder Y1 ch14"]},
   {"folder": "L-data-presentation", "state": "draft", "chapters": ["Cambridge Y1 ch20", "Hodder Y1 ch15"]},
   {"folder": "M-conditional-probability", "state": "draft", "chapters": ["Cambridge Y2 ch20", "Hodder Y2 ch15"]},
