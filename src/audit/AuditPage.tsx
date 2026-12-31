@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { unlockDevMode } from "../devMode";
 import { useLayoutMode, usePhoneDevice } from "../shared/layoutMode";
 import type { AuditEntry as Entry } from "../../api/_audit";
@@ -91,7 +91,9 @@ export default function AuditPage() {
   const { store, save, sync } = useAuditStore();
   const narrow = useLayoutMode().phone, handset = usePhoneDevice();
   const phone = narrow || handset;   // a phone turned sideways is still a phone
-  const [tab, setTab] = useState<"tool" | "verdict" | "notes">("tool");
+  // A phone goes through menus: tools, then that tool's sub-tools, then the live tool. An address that names a tool opens it.
+  const [screen, setScreen] = useState<"tools" | "subs" | "tool">(() => new URLSearchParams(window.location.search).has("tool") ? "tool" : "tools");
+  const [panel, setPanel] = useState<"calls" | "expects" | null>(null);
   const [exam, setExam] = useState(false);
   const [all, setAll] = useState(false);
   const [subs, setSubs] = useState<Record<string, { key: string; label: string }[]>>({});
@@ -121,8 +123,8 @@ export default function AuditPage() {
   const entry = store[id] ?? EMPTY;
   const update = (patch: Partial<Entry>) => save(id, { ...entry, ...patch });
   useEffect(() => {
-    window.history.replaceState(null, "", `/audit?${new URLSearchParams({ tool: pick.id, sub: pick.sub, seed: String(pick.seed), ...(pick.at ? { at: pick.at } : {}) })}`);
-  }, [pick]);
+    window.history.replaceState(null, "", phone && screen !== "tool" ? "/audit" : `/audit?${new URLSearchParams({ tool: pick.id, sub: pick.sub, seed: String(pick.seed), ...(pick.at ? { at: pick.at } : {}) })}`);
+  }, [pick, phone, screen]);
   const src = pick.at ?? `${studioPath(tool.path)}${pick.sub ? `?tool=${pick.sub}&level=1&seed=${pick.seed}` : ""}`;
   const label = subs[pick.id]?.find((s) => s.key === pick.sub)?.label ?? tool.name;
   const kb = KNOWLEDGE[id];
@@ -140,7 +142,7 @@ export default function AuditPage() {
   // The next sub-tool of this tool still to check, after the one on screen.
   const rows = rowsOf(pick.id), at = rows.findIndex((r) => r.key === pick.sub);
   const next = [...rows.slice(at + 1), ...rows.slice(0, at)].find((r) => state(`${pick.id}/${r.key}`) === "to check");
-  const goNext = () => { if (next) setPick({ id: pick.id, sub: next.key, seed: newSeed() }); };
+  const goNext = () => { if (next) { setPick({ id: pick.id, sub: next.key, seed: newSeed() }); setPanel(null); } };
   const progress = `${done(pick.id)} of ${rows.length} done`;
   const findings = FINDINGS[id];
   const mine = (
@@ -195,50 +197,69 @@ export default function AuditPage() {
     <ul className="mt-3 flex flex-col gap-1 text-sm">
       {entry.flags.map((f, i) => (
         <li key={f} className="flex items-center gap-3">
-          <button type="button" className="min-h-9 font-semibold text-blue-900" onClick={() => { if (phone) { setTab("tool"); window.setTimeout(() => goTo("phone", f), 50); } else goTo(layout.view === "phone" ? "phone" : "laptop", f); }}>Flagged question {i + 1}</button>
+          <button type="button" className="min-h-9 font-semibold text-blue-900" onClick={() => { if (phone) { setPanel(null); window.setTimeout(() => goTo("phone", f), 50); } else goTo(layout.view === "phone" ? "phone" : "laptop", f); }}>Flagged question {i + 1}</button>
           <button type="button" className="min-h-9 text-slate-500" onClick={() => update({ flags: entry.flags.filter((x) => x !== f) })}>Remove</button>
         </li>
       ))}
     </ul>
   );
 
-  // A phone: one thing at a time. The tool runs at the phone's own size; the laptop view opens in the preview viewer.
+  // A phone: a menu at a time, then the tool alone under one bar. Everything else is behind Check.
   if (phone) {
     const laptop = `/preview?${new URLSearchParams({ size: "laptop", view: "admin", audit: `${pick.id}|${pick.sub}|${pick.seed}`, path: here("phone") || src })}`;
-    return (
-      <div className="flex h-[100dvh] flex-col bg-[#f8f9fb] text-slate-900">
-        <div className="flex items-center gap-2 border-b border-slate-300 bg-white p-2">
-          <a href="/" aria-label="Site home" className="flex h-11 w-9 items-center justify-center text-lg font-semibold text-blue-900">←</a>
-          <select aria-label="Sub-tool" value={`${pick.id}|${pick.sub}`} onChange={(e) => { if (e.target.value === "all") { setAll(!all); return; } const [t, s] = e.target.value.split("|"); setPick({ id: t, sub: s, seed: newSeed() }); }}
-            className="h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-2 text-base font-semibold">
-            {TOOLS.filter((t) => all || t.id === pick.id).map((t) => (
-              <optgroup key={t.id} label={t.name}>
-                {(subs[t.id]?.length ? subs[t.id] : [{ key: "", label: "Whole tool" }]).map((s) => {
-                  return <option key={s.key} value={`${t.id}|${s.key}`}>{s.label} · {state(`${t.id}/${s.key}`)}</option>;
-                })}
-              </optgroup>
-            ))}
-            <option value="all">{all ? "Show only this tool" : "Show all tools…"}</option>
-          </select>
-        </div>
-        <div className="flex gap-2 p-2">
-          {(["tool", "verdict", "notes"] as const).map((t) => (
-            <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)} className={`${pill(tab === t)} min-h-11 flex-1`}>{t === "notes" ? "Expects" : t === "verdict" ? "Your calls" : "Tool"}</button>
+    const row = "flex min-h-14 w-full items-center gap-3 rounded-2xl border border-slate-300 bg-white px-4 text-left text-base font-semibold shadow-card";
+    const back = "flex h-11 min-w-11 items-center justify-center rounded-xl text-xl font-semibold text-blue-900";
+    const bar = (title: string, onBack: () => void, label: string, action?: ReactNode) => (
+      <div className="flex shrink-0 items-center gap-1 border-b border-slate-300 bg-white p-1.5">
+        <button type="button" aria-label={label} className={back} onClick={onBack}>←</button>
+        <h1 className="min-w-0 flex-1 truncate text-base font-semibold">{title}</h1>
+        {action}
+      </div>
+    );
+    if (screen !== "tool") return (
+      <div className="flex min-h-[100dvh] flex-col bg-[#f8f9fb] text-slate-900">
+        {screen === "tools"
+          ? bar("Audit", () => { window.location.href = "/"; }, "Site home")
+          : bar(tool.name, () => setScreen("tools"), "All tools")}
+        <div className="flex flex-col gap-2 p-3">
+          {screen === "tools" ? TOOLS.map((t) => (
+            <button key={t.id} type="button" className={row} onClick={() => { setPick({ id: t.id, sub: subs[t.id]?.[0]?.key ?? "", seed: newSeed() }); setScreen("subs"); }}>
+              <span className="min-w-0 flex-1">{t.name}</span><span className="text-sm font-normal text-slate-500">{done(t.id)}/{rowsOf(t.id).length}</span>
+            </button>
+          )) : rows.map((s) => (
+            <button key={s.key} type="button" className={row} onClick={() => { setPick({ id: pick.id, sub: s.key, seed: newSeed() }); setPanel(null); setScreen("tool"); }}>
+              <span className={`h-3 w-3 shrink-0 rounded-full ${dot(`${pick.id}/${s.key}`)}`} />
+              <span className="min-w-0 flex-1">{s.label}</span><span className="text-sm font-normal text-slate-500">{state(`${pick.id}/${s.key}`)}</span>
+            </button>
           ))}
         </div>
-        {/* the frame stays mounted while another tab is open, so the question is not lost */}
-        <div className={tab === "tool" ? "flex min-h-0 flex-1 flex-col" : "hidden"}>
-          {/* the frame fills a sized box: iOS would otherwise stretch it to the height of the page inside */}
-          <div className="relative min-h-0 flex-1 border-y border-slate-300">
-            <iframe title="Phone view" data-audit="" key={src} src={src} ref={(el) => { frames.current.phone = el; }} className="absolute inset-0 h-full w-full border-0" />
-          </div>
-          <div className="flex gap-2 p-2">
-            <button type="button" className={`${pill(false)} min-h-11 flex-1`} onClick={() => flag("phone")}>Flag question{entry.flags.length ? ` (${entry.flags.length})` : ""}</button>
-            <button type="button" className={`${pill(false)} min-h-11 flex-1`} onClick={() => { window.location.href = laptop; }}>Laptop view</button>
-          </div>
+      </div>
+    );
+    return (
+      <div className="flex h-[100dvh] flex-col bg-[#f8f9fb] text-slate-900">
+        {bar(label, () => { if (panel) setPanel(null); else setScreen("subs"); }, panel ? "Back to the tool" : "Sub-tools", (
+          <button type="button" aria-pressed={!!panel} onClick={() => setPanel(panel ? null : "calls")} className={`${pill(!!panel)} min-h-11`}>Check{entry.flags.length ? ` (${entry.flags.length})` : ""}</button>
+        ))}
+        {/* the frame stays mounted while Check is open, so the question is not lost. It fills a sized box: iOS would otherwise stretch it to the height of the page inside */}
+        <div className={panel ? "hidden" : "relative min-h-0 flex-1"}>
+          <iframe title="Phone view" data-audit="" key={src} src={src} ref={(el) => { frames.current.phone = el; }} className="absolute inset-0 h-full w-full border-0" />
         </div>
-        {tab === "verdict" && <div className="min-h-0 flex-1 overflow-auto bg-white p-3">{verdict}{flagList}</div>}
-        {tab === "notes" && <div className="min-h-0 flex-1 overflow-auto bg-white p-3">{knowledge}</div>}
+        {panel && (
+          <div className="min-h-0 flex-1 overflow-auto bg-white p-3">
+            <div className="mb-3 flex gap-2">
+              {(["calls", "expects"] as const).map((t) => <button key={t} type="button" aria-pressed={panel === t} onClick={() => setPanel(t)} className={`${pill(panel === t)} min-h-11 flex-1`}>{t === "calls" ? "Your calls" : "Expects"}</button>)}
+            </div>
+            {panel === "expects" ? knowledge : (
+              <>
+                <div className="mb-3 flex gap-2">
+                  <button type="button" className={`${pill(false)} min-h-11 flex-1`} onClick={() => flag("phone")}>Flag this question</button>
+                  <button type="button" className={`${pill(false)} min-h-11 flex-1`} onClick={() => { window.location.href = laptop; }}>Laptop view</button>
+                </div>
+                {verdict}{flagList}
+              </>
+            )}
+          </div>
+        )}
       </div>
     );
   }

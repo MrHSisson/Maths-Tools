@@ -383,8 +383,8 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     </div>
   );
 
-  const workingBtn = <button onClick={() => { setWorkingOnTop(projected); setWorking(true); }} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> Show the working</button>;
-  const answerBtn = answerText ? <button onClick={() => setAnswer(true)} className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 shadow-lg ring-1 ring-slate-200 hover:bg-slate-50"><Eye size={16} /> Reveal answer</button> : null;
+  const workingBtn = <button onClick={() => { setWorkingOnTop(projected); setWorking(true); }} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> <span className="lg:hidden">Working</span><span className="hidden lg:inline">Show the working</span></button>;
+  const answerBtn = answerText ? <button onClick={() => setAnswer(true)} className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 shadow-lg ring-1 ring-slate-200 hover:bg-slate-50"><Eye size={16} /> <span className="lg:hidden">Answer</span><span className="hidden lg:inline">Reveal answer</span></button> : null;
   const newBtn = <button onClick={() => show(sub, level, chosen, freshQuestion(sub, level, chosen))} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>;
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-200/70 text-slate-900 lg:h-dvh lg:overflow-hidden">
