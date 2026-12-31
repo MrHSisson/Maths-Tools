@@ -25,6 +25,6 @@ O1 (language of testing; correlation coefficient as a test statistic), O2 (binom
 - **Cambridge**: 1 distribution of the sample mean, 2 tests for a mean, 3 tests for correlation.
 - **Hodder**: review of binomial tests, 1 sample means and the normal test, 2 correlation and association (product moment and Spearman).
 
-The Year 1 binomial test chapters (Cambridge 22, Hodder 18) come first and are not yet extracted.
+The Year 1 binomial test chapters (Cambridge 22, Hodder 18) are added at the end of cases.md and books-notes.md.
 
 **(J)** Spearman's rank coefficient is in Hodder and its exam practice but is not named in AQA 7357; treat those parts as beyond the course unless the teacher wants them.

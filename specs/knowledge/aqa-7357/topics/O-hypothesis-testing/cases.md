@@ -48,3 +48,23 @@ Own words. **dist** sample mean distribution, **cr** critical region, **z**, **p
 | 9 | 2+6 | Critical regions for all three alternatives |
 | 10 | 2+2+2 | Probabilities for a sample mean |
 | 11–15 | 8–10 each; 15 is 8 | Sprint, wheat, goldfinches, attention, putter |
+
+## Year 1 binomial tests (added)
+
+Cambridge Year 1 chapter 22 sections 2–3; Hodder Year 1 chapter 18 and its exam practice.
+
+| ID | Asked | Idea |
+|---|---|---|
+| C1 WE22.9 | One-tailed: more boys in wartime | p-value |
+| C1 Work it out 22.1, 22.2 | Spot badly written conclusions and wrong tails | |
+| C1 WE22.10 | Two-tailed: party support changed | Halve the level |
+| C1 WE22.11–22.13 | Critical region by trial; probability of wrongly rejecting | |
+| C1 22B 1–13 | Hypotheses, routine tests, contexts; reverse questions (find the count, level or largest p) | |
+| C1 22C 1–8 | Critical regions and the probability of wrong rejection; level from a stated acceptance region | |
+| C1 Mixed 3–8, 10 | Tests and regions, including an AQA 2014 train ticket item | |
+| H1 opening | Eight boys in eight births | p-value idea |
+| H1 HE18.1 | Is a die biased to 1; uses tables | p-value |
+| H1 18.1 1–9 | Hypotheses and one-tailed tests | |
+| H1 HE18.2–18.4 | Critical region; symmetric two tails; unequal two tails | |
+| H1 18.2 1–13 | Including designing a test | |
+| H1 practice 1–10 (textbook marks, not AQA) | Hypotheses, critical regions, full tests in context; 9 is 8 marks | |
