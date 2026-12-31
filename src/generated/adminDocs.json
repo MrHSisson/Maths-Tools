@@ -619,6 +619,16 @@
    ]
   },
   {
+   "title": "Audit page (prototype)",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "For checking Decision and Mechanics tools (Developing-tools mode, `/audit`). Every sub-tool is listed; choosing one runs its Studio page live on a laptop and a phone screen, either of which can be enlarged. Beside it are notes from the knowledge base and a Pass or Fix verdict, and any question can be flagged and reopened. Verdicts are saved on that device only."
+    }
+   ]
+  },
+  {
    "title": "Controls — what a teacher can change",
    "level": 2,
    "blocks": [

@@ -9,7 +9,7 @@ import { InkOverlay } from './shared/components/InkOverlay';
 import { usePhoneDevice, useLayoutMode, useTabletViewport } from './shared/layoutMode';
 import { cpaRedirect } from './shared/decision/cpaHomes';
 import { PAGE_BG } from './shared/colors';
-import { useDesign } from './shared/designMode';
+import { inAuditFrame, useDesign } from './shared/designMode';
 
 // Routes are generated from the registry. Each tool is lazy-loaded so it
 // builds as its own chunk — the landing page stays small and a tool's code
@@ -32,6 +32,7 @@ const WorksheetStudio = lazy(() => import("./worksheets/Studio"));
 const DeckPage = lazy(() => import('./decks/DeckPage'));
 const DecksPage = lazy(() => import('./components/DecksPage'));
 const PreviewPage = lazy(() => import('./preview/PreviewPage'));
+const AuditPage = lazy(() => import('./audit/AuditPage'));
 
 function LoadingFallback() {
   return (
@@ -100,9 +101,10 @@ function App() {
   // the phone preview is only a frame round the site: no dashboard or ink of its own (the framed page has them)
   const { pathname } = useLocation();
   if (pathname === '/preview') return <ToolErrorBoundary><Suspense fallback={<LoadingFallback />}><PreviewPage /></Suspense></ToolErrorBoundary>;
+  if (pathname === '/audit') return <ToolErrorBoundary><Suspense fallback={<LoadingFallback />}>{devMode ? <AuditPage /> : <NotFound />}</Suspense></ToolErrorBoundary>;
   return (
     <ToolErrorBoundary>
-      <ProjectWorkspace enabled={devMode}>
+      <ProjectWorkspace enabled={devMode && !inAuditFrame()}>
         <InkLayer />
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
