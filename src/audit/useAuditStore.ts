@@ -4,7 +4,7 @@ import type { AuditEntry, AuditStore } from "../../api/_audit";
 const KEY = "mt-audit-prototype", PENDING = "mt-audit-pending";
 const read = <T,>(key: string, empty: T): T => { try { return JSON.parse(localStorage.getItem(key) ?? "") as T; } catch { return empty; } };
 const write = (key: string, value: unknown) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } };
-export type Sync = "loading" | "saved" | "saving" | "offline";
+type Sync = "loading" | "saved" | "saving" | "offline";
 
 /** The audit record, shared by every device (`/api/audit`). A copy is kept on the device, and anything not yet sent is sent next time. */
 export function useAuditStore(enabled = true) {

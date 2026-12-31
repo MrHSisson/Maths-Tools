@@ -1,7 +1,7 @@
 // What the knowledge base says a sub-tool should match, shown beside the live page on /audit.
 // Short summaries written from specs/knowledge/reruns/<code>/ (no exam wording). Key: "<tool id>/<sub-tool key>".
 
-export interface AuditKnowledge { record: string; spec: string; exam: string[]; books: string; watch: string[] }
+interface AuditKnowledge { record: string; spec: string; exam: string[]; books: string; watch: string[] }
 
 const DE = "specs/knowledge/reruns/DE/";
 const times = (spec: string, exam: string[], watch: string[]): AuditKnowledge => ({

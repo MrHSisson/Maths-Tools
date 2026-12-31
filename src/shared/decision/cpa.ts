@@ -1134,6 +1134,14 @@ const CPA_CONTEXTS = [
   { what: "preparing a school play", unit: "days" },
   { what: "launching a website", unit: "days" },
   { what: "refitting a kitchen", unit: "hours" },
+  { what: "building a house extension", unit: "weeks" },
+  { what: "organising a music festival", unit: "weeks" },
+  { what: "moving an office", unit: "days" },
+  { what: "planning a wedding", unit: "weeks" },
+  { what: "servicing an aircraft", unit: "hours" },
+  { what: "developing a new product", unit: "weeks" },
+  { what: "preparing an art exhibition", unit: "days" },
+  { what: "resurfacing a road", unit: "days" },
 ];
 // worded projects whose durations are in minutes, for the clock-time questions
 const CLOCK_CONTEXTS = [

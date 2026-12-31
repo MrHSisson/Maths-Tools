@@ -61,7 +61,7 @@ Deck grids and book activities reveal an individual answer with a 500 ms hold wi
 For checking the site's phone, laptop and tablet layouts from a phone (logged in: the landing menu, or `/preview`). The **Phone** / **Laptop** button switches the same page between the two. The page is shown at the chosen screen size and shrunk to fit, and Flag saves a note as a Fix on that tool's card in the Project dashboard.
 
 ### Audit page (prototype)
-For checking Decision and Mechanics tools (Developing-tools mode, `/audit`, or the **Audit tools** button at the top of the Project dashboard). Every sub-tool is listed; choosing one runs its Studio page live on a laptop and a phone screen, either of which can be enlarged. Show laptop, phone or both, and fold away the tool list or the verdict panel to give the screens more room. Beside it are notes from the knowledge base and a Pass or Fix verdict, and any question can be flagged and reopened. Verdicts are shared by all your devices. On a phone it shows one thing at a time (the tool, your verdict, or what is expected), and Laptop view opens the same question in the phone’s laptop preview.
+For checking Decision and Mechanics tools (Developing-tools mode, `/audit`, or **Audit tools** on the Project dashboard). It shows one sub-tool at a time, running live on a laptop and a phone screen. Accuracy, variation and coverage are checked beforehand and listed; you make three calls (looks right on laptop and phone, diagrams clear, prints well), add a note or flag a question, then go to the next. Each sub-tool is to check, to fix or done. Marks are shared by all your devices; on a phone it shows one thing at a time.
 
 ## Controls — what a teacher can change
 

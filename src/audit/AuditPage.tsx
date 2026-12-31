@@ -5,11 +5,13 @@ import type { AuditEntry as Entry } from "../../api/_audit";
 import { useAuditStore } from "./useAuditStore";
 import { ALL_TOOLS, CATEGORIES, CLASSIC_ROUTE } from "../registry";
 import { KNOWLEDGE } from "./knowledge";
+import { FINDINGS } from "./findings";
 
 /** /audit: every Decision and Mechanics sub-tool, its live Studio page on a laptop and a phone, what the knowledge base expects, and a verdict.
  *  A prototype: verdicts are kept on this device only. */
 
-const CHECKS = ["Question variation", "Mathematical accuracy", "Coverage against the knowledge base", "Diagrams", "Printing", "Laptop view", "Mobile view"];
+// The teacher's three calls. Accuracy, variation and coverage are checked beforehand (findings.ts).
+const CHECKS = ["Looks right on laptop and phone", "Diagrams are clear", "Prints well"];
 const SCREENS = [{ id: "laptop", label: "Laptop", w: 1366, h: 768 }, { id: "phone", label: "Phone", w: 390, h: 800 }] as const;
 
 const EMPTY: Entry = { marks: {}, note: "", flags: [] };
@@ -27,9 +29,9 @@ const newSeed = () => Math.floor(Math.random() * 4294967296);
 type View = "both" | "laptop" | "phone";
 /** How the page is set out: which panels are open and which screens are shown. */
 interface Layout { list: boolean; verdict: boolean; view: View }
-const LAYOUT_KEY = "mt-audit-layout";
+const LAYOUT_KEY = "mt-audit-layout-2";
 const loadLayout = (): Layout => {
-  const d: Layout = { list: true, verdict: true, view: "both" };
+  const d: Layout = { list: false, verdict: true, view: "both" };
   try { return { ...d, ...(JSON.parse(localStorage.getItem(LAYOUT_KEY) ?? "{}") as Partial<Layout>) }; } catch { return d; }
 };
 
@@ -89,6 +91,7 @@ export default function AuditPage() {
   const phone = useLayoutMode().phone;
   const [tab, setTab] = useState<"tool" | "verdict" | "notes">("tool");
   const [exam, setExam] = useState(false);
+  const [all, setAll] = useState(false);
   const [subs, setSubs] = useState<Record<string, { key: string; label: string }[]>>({});
   const [pick, setPick] = useState(fromAddress);
   const [open, setOpen] = useState(pick.id);
@@ -125,11 +128,30 @@ export default function AuditPage() {
   const flag = (screen: string) => { const at = here(screen); if (at && !entry.flags.includes(at)) update({ flags: [...entry.flags, at] }); };
   const goTo = (screen: string, path: string) => { const w = frames.current[screen]?.contentWindow; if (w && path) w.location.href = path; };
 
-  const dot = (key: string) => {
-    const m = Object.values(store[key]?.marks ?? {});
-    return m.includes("fix") ? "bg-amber-500" : m.length === CHECKS.length ? "bg-blue-700" : m.length ? "bg-slate-400" : "border border-slate-400";
+  const state = (key: string): "done" | "to fix" | "to check" => {
+    const m = store[key]?.marks ?? {};
+    return CHECKS.some((c) => m[c] === "fix") ? "to fix" : CHECKS.every((c) => m[c] === "pass") ? "done" : "to check";
   };
-  const done = (t: string) => (subs[t]?.length ? subs[t] : [{ key: "" }]).filter((s) => { const m = store[`${t}/${s.key}`]?.marks ?? {}; return CHECKS.every((c) => m[c] === "pass"); }).length;
+  const dot = (key: string) => ({ "to fix": "bg-amber-500", done: "bg-blue-700", "to check": "border border-slate-400" })[state(key)];
+  const rowsOf = (t: string) => (subs[t]?.length ? subs[t] : [{ key: "", label: "Whole tool" }]);
+  const done = (t: string) => rowsOf(t).filter((s) => state(`${t}/${s.key}`) === "done").length;
+  // The next sub-tool of this tool still to check, after the one on screen.
+  const rows = rowsOf(pick.id), at = rows.findIndex((r) => r.key === pick.sub);
+  const next = [...rows.slice(at + 1), ...rows.slice(0, at)].find((r) => state(`${pick.id}/${r.key}`) === "to check");
+  const goNext = () => { if (next) setPick({ id: pick.id, sub: next.key, seed: newSeed() }); };
+  const progress = `${done(pick.id)} of ${rows.length} done`;
+  const findings = FINDINGS[id];
+  const mine = (
+    <div className="mb-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
+      <p className="font-semibold">Checked for you</p>
+      {findings ? findings.map((f) => (
+        <details key={f.check} className="mt-1.5">
+          <summary className="cursor-pointer"><span className={f.state === "pass" ? "text-blue-800" : "text-amber-800"}>{f.state === "pass" ? "✓" : "!"}</span> {f.check}{f.state === "note" ? ": your view needed" : ""}</summary>
+          <p className="mt-1 pl-4 leading-relaxed text-slate-600">{f.text}</p>
+        </details>
+      )) : <p className="mt-1 text-slate-500">Not checked yet.</p>}
+    </div>
+  );
   const pill = (on: boolean) => `whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-semibold ${on ? "border-blue-900 bg-blue-900 text-white" : "border-slate-300 bg-white text-slate-700"}`;
 
   const strip = "shrink-0 border-slate-300 bg-white px-2 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 lg:border-x lg:[writing-mode:vertical-rl]";
@@ -148,6 +170,8 @@ export default function AuditPage() {
   const status = { loading: "Loading your marks…", saving: "Saving…", saved: "Saved. Your marks are on all your devices.", offline: "Not synced: your marks are kept on this device and sent next time." }[sync];
   const verdict = (
     <>
+      {mine}
+      <p className="text-sm font-semibold">Your three calls <span className="font-normal text-slate-500">· {state(id)}</span></p>
       {CHECKS.map((c) => (
         <div key={c} className="flex items-center justify-between gap-2 py-1.5">
           <span className="text-sm">{c}</span>
@@ -161,6 +185,7 @@ export default function AuditPage() {
       ))}
       <label className="mt-3 block text-sm font-semibold" htmlFor="audit-note">What needs fixing</label>
       <textarea id="audit-note" rows={5} value={entry.note} onChange={(e) => update({ note: e.target.value })} className={`mt-1 w-full rounded-lg border border-slate-300 p-2 ${phone ? "text-base" : "text-sm"}`} />
+      {next && <button type="button" onClick={goNext} className="mt-3 min-h-11 w-full rounded-full bg-blue-900 text-sm font-semibold text-white">Next: {next.label}</button>}
       <p role="status" className="mt-3 text-xs text-slate-500">{status}</p>
     </>
   );
@@ -182,21 +207,21 @@ export default function AuditPage() {
       <div className="flex h-[100dvh] flex-col bg-[#f8f9fb] text-slate-900">
         <div className="flex items-center gap-2 border-b border-slate-300 bg-white p-2">
           <a href="/" aria-label="Site home" className="flex h-11 w-9 items-center justify-center text-lg font-semibold text-blue-900">←</a>
-          <select aria-label="Sub-tool" value={`${pick.id}|${pick.sub}`} onChange={(e) => { const [t, s] = e.target.value.split("|"); setPick({ id: t, sub: s, seed: newSeed() }); }}
+          <select aria-label="Sub-tool" value={`${pick.id}|${pick.sub}`} onChange={(e) => { if (e.target.value === "all") { setAll(!all); return; } const [t, s] = e.target.value.split("|"); setPick({ id: t, sub: s, seed: newSeed() }); }}
             className="h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-2 text-base font-semibold">
-            {TOOLS.map((t) => (
+            {TOOLS.filter((t) => all || t.id === pick.id).map((t) => (
               <optgroup key={t.id} label={t.name}>
                 {(subs[t.id]?.length ? subs[t.id] : [{ key: "", label: "Whole tool" }]).map((s) => {
-                  const m = Object.values(store[`${t.id}/${s.key}`]?.marks ?? {});
-                  return <option key={s.key} value={`${t.id}|${s.key}`}>{s.label}{m.includes("fix") ? " · fix" : m.length === CHECKS.length ? " · passed" : m.length ? " · started" : ""}</option>;
+                  return <option key={s.key} value={`${t.id}|${s.key}`}>{s.label} · {state(`${t.id}/${s.key}`)}</option>;
                 })}
               </optgroup>
             ))}
+            <option value="all">{all ? "Show only this tool" : "Show all tools…"}</option>
           </select>
         </div>
         <div className="flex gap-2 p-2">
           {(["tool", "verdict", "notes"] as const).map((t) => (
-            <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)} className={`${pill(tab === t)} min-h-11 flex-1 capitalize`}>{t === "notes" ? "Expects" : t}</button>
+            <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)} className={`${pill(tab === t)} min-h-11 flex-1`}>{t === "notes" ? "Expects" : t === "verdict" ? "Your calls" : "Tool"}</button>
           ))}
         </div>
         {/* the frame stays mounted while another tab is open, so the question is not lost */}
@@ -222,11 +247,11 @@ export default function AuditPage() {
           <button type="button" className={hide} onClick={() => arrange({ list: false })} aria-label="Hide the list of tools">«</button>
         </div>
         <h1 className="py-2 text-2xl font-semibold">Audit</h1>
-        <div className="flex gap-2 pb-3">
+        {all && <div className="flex gap-2 pb-3">
           <button type="button" className={pill(!exam)} onClick={() => setExam(false)}>Sub-tools</button>
           <button type="button" className={pill(exam)} onClick={() => setExam(true)}>Exam questions</button>
-        </div>
-        {TOOLS.filter((t) => isExam(t.id) === exam).map((t) => {
+        </div>}
+        {TOOLS.filter((t) => (all ? isExam(t.id) === exam : t.id === pick.id)).map((t) => {
           const rows = subs[t.id]?.length ? subs[t.id] : [{ key: "", label: "Whole tool" }];
           return (
             <div key={t.id}>
@@ -235,18 +260,19 @@ export default function AuditPage() {
               </button>
               {open === t.id && rows.map((s) => (
                 <button key={s.key} type="button" onClick={() => setPick({ id: t.id, sub: s.key, seed: newSeed() })} className={`flex w-full items-center gap-2 rounded-lg py-1.5 pl-4 pr-2 text-left text-sm ${pick.id === t.id && pick.sub === s.key ? "bg-blue-100 font-semibold" : "hover:bg-slate-50"}`}>
-                  <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${dot(`${t.id}/${s.key}`)}`} />{s.label}
+                  <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${dot(`${t.id}/${s.key}`)}`} title={state(`${t.id}/${s.key}`)} />{s.label}
                 </button>
               ))}
             </div>
           );
         })}
+        <button type="button" className="mt-3 px-2 text-sm font-semibold text-blue-900" onClick={() => setAll(!all)}>{all ? "Show only this tool" : "Show all tools"}</button>
       </nav>
 
       <main className="min-w-0 flex-1 overflow-auto p-4">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-xs text-slate-500">{tool.name} · Studio design</p>
+            <p className="text-xs text-slate-500">{tool.name} · {progress}</p>
             <h2 className="text-2xl font-semibold">{label}</h2>
           </div>
           <div className="flex gap-2" role="group" aria-label="Screens shown">
@@ -260,22 +286,20 @@ export default function AuditPage() {
             <Screen key={s.id} spec={s} src={src} hidden={layout.view !== "both" && layout.view !== s.id} alone={layout.view === s.id} big={big === s.id} onBig={(on) => setBig(on ? s.id : null)} frame={(el) => { frames.current[s.id] = el; }} />
           ))}
         </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {layout.view === "both" && <button type="button" className={pill(false)} onClick={() => goTo("phone", here("laptop"))}>Show the laptop's question on the phone</button>}
-          {layout.view !== "phone" && <button type="button" className={pill(false)} onClick={() => flag("laptop")}>Flag the laptop's question</button>}
-          {layout.view !== "laptop" && <button type="button" className={pill(false)} onClick={() => flag("phone")}>Flag the phone's question</button>}
+        <div className="mt-3">
+          <button type="button" className={pill(false)} onClick={() => flag(layout.view === "phone" ? "phone" : "laptop")}>Flag this question</button>
         </div>
         {flagList}
-        <section className="mt-4 rounded-2xl border border-slate-300 bg-white p-4 shadow-card">
-          <h3 className="font-semibold">What the knowledge base expects</h3>
+        <details className="mt-4 rounded-2xl border border-slate-300 bg-white p-4 shadow-card">
+          <summary className="cursor-pointer font-semibold">What the knowledge base expects</summary>
           {knowledge}
-        </section>
+        </details>
       </main>
 
       {!layout.verdict && <button type="button" className={strip} onClick={() => arrange({ verdict: true })} aria-label="Show your verdict">« Verdict</button>}
       <aside className={`shrink-0 overflow-auto border-l border-slate-300 bg-white p-4 lg:w-80 ${layout.verdict ? "" : "hidden"}`}>
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="font-semibold">Your verdict</h3>
+          <h3 className="font-semibold">Verdict</h3>
           <button type="button" className={hide} onClick={() => arrange({ verdict: false })} aria-label="Hide your verdict">»</button>
         </div>
         {verdict}
