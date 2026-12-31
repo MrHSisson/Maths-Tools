@@ -34,3 +34,4 @@ These pointers do not certify what a section covers. Use the AQA documents for b
 | Statistical distributions (N) | [topics/N-statistical-distributions](topics/N-statistical-distributions/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
 | Hypothesis testing (O) | [topics/O-hypothesis-testing](topics/O-hypothesis-testing/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
 | Sampling (K) | [topics/K-sampling](topics/K-sampling/guide.md) | Textbook extraction only, not audited; no exam record |
+| Data presentation (L) | [topics/L-data-presentation](topics/L-data-presentation/guide.md) | Textbook extraction only, not audited; no exam record |
