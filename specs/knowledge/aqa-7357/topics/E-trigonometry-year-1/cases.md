@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: textbook cases
 
-Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
+Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.
 
 Textbooks only: no exam record and no chains.
 
@@ -43,7 +43,7 @@ Two judgements to check before these tags are relied on:
 - Identity proofs that use only the two AS identities are tagged AS (J). Statement E8 (prove identities) has no AS page reference in chapters.json.
 - The sine rule, the cosine rule and ½ab sin C are tagged GCSE although E1 gives them an AS page reference: they are met first at GCSE.
 
-**Owner's decision** (not a statement taken from either book): all exact values of sin, cos and tan in degrees are known from GCSE, and radian measure is A2. Where a symmetry or any-angle step is needed to reach a value (negative, obtuse, over 90°), the step is new in AS while the standard value is GCSE; rows tagged on this reading are AS (J), and it is an open point for the owner ([roadmap 6](roadmap.md)). † in the level column marks a row whose intended working rests on a standard value (at 0°, 30°, 45°, 60°, 90° or an angle related by symmetry or period) giving an exact answer, a special solution or a whole-number answer; plain sketches, graph features, relations between unspecified values and decimal calculator questions are not marked (J).
+**Owner's decision** (not a statement taken from either book): all exact values of sin, cos and tan in degrees are known from GCSE, and radian measure is A2. Where a symmetry or any-angle step is needed to reach a value (negative, obtuse, over 90°), the step is new in AS while the standard value is GCSE; rows tagged on this reading are AS (J) (decimal-answer rows built on 120° or 150°, such as C11 MP11 Q5a and Q5b, stay GCSE (J); C11 MP11 Q7 and H6 Ex6.4 Q16(i)-(ii) are AS (J) instead for their exact surd work at 75° or 15°), and it is an open point for the owner ([roadmap 6](roadmap.md)). † in the level column marks a row whose intended working rests on a standard value (at 0°, 30°, 45°, 60°, 90° or an angle related by symmetry or period) giving an exact answer, a special solution or a whole-number answer; plain sketches, graph features, relations between unspecified values and decimal calculator questions are not marked (J).
 
 Seen while reading every page: no row needs radians, sec, cosec or cot, the compound-angle or double-angle formulae, or small-angle approximations. Arguments such as 2x appear in equations and identities without any double-angle formula.
 

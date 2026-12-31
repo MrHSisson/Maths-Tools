@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: entry page
 
-**Textbook knowledge base built by agents from page images; round 1 audit applied, round 2 not done, not independently approved. No exam record.**
+**Textbook knowledge base built by agents from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved. No exam record.**
 
 AQA A-level Mathematics 7357, chapter E "Trigonometry", the Year 1 part: any-size angles, the graphs of sine, cosine and tangent, the two identities, equations, and the sine rule, cosine rule and area of a triangle. Degrees throughout.
 
@@ -49,7 +49,8 @@ The A level parts are in [radian measure](../E-radian-measure/guide.md) and [fur
 
 ## Before relying on it
 
-- One audit round (books) has been run and applied: [report](agent-audit/round1-books.md), [register](correction-register.md). Round 2 is not done.
+- Two audit rounds (books) have been run and applied: [round 1](agent-audit/round1-books.md), [round 2](agent-audit/round2-books.md), [register](correction-register.md). Round 2 found one blocker, fixed; the recheck is pending.
+- The owner has not reviewed this folder.
 - There is no exam record: nothing says how AQA examines this topic.
 - Some books' worked answers and summary boxes are wrong. Read [books-notes.md](books-notes.md) "Read first".
 - The AQA specification, the GCSE specification and the formula booklet were not sources.

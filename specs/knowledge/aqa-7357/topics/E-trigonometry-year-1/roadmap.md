@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: the combined textbook
 
-Status: Textbook knowledge base built by agents from page images; round 1 audit applied, round 2 not done, not independently approved. No exam record.
+Status: Textbook knowledge base built by agents from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved. No exam record.
 
 The readable account of Year 1 trigonometry, put together from two Cambridge chapters, one Hodder chapter and a Hodder practice sheet with its solutions. Lookup tables, counts, diagrams and printed defects are in [catalogues.md](catalogues.md). The individual questions are in the three cases files listed in [cases.md](cases.md).
 
@@ -56,7 +56,7 @@ The wording below is the statement summary in the repository's [chapter index](.
 Other points on the level.
 
 - **What the books call GCSE.** Hodder puts a "You will have met this at GCSE" box on sections 1, 2, 4 and 5 (H6 p2, p6, p20, p28), and none on solving equations. The box on section 2 covers a section whose unit circle, identities and any-angle definitions Cambridge presents as new (C10 p2); those are treated as AS here (J). Cambridge names right-angled trigonometry, Pythagoras and bearings as GCSE (C10 p1, C11 p1) and says C11 revisits results readers may know from GCSE (C11 p1). The GCSE specification was not a source.
-- **Exact values inside AS work (J).** The standard value is GCSE (owner's decision). Where a symmetry or any-angle step is needed to reach it (a negative, obtuse or over-90° angle, such as 120°, 210° or −405°), the step is new in AS and the standard value is still GCSE. Rows where an exact value is all that makes them more than GCSE are tagged AS (J), including triangle rows built on 120° or 150°. Finding every root of an equation is AS in any case (E7). This reading is an open point (section 6).
+- **Exact values inside AS work (J).** The standard value is GCSE (owner's decision). Where a symmetry or any-angle step is needed to reach it (a negative, obtuse or over-90° angle, such as 120°, 210° or −405°), the step is new in AS and the standard value is still GCSE. Rows where an exact value is all that makes them more than GCSE are tagged AS (J), including triangle rows built on 120° or 150° that ask for an answer resting on that value. Rows built on those angles with decimal answers (C11 MP11 Q5a, Q5b, on 150°) stay GCSE (J), since the calculator does the work. C11 MP11 Q7 and H6 Ex6.4 Q16(i)-(ii) have no obtuse angle or second answer but are kept AS (J) for another reason: the exact answer needs surd work at 75° or 15°, beyond the standard values. Finding every root of an equation is AS in any case (E7). This reading is an open point (section 6).
 - **The † mark** (J, this folder's definition): the intended working rests on a standard value of sin, cos or tan (at 0°, 30°, 45°, 60°, 90°, or an angle related to one by symmetry or period), giving an exact answer, a special solution such as 0°, 45° or 120°, or a whole-number answer. Plain graph sketches, reading a graph's features, symmetry relations between unspecified values and decimal calculator questions are not marked.
 - **The range of the calculator's answer** is needed to solve equations (AS), though the inverse functions themselves are E4. One row is tagged A level (J): showing that sin⁻¹(sin x) is not always x (C10 Ex10D Q11).
 - **Trigonometry in triangle problems** (bearings, surveys, sailing) is E1 with GCSE skills (J), although E9, "in context", has no AS page.
@@ -100,7 +100,7 @@ The order is the books' own, put side by side (J).
 - tan θ ≡ sin θ / cos θ, cos θ ≠ 0; sin²θ + cos²θ ≡ 1 for every θ, by Pythagoras on the unit circle (C10 p9; H6 p7-8).
 - An identity is true for every value, an equation only for some (C10 p9; H6 p7).
 - sin²θ means (sin θ)², not sin(θ²) (C10 p9; H6 p3).
-- **One ratio gives the others:** sin²θ + cos²θ = 1 gives a square, so there are two signs; a range or a word such as "obtuse" or "reflex" picks one (C10 WE10.5-10.6; H6 WE6.5, Ex6.2 Q9).
+- **One ratio gives the others:** sin²θ + cos²θ = 1 gives a square, so there are two signs; a range or a word such as "obtuse" or "reflex" picks one (C10 WE10.5-10.6; H6 WE6.5, Ex6.2 Q9). The sign of the given ratio must itself be possible in that quadrant or range (J): C10 WE10.6 shows the method for choosing a sign but its data break this condition (tan x = 2 with 90° < x < 180°, CD-31), so do not copy its numbers.
 - **Rewriting:** to leave one function only, replace sin² by 1 − cos² or the other way (C10 Ex10C Q6); replace tan by sin/cos (C10 Ex10C Q10).
 - **Proving:** work on one side, usually the more complicated one (H6 p8); single fraction, identity, factorise, cancel (H6 WE6.4). The same moves work with an argument of 2x or 5x (C10 Ex10C Q5, Q12).
 
@@ -187,12 +187,12 @@ Everything here is judgement, drawn from the worked examples, except where a pag
 **A triangle**
 
 1. Right angle: the three ratios or Pythagoras.
-2. A side and its opposite angle are both known: sine rule.
+2. A side and its opposite angle are both known: sine rule. Two angles and a side that is opposite neither of them: find the third angle first, then the sine rule (H6 Ex6.4 Q11(i), Q15(ii), Ex6.5 Q7(i)).
 3. Two sides and the angle between them: cosine rule for the third side. Three sides: cosine rule for an angle.
 4. Two sides and an angle not between them: sine rule, stopping if sin θ > 1 and otherwise testing both θ and 180° − θ; or the cosine rule as a quadratic in the third side (C11 WE11.6; S6 Q15 shows both ways).
 5. Area: two sides and the included angle; get what is missing first.
 6. Several triangles: start in the one where three facts are known and carry the shared side across (C11 WE11.7).
-7. An angle that may be near 90°: find another angle by the sine rule first, or use the cosine rule, so no choice between θ and 180° − θ is needed (S6 Q16 gives this advice).
+7. An angle that may be near 90°: use the cosine rule for it, or find by the sine rule the angle opposite the shorter known side first (that angle must be acute), then use the angle sum, so no choice between θ and 180° − θ is needed (S6 Q16 advises not finding the near-90° angle directly by the sine rule).
 
 Hodder's "which rule" table (H6 p23) has the two cosine-rule formulae in each other's rows (HD-8): do not copy it as printed.
 
@@ -205,7 +205,7 @@ Hodder's "which rule" table (H6 p23) has the two cosine-rule formulae in each ot
 5. A common factor: one side zero, factorise.
 6. Count the roots on a sketch, then list them; reject values outside −1 to 1 and angles where an original term is undefined.
 
-**Another ratio from one ratio:** identity or a right-angled triangle, then fix the sign from the quadrant.
+**Another ratio from one ratio:** check that the given ratio can have that sign in the stated quadrant or range; then identity or a right-angled triangle, then fix the sign from the quadrant.
 
 **An identity:** start from the busier side; turn tan into sin/cos; combine fractions; aim at the functions on the other side.
 
@@ -228,7 +228,7 @@ Flawed solutions to mark: for one tangent equation, one solution does not widen 
 
 ### 5.2 Slips the books themselves make
 
-Two solutions dropped from a final answer (HD-5); a sine and cosine relation with the wrong sign (CD-5); a wrong line in a key point (CD-2); the two cosine-rule forms swapped in a table (HD-8); a triangle question with no possible triangle (CD-18); a "show that" that does not follow from its data (CD-21).
+Two solutions dropped from a final answer (HD-5); a sine and cosine relation with the wrong sign (CD-5); a wrong line in a key point (CD-2); the two cosine-rule forms swapped in a table (HD-8); a triangle question with no possible triangle (CD-18); a worked example whose ratio is impossible in its stated range (tan x = 2 with 90° < x < 180°, CD-31); a "show that" that does not follow from its data (CD-21).
 
 ### 5.3 Traps built into the questions (J)
 

@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: catalogues
 
-Status: Textbook knowledge base built by agents from page images; round 1 audit applied, round 2 not done, not independently approved. No exam record.
+Status: Textbook knowledge base built by agents from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved. No exam record.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md).
 
@@ -35,7 +35,7 @@ The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md
 | 4 Triangles without right angles | H6 p20-27 | 6.4 (16) |
 | 5 The area of a triangle | H6 p28-30 | 6.5 (9) |
 
-The practice sheet has 18 questions (Q6, 2 pages; solutions and mark scheme S6, 6 pages). It prints mark allocations; textbook marks are not recorded or used here. Cambridge marks C10 MP Q6 and Q12 and C11 MP Q5 and Q6 as AQA past questions; they are treated as textbook questions. Coloured question numbers (Cambridge) and side bars (Hodder) read as a difficulty scale (J).
+The practice sheet has 18 questions (Q6, 2 pages; solutions and mark scheme S6, 6 pages). It prints mark allocations; textbook marks are not recorded or used here. Cambridge marks C10 MP Q6, C11 MP Q5 and Q6, and either C10 MP Q11 or Q12 (the icon is beside Q11, the "AQA 2014" line follows Q12) as AQA past questions; they are treated as textbook questions. Coloured question numbers (Cambridge) and side bars (Hodder) read as a difficulty scale (J).
 
 ## 2. Scope
 
@@ -54,7 +54,7 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapte
 | Proofs, derivations, show-that, reasoning | E5; E8 has no AS page | 7 | 29 | 1 | 37 | 7 | (J) |
 | Sine rule, including the ambiguous case | E1 | 12 | 10 | 0 | 22 | 1 | rule GCSE and listed again in AS; second answer AS (J) |
 | Cosine rule | E1 | 19 | 6 | 0 | 25 | 7 | rule GCSE and listed again in AS; exact obtuse-angle work AS (J) |
-| Area of a triangle | E1 | 19 | 11 | 0 | 30 | 9 | formula GCSE and listed again in AS; two angles from an area, and exact obtuse-angle work, AS (J) |
+| Area of a triangle | E1 | 19 | 11 | 0 | 30 | 9 | formula GCSE and listed again in AS; two angles from an area, exact obtuse-angle work, and exact surd work at 75° (MP11 Q7), AS (J) |
 | Bearings, elevation, several triangles | E1 (E9 has no AS page) | 21 | 2 | 0 | 23 | 0 | GCSE skills (J) |
 | **All** | | **113** | **215** | **1** | **329** | **101** | |
 
@@ -273,7 +273,7 @@ Every code is in one of the two tables below; full wording is in [books-notes.md
 |---|---|---|
 | CD-2 | C10 p4, KP10.3 | sin x = sin(180° + x) = … → sin(180° + x) = sin(−x) = −sin x |
 | CD-3 | C10 p5, WE10.2 sketch | upper line labelled −c → c |
-| CD-5 | C10 p6, p28 | sin x = cos(x + 90°) → cos(x − 90°) |
+| CD-5 | C10 p6, p28 | sin x = cos(x + 90°) → cos(x − 90°); the p6 tip's "and vice versa" is also wrong (sine is cosine moved 90° right) |
 | CD-6 | C10 p17, WE10.10 | A₃, A₄ lines and the graph label wrong; final answers right |
 | CD-8 | C10 p19, WE10.11 sketch | sketch does not match the four roots in the working |
 | CD-9 | C10 p25, WE10.18 | side notes: multiply by cos x → cos 2x; wrong example cited |
@@ -283,6 +283,7 @@ Every code is in one of the two tables below; full wording is in [books-notes.md
 | CD-19 | C11 p17, MP Q6 | text and diagram give different data |
 | CD-20 | C11 p17, MP Q9 | diagram acute at K; K is 103.6° |
 | CD-21 | C11 p18, MP Q14a | x² − 20x cos θ + 75 = 0 → x² − 10x cos θ − 75 = 0 |
+| CD-31 | C10 p10, WE10.6 | tan x = 2 with 90° < x < 180° (impossible) → tan x = −2 with that range, or tan x = 2 with 180° < x < 270°; which was meant is not known |
 | HD-2 | H6 p4, Table 6.1 | 527.96, 5279.6, 52796 → 572.96, 5729.6, 57296 |
 | HD-4 | H6 p15, Fig 6.22 | curve labelled y = 3 tan θ → y = tan θ with the line at −1/3 |
 | HD-5 | H6 p17, Example 6.9 | 120° or 240° → 90°, 120°, 240°, 270° |
@@ -309,8 +310,9 @@ Every code is in one of the two tables below; full wording is in [books-notes.md
 | CD-26 | C10 p22, WE10.14 | part (a) with no part (b) |
 | CD-27 | C10 p6, p8, p15, p20 | intervals without degree signs |
 | CD-28 | C10 p10, Ex10C Q2 | part b asks for the ratio it gives |
-| CD-29 | C10 p13, WE10.8 | stray degree sign |
+| CD-29 | C10 p13, WE10.8; p20, WE10.12 | stray degree sign |
 | CD-30 | C10 p20, Ex10E Q10 | degree sign inside a square root |
+| CD-32 | C11 p11, Ex11B Q4, Q5 | bearings 15° and 55° printed without three figures |
 | HD-1 | H6 p2 | hypotenuse "1" for 2 in the side note |
 | HD-3 | H6 p14, Fig 6.20 | axis label 270° for 540° |
 | HD-6 | H6 p19, Ex6.3 Q6(vi) | "cos" missing: cos²x − x − 2 = 0 |
@@ -345,4 +347,4 @@ No point was found where the books state opposite mathematics, other than throug
 - The AQA specification, the GCSE specification and the formula booklet were not sources; scope rests on the statement summaries in the chapter index, the books' own GCSE boxes and the owner's decision.
 - Cambridge's proof section, support and extension sheets and answer pages were not supplied.
 - Answers in the cases files are this folder's own, checked numerically in part; a numerical check is not a proof.
-- Built by agents; round 1 audit applied, round 2 not done, not independently approved.
+- Built by agents; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.

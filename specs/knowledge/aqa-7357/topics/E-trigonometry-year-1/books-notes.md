@@ -1,6 +1,6 @@
 # E trigonometry Year 1: notes on the books
 
-Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
+Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.
 
 Sources and codes are in [cases.md](cases.md). Pages are PDF pages within each file. Everything is described in this pass's own words.
 
@@ -12,13 +12,14 @@ Sources and codes are in [cases.md](cases.md). Pages are PDF pages within each f
 - Hodder Table 6.2 (H6 p23), the "which rule" table, has the two forms of the cosine rule in each other's rows.
 - Three Cambridge triangle questions do not work as printed: Ex11B Q8 (no triangle exists), Mixed practice Q14 (the equation to be shown does not follow) and Q6 (text and diagram disagree).
 - The Hodder worked solutions and mark scheme both give 108° where the value is 107° (S6 p1, p5).
+- Cambridge Worked example 10.6 (C10 p10) cannot be done as printed: tan x = 2 is impossible for 90° < x < 180° (CD-31).
 - None of the Year 1 sources uses radians.
 
 ## Warnings and advice the books give
 
 | Book | Page | What it warns or advises |
 |---|---|---|
-| C10 | p6 | The cosine graph is the sine graph moved 90° to the left |
+| C10 | p6 | The cosine graph is the sine graph moved 90° to the left (the tip adds "and vice versa", which is wrong: CD-5) |
 | C10 | p9 | sin²x means (sin x)², which is not sin(x²) |
 | C10 | p9 | The identity sign means true for every value |
 | C10 | p11 | The inverse sine gives one solution only; calculators label it sin⁻¹, not arcsin |
@@ -67,11 +68,11 @@ Each was checked on a page image, enlarged where a symbol or number was in doubt
 
 | Code | Page | Printed | Correct |
 |---|---|---|---|
-| CD-1 | C10 p9, p21, p23-26, p28-30; C11 p5 | The signs ≡, ∈, ∴ and ⇒ appear as a small raised ring | The intended sign. Likely a fault of these files: both renderers used show it |
+| CD-1 | C10 p9, p10, p21, p24-30; C11 p5 | The signs ≡, ∈, ∴ and ⇒ appear as a small raised ring | The intended sign. Likely a fault of these files: both renderers used show it |
 | CD-2 | C10 p4, KP10.3 | Third line runs sin x = sin(180° + x) = sin(−x) = −sin x | sin(180° + x) = sin(−x) = −sin x; sin x does not belong at the start |
 | CD-3 | C10 p5, WE10.2 sketch | Both horizontal dashed lines are labelled −c | The upper line is c |
 | CD-4 | C10 p4, WE10.1b sketch | The curve peaks near 0.8 against a marked maximum of 1 | Peak at 1 (minor) |
-| CD-5 | C10 p6, KP10.6; p28 checklist | sin x = cos(x + 90°) | sin x = cos(x − 90°); cos(x + 90°) = −sin x |
+| CD-5 | C10 p6, KP10.6; p28 checklist | sin x = cos(x + 90°) | sin x = cos(x − 90°); cos(x + 90°) = −sin x. The tip on p6 has the same error in words: after moving sine 90° left to get cosine it says "and vice versa", but sine is cosine moved 90° right |
 | CD-6 | C10 p17, WE10.10 | A₃ = 341° + 360° and A₄ = 559° + 360°; the sketch of sin A is labelled y = sin 2x | A₃ = 199° + 360°, A₄ = 341° + 360°; label y = sin A. The stated values 559°, 701° and the answers are right |
 | CD-7 | C10 p18, work it out | Solution C has a line giving −315° − 180° = 495°; solution B has a stray comma | −495° |
 | CD-8 | C10 p19, WE10.11 sketch | A fourth point is marked near 408°, outside the interval; −311.8° is missing; the first two points are the other way round from the working; the limit lines are misplaced | A sketch matching the four values in the working |
@@ -95,8 +96,10 @@ Each was checked on a page image, enlarged where a symbol or number was in doubt
 | CD-26 | C10 p22, WE10.14 | A part labelled a with no part b | No label (minor) |
 | CD-27 | C10 p6 (WE10.4), p8 (Ex10B Q6), p15 (Ex10D Q6), p20 (Ex10E Q4) | Intervals without degree signs | With degree signs (minor) |
 | CD-28 | C10 p10, Ex10C Q2 | Asks for sin θ and tan θ in both parts, though part b gives sin θ | Part b can only need tan θ (perhaps cos θ was meant) |
-| CD-29 | C10 p13, WE10.8 | A stray degree sign above the bracket of the inverse cosine | None (minor) |
+| CD-29 | C10 p13, WE10.8; p20, WE10.12 | A stray degree sign above the bracket of the inverse cosine (of the inverse tangent in WE10.12) | None (minor) |
 | CD-30 | C10 p20, Ex10E Q10 | Degree sign inside the square root in the interval | x² is in degrees: x lies between ±√180 (minor) |
+| CD-31 | C10 p10, WE10.6 | tan x = 2 with 90° < x < 180°; find cos x | No such x: tan x is negative there. Either tan x = −2 with this range, or tan x = 2 with 180° < x < 270° (both give −√5/5); which was meant is not known |
+| CD-32 | C11 p11, Ex11B Q4 and Q5 | Bearings printed as 15° and 55° | Three figures: 015° and 055° (minor) |
 
 ### Hodder chapter (HD)
 

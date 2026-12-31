@@ -1,6 +1,6 @@
 # E trigonometry Year 1: how the chapters open and close
 
-Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
+Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.
 
 Pages are PDF pages within each file. Described in this pass's own words.
 
@@ -27,7 +27,7 @@ Pages are PDF pages within each file. Described in this pass's own words.
 
 **Along the way.** "Rewind" boxes link back to earlier work; "Elevate" boxes point to an extension sheet (p7) and a support sheet (p24) that are not in these files; there are tips and common-error boxes.
 
-**Close (p28-30).** A "Checklist of learning and understanding" (periods and graphs, the sine and cosine relations, tan, the steps for solving, the substitution steps and the two identities), then Mixed practice 10 (14 questions). Questions 6 and 12 are marked as from AQA papers of 2011 and 2014.
+**Close (p28-30).** A "Checklist of learning and understanding" (periods and graphs, the sine and cosine relations, tan, the steps for solving, the substitution steps and the two identities), then Mixed practice 10 (14 questions). Question 6 is marked as from an AQA paper of 2011. A 2014 attribution is unclear between questions 11 and 12: the icon is beside 11 and the label follows 12.
 
 ## Cambridge chapter 11, triangle geometry (C11)
 

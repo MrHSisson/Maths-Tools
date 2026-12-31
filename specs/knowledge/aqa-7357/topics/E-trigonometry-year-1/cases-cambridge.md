@@ -1,6 +1,6 @@
 # E trigonometry Year 1: Cambridge rows
 
-Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
+Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.
 
 Row rules, level tags and counts are in [cases.md](cases.md). Pages are PDF pages within each file. † = rests on a standard exact value in degrees, known from GCSE (owner's decision); defined in [cases.md](cases.md).
 
@@ -57,7 +57,7 @@ Rows: C10 16 (total 16).
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
 | C10 WE10.5 | p9 | sin x = 1/3 | Possible cos x and tan x | No quadrant given | Both signs kept | AS | cos x = ±2√2/3, tan x = ±√2/4. Print right |
-| C10 WE10.6 | p10 | tan x = 2 | cos x | 90° < x < 180° | Turn tan into sin over cos, square, then choose the sign | AS | −√5/5. Print right |
+| C10 WE10.6 | p10 | tan x = 2 | cos x | 90° < x < 180° | Turn tan into sin over cos, square, then choose the sign | AS | No x satisfies the printed conditions: tan x is negative for 90° < x < 180°, and the printed working does not meet this because it squares. The printed −√5/5 would follow from tan x = −2 with the same range, or tan x = 2 with 180° < x < 270°; which was meant is not known. Do not copy (CD-31) |
 | C10 Ex10C Q1 | p10 | sin x = 1/3; sin x = 4/5 | Exact cos x and tan x | 0° < x < 90° | Acute: positive roots | AS | 2√2/3, √2/4; 3/5, 4/3 |
 | C10 Ex10C Q2 | p10 | cos θ = −1/3; sin θ = −3/4 | Exact values of sin θ and tan θ | 180° < θ < 270° | Third quadrant signs; part b asks for the ratio it gives (CD-28) | AS | a: sin θ = −2√2/3, tan θ = 2√2. b: sin θ = −3/4 is given; tan θ = 3√7/7 (cos θ = −√7/4) |
 | C10 Ex10C Q3a | p10 | sin x = 1/5 (obtuse); sin x = −1/2 (270° to 360°) | Exact cos x | Quadrant given | Sign from the quadrant | AS | −2√6/5; √3/2 |
@@ -71,7 +71,7 @@ Rows: C10 16 (total 16).
 | C10 Ex10C Q10 | p11 | 3 − 2tan²x; 1/(1 + tan²x) | Write in cos x only | - | tan² into cos² | AS | 5 − 2/cos²x; cos²x |
 | C10 Ex10C Q11 | p11 | (1/sin x − 1/tan x)(1/sin x + 1/tan x) | Simplify fully | sin x ≠ 0 | Difference of two squares | AS | 1 |
 | C10 Ex10C Q13 | p11 | t = tan x | cos²x, sin²x, cos²x − sin²x, 2/sin²x + 1 in t | - | Everything from tan | AS (J) | 1/(1 + t²); t²/(1 + t²); (1 − t²)/(1 + t²); 3 + 2/t² |
-| C10 MP10 Q12 | p29 | tan x + 1/tan x | Choose the equivalent expression | Multiple choice; marked as an AQA 2014 question | Common denominator then identity | AS | A: 1/(sin x cos x) |
+| C10 MP10 Q12 | p29 | tan x + 1/tan x | Choose the equivalent expression | Multiple choice; an "AQA 2014" line follows it, but the icon that marks the other AQA questions is beside Q11, so the label may belong to Q11 | Common denominator then identity | AS | A: 1/(sin x cos x) |
 
 ### Equations: one function of the angle itself
 
@@ -108,7 +108,7 @@ Rows: C10 19 (total 19).
 | C10 WE10.10 | p16-17 | 3sin 2x + 1 = 0 | Solve | [0°, 360°], 3 s.f. | Substitute A = 2x, widen to 720° | AS | 99.7, 170, 280, 350. Final list right; two lines of working and a graph label are wrong (CD-6) |
 | C10 WIO10 | p18 | tan 3x = 1 with three offered solutions | Choose the right one and name the errors | −180° < x < 180° | Errors: A does not widen the interval; B adds the period after dividing by 3 | AS † | C is right: −165, −105, −45, 15, 75, 135. One line of C has a sign slip (CD-7) |
 | C10 WE10.11 | p18-19 | 3cos(2x + 10°) = 2 | Solve | −180° to 180°, 1 d.p. | Shift and stretch together | AS | −160.9, −29.1, 19.1, 150.9. Working right; the sketch is wrong (CD-8) |
-| C10 WE10.12 | p19-20 | 3tan(θ/2 − 30°) = √3 | Solve | 0° to 720° | Half angle with shift; exact | AS † | 120°, 480°. Print right |
+| C10 WE10.12 | p19-20 | 3tan(θ/2 − 30°) = √3 | Solve | 0° to 720° | Half angle with shift; exact | AS † | 120°, 480°. Print right (stray degree sign, CD-29) |
 | C10 Ex10E Q1 | p20 | sin 2x = 0.7; sin 3x = −0.2; cos 3x = −0.4; cos 4x = 1; tan 4x = 1.5; tan 2x = −2 | Solve | 0° to 360°, 3 s.f. | Multiple angles, up to eight roots | AS † | 22.2, 67.8, 202, 248; 63.8, 116, 184, 236, 304, 356; 37.9, 82.1, 158, 202, 278, 322; 0, 90, 180, 270, 360; 14.1, 59.1, 104, 149, 194, 239, 284, 329; 58.3, 148, 238, 328 |
 | C10 Ex10E Q2 | p20 | sin(θ + 40°), sin(θ − 25°), cos(θ − 50°), cos(θ + 10°), tan(θ − 45°), tan(θ + 60°) set equal to constants | Solve | −180° to 180°, 3 s.f. | Shifted arguments | AS | −25.5, 126; −106, −23.6; −156, −104; −82.5, 62.5; −71.6, 108; −132, 48.4 |
 | C10 Ex10E Q3 | p20 | tan 3x = √3 | Exact solutions | 0° < x < 180° | Exact multiple angle | AS † | 20°, 80°, 140° |
@@ -238,7 +238,7 @@ Rows: C11 14 (total 14).
 | C11 WE11.3 | p4 | Sides 14 and 17 cm, angle 47° opposite the 14 | Find θ opposite the 17 | Nearest degree | Ambiguous case: two triangles | AS | 63° or 117°. Print right |
 | C11 WIO11.1 | p5 | AB = 10, AC = 12 cm, angle B = 70°; three offered solutions | Choose the right one and name the errors | - | Errors: solution 2 pairs the sides wrongly; solution 3 does not test the second angle and keeps 128° | AS | Solution 1 is right: C = 51.5° only |
 | C11 Ex11A Q1 | p5 | Four triangles, two angles and one side | Find the lettered sides | From diagrams | Including an obtuse angle | GCSE | x = 6.04, y = 14.4, a = 10.6, b = 23.3 cm |
-| C11 Ex11A Q2 | p6 | Six triangles, two sides and a non-included angle | Find the lettered angles, testing for two answers | From diagrams | Two of the six are ambiguous; one needs the angle sum | AS | x = 49.7; y = 59.2; z = 74.6 or 105.4; w = 62.0 or 118.0; a = 50.9; b = 54.4 (degrees) |
+| C11 Ex11A Q2 | p6 | Six triangles, two sides and a non-included angle | Find the lettered angles, testing for two answers | From diagrams | Two of the six are ambiguous; two (c i and c ii) need the angle sum | AS | x = 49.7; y = 59.2; z = 74.6 or 105.4; w = 62.0 or 118.0; a = 50.9; b = 54.4 (degrees) |
 | C11 Ex11A Q3 | p6 | Angle B = 130°, AC = 12.8 cm, BC = 6 cm | Find all other sides and angles | - | Obtuse given angle, one triangle | GCSE (J) | A = 21.0°, C = 29.0°, AB = 8.09 cm |
 | C11 Ex11A Q4 | p6 | AB = 6, BC = 8 cm, angle C = 35° | Show there are two triangles; find the rest of each | - | Both completed | AS | A = 49.9°, B = 95.1°, AC = 10.4; or A = 130.1°, B = 14.9°, AC = 2.69 |
 | C11 Ex11A Q5 | p6 | Triangle with cevian AD = 5, AB = 6, AC = 8, angle ADB = 75° | Find BC | From a diagram | Sine rule in two triangles | GCSE (J) | 9.94 cm |
@@ -304,8 +304,8 @@ Rows: C11 8 (total 8).
 |---|---|---|---|---|---|---|---|
 | C11 Ex11A Q6 | p7 | Balloon on a 20 m string at 72° to the ground; elevation 41° to balloon, depression 10° to peg | Horizontal distance of observer from peg | Side the string leans is not said (CD-22) | Three-point elevation problem | GCSE (J) | 23.3 m if the string leans towards the observer; 13.1 m if away |
 | C11 WE11.7 | p9-10 | AB = 6.5, AD = 7, CD = 5.8 cm, angle B = 52°, D on BC | Find x = AC | 1 d.p. | Sine rule then cosine rule in the other triangle | GCSE (J) | 11.7 cm. Value right; one heading names the wrong rule (CD-15) |
-| C11 Ex11B Q4 | p11 | Ship 2 km on 015°, boat 5 km on 130° from a port | Distance apart | Diagram given | Bearings give the included angle | GCSE | 6.12 km |
-| C11 Ex11B Q5 | p11 | Ride 15 km on 055° then 25 km on 160° | Distance from start | No diagram | Back bearing for the included angle | GCSE | 25.6 km |
+| C11 Ex11B Q4 | p11 | Ship 2 km on 015° (printed 15°, CD-32), boat 5 km on 130° from a port | Distance apart | Diagram given | Bearings give the included angle | GCSE | 6.12 km |
+| C11 Ex11B Q5 | p11 | Ride 15 km on 055° (printed 55°, CD-32) then 25 km on 160° | Distance from start | No diagram | Back bearing for the included angle | GCSE | 25.6 km |
 | C11 Ex11B Q6 | p11 | D on AB, AD = 6, DC = 7, AC = 10, angle B = 60° | Find x = BC | From a diagram | Cosine rule then sine rule | GCSE (J) | 7.95 |
 | C11 MP11 Q4b | p16 | Second observer M the same distance from the foot, angle ABM = 48° | Distance AM | Diagram in three dimensions | Isosceles triangle on the ground | GCSE (J) | 6.58 m |
 | C11 MP11 Q11a | p18 | Stations 20 km apart, B due east; ship on 310° from B and 15 km from A | The two bearings from A | - | Ambiguous case in bearings | AS | 009° and 071° |
