@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: textbook cases
 
-Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.
+Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed and rechecked by an agent; not reviewed by the owner; not independently approved.
 
 Textbooks only: no exam record and no chains.
 

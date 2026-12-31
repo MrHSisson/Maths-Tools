@@ -34,6 +34,7 @@ Defects printed in the sources are listed in [books-notes.md](books-notes.md) an
 | R2-D8 | roadmap 4, equation step 6 | "Rewrite in sin and cos at the end" | Sin, cos or tan, first or once the ratio is found | Yes |
 | R2-D9 | books-notes; catalogues 8.2; cases-hodder H6 Ex6.1 Q12 | Three printed slips not listed | Added as C-D18, C-D19, H-D24 | Yes |
 | R2-note | roadmap 2.3; catalogues F12 | "No question in the sources has a zero coefficient" | "No R-form question" (C Ex8A Q1(d) expands to one) | Yes |
+| Later note | roadmap 4, exact value step 4 | No check that the given ratio's sign is possible in its range | Sign check added, from the [Year 1 blocker recheck](../E-trigonometry-year-1/agent-audit/recheck-blocker.md), optional improvement 2 | Yes |
 
 ## Owner's decisions
 

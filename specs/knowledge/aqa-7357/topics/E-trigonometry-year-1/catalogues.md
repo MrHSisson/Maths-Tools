@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: catalogues
 
-Status: Textbook knowledge base built by agents from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved. No exam record.
+Status: Textbook knowledge base built by agents from page images; two audit rounds applied; round 2 found one blocker, fixed and rechecked by an agent; not reviewed by the owner; not independently approved. No exam record.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md).
 
@@ -164,7 +164,7 @@ The groups here are finer than the group headings of the cases files and do not 
 | Graphs | Signs and symmetry of the three functions | 0 | 0 | 5 | 0 | 5 | H6 Act6.1; H6 DP108; H6 DP109; H6 Ex6.2 Q6(i); H6 Ex6.2 Q7(ii) |
 | Graphs | Constants from a drawn sine curve | 1 | 0 | 0 | 0 | 1 | C10 MP10 Q9 |
 | Graphs | Ratios as lengths on the unit circle | 0 | 0 | 0 | 1 | 1 | Q6 Q1 |
-| Other ratios | One ratio given, range or quadrant known | 6 | 1 | 4 | 0 | 11 | C10 WE10.6; C10 Ex10C Q1; C10 Ex10C Q2; C10 Ex10C Q3a; C10 Ex10C Q3b; C10 Ex10C Q7; C11 MP11 Q10b; H6 WE6.5; H6 Ex6.2 Q8; H6 Ex6.2 Q9; H6 Ex6.2 Q10 |
+| Other ratios | One ratio given, range or quadrant known | 6 | 1 | 4 | 0 | 11 | C10 WE10.6 (CD-31: do not copy); C10 Ex10C Q1; C10 Ex10C Q2; C10 Ex10C Q3a; C10 Ex10C Q3b; C10 Ex10C Q7; C11 MP11 Q10b; H6 WE6.5; H6 Ex6.2 Q8; H6 Ex6.2 Q9; H6 Ex6.2 Q10 |
 | Other ratios | One ratio given, no quadrant (both signs) | 3 | 0 | 0 | 0 | 3 | C10 WE10.5; C10 Ex10C Q4; C10 Ex10C Q8 |
 | Other ratios | Answer in terms of a letter | 2 | 0 | 1 | 0 | 3 | C10 Ex10C Q9; C10 Ex10C Q13; H6 Ex6.2 Q13 |
 | Other ratios | Write in one function only | 2 | 0 | 0 | 0 | 2 | C10 Ex10C Q6; C10 Ex10C Q10 |
@@ -347,4 +347,4 @@ No point was found where the books state opposite mathematics, other than throug
 - The AQA specification, the GCSE specification and the formula booklet were not sources; scope rests on the statement summaries in the chapter index, the books' own GCSE boxes and the owner's decision.
 - Cambridge's proof section, support and extension sheets and answer pages were not supplied.
 - Answers in the cases files are this folder's own, checked numerically in part; a numerical check is not a proof.
-- Built by agents; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.
+- Built by agents; two audit rounds applied; round 2 found one blocker, fixed and rechecked by an agent; not reviewed by the owner; not independently approved.

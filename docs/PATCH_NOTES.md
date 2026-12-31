@@ -40,14 +40,14 @@ Notes: Checked on an emulated 390px phone with a stand-in login.
 
 ## 2026-12-31 — Year 1 trigonometry in the Knowledge Base
 
-The Knowledge Base reader now also has Year 1 trigonometry (A-level chapter E: angles of any size, graphs, the two identities, equations, and the sine rule, cosine rule and area of a triangle), listed first under Trigonometry. It is from textbooks only, with no exam record. It was built and audited by agents and has not been reviewed by the owner. The second audit round found one blocker (a textbook worked example that cannot be done as printed, previously recorded as right); it and nine smaller points are fixed, and the blocker fix has not been rechecked.
+The Knowledge Base reader now also has Year 1 trigonometry (A-level chapter E: angles of any size, graphs, the two identities, equations, and the sine rule, cosine rule and area of a triangle), listed first under Trigonometry. It is from textbooks only, with no exam record. It was built and audited by agents and has not been reviewed by the owner. The second audit round found one blocker (a textbook worked example that cannot be done as printed, previously recorded as right); it and nine smaller points are fixed, and a fresh agent rechecked the blocker fix and passed it.
 
 Agent: Claude Code
 Notes: Reader and menu checked at 1366x768 and 390x800 with a stand-in login and dashboard. Not yet checked on a deployment.
 
 ## 2026-12-31 — Trigonometry overview, AS and A2, in the Knowledge Base
 
-The Knowledge Base reader now has a short overview of all of A-level trigonometry (chapter E) across both years, listed first under Trigonometry: the topic on one screen, what is known from GCSE, what AS introduces and A2 adds, the specification points, what depends on what, mistakes and printed textbook errors to watch, and the gaps. It is written from the three textbook records, has not been audited and has not been reviewed by the owner.
+The Knowledge Base reader now has a short overview of all of A-level trigonometry (chapter E) across both years, listed first under Trigonometry: the topic on one screen, what is known from GCSE, what AS introduces and A2 adds, the specification points, the key formulas with their conditions, what depends on what, mistakes and printed textbook errors to watch, and the gaps. It is written from the three textbook records, has been audited once by an agent with the findings fixed, and has not been reviewed by the owner.
 
 Agent: Claude Code
 Notes: Reader checked at 390x800 with a stand-in login. Not yet checked on a deployment.

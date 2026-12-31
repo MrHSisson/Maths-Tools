@@ -1,6 +1,6 @@
 # E trigonometry Year 1: notes on the books
 
-Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.
+Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed and rechecked by an agent; not reviewed by the owner; not independently approved.
 
 Sources and codes are in [cases.md](cases.md). Pages are PDF pages within each file. Everything is described in this pass's own words.
 

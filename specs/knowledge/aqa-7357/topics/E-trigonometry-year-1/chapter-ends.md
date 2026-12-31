@@ -1,6 +1,6 @@
 # E trigonometry Year 1: how the chapters open and close
 
-Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.
+Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed and rechecked by an agent; not reviewed by the owner; not independently approved.
 
 Pages are PDF pages within each file. Described in this pass's own words.
 

@@ -1,6 +1,6 @@
 # E trigonometry Year 1: coverage
 
-Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.
+Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed and rechecked by an agent; not reviewed by the owner; not independently approved.
 
 ## Pages viewed
 
@@ -58,4 +58,4 @@ A fresh-context agent viewed all 87 pages ([report](agent-audit/round1-books.md)
 
 ## Audit round 2
 
-A second fresh-context agent viewed all 87 pages ([report](agent-audit/round2-books.md)): 1 blocker (WE10.6) and 9 discrepancies, applied as recorded in [correction-register.md](correction-register.md). The fixer checked the findings on the pages concerned, not all 87. Two codes were added (CD-31, CD-32), so catalogues 8 now lists 50. The blocker fix has not been rechecked.
+A second fresh-context agent viewed all 87 pages ([report](agent-audit/round2-books.md)): 1 blocker (WE10.6) and 9 discrepancies, applied as recorded in [correction-register.md](correction-register.md). The fixer checked the findings on the pages concerned, not all 87. Two codes were added (CD-31, CD-32), so catalogues 8 now lists 50. A fresh-context agent then [rechecked the blocker fix](agent-audit/recheck-blocker.md) on the page: passed.

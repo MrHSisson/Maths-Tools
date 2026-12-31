@@ -1,6 +1,6 @@
 # E trigonometry Year 1: Hodder exam practice rows
 
-Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.
+Status: built by one agent from page images; two audit rounds applied; round 2 found one blocker, fixed and rechecked by an agent; not reviewed by the owner; not independently approved.
 
 Row rules, level tags and counts are in [cases.md](cases.md). Pages are PDF pages within each file. † = rests on a standard exact value in degrees, known from GCSE (owner's decision); defined in [cases.md](cases.md).
 

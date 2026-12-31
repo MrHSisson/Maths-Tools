@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: correction register
 
-Status: two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved.
+Status: two audit rounds applied; round 2 found one blocker, fixed and rechecked by an agent; not reviewed by the owner; not independently approved.
 
 Defects printed in the sources are listed in [books-notes.md](books-notes.md) and [catalogues 8](catalogues.md). This register is for faults found in this folder.
 
@@ -29,11 +29,11 @@ Each was checked on the source pages concerned before it was applied. No finding
 
 ## Audit findings: round 2 ([report](agent-audit/round2-books.md))
 
-Each was checked on the source pages concerned before it was applied; none was rejected. The blocker fix has not been rechecked.
+Each was checked on the source pages concerned before it was applied; none was rejected. The blocker fix was [rechecked by a fresh-context agent](agent-audit/recheck-blocker.md) and passed. Its two optional improvements are applied: a CD-31 flag in catalogues 5.2, and the sign check in the further trigonometry roadmap, section 4.
 
 | ID | File and place | Wrong | Right | Done |
 |---|---|---|---|---|
-| B1 (blocker) | cases-cambridge C10 WE10.6; books-notes; catalogues 8.1; roadmap 2.4, 4, 5.2 | Marked "Print right", but tan x = 2 is impossible for 90° < x < 180° | Row says no x satisfies the conditions; new code CD-31 with both possible intended versions; roadmap states the sign condition and flags the citation. The audit checked the other one-ratio-and-range rows and found them possible | Yes (recheck pending) |
+| B1 (blocker) | cases-cambridge C10 WE10.6; books-notes; catalogues 8.1; roadmap 2.4, 4, 5.2 | Marked "Print right", but tan x = 2 is impossible for 90° < x < 180° | Row says no x satisfies the conditions; new code CD-31 with both possible intended versions; roadmap states the sign condition and flags the citation. The audit checked the other one-ratio-and-range rows and found them possible | Yes (recheck passed) |
 | D1 | cases-cambridge Ex11B Q4, Q5; books-notes; catalogues 8.2 | Bearings given as 015°, 055° without saying the print has 15°, 55° | Said in the rows; CD-32 | Yes |
 | D2 | books-notes warnings and CD-5; catalogues 8.1 | Tip's "and vice versa" not listed as wrong | Added to CD-5 and the warnings table | Yes |
 | D3 | cases-cambridge MP10 Q12; catalogues 1; chapter-ends | AQA 2014 label given to Q12 without doubt | Said unclear between Q11 and Q12 | Yes |

@@ -184,7 +184,7 @@ Everything in this section is judgement, drawn from the worked examples.
 1. Special angle: use the value, via the reciprocal if needed.
 2. A sum or difference of special angles (75°, 15°, π/12): compound angle.
 3. Half of a special angle (22.5°, or 15° from 30°): a cos 2A or tan 2A form, then choose the sign.
-4. Another ratio from one ratio: Pythagorean identity or a triangle; fix the sign from the quadrant.
+4. Another ratio from one ratio: check that the given ratio can have that sign in the stated quadrant or range; then Pythagorean identity or a triangle; fix the sign from the quadrant.
 
 **An equation**
 

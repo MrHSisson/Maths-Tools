@@ -1,6 +1,6 @@
 # E trigonometry, Year 1: the combined textbook
 
-Status: Textbook knowledge base built by agents from page images; two audit rounds applied; round 2 found one blocker, fixed (recheck pending); not reviewed by the owner; not independently approved. No exam record.
+Status: Textbook knowledge base built by agents from page images; two audit rounds applied; round 2 found one blocker, fixed and rechecked by an agent; not reviewed by the owner; not independently approved. No exam record.
 
 The readable account of Year 1 trigonometry, put together from two Cambridge chapters, one Hodder chapter and a Hodder practice sheet with its solutions. Lookup tables, counts, diagrams and printed defects are in [catalogues.md](catalogues.md). The individual questions are in the three cases files listed in [cases.md](cases.md).
 

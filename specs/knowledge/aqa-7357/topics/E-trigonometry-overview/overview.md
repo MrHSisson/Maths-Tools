@@ -6,7 +6,7 @@ The AS and A2 split follows the statement summaries in the [chapter index](../..
 
 ## 1. The topic on one screen
 
-Books: **C** = Cambridge, **H** = Hodder. The number is the chapter, § the section.
+Books: **C** = Cambridge, **H** = Hodder. The number is the chapter, § the section. **H6 is a different chapter in each year's book**, so check which table you are in.
 
 **Year 1 books (degrees)**
 
@@ -39,12 +39,13 @@ This is Cambridge's order. Hodder does reciprocal and inverse functions (H6) bef
 ## 2. Already known from GCSE
 
 - Right-angled ratios and Pythagoras.
+- Bearings, angles of elevation and depression (J).
 - Sine rule, cosine rule, ½ab sin C (the AS specification lists them again).
 - Finding an angle with the calculator's inverse keys.
 - The shapes of the sin, cos and tan graphs (J).
 - Standard exact values in degrees (owner's decision, below).
 
-**Owner's decision** (not specification wording): all exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is A2, so exact values in radians are A2.
+**Owner's decision** (not specification wording): all exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is A2, so exact values in radians are A2. The chapter index lists exact values under A2 (E3) without separating degrees from radians.
 
 **Open point for the owner: angles beyond 90°.** The records read it like this (J): the standard value is GCSE, but the step needed to reach 120°, 210° or −405° is new in AS. This is not settled, including for triangle questions with 120° or 150°. See [Year 1 roadmap](../E-trigonometry-year-1/roadmap.md), sections 1.1 and 6.
 
@@ -54,72 +55,102 @@ This is Cambridge's order. Hodder does reciprocal and inverse functions (H6) bef
 |---|---|---|
 | Angles and measure | Angles of any size, in degrees | Radians; arcs and sectors; exact values in radians |
 | Graphs | sin, cos, tan for any angle; periods, symmetry, asymptotes | Graphs in radians; amplitude and period in wave models; reciprocal and inverse graphs |
-| Triangles | GCSE rules again; the second sine-rule answer (J) | Chords and segments using radians |
+| Triangles | GCSE rules again; the second sine-rule answer (J) | Chords and segments using radians (J) |
 | Identities | tan = sin/cos; sin² + cos² = 1; one ratio from another | sec² = 1 + tan²; cosec² = 1 + cot² |
 | Equations | Every answer in an interval; multiple angles; quadratics | Radians; A2 identities, reciprocals, one-wave form |
 | Reciprocal and inverse | Only the calculator's inverse key and its range | sec, cosec, cot; arcsin, arccos, arctan with domains and ranges |
 | Angle formulae | Nothing | Compound and double angles; one-wave form |
-| Small angles | Nothing | sin θ ≈ θ, tan θ ≈ θ, cos θ ≈ 1 − θ²/2 |
+| Small angles | Nothing | Approximations for sin, cos and tan, in radians |
 | Proof | Short proofs with the two AS identities (J) | Proof as a listed skill; all identities; geometric proofs |
-| Modelling | Bearings and surveys (J) | Tides, wheels, springs, waves; vectors and forces (gap, section 7) |
+| Modelling | Nothing new: bearings and surveys use GCSE skills (J) | Tides, wheels, springs, waves; vectors and forces (gap, section 8) |
 
-Half and triple angle results appear in the books but are not named in E1 to E9 (J).
+Segments, and half and triple angle results, are in the books but not named in E1 to E9 (J).
 
 ## 4. Specification points
 
 | Point | Level | Record |
 |---|---|---|
-| E1 sin, cos, tan; triangle rules | AS. A2 adds radians, arcs, sectors | [Year 1](../E-trigonometry-year-1/roadmap.md), [radians](../E-radian-measure/roadmap.md) |
+| E1 sin, cos, tan; triangle rules | AS (triangle rules also GCSE). A2 adds radians, arcs, sectors | [Year 1](../E-trigonometry-year-1/roadmap.md), [radians](../E-radian-measure/roadmap.md) |
 | E2 small angles | A2 | [Radians](../E-radian-measure/roadmap.md) |
-| E3 graphs, symmetry, periods | AS. A2 adds exact values (see section 2) | [Year 1](../E-trigonometry-year-1/roadmap.md), [radians](../E-radian-measure/roadmap.md) |
+| E3 graphs, symmetry, periods | AS. A2 adds exact values: in radians, by the owner's decision (section 2) | [Year 1](../E-trigonometry-year-1/roadmap.md), [radians](../E-radian-measure/roadmap.md) |
 | E4 reciprocal and inverse functions | A2 | [Further](../E-further-trigonometry/roadmap.md), [radians](../E-radian-measure/roadmap.md) |
 | E5 the two identities | AS. A2 adds the sec and cosec identities | [Year 1](../E-trigonometry-year-1/roadmap.md), [further](../E-further-trigonometry/roadmap.md) |
 | E6 compound, double, one wave, geometric proofs | A2 | [Further](../E-further-trigonometry/roadmap.md) |
-| E7 equations | AS. Radian ones need E1 at A2 | All three records |
-| E8 proof | A2. The Year 1 books do set AS-identity proofs (J) | [Further](../E-further-trigonometry/roadmap.md), [Year 1](../E-trigonometry-year-1/roadmap.md) |
+| E7 equations | AS. A2 if in radians or needing an A2 identity | All three records |
+| E8 proof | A2. The Year 1 books also set proofs with the AS identities, tagged AS (J) | [Further](../E-further-trigonometry/roadmap.md), [Year 1](../E-trigonometry-year-1/roadmap.md) |
 | E9 context, vectors, motion, forces | A2 | Modelling only: [radians](../E-radian-measure/roadmap.md), [further](../E-further-trigonometry/roadmap.md) |
 
-## 5. What depends on what (J)
+## 5. Key formulas
+
+Each roadmap's section 3 has the full list: [Year 1](../E-trigonometry-year-1/roadmap.md), [radians](../E-radian-measure/roadmap.md), [further](../E-further-trigonometry/roadmap.md).
+
+| Formula | Level | Condition |
+|---|---|---|
+| a/sin A = b/sin B; a² = b² + c² − 2bc cos A | GCSE, again in AS | Side a is opposite angle A |
+| Area = ½ab sin C | GCSE, again in AS | C is between a and b |
+| tan θ = sin θ/cos θ | AS | cos θ ≠ 0 |
+| sin²θ + cos²θ = 1 | AS | All θ |
+| sin θ = k: θ₁ and 180° − θ₁, then ± 360° | AS | −1 ≤ k ≤ 1 |
+| cos θ = k: θ₁ and −θ₁, then ± 360° | AS | −1 ≤ k ≤ 1 |
+| tan θ = k: θ₁, then ± 180° | AS | Any k |
+| Arc rθ; sector ½r²θ; segment ½r²(θ − sin θ) | A2 | θ in radians |
+| sin θ ≈ θ; tan θ ≈ θ; cos θ ≈ 1 − θ²/2 | A2 | θ small, in radians |
+| sec²θ = 1 + tan²θ | A2 | cos θ ≠ 0 (J) |
+| cosec²θ = 1 + cot²θ | A2 | sin θ ≠ 0 (J) |
+| sin(A ± B) = sin A cos B ± cos A sin B | A2 | All A, B |
+| cos(A ± B) = cos A cos B ∓ sin A sin B | A2 | All A, B; the sign reverses |
+| tan(A ± B) = (tan A ± tan B)/(1 ∓ tan A tan B) | A2 | cos A, cos B, cos(A ± B) ≠ 0 (J) |
+| sin 2A = 2 sin A cos A | A2 | All A |
+| cos 2A = cos²A − sin²A = 2cos²A − 1 = 1 − 2sin²A | A2 | All A |
+| tan 2A = 2 tan A/(1 − tan²A) | A2 | cos A, cos 2A ≠ 0 (J) |
+| a sin x + b cos x = R sin(x + α), R = √(a² + b²) | A2 | cos α = a/R and sin α = b/R; a, b not both 0 |
+
+## 6. What depends on what (J)
 
 | To teach | Students need first |
 |---|---|
 | Any angle and graphs | GCSE ratios and exact values |
 | The two identities | Unit circle, Pythagoras |
 | AS equations | Graphs, identities, quadratics |
-| Sine and cosine rules | GCSE trigonometry; quadratics for some cosine-rule questions |
+| Sine and cosine rules | GCSE trigonometry; sin x = sin(180° − x) for the second answer; quadratics for some cosine-rule questions |
 | Radians | Graphs, exact values and equations in degrees |
 | Arcs and segments | Radians, ½ab sin C, cosine rule |
 | Small angles | Radians, arcs and sectors; binomial expansion for quotients |
-| Modelling | Radians, graph transformations |
+| Modelling | Radians, equations in radians, graph transformations |
 | Compound angles | The two identities, exact values |
 | Double angles, one-wave form | Compound angles |
 | sec, cosec, cot | sin, cos, tan graphs; sin² + cos² = 1 |
 | Inverse functions | One-to-one functions; reflection in y = x |
-| Later calculus | Radians, double-angle forms |
+| Later calculus | Radians; small and compound angles (differentiating sin); double angles (integrating) |
 
 Further trigonometry works in radians for much of its equation solving, so teach radians first (J).
 
-## 6. Things to watch
+## 7. Things to watch
 
 ### Common mistakes
 
 | Mistake | Level |
 |---|---|
-| Stopping at the calculator's answer | AS |
+| Stopping at the calculator's answer | AS, A2 |
+| Rounding too early | AS, A2 |
+| Wrong sign for the quadrant when finding one ratio from another | AS, A2 |
 | Not changing the interval for 2x or x + 30° | AS, A2 |
 | With 3x: dividing first, then adding the period to x | AS, A2 |
 | Dividing by sin x or cos x and losing roots | AS, A2 |
-| Not testing the second sine-rule angle, or keeping an impossible one | AS |
+| Not testing the second sine-rule angle, or keeping an impossible one | AS (J) |
+| Area formula with an angle not between the two sides | GCSE, AS |
 | Reading sin²x as sin(x²) | AS |
 | Calculator in the wrong mode; rθ with degrees | A2 |
+| Reading tan⁻¹ as 1/tan | A2 |
 | Sector perimeter without the two radii | A2 |
 | sin(A + B) taken as sin A + sin B | A2 |
+| Wrong sign in cos(A ± B) | A2 |
 | cos 2x treated as cos x | A2 |
 | sec paired with sin, cosec with cos | A2 |
 
 ### Printed errors in the books
 
-The same code can mean a different error in another record, so keep to the table. Full lists: [Year 1](../E-trigonometry-year-1/books-notes.md), [radians](../E-radian-measure/books-notes.md), [further](../E-further-trigonometry/books-notes.md).
+The same code can mean a different error in another record, so keep to the table. These are a selection. Before copying any printed example, check section 8.1 of that record's catalogues: [Year 1](../E-trigonometry-year-1/catalogues.md), [radians](../E-radian-measure/catalogues.md), [further](../E-further-trigonometry/catalogues.md). Full wording: [Year 1](../E-trigonometry-year-1/books-notes.md), [radians](../E-radian-measure/books-notes.md), [further](../E-further-trigonometry/books-notes.md).
 
 **Year 1 record (AS)**
 
@@ -155,20 +186,22 @@ The same code can mean a different error in another record, so keep to the table
 |---|---|---|
 | H-D1 | H6 Example 6.2(ii) | cot θ = 4/3 should be 3/4 |
 | H-D2 | H6 key points table | arcsin and arccos are swapped |
-| H-D8 | H8 warning box | The interval is shifted the wrong way |
+| H-D8 | H8 warning box | The interval is shifted the wrong way. For θ − α it is −α to 2π − α |
 | H-D10 | H8 Ex 8.3 Q5(b) | No α exists in the stated range |
 | C-D5 | C8 Worked example 8.7b | The root π is dropped from the final list |
 | C-D10 | C8 domain of sec x | Should be x ≠ π/2 + nπ |
 | H-D12, H-D16 | Hodder chapter 8 practice solutions | Some listed answers are not roots |
 | H-D15 | Hodder chapter 8 practice Q9 | The "minimum value ½" is not a true minimum |
 
-## 7. Gaps
+## 8. Gaps
 
 | Gap | What there is |
 |---|---|
 | Geometric proofs (E6) | One area proof of sin(θ + φ), acute angles only (H8). Cambridge's proof section was not supplied |
 | Vectors and forces (E9) | No trigonometry record covers them |
 | Exam questions | None. Nothing here says how AQA examines the topic |
-| Formula booklet, AQA and GCSE specifications | Not sources. What students are given in the exam is not checked |
+| Proof at AS (E8) | The records cannot settle whether an AS paper may set an identity proof |
+| AQA and GCSE specifications | Not sources |
+| Formula booklet | Not a source, so not checked. Cambridge says the (A ± B) and small-angle results are given. Hodder says the two AS identities and three triangle results must be known |
 | Books | Cambridge support and extension sheets and textbook answers were not supplied |
-| Sign-off | The three records are not independently approved. The last Year 1 blocker fix has not been rechecked |
+| Sign-off | The three records are not independently approved. The one blocker found in them (Year 1) was fixed, and an agent's recheck passed it |
