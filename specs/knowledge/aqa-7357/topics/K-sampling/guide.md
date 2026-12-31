@@ -1,6 +1,6 @@
 # Statistical sampling (AQA 7357, chapter K)
 
-**Status: textbook extraction only, one book.** Cambridge Year 1 chapter 22 section 1 only; Hodder's Year 1 data collection chapter is not yet read. One reader, not audited. No exam record.
+**Status: textbook extraction only (Cambridge and Hodder).** One reader, not audited. No exam record.
 
 Source: Cambridge Year 1 chapter 22 (private Drive), SHA-256 cb72e345bcc19b98.
 
@@ -31,3 +31,21 @@ Source: Cambridge Year 1 chapter 22 (private Drive), SHA-256 cb72e345bcc19b98.
 - Key point 22.3 as supplied has a spelling slip ("respondants").
 - The book uses n − 1 for an estimate and n for a data set; say which is meant.
 - Cluster sampling is in the book; check the specification wording (K1 names simple random and opportunity, among "sampling techniques") before giving it weight **(J)**.
+
+## Hodder Year 1 chapter 14 (added)
+
+Read all 15 pages (SHA-256 dc0947a9fe7a55e9). Both books are now covered.
+
+- Frames the work as a four-stage problem-solving cycle (specify, collect, process, interpret) using a cycling accident data set of 93 records.
+- **Cleaning**: outliers (one genuine, one a false answer), a missing value, and inconsistent recording (half-year ages).
+- Terms: parent population, parameter (Greek letters), sampling frame, sampling fraction, sampling error.
+- A six-question check before sampling: relevant, biased, distorted by collection, right collector, large enough, suitable procedure.
+- Methods: simple random (with the point that equal chance for each member does not make it simple random), stratified (proportional), cluster, systematic (beware cycles in the list), quota, opportunity, self-selecting.
+- Stem-and-leaf appears only as illustration; the book says AQA does not examine it.
+
+| Set | Asked |
+|---|---|
+| Exercise 14.1 1–11 | Outlier against error; clean and summarise the data set on a spreadsheet; write conclusions |
+| Exercise 14.2 1–17 | Name the method; sampling fraction; stratified numbers; criticise a company survey; design a sampling strategy |
+
+Differences from Cambridge: adds self-selecting sampling, sampling frame and fraction, and data cleaning. No printed errors noticed.
