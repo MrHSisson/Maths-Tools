@@ -9,3 +9,5 @@ Notes: Branch claude/adoring-planck-blr4hg. Prototype at /audit; knowledge notes
 
 
 Forward pass now draws from 12 project settings instead of 4, and on phones the Studio pages have one bottom bar, so New question no longer covers Reveal answer.
+
+All 15 Critical Path sub-tools now carry pre-check results and knowledge notes. Small wording faults in the working were fixed (“1 days”, “A, which finish”), and the phone audit and its laptop view were tested end to end.

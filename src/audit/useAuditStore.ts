@@ -21,7 +21,8 @@ export function useAuditStore(enabled = true) {
     if (busy.current) return;
     busy.current = true;
     try {
-      for (const id of [...pending.current]) {
+      // until nothing is waiting: a mark made while one is being sent goes too
+      while (pending.current.size) for (const id of [...pending.current]) {
         const sent = latest.current[id];
         setSync("saving");
         const res = await fetch("/api/audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, entry: sent }) });

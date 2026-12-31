@@ -10,6 +10,7 @@ import { coarsePointer, PREVIEW_FRAME } from "../shared/layoutMode";
 import { addFlag, customSize, framedPath, PREVIEW_SIZES, scaleOf, sizeOf, type Fit, type PreviewSize } from "./preview";
 
 const tools = CATEGORIES.flatMap(category => category.tools);
+const subOf = (path: string) => new URLSearchParams(path.split("?")[1]).get("tool");
 const toolAt = (path: string) => tools.find(t => t.path.toLowerCase() === path.split(/[?#]/)[0].replace(/\/$/, "").toLowerCase());
 
 const button = "flex h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-slate-700 active:bg-slate-100 disabled:opacity-35";
@@ -39,15 +40,17 @@ export default function PreviewPage() {
   const { store, save: saveAudit } = useAuditStore(!!audit.current);
   const [flagged, setFlagged] = useState(false);
   function flagForAudit() {
-    const id = `${audit.current![0]}/${audit.current![1]}`, at = currentPath() ?? path;
+    const at = currentPath() ?? path;
+    const id = `${audit.current![0]}/${subOf(at) ?? audit.current![1]}`;   // the sub-tool on screen, which may have been changed in here
     const entry = store[id] ?? { marks: {}, note: "", flags: [] };
     if (!entry.flags.includes(at)) saveAudit(id, { ...entry, flags: [...entry.flags, at] });
     setFlagged(true);
     window.setTimeout(() => setFlagged(false), 2000);
   }
   const leave = () => {
-    const [tool, sub, seed] = audit.current ?? [];
-    window.location.href = audit.current ? `/audit?${new URLSearchParams({ tool, sub, seed })}` : path;
+    if (!audit.current) { window.location.href = path; return; }
+    const [tool, sub, seed] = audit.current, at = currentPath() ?? path;
+    window.location.href = `/audit?${new URLSearchParams({ tool, sub: subOf(at) ?? sub, seed, ...(at.startsWith("/studio-") ? { at } : {}) })}`;
   };
   const [start, setStart] = useState(() => framedPath(params.current.get("path")));
   const [path, setPath] = useState(start);
@@ -182,6 +185,7 @@ export default function PreviewPage() {
           style={{ width: size.width, height: size.height, border: 0, transform: `scale(${scale})`, transformOrigin: "top left", backgroundColor: PAGE_BG }} />
       </div>
     </div>
+    {audit.current && !landscape && <p className="pointer-events-none fixed inset-x-0 top-4 text-center text-sm font-semibold text-slate-600">Turn your phone sideways for a bigger laptop screen</p>}
     {trackpad && <MousePointer2 ref={cursor} data-cursor className="pointer-events-none fixed z-[2] fill-indigo-700 text-white drop-shadow-md" size={25} />}
 
     {trackpad && !editing && flagging === undefined && <Controls key={String(admin) + landscape} landscape={landscape}

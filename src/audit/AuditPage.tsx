@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { unlockDevMode } from "../devMode";
-import { useLayoutMode } from "../shared/layoutMode";
+import { useLayoutMode, usePhoneDevice } from "../shared/layoutMode";
 import type { AuditEntry as Entry } from "../../api/_audit";
 import { useAuditStore } from "./useAuditStore";
 import { ALL_TOOLS, CATEGORIES, CLASSIC_ROUTE } from "../registry";
@@ -68,7 +68,8 @@ function Screen({ spec, src, big, onBig, frame, hidden, alone }: { spec: (typeof
 /** Where the page was: kept in the address, so the preview viewer's Back to audit and a reload return to the same question. */
 const fromAddress = () => {
   const q = new URLSearchParams(window.location.search);
-  return { id: q.get("tool") ?? "cpa-times", sub: q.has("tool") ? q.get("sub") ?? "" : "forward", seed: Number(q.get("seed")) || newSeed() };
+  const at = q.get("at") ?? "";   // the exact question being looked at when the preview viewer was left
+  return { id: q.get("tool") ?? "cpa-times", sub: q.has("tool") ? q.get("sub") ?? "" : "forward", seed: Number(q.get("seed")) || newSeed(), at: at.startsWith("/studio-") ? at : undefined };
 };
 
 /** /audit without a login: the password box, so the page can be opened straight from a phone. */
@@ -88,12 +89,13 @@ export function AuditLogin() {
 
 export default function AuditPage() {
   const { store, save, sync } = useAuditStore();
-  const phone = useLayoutMode().phone;
+  const narrow = useLayoutMode().phone, handset = usePhoneDevice();
+  const phone = narrow || handset;   // a phone turned sideways is still a phone
   const [tab, setTab] = useState<"tool" | "verdict" | "notes">("tool");
   const [exam, setExam] = useState(false);
   const [all, setAll] = useState(false);
   const [subs, setSubs] = useState<Record<string, { key: string; label: string }[]>>({});
-  const [pick, setPick] = useState(fromAddress);
+  const [pick, setPick] = useState<{ id: string; sub: string; seed: number; at?: string }>(fromAddress);
   const [open, setOpen] = useState(pick.id);
   const [big, setBig] = useState<string | null>(null);
   const [layout, setLayout] = useState<Layout>(loadLayout);
@@ -119,9 +121,9 @@ export default function AuditPage() {
   const entry = store[id] ?? EMPTY;
   const update = (patch: Partial<Entry>) => save(id, { ...entry, ...patch });
   useEffect(() => {
-    window.history.replaceState(null, "", `/audit?${new URLSearchParams({ tool: pick.id, sub: pick.sub, seed: String(pick.seed) })}`);
+    window.history.replaceState(null, "", `/audit?${new URLSearchParams({ tool: pick.id, sub: pick.sub, seed: String(pick.seed), ...(pick.at ? { at: pick.at } : {}) })}`);
   }, [pick]);
-  const src = `${studioPath(tool.path)}${pick.sub ? `?tool=${pick.sub}&level=1&seed=${pick.seed}` : ""}`;
+  const src = pick.at ?? `${studioPath(tool.path)}${pick.sub ? `?tool=${pick.sub}&level=1&seed=${pick.seed}` : ""}`;
   const label = subs[pick.id]?.find((s) => s.key === pick.sub)?.label ?? tool.name;
   const kb = KNOWLEDGE[id];
   const here = (screen: string) => { const l = frames.current[screen]?.contentWindow?.location; return l ? `${l.pathname}${l.search}` : ""; };
@@ -226,7 +228,10 @@ export default function AuditPage() {
         </div>
         {/* the frame stays mounted while another tab is open, so the question is not lost */}
         <div className={tab === "tool" ? "flex min-h-0 flex-1 flex-col" : "hidden"}>
-          <iframe title="Phone view" data-audit="" key={src} src={src} ref={(el) => { frames.current.phone = el; }} className="min-h-0 w-full flex-1 border-0 border-y border-slate-300" />
+          {/* the frame fills a sized box: iOS would otherwise stretch it to the height of the page inside */}
+          <div className="relative min-h-0 flex-1 border-y border-slate-300">
+            <iframe title="Phone view" data-audit="" key={src} src={src} ref={(el) => { frames.current.phone = el; }} className="absolute inset-0 h-full w-full border-0" />
+          </div>
           <div className="flex gap-2 p-2">
             <button type="button" className={`${pill(false)} min-h-11 flex-1`} onClick={() => flag("phone")}>Flag question{entry.flags.length ? ` (${entry.flags.length})` : ""}</button>
             <button type="button" className={`${pill(false)} min-h-11 flex-1`} onClick={() => { window.location.href = laptop; }}>Laptop view</button>

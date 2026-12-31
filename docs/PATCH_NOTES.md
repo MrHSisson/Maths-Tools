@@ -55,6 +55,8 @@ Notes: Branch claude/adoring-planck-blr4hg. Prototype at /audit; knowledge notes
 
 Forward pass now draws from 12 project settings instead of 4, and on phones the Studio pages have one bottom bar, so New question no longer covers Reveal answer.
 
+All 15 Critical Path sub-tools now carry pre-check results and knowledge notes. Small wording faults in the working were fixed (“1 days”, “A, which finish”), and the phone audit and its laptop view were tested end to end.
+
 ## 2026-12-30 — Knowledge Base: A-Level Maths matches Further Maths
 
 On the Knowledge Base tab, A-Level Maths is now the same list of chapters as Further Maths; the search box, specification links and textbook page references are gone. The two at a glance tables are named Further Maths and A-Level Maths, and the A-Level Maths one starts closed while nothing is recorded.
