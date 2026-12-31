@@ -1,6 +1,6 @@
 # E further trigonometry: catalogues
 
-Status: Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.
+Status: Textbook knowledge base built by agents from page images; round 1 audit applied, round 2 not done, not independently approved. No exam record.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md).
 
@@ -50,7 +50,7 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapte
 | Solving equations | E7; E1 for radians; E4, E6 for the identities used | only sin, cos, tan in degrees with E5 (J) | yes | wording and (J) |
 | Proofs and reasoning | E8 | no | yes | wording |
 | Small angles and limits | E2 | no | yes | wording |
-| Modelling and geometry | E9; E1 (sine and cosine rules are AS) | the triangle work only (J) | yes | wording and (J) |
+| Modelling and geometry | E9; E1 (sine and cosine rules are AS) | the triangle work in degrees only (J) | yes | wording and (J) |
 
 **Owner's decision (given in conversation; not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is not taught until A2 (the second year), so exact values in radians are A level. Where a row uses an exact value in degrees, that value itself is GCSE knowledge; the identity applied to it keeps the level above.
 
@@ -116,7 +116,7 @@ Conditions and domains are set out in [roadmap.md section 3](roadmap.md); this t
 | F9 | cos 3A = 4cos³A − 3cos A; tan 3A = (3t − t³)/(1 − 3t²) | set: C Ex8B Q10, MP10b; H8 Ex8.2 Q8(iii) | the cos 3A form is the folder's answer, not printed |
 | F10 | R form: four steps; R² = a² + b², tan α = sin α/cos α | C2 p1 (KP8.4), p9 | R > 0 |
 | F11 | a sin θ + b cos θ = r sin(θ + α), and three sign variants; r = √(a² + b²), cos α = a/r, sin α = b/r | H8 p10, p15 | a is the coefficient of the first function written in each |
-| F12 | An α with −180° < α < 180° can always be found | H8 p10 | |
+| F12 | An α with −180° < α < 180° can always be found | H8 p10 | This fails in one edge case (J): a zero coefficient with the wrong sign, such as −cos θ as r cos(θ − α), needs α = 180°. No question in the sources has a zero coefficient. |
 | F13 | sec, cosec, cot definitions | C2 p4 (KP8.5), p9; H6 p1, p12 | H6 also cot = cos/sin |
 | F14 | Domains and ranges of sec, cosec, cot | C2 p4-5 | sec domain misprinted (C-D10) |
 | F15 | sec² = 1 + tan², cosec² = 1 + cot² | C2 p5 (KP8.6), p9; H6 p3, p12 | |
@@ -242,7 +242,8 @@ The 85 rows under "Solving", by the unit of the angle the row works in (tagged f
 | Original and translated or stretched curve with a horizontal line | shifted or doubled argument | H6 p8 (Figs 6.8, 6.9) |
 | tan graph with horizontal lines | further roots by period | H6 p9 (Fig 6.10) |
 | Table of first, second and other roots with a sketch for each function | solving | H6 p13 (Table 6.4) |
-| Graph of the argument with interval ends and roots dropped to the axis | the changed interval. The values on the axis are those of the new argument (2x, x − α), even where the axis is labelled x (C1 p8, curve labelled y = sin A) | C1 p8 (WE8.4); C2 p1-2 (WE8.9b); H8 p12 (Fig 8.10) |
+| Graph of the argument with interval ends and roots dropped to the axis | the changed interval. The values on the axis are those of the new argument (2x, x − α), even where the axis is labelled x (C1 p8, curve labelled y = sin A) | C1 p8 (WE8.4); C2 p1-2 (WE8.9b) |
+| Graph of the new argument with the roots dropped to the axis, no interval ends | reading the two roots; the changed interval is only in a margin note, which has θ for x (H-D7) | H8 p12 (Fig 8.10) |
 | Single small sine or cosine graph with the roots marked | reading roots | H8 p7-8 (Figs 8.3-8.5) |
 | Right triangle with legs, r and α | finding r and α | H8 p9-11 (Figs 8.6-8.8), p13 (Fig 8.11), p15 (Fig 8.12) |
 | R-form graph with greatest and least lines | translation and stretch | H8 p11 (Fig 8.9) |
@@ -259,7 +260,7 @@ The 85 rows under "Solving", by the unit of the angle the row works in (tagged f
 | Flawed solutions side by side | find the error | C1 p3-4 (WiO8.1) |
 | Photograph | context only | C1 p1; H6 p1; H8 p1 |
 
-What a figure must get right (J): asymptotes in the right places; no sec or cosec branch between −1 and 1; which variable the horizontal axis is; interval ends shifted with the argument. Figures wrong in substance: the tan and cot curves drawn flat at the axis (H-D4), axis labels x for π (C-D11), the interval marked with 0.664 (C-D8), the arctan sketch axis labelled 2/π (H-D11).
+What a figure must get right (J): asymptotes in the right places; no sec or cosec branch between −1 and 1; which variable the horizontal axis is; interval ends shifted with the argument. Figures wrong in substance: the tan and cot curves drawn flat at the axis, and tan again in Figure 6.10 (H-D4), axis labels x for π (C-D11), the interval marked with 0.664 (C-D8), the arctan sketch axis labelled 2/π (H-D11).
 
 ## 7. Errors and pitfalls, with sources
 
@@ -297,7 +298,7 @@ Every code is in one of the two tables below; full wording and page checks are i
 | C-D12 | C2 p6, WE8.11 | "2π/3 − 2π/3" → 2π/3, −2π/3 |
 | H-D1 | H6 p4, E6.2(ii) | cot θ = 4/3 → 3/4 |
 | H-D2 | H6 p12 | arcsin and arccos swapped |
-| H-D4 | H6 p2 | tan and cot drawn flat at the axis → gradients 1 and −1 there |
+| H-D4 | H6 p2, p9 | tan and cot (p2) and tan (p9) drawn flat at the axis → gradients 1 and −1 there |
 | H-D6 | H8 p6, Ex8.1 Q14 | expand (1 + θ)⁻¹ → (1 − θ)⁻¹ |
 | H-D8 | H8 p12 | interval 0 + α to 2π + α → −α to 2π − α |
 | H-D10 | H8 p13, Ex8.3 Q5(b) | no α in the stated range exists |
@@ -355,4 +356,4 @@ No point was found where the books state opposite mathematics, other than throug
 - The AQA specification and formula booklet were not sources; scope rests on the statement summaries in the chapter index.
 - Cambridge's "Focus on… Proof 1", Support Sheet 8, Extension Sheet 8, chapter 7 and answer pages were not supplied here.
 - Answers in the cases files are this folder's own, checked numerically in part; a numerical check is not a proof.
-- Built by agents and not yet audited.
+- Built by agents; round 1 audit applied, round 2 not done.

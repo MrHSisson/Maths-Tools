@@ -1,6 +1,6 @@
 # E further trigonometry: Hodder exam practice cases
 
-Status: built by one agent from page images; not audited; not independently approved.
+Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
 
 Row rules, source codes, defect codes and level notes: [cases.md](cases.md). Defects are listed in [books-notes.md](books-notes.md). Questions are described in our own words. Textbook questions carry no marks: the allocations these sheets print are not recorded.
 
@@ -19,7 +19,7 @@ Rows: Q6 1, Q8 1 (total 2).
 
 | ID | Page | Given | Asked | Conditions | What differs | My result |
 |---|---|---|---|---|---|---|
-| Q6 Q10(i) | Q6 p1; S6 p2 | arcsin x and arctan x | Sketch both on one set of axes | Radians | Compare domains and shapes | arcsin from (−1, −π/2) to (1, π/2); arctan with asymptotes y = ±π/2. S6 figure labels the y-axis 2/π and −2/π (H-D11) |
+| Q6 Q10(i) | Q6 p1; S6 p2 | arcsin x and arctan x | Sketch both on one set of axes | Radians. Exact radian values are A level (owner's decision) | Compare domains and shapes | arcsin from (−1, −π/2) to (1, π/2); arctan with asymptotes y = ±π/2. S6 figure labels the y-axis 2/π and −2/π (H-D11) |
 | Q8 Q4 | Q8 p1; S8 p2 | y = cos x to y = R cos(x − α) | Describe the transformations | - | Letters only | Translate α parallel to x; stretch ×R parallel to y. S8 right |
 
 ## Inverse trigonometric functions and compositions
@@ -37,7 +37,7 @@ Rows: Q6 0, Q8 1 (total 1).
 
 | ID | Page | Given | Asked | Conditions | What differs | My result |
 |---|---|---|---|---|---|---|
-| Q8 Q6 | Q8 p1; S8 p2 | sin 75° − sin 15° | Exact value | Degrees; Degrees; special values are GCSE (owner's decision) | - | √2/2. S8 right |
+| Q8 Q6 | Q8 p1; S8 p2 | sin 75° − sin 15° | Exact value | Degrees; special values are GCSE (owner's decision) | - | √2/2. S8 right |
 
 ## Double and multiple angles: simplify, exact values and expressions
 
@@ -46,7 +46,7 @@ Rows: Q6 0, Q8 2 (total 2).
 | ID | Page | Given | Asked | Conditions | What differs | My result |
 |---|---|---|---|---|---|---|
 | Q8 Q10 | Q8 p1; S8 p3 | tan θ = a/b | Value of a cos 2θ − b sin 2θ | - | Letters only | −a. S8 right |
-| Q8 Q11 | Q8 p1; S8 p3 | tan 30° | Derive exact tan 15° | Degrees; Degrees; special values are GCSE (owner's decision) | Double angle solved backwards | 2 − √3. S8 right |
+| Q8 Q11 | Q8 p1; S8 p3 | tan 30° | Derive exact tan 15° | Degrees; special values are GCSE (owner's decision) | Double angle solved backwards | 2 − √3. S8 right |
 
 ## R form: rewrite, maximum and minimum
 
@@ -70,15 +70,15 @@ Rows: Q6 10, Q8 5 (total 15).
 |---|---|---|---|---|---|---|
 | Q6 Q2 | Q6 p1; S6 p1 | tan 2x = 1 | Solve | 90° ≤ x < 180°. Degrees; special values are GCSE (owner's decision) | Restricted half of the turn | 112.5°. S6 right |
 | Q6 Q3 | Q6 p1; S6 p1 | 2x = tan x | Number of solutions from graphs | −2π < x < 2π | Cannot be solved algebraically | 5. S6 right |
-| Q6 Q5 | Q6 p1; S6 p1 | 2cos²x − 13cos x + 6 = 0 | Roots | −π ≤ x ≤ π | One factor impossible | ±π/3. S6 right |
-| Q6 Q7 | Q6 p1; S6 p2 | cot x = 2cos x | Solve | −π < x < π | Factorise out cos x | −π/2, π/6, π/2, 5π/6. S6 right |
-| Q6 Q8 | Q6 p1; S6 p2 | 2cos²x − 3cos x + 1 = 0 | Solve | 0 ≤ x < π/2 | Interval drops nothing but its ends matter | 0, π/3. S6 right |
+| Q6 Q5 | Q6 p1; S6 p1 | 2cos²x − 13cos x + 6 = 0 | Roots | −π ≤ x ≤ π. Exact radian values are A level (owner's decision) | One factor impossible | ±π/3. S6 right |
+| Q6 Q7 | Q6 p1; S6 p2 | cot x = 2cos x | Solve | −π < x < π. Exact radian values are A level (owner's decision) | Factorise out cos x | −π/2, π/6, π/2, 5π/6. S6 right |
+| Q6 Q8 | Q6 p1; S6 p2 | 2cos²x − 3cos x + 1 = 0 | Solve | 0 ≤ x < π/2. Exact radian values are A level (owner's decision) | Interval drops nothing but its ends matter | 0, π/3. S6 right |
 | Q6 Q9 | Q6 p1; S6 p2 | sin(3x − π/6) = 1 | Solve | −π < x ≤ π. Exact radian values are A level (owner's decision) | Three periods | −4π/9, 2π/9, 8π/9. S6 right |
 | Q6 Q11 | Q6 p1; S6 p3 | cot x = sec x | Value(s) of cosec x as (a + √b)/c | a, b, c integers | Quadratic in sin x; one root rejected | (1 + √5)/2. S6 right |
-| Q6 Q13(ii) | Q6 p2; S6 p4 | That fraction = tan θ − sec²θ | Solve (hence) | 0 ≤ θ ≤ 2π | One factor gives excluded values | 0, 2π. S6 right |
-| Q6 Q14(ii) | Q6 p2; S6 p4 | cosec²(4θ + π) = 2cot(4θ + π) | Solve (hence) | −π/2 ≤ θ ≤ π/2 (the minus sign is lost in this copy) | Shifted, compressed argument | −7π/16, −3π/16, π/16, 5π/16. S6 right |
+| Q6 Q13(ii) | Q6 p2; S6 p4 | That fraction = tan θ − sec²θ | Solve (hence) | 0 ≤ θ ≤ 2π. Exact radian values are A level (owner's decision) | One factor gives excluded values | 0, 2π. S6 right |
+| Q6 Q14(ii) | Q6 p2; S6 p4 | cosec²(4θ + π) = 2cot(4θ + π) | Solve (hence) | −π/2 ≤ θ ≤ π/2 (the minus sign is lost in this copy). Exact radian values are A level (owner's decision) | Shifted, compressed argument | −7π/16, −3π/16, π/16, 5π/16. S6 right |
 | Q6 Q14(iii) | Q6 p2; S6 p4 | cosec²(5θ) tan(5θ) = 2 (equals sign lost in this copy) | Number of solutions | 0 ≤ θ ≤ π/2 | Rewrite as part (i) and count | 3. S6 right |
-| Q8 Q5 | Q8 p1; S8 p2 | tan 3θ = tan θ | Solve | 0 ≤ θ ≤ π | General solution of tan; one candidate undefined | 0, π. S8 wrong: it also gives π/2, where neither side exists (H-D12) |
+| Q8 Q5 | Q8 p1; S8 p2 | tan 3θ = tan θ | Solve | 0 ≤ θ ≤ π. Exact radian values are A level (owner's decision) | General solution of tan; one candidate undefined | 0, π. S8 wrong: it also gives π/2, where neither side exists (H-D12) |
 | Q8 Q8(iii) | Q8 p1; S8 p2 | cos x − sin x = 0.1 | Solve | 0 ≤ x ≤ 360° | - | 40.9°, 229.1°. S8 right |
 | Q8 Q12 | Q8 p1; S8 p4 | cos 2θ − sin θ − 1 = 0 | Solve | 0 ≤ θ ≤ 2π. Exact radian values are A level (owner's decision) | Keep sin θ = 0 | 0, π, 7π/6, 11π/6, 2π. S8 right |
 | Q8 Q13(ii) | Q8 p1; S8 p4 | √3 cos x + sin x = √2 | Solve | 0° ≤ x ≤ 360° | Hence or otherwise | 75°, 345°. S8 right; no mark scheme for it in the file |

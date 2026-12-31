@@ -1,6 +1,6 @@
 # E further trigonometry: the combined textbook
 
-Status: Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.
+Status: Textbook knowledge base built by agents from page images; round 1 audit applied, round 2 not done, not independently approved. No exam record.
 
 This is the readable account of the topic, put together from three textbook chapters and two practice sheets with their solutions. Lookup tables, counts, diagrams and printed defects are in [catalogues.md](catalogues.md). The individual questions are in the three cases files listed in [cases.md](cases.md).
 
@@ -39,7 +39,7 @@ So, resting on that wording: **compound and double angle formulae, the single-si
 
 Beyond the wording (J):
 
-- Some rows need only AS content: single-function equations in degrees (H6 E6.3, E6.4, Ex6.2 Q2-3; Q6 Q2), one part of H8 Summary Q4 (a quadratic in sin θ after sin²θ + cos²θ = 1), and recap (C BYS1).
+- Some rows need only AS or GCSE content, in degrees or with no unit: equations in one of sin, cos or tan (H6 E6.3, E6.4, Ex6.2 Q2-3; Q6 Q2; C BYS3a, which divides to tan); two parts of H8 Summary Q4, (i) sin(θ + 40°) = 0.7 and (ii) a quadratic in sin θ after sin²θ + cos²θ = 1; ratios, identities and exact values (C BYS1, MP5b, MP10c; H6 discussion p2, Ex6.1 Q1, Q8); triangle work (Q6 Q12; C MP4a-b); and supporting algebra (C MP10a, MP15a).
 - Using tan = sin/cos to tidy an expression is AS through E5, even though E8's proofs are listed as A level.
 - Radian work, including solving equations in radians, needs the A level line of E1.
 - Half angle, triple angle and the two sum results such as sin(A + B) + sin(A − B) are not named; they are consequences of E6.
@@ -60,7 +60,7 @@ The order is Cambridge's, with Hodder's inverse functions added (J). Hodder star
 - Put B = A (C1 p7; H8 p6). cos 2A has three forms: cos²A − sin²A, 2cos²A − 1, 1 − 2sin²A. Choose by what the rest of the expression holds (H8 p7, p8).
 - Backwards, the cos 2A forms give cos²(x/2) = ½(1 + cos x) and sin²(x/2) = ½(1 − cos x) (set as a proof, C Ex8B Q12a). The same move gives exact values at half a known angle (C WE8.3, Ex8B Q2). The sign of a square root comes from the size of the angle (C1 p7).
 - The identities apply to any pair "angle and twice the angle": 4x and 2x (C1 p8-9, WE8.6), 6A and 3A (C Ex8B Q3).
-- Triple angle: write 3A = 2A + A (C WE8.7a; H8 Ex8.2 Q6). Results met: sin 3A, cos 3A, tan 3A (catalogues F9).
+- Triple angle: write 3A = 2A + A (C WE8.7a; H8 Ex8.2 Q6). Results met: sin 3A, cos 3A, tan 3A (catalogues F8-F9).
 
 ### 2.3 One wave: a sin x + b cos x
 
@@ -68,7 +68,7 @@ The order is Cambridge's, with Hodder's inverse functions added (J). Hodder star
 - **Cambridge method** (KP8.4, C2 p1): expand the target form, match the coefficients of sin x and cos x, then R² = a² + b² and tan α = sin α / cos α.
 - **Hodder method** (H8 p9-10): match coefficients, draw a right-angled triangle with the two numbers as legs; r is the hypotenuse.
 - The question normally names the form. If it does not, pick the identity whose signs match, so that α comes out acute (C2 p1; H8 p10).
-- The range given for α sets the unit: radians for a range in π (H8 p10). Some rewrites give no range (C WE8.9a, C MP13a, H8 Act8.4(i), Q8 Q13(i)). H8 Ex8.3 Q6 allows −180° < α < 180°, so α can be negative or obtuse.
+- The range given for α sets the unit: radians for a range in π (H8 p10). Some rewrites give no range (C WE8.9a, C MP13a, H8 Act8.4(i), Q8 Q13(i)). H8 Ex8.3 Q6 allows −180° < α < 180°, so α can be negative or obtuse. Hodder says such an α can always be found (H8 p10). This fails in one edge case (J): a zero coefficient with the wrong sign, such as −cos θ as r cos(θ − α), needs α = 180°. No question in the sources has a zero coefficient.
 - Then: greatest value R, least −R (C WE8.10b; H8 E8.5(ii)); the graph is the sine or cosine curve translated and stretched by R (C Ex8C Q5b; H8 E8.5(iii)); equations become single-function ones (C WE8.9b; H8 E8.5(iv)).
 - Two waves of the same frequency add to one wave of that frequency (H8 p12; C MP6).
 - A reciprocal of (constant + R form) swaps greatest and least (H8 Ex8.3 Q9(iv); C MP13b). This needs the denominator never to be zero: see open points (Q8 Q9).
@@ -141,7 +141,7 @@ The approximations themselves belong to [radian measure](../E-radian-measure/roa
 
 ### 2.10 Modelling and geometry
 
-Contexts met: two water waves added (C MP6); a particle's displacement (H8 Ex8.1 Q12); a wave in a photograph (H8 p1); a triangle inscribed in a circle (C MP4); the best distance to view a picture (C MP15); a shadow (H6 Ex6.1 Q6); heights by the sine rule (Q6 Q12).
+Contexts met: the sun's path in a photograph, as a prompt for sine and cosine models (H6 p1); two water waves added (C MP6); a particle's displacement (H8 Ex8.1 Q12); a wave in a photograph (H8 p1); a triangle inscribed in a circle (C MP4); the best distance to view a picture (C MP15); a shadow (H6 Ex6.1 Q6); heights by the sine rule (Q6 Q12).
 
 ## 3. Every formula with its conditions
 
@@ -190,7 +190,7 @@ Everything in this section is judgement, drawn from the worked examples.
 
 1. Aim for one function of one argument.
 2. Arguments differ (2θ with θ): double or compound angle. With cos 2θ, pick the form that matches the other term.
-3. sin and cos of the same angle, first power: equal to zero, divide to tan; equal to a non-zero number, R form.
+3. A sum a sin x + b cos x = c (same angle, first power): if c = 0, divide to tan; otherwise use R form. A product sin x cos x is a different case: write it as ½ sin 2x (C WE8.4).
 4. Squares of one function beside the first power of another: Pythagorean identity, then a quadratic.
 5. A common factor: bring everything to one side and factorise.
 6. Reciprocal functions: use their identities, or rewrite in sin and cos at the end.
@@ -204,7 +204,7 @@ Everything in this section is judgement, drawn from the worked examples.
 
 **A greatest or least value**
 
-1. Mixed sin and cos: R form.
+1. A sum a sin x + b cos x: R form. A product sin x cos x: write it as ½ sin 2x first.
 2. Then read the extreme from R, and where it happens from the argument.
 3. Under a reciprocal, check the denominator's sign over the whole period before swapping greatest and least.
 

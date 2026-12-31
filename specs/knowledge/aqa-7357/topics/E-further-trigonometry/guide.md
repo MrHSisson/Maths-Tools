@@ -1,8 +1,8 @@
 # E further trigonometry: entry page
 
-**Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.**
+**Textbook knowledge base built by agents from page images; round 1 audit applied, round 2 not done, not independently approved. No exam record.**
 
-AQA A-level Mathematics 7357, chapter E "Trigonometry" (the further part: compound and double angle formulae, the single-sinusoid form, reciprocal and inverse functions, identities and equations). On the wording of the [chapter index](../../chapters.json), most of it is **A level, not AS**; solving trigonometric equations, tan = sin/cos and sin² + cos² = 1 are AS (roadmap 1.1).
+AQA A-level Mathematics 7357, chapter E "Trigonometry" (the further part: compound and double angle formulae, the single-sinusoid form, reciprocal and inverse functions, identities and equations). On the wording of the [chapter index](../../chapters.json), most of it is **A level, not AS**; tan = sin/cos, sin² + cos² = 1 and solving trigonometric equations are AS, but not equations in radians or those needing A level identities (roadmap 1.1).
 
 **Owner's decision (not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is not taught until A2, so exact values in radians are A level.
 
@@ -34,7 +34,7 @@ AQA A-level Mathematics 7357, chapter E "Trigonometry" (the further part: compou
 
 ## Before relying on it
 
-- Nothing here has been audited.
+- One [audit round](agent-audit/round1-books.md) has been applied; the second has not been done.
 - There is no exam record: nothing says how AQA examines this topic.
 - Some books' worked answers are wrong. Read [books-notes.md](books-notes.md) "Read first".
 - The AQA specification and formula booklet were not sources.

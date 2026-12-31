@@ -1,6 +1,6 @@
 # E further trigonometry: coverage
 
-Status: built by one agent from page images; not audited; not independently approved.
+Status: built by one agent from page images; round 1 audit applied, round 2 not done, not independently approved.
 
 ## Pages viewed
 

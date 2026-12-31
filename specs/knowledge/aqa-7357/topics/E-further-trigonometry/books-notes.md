@@ -45,7 +45,7 @@ The defects most likely to mislead a reader or a later build:
 | H-D1 | H6 p4 | Example 6.2(ii): cot θ = (−4/5)/(−3/5) = 4/3, repeated in the margin | cot θ = cos θ/sin θ = (−3/5)/(−4/5) = 3/4 |
 | H-D2 | H6 p12 | Table 6.3, inverse function column: sin θ has arccos θ, cos θ has arcsin θ | The other way round |
 | H-D3 | H6 p11 | Exercise 6.3 Q2 has two parts labelled (iv) | The second is (vi) |
-| H-D4 | H6 p2 | Figure 6.1 draws tan and cot flat (zero gradient) where they cross the x-axis | Neither has zero gradient anywhere: tan has gradient 1 and cot −1 there |
+| H-D4 | H6 p2, p9 | Figure 6.1 (p2) draws tan and cot flat (zero gradient) where they cross the x-axis; Figure 6.10 (p9, beside Example 6.5) draws tan flat in the same way | Neither has zero gradient anywhere: tan has gradient 1 and cot −1 there |
 | H-D5 | H8 p5 | Exercise 8.1 Q2 prints the card cos θ cos θ − sin θ sin θ twice | One card was probably meant to differ (J) |
 | H-D6 | H8 p6 | Exercise 8.1 Q14(ii) says to expand (1 + θ)⁻¹ | Part (i) leads to (1 + θ)/(1 − θ), so the expansion needed is of (1 − θ)⁻¹ |
 | H-D7 | H8 p12 | Example 8.5(iv) margin: find values of x in an interval written for θ | The interval is for x |
@@ -97,7 +97,7 @@ No point was found where the two books state opposite mathematics, other than th
 | Proof of the addition formulae | From cos(A + B) to cos(A − B) (C1 p2); proofs of the sin and cos sum formulae are sent to "Focus on… Proof 1", which is not in these files | Area proof for sin(θ + φ), acute angles (H8 p2); others derived from it (Activity 8.2) |
 | Given in the exam | Says the sin, cos and tan (A ± B) identities are in the formula book (C1 p2, p4) | No statement in these pages |
 | R form method | Four steps: expand, compare, R² = a² + b², tan α (C2 p1) | Compare coefficients, then draw a right triangle (H8 p9-11) |
-| Range of α | Given by each question | General note: an α with −180° < α < 180° can always be found (H8 p10) |
+| Range of α | Given by each question | General note: an α with −180° < α < 180° can always be found (H8 p10; not so for a zero coefficient with the wrong sign, which needs α = 180° (J)) |
 | Where the topic sits | One chapter for compound, double, R form and reciprocal; inverse functions and small angles are in chapter 7 (rewinds only) | Reciprocal and inverse functions in chapter 6; compound, double and R form in chapter 8; small angles earlier (chapter 2) |
 
 ## Warnings and advice the books give
@@ -109,7 +109,7 @@ No point was found where the two books state opposite mathematics, other than th
 | C1 p7 | Choose the sign of the square root from the size of the angle |
 | C1 p8 | cos 2x and cos x are not the same function; list all solutions at the end |
 | C1 p10 | When rooting sin², decide the sign from the range of arccos |
-| C1 p13 | Sine cannot simply be replaced by cosine here; cos(x − y) also has a + sign |
+| C1 p13 | sin x cannot just be replaced by a function of cos x (or the reverse): the only identity linking them uses squares and the equation has none. A separate tip: cos(x − y) also has a + sign, so it would work too |
 | C2 p1 | If no form is given, choose the identity whose signs match |
 | C2 p4 | sec goes with cos and cosec with sin, "the other way round" from what the names suggest |
 | C2 p5 | sec²x means (sec x)² |
