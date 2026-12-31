@@ -14,5 +14,4 @@
 |---|---|---|---|
 | C | Cambridge Year 1, chapter 20 "Working with data" | 33 | dbb5ea77a9521f26 |
 | H | Hodder Year 1, chapter 15 "Data processing, presentation and interpretation" | 44 (printed 306–349) | dd0ac171e4d4662e |
-
-Hodder's Year 2 "Working with data" review is not yet read.
+| R | Hodder Year 2 review "Working with data": recap of sampling, data types, displays and standard deviation, plus the problem-solving cycle | 13 (printed 321–333) | 4c201a322dcb896d |

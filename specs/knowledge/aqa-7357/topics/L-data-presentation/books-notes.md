@@ -12,6 +12,7 @@ Each was checked on an enlarged page image and recomputed. **Do not teach the ma
 | Hodder Example 15.4 (printed 329) | Last frequency 1 in the question | 3, as used in the solution (total 50) |
 | Hodder margin by figure 15.30 (printed 332) | Cumulative scale "from 0 to 17" | 0 to 470 |
 | Hodder Ex 15.6 question 8 | 99.75% within 3 standard deviations | About 99.7% |
+| **Hodder Year 2 review, standard deviation** (printed 327) | For Karen's data, Sxx = 26, variance 2.888…, standard deviation 1.700 | Sxx = 52 (as in the table above it), variance 5.778, standard deviation 2.404 |
 | Cambridge Mixed 8 | "parti" | party |
 
-**Coverage.** Page images: C all 33, H all 44. Exercise answers and large data sets not supplied; exercise questions unchecked. Worked examples checked numerically in places, not every line. One reader, not audited.
+**Coverage.** Page images: C all 33, H all 44, Hodder Year 2 review all 13. Exercise answers and large data sets not supplied; exercise questions unchecked. Worked examples checked numerically in places, not every line. One reader, not audited.
