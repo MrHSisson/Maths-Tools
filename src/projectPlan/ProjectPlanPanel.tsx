@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 import { structureSections, cardDotRows, chapterDeliverableIds, hubTitles, knowledgeParts, playbookParents, studioRows, chapterMatrix, matrixHubs, regularHubs, furtherHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { chapterTopics, readerTopics } from "../../api/_knowledgeTopics";
+import { TextbookChapters } from "./TextbookChapters";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
 import { ToolsSection } from "../admin/ToolsSection";
@@ -1066,6 +1067,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
+      {/^spec:[A-S]$/.test(node.id) && <TextbookChapters letter={topic} />}
       {chapterTopics(topic).map(key => <button key={key} type="button" onClick={() => readTopic(key)} className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-left text-sm font-semibold text-teal-800 hover:bg-teal-50"><BookOpen size={17} />Read {topic} · {readerTopics.get(key)!.title}<ChevronRight className="ml-auto" size={16} /></button>)}
       {playbook?.id === "knowledge-base" && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && <PlaybookBody book={playbook} />}

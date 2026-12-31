@@ -227,3 +227,5 @@ Deck authoring includes **Lesson thread**: every slide in order with one optiona
 
 ### MC reader
 Open the Knowledge Base tab in the Project dashboard. Expand an option and choose an available chapter. Back returns to the topic list or the card you opened it from. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index.
+
+On an A-level chapter card, **Textbook chapters** lists the Cambridge and Hodder chapters that make up that specification letter, and whether each is recorded.

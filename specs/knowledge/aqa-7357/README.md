@@ -24,6 +24,18 @@ The public hubs and Project plan read the same chapter data. The shared Practise
 
 These pointers do not certify what a section covers. Use the AQA documents for boundaries. Book numbers do not determine AS scope. Keep the PDFs and private file IDs out of site data. No formal Layer 1b or Layer 2 decision follows from adding a pointer.
 
+## How the records are organised
+
+**By spec letter**, not by book order. [spec-map.json](spec-map.json) files every Cambridge and Hodder chapter (both years, all in the private Drive) under one main letter, with `also` for other letters that use it, and lists the records. The Project dashboard shows it on each chapter card.
+
+- A record is still one textbook topic (a chapter and its partner in the other book), in `topics/<letter>-<name>/`, so it can be checked page by page.
+- A chapter shared by two letters is recorded once, under its main letter; the other letter points to it.
+- A letter is finished only when all its own chapters have an audited record (both audit rounds). `draft` means a one-reader extraction.
+- Exam questions, later, are filed under their main letter and tagged with every spec point they use.
+- **New record:** add its folder and chapters to `records` in spec-map.json and a row below; `specMap.test.ts` checks the map.
+
+Main letters are a judgement from chapter titles and the section index ([navigation.json](navigation.json)); Hodder's are from titles only. Move a chapter in the map if a record shows it belongs elsewhere.
+
 ## Topic extractions
 
 | Topic | Folder | State |

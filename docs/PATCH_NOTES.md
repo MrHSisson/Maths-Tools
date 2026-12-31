@@ -38,6 +38,13 @@ Logged in, the landing and tool menus now have an **Admin | Public** switch, on 
 Agent: Claude Code
 Notes: Checked on an emulated 390px phone with a stand-in login.
 
+## 2026-12-31 — A-level records organised by specification letter
+
+Each A-level chapter card in the Project dashboard now lists the Cambridge and Hodder chapters that make up that part of the specification, and which have a record.
+
+Agent: Claude Code
+Notes: The map is specs/knowledge/aqa-7357/spec-map.json. Chapters are filed from their titles; only recorded ones were checked against pages.
+
 ## 2026-12-31 — Radian measure in the Knowledge Base
 
 The Knowledge Base reader now has radian measure (A-level chapter E, Trigonometry), its first A-level Maths topic. It is from textbooks only, with no exam record, and was built and audited by agents, not independently approved. The second audit round's seven fixes are applied. Critical Path Analysis is also added to the reader's list of files to deploy, where it was missing.
