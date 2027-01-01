@@ -124,6 +124,22 @@ it("DB1 least distances by inspection: the search ends on the true shortest rout
   }
 });
 
+it("DB2 Level 2 asks for both minimum and maximum trees, and the total is the best there is",async()=>{
+  const {__problem}=await import("../tools/Decision/MinimumSpanningTree");
+  const seen=new Set<boolean>();
+  for(let seed=1;seed<=60;seed++){
+    const p=generateFromSeed(seed,()=>__problem.generate(2,{subTool:"kruskal",options:{}}));
+    seen.add(!!p.maximum);
+    const net=p.network!, sorted=[...net.edges].sort((a,b)=>p.maximum?b.weight-a.weight:a.weight-b.weight);
+    const group=new Map(net.nodes.map(v=>[v.id,v.id])); const find=(v:string):string=>group.get(v)===v?v:find(group.get(v)!);
+    let total=0;
+    for(const e of sorted){const a=find(e.from),b=find(e.to); if(a!==b){group.set(a,b); total+=e.weight;}}
+    expect(p.answer.value).toBe(total);
+    expect(p.prompt).toContain(p.maximum?"maximum spanning tree":"minimum spanning tree");
+  }
+  expect(seen.size).toBe(2);
+});
+
 it("DB1 terminology answers agree with the drawn network",()=>{
   for(const level of [1,2,3]) for(let seed=1;seed<=60;seed++){
     const p=generateFromSeed(seed,()=>fundamentals(level,{subTool:"terms",options:{}}));

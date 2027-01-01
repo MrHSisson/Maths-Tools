@@ -109,7 +109,7 @@ interface GxViewState {
 export interface DecisionProblem {
   teachingSteps?: SolveStep[];
   givenMatrix?: DistanceTable;
-  exchange?: string[]; // equal-cost alternatives on the same cycle
+  maximum?: boolean; // a spanning-tree question asking for the greatest total
   compareDeletion?: string;
   improvement?: { tour: string[]; total: number };
   /** The network the question is about. Absent for a tool whose picture is not a network (Critical Path, and Mechanics chapters): those carry their own data field and draw it through `renderCanvas`. */
@@ -411,6 +411,7 @@ export interface DecisionShellProps {
     chooser?: ShellChooser; // collapsible topic chooser in place of the top-tier tabs and the tab row
     infoSections?: InfoSection[]; // teacher-facing guide shown by the menu's Info item
     legend?: LegendItem[]; // colour key shown under the matrix in Solution mode
+    legendInWorking?: boolean; // the Studio: keep the key off the unanswered question, where nothing is coloured
     /** a key shown under the canvas in every mode (for tools whose colours aren't edge states) */
     canvasFooter?: ReactNode | ((p: DecisionProblem) => ReactNode);
   };

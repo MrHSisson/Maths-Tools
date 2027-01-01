@@ -278,16 +278,14 @@ export function validateProblem(exp: DecisionProblemExport, levels = exp.levels 
         let ref: { total: number; name: string };
         const kind = p.kind;
         if (kind === "kruskal" || kind === "primNetwork" || kind === "primMatrix") {
-          ref = { total: mst.total, name: "MST weight" };
-          if (p.exchange) {
-            const [a,b] = p.exchange;
-            const alt = netOf(p).edges.filter(e => !(p.answer.edges?.includes(e.id) && p.exchange!.includes(e.id)));
-            const check = primMST({ ...netOf(p), edges: alt });
-            if (a === b || !check.connected || check.total !== mst.total || p.exchange.filter(id => p.answer.edges?.includes(id)).length !== 1)
-              errors.push(`${where} invalid alternative spanning tree`);
-          } else if (new Set(netOf(p).edges.map(e => e.weight)).size !== netOf(p).edges.length) errors.push(`${where} unrequested weight tie`);
+          // a maximum tree is the minimum tree of the weights taken from 1000
+          const read = p.maximum ? { ...netOf(p), edges: netOf(p).edges.map(e => ({ ...e, weight: 1000 - e.weight })) } : netOf(p);
+          ref = p.maximum
+            ? { total: (netOf(p).nodes.length - 1) * 1000 - primMST(read).total, name: "maximum spanning tree weight" }
+            : { total: mst.total, name: "MST weight" };
+          if (new Set(netOf(p).edges.map(e => e.weight)).size !== netOf(p).edges.length) errors.push(`${where} unrequested weight tie`);
           if (crossingEdges(netOf(p))) errors.push(`${where} drew edges that cross`);
-          const want = kind === "kruskal" ? referenceKruskalOrder(netOf(p)) : referencePrimOrder(netOf(p), p.start ?? "");
+          const want = kind === "kruskal" ? referenceKruskalOrder(read) : referencePrimOrder(read, p.start ?? "");
           if (kind !== "kruskal" && (!p.start || !nodeIds.has(p.start))) errors.push(`${where} has no valid start vertex (${p.start})`);
           if ((p.answer.edges ?? []).join() !== want.join()) errors.push(`${where} answer.edges ${p.answer.edges?.join()} ≠ independent ${kind} order ${want.join()}`);
           if (want.length !== netOf(p).nodes.length - 1) errors.push(`${where}: a spanning tree should have n−1 edges`);

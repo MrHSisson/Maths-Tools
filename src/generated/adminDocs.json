@@ -5037,6 +5037,10 @@
    ],
    "changes": [
     {
+     "date": "2027-01-01",
+     "title": "Minimum Spanning Tree: two levels, with maximum trees"
+    },
+    {
      "date": "2026-12-20",
      "title": "Classic versions behind the Design switch: Decision and Mechanics, generators, sandboxes, Visualiser, 404"
     },

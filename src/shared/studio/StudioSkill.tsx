@@ -269,7 +269,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   };
   const shown = (st: SolveStep | undefined): ReactNode => {
     const canvas = canvasOf(st);
-    const legend = problem.legend ?? config.legend;
+    const legend = config.legendInWorking && !st ? undefined : problem.legend ?? config.legend;
     const footer = typeof config.canvasFooter === "function" ? config.canvasFooter(problem) : config.canvasFooter;
     const matrix = (matrixMode === "question" || (matrixMode === "working" && !!st)) && !!problem.network && !(problem.matrixByQuestion && !st);
     if (!canvas || (!legend && !footer && !matrix && !st?.list?.items.length && !st?.route?.length && !problem.caption)) return canvas;
