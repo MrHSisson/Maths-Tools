@@ -107,14 +107,16 @@ export default function DimCanvas({ p, step }: { p: DecisionProblem; step: Solve
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(b);
+    ro.observe(i); // the maths fonts can arrive after the first measure and widen the page
     return () => ro.disconnect();
   }, [lines, known]);
   if (!d) return null;
   const base = v ? INK : GIVEN;
   return (
-    <div style={{ position: "absolute", inset: 0, background: "#fff", overflow: "hidden", containerType: "size" } as CSSProperties}>
-      <div style={{ position: "absolute", top: 12, left: 60, right: 12, fontSize: 16, fontWeight: 700, color: INK, lineHeight: 1.25 }}>{(v?.title ?? d.title) && (v || !p.exam) ? <Prose text={v?.title ?? d.title ?? ""} /> : <span style={label}>{v ? "Written working" : "The question"}</span>}</div>
-      <div ref={box} style={{ position: "absolute", top: 46, left: 14, right: 10, bottom: 8, overflow: "hidden", borderLeft: "2px solid #fecaca", paddingLeft: 14 }}>
+    <div style={{ position: "absolute", inset: 0, background: "#fff", overflow: "hidden", containerType: "size", display: "flex", flexDirection: "column" } as CSSProperties}>
+      {/* in the flow, so a title of two lines pushes the working down; the right margin clears the expand button */}
+      <div style={{ margin: "12px 54px 0 60px", minHeight: 24, flexShrink: 0, fontSize: 16, fontWeight: 700, color: INK, lineHeight: 1.25 }}>{(v?.title ?? d.title) && (v || !p.exam) ? <Prose text={v?.title ?? d.title ?? ""} /> : <span style={label}>{v ? "Written working" : "The question"}</span>}</div>
+      <div ref={box} style={{ margin: "10px 10px 8px 14px", flex: 1, minHeight: 0, overflow: "hidden", borderLeft: "2px solid #fecaca", paddingLeft: 14 }}>
         <div ref={inner} style={{ display: "inline-block", width: "max-content", maxWidth: "none", transformOrigin: "top left", transform: `scale(${scale})`, fontSize: "clamp(12px, 4cqh, 30px)", color: base }}>
           <div style={{ marginBottom: 14, maxWidth: "46em" }}>
             <div style={{ ...label, marginBottom: 5 }}>Known</div>

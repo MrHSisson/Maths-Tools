@@ -7,7 +7,8 @@ import { FLOW_MERGED, FLOW_SCOPES } from "../tools/Decision/flowScopes";
 
 export interface Part { id: string; name: string; strand: string; tools: string[] }
 export interface Row { tool: string; sub: string; label: string; exam: boolean; path: string; extra?: Record<string, string> }
-export interface SubTool { key: string; label: string }
+type When = { key: string; values: string[] };
+export interface SubTool { key: string; label: string; when?: When | When[] }
 
 /** exam tools a hub reaches from its exam card or tab, so they are not in the chapter's own list of tools */
 const EXAM_TOOLS: Record<string, string[]> = { DD: ["lp-exam"], MA: ["dimensional-analysis-exam"] };
@@ -29,12 +30,15 @@ const pageOf = (tool: string) => {
   return Object.entries(CLASSIC_ROUTE).find(([studio, classic]) => classic === route && !studio.startsWith("/studio-flow"))?.[0] ?? route;
 };
 
+/** a sub-tool offered only under some option values (exam style, the AS course) needs them in the address, or the page opens on another one */
+const whenParams = (s: SubTool): Record<string, string> => Object.fromEntries([s.when ?? []].flat().map((w) => [`o_${w.key}`, w.values[0]]));
+
 const isExam = (tool: string, sub: string) => /exam/.test(tool) || /^ex(am|[A-Z])/.test(sub);
 
 export function toolRows(tool: string, subs: SubTool[]): Row[] {
-  const row = (sub: string, label: string, path: string, extra?: Record<string, string>): Row =>
-    ({ tool, sub, label: label.replace(/\s*\*$/, ""), exam: isExam(tool, sub), path, ...(extra ? { extra } : {}) });
-  if (tool !== "network-flows") return subs.map((s) => row(s.key, s.label, pageOf(tool)));
+  const row = (sub: string, label: string, path: string, extra: Record<string, string> = {}): Row =>
+    ({ tool, sub, label: label.replace(/\s*\*$/, ""), exam: isExam(tool, sub), path, ...(Object.keys(extra).length ? { extra } : {}) });
+  if (tool !== "network-flows") return subs.map((s) => row(s.key, s.label, pageOf(tool), whenParams(s)));
   // Network Flows is a Studio page for each part of the specification. The AS and A-level versions of two topics share one
   // topic there (the course setting picks), and "Explain and justify" is a "Reason about" topic on each page.
   const rows = subs.filter((s) => s.key !== "reason").flatMap((s) => {
@@ -42,7 +46,7 @@ export function toolRows(tool: string, subs: SubTool[]): Row[] {
     const scope = FLOW_SCOPES.find((f) => f.subs.includes(merged ?? s.key));
     if (!scope) return [];
     const label = merged ? `${s.label} (AS)` : s.label;
-    return [row(s.key, label, scope.path, merged ? { tool: merged, o_course: "as" } : undefined)];
+    return [row(s.key, label, scope.path, { ...whenParams(s), ...(merged ? { tool: merged, o_course: "as" } : {}) })];
   });
   return [...rows, ...FLOW_SCOPES.flatMap((f) => (f.reason ? [row(f.reason.key, f.reason.label, f.path)] : []))];
 }

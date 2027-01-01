@@ -533,4 +533,144 @@ export const FINDINGS: Record<string, Finding[]> = {
     { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
     { check: "Coverage", state: "note", text: "No “does it reach?” or “what happens next” judgement, which most current elastic questions end with." },
   ],
+  "dimensional-analysis/dims": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers in sampled questions at both levels." },
+    { check: "Question variation", state: "pass", text: "Over 200 different questions in 600 at each level." },
+  ],
+  "dimensional-analysis/consistent": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on every sampled show, odd-term, missing-power and circle question." },
+    { check: "Question variation", state: "pass", text: "Over 300 different questions in 600." },
+    { check: "Coverage", state: "note", text: "Odd term out and missing power are textbook styles; the one current exam question is “show it is consistent”." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: the four formulae to circle ran together with no gap between them." },
+  ],
+  "dimensional-analysis/powers": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on every set of powers in about 1,400 questions. The “no values work” answers were not re-derived." },
+    { check: "Question variation", state: "note", text: "Level 3 repeats more: about 155 different questions in 600, with the same few situations (satellite, planet) coming back." },
+  ],
+  "dimensional-analysis/exAny": [
+    { check: "Maths accuracy", state: "note", text: "Same generators as the skill tools, which were checked; these chains’ own answers were not re-derived one by one." },
+    { check: "Flag", state: "note", text: "Possibly redundant: this older set of exam-style chains sits beside the separate exam tool, which covers all 13 exam chains in the record. Keep both?" },
+  ],
+  "dimensional-analysis/exCircle": [
+    { check: "Maths accuracy", state: "note", text: "Same generators as the skill tools, which were checked; these chains’ own answers were not re-derived one by one." },
+    { check: "Flag", state: "note", text: "Possibly redundant: this older set of exam-style chains sits beside the separate exam tool, which covers all 13 exam chains in the record. Keep both?" },
+  ],
+  "dimensional-analysis/exFind": [
+    { check: "Maths accuracy", state: "note", text: "Same generators as the skill tools, which were checked; these chains’ own answers were not re-derived one by one." },
+    { check: "Flag", state: "note", text: "Possibly redundant: this older set of exam-style chains sits beside the separate exam tool, which covers all 13 exam chains in the record. Keep both?" },
+  ],
+  "dimensional-analysis/exConstant": [
+    { check: "Maths accuracy", state: "note", text: "Same generators as the skill tools, which were checked; these chains’ own answers were not re-derived one by one." },
+    { check: "Flag", state: "note", text: "Possibly redundant: this older set of exam-style chains sits beside the separate exam tool, which covers all 13 exam chains in the record. Keep both?" },
+  ],
+  "dimensional-analysis/exConsistent": [
+    { check: "Maths accuracy", state: "note", text: "Same generators as the skill tools, which were checked; these chains’ own answers were not re-derived one by one." },
+    { check: "Flag", state: "note", text: "Possibly redundant: this older set of exam-style chains sits beside the separate exam tool, which covers all 13 exam chains in the record. Keep both?" },
+  ],
+  "dimensional-analysis/exModels": [
+    { check: "Maths accuracy", state: "note", text: "Same generators as the skill tools, which were checked; these chains’ own answers were not re-derived one by one." },
+    { check: "Flag", state: "note", text: "Possibly redundant: this older set of exam-style chains sits beside the separate exam tool, which covers all 13 exam chains in the record. Keep both?" },
+  ],
+  "dimensional-analysis/exZero": [
+    { check: "Maths accuracy", state: "note", text: "Same generators as the skill tools, which were checked; these chains’ own answers were not re-derived one by one." },
+    { check: "Flag", state: "note", text: "Possibly redundant: this older set of exam-style chains sits beside the separate exam tool, which covers all 13 exam chains in the record. Keep both?" },
+    { check: "Coverage", state: "note", text: "“Show this power is zero” matches no current chain in the record." },
+  ],
+  "dimensional-analysis-exam/circleDim": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: the choices ran together with no gap, and the header said “1 marks”." },
+  ],
+  "dimensional-analysis-exam/circleFormula": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: the choices ran together with no gap, and the header said “1 marks”." },
+  ],
+  "dimensional-analysis-exam/consistent": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+  ],
+  "dimensional-analysis-exam/constant": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+  ],
+  "dimensional-analysis-exam/constantWhat": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+  ],
+  "dimensional-analysis-exam/quantity": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+  ],
+  "dimensional-analysis-exam/powers": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+  ],
+  "dimensional-analysis-exam/showFirst": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: the same letter could mean two quantities, or the model answer used a different letter from the question." },
+  ],
+  "dimensional-analysis-exam/dimensionless": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+  ],
+  "dimensional-analysis-exam/explainK": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+  ],
+  "dimensional-analysis-exam/stateForce": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+  ],
+  "dimensional-analysis-exam/recall": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: the same letter could mean two quantities, or the model answer used a different letter from the question." },
+  ],
+  "dimensional-analysis-exam/reject": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+  ],
+  "dimensional-analysis-exam/catCircle": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: the choices ran together with no gap, and the header said “1 marks”." },
+  ],
+  "dimensional-analysis-exam/catConsistent": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+  ],
+  "dimensional-analysis-exam/catDims": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+  ],
+  "dimensional-analysis-exam/catPredict": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: the same letter could mean two quantities, or the model answer used a different letter from the question." },
+  ],
+  "dimensional-analysis-exam/any": [
+    { check: "Maths accuracy", state: "pass", text: "A separate dimension calculation, reading each question’s wording, agreed on the answers it could read from 200 sampled questions; the written reasons were read by sample." },
+    { check: "Question variation", state: "pass", text: "Plenty of different questions." },
+    { check: "Coverage", state: "pass", text: "Matches its family and chain in the record." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: the same letter could mean two quantities, or the model answer used a different letter from the question." },
+  ],
 };

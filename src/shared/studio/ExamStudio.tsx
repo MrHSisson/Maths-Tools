@@ -241,7 +241,7 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
             <span className="text-xs font-semibold uppercase tracking-widest text-slate-500">{eyebrow}</span>
             <h1 className="text-lg font-semibold tracking-tight">Exam question</h1>
           </div>
-          <span className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><Clock size={14} /> about {exam.minutes} min · {exam.totalMarks} marks</span>
+          <span className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><Clock size={14} /> about {exam.minutes} min · {exam.totalMarks} {exam.totalMarks === 1 ? "mark" : "marks"}</span>
           {(onShare || onPrint) && <MoreMenu onShare={onShare} onPrint={onPrint} />}
           <button onClick={onNew} className="inline-flex h-9 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow shadow-indigo-300/60 hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>
         </header>
@@ -333,7 +333,7 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
             <h1 className="text-3xl font-semibold tracking-tight">Exam question</h1>
           </div>
           <div className="flex items-center gap-4 text-xs font-medium text-slate-500">
-            <span className="inline-flex items-center gap-1.5"><Clock size={14} /> about {exam.minutes} min · {exam.totalMarks} marks</span>
+            <span className="inline-flex items-center gap-1.5"><Clock size={14} /> about {exam.minutes} min · {exam.totalMarks} {exam.totalMarks === 1 ? "mark" : "marks"}</span>
             {(onShare || onPrint) && <MoreMenu onShare={onShare} onPrint={onPrint} />}
           </div>
         </div>

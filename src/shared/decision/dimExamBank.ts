@@ -31,7 +31,7 @@ const TARGET_IDS = Object.keys(W.TARGET_PHRASES);
 const phrase = (p: string, thing: string): string => p.replace(/#/g, thing);
 const symOf = (id: string): string => (W.FACTOR_PHRASES[id]?.[0] ?? QBY[id].sym);
 
-interface ScenarioOpts { /** a quantity that has to be one of the factors */ must?: string; /** one factor turns out not to matter */ zero?: boolean; gadget?: W.Gadget }
+interface ScenarioOpts { /** a quantity that has to be one of the factors */ must?: string; /** one factor turns out not to matter */ zero?: boolean; gadget?: W.Gadget; /** letters an earlier part has given to a quantity: none may mean something else here */ taken?: Record<string, string> }
 
 /** an invented scenario whose powers are whole numbers, halves or thirds, found by choosing quantities and solving */
 export function inventScenario(o: ScenarioOpts = {}): Scenario {
@@ -45,6 +45,7 @@ export function inventScenario(o: ScenarioOpts = {}): Scenario {
     const [tsym, tphrase] = W.TARGET_PHRASES[target];
     const syms = [tsym, ...ids.map(symOf)];
     if (new Set(syms).size !== syms.length) continue;
+    if (o.taken && [target, ...ids].some((id, i) => o.taken![syms[i]] !== undefined && o.taken![syms[i]] !== id)) continue;
     const cols = ids.map(qDim);
     if (rankOf(cols) !== n) continue;
     const eqs = equationsFor(qDim(target), cols);
@@ -99,7 +100,7 @@ const NAMEABLE: Array<[Dim3, string]> = [
 ];
 /** dimensions small enough to be an exam answer */
 const tidy = (d: Dim3): boolean => d.every((x) => fint(x) && Math.abs(x[0]) <= 4);
-interface Made { rel: ConstRel; dim: Dim3; gadget: W.Gadget; names: string[] }
+interface Made { rel: ConstRel; dim: Dim3; gadget: W.Gadget; names: string[]; /** letter to quantity, for a later part */ taken: Record<string, string> }
 /** (setting, object, the quantity): the sentence that leads into an invented formula; the quantity's phrase already names the object */
 const REL_LEADS: Array<(where: string, thing: string, lhs: string) => string> = [
   (w, t, l) => `${w}, there is ${t}, and ${l} is modelled by`,
@@ -131,7 +132,7 @@ function inventRelation(want: (d: Dim3) => boolean, kSym = "c", kName = "the con
     const short = W.shortName(g.thing);
     const names = ids.map((id) => phrase(W.FACTOR_PHRASES[id][1], short));
     const text = `${SIM} ${pickOne(REL_LEADS)(g.where, W.aThing(g.thing), phrase(lphrase, short))} $${formula}$. The formula uses ${joinAnd(names)}, and $${symTex(kSym)}$ is a constant.`;
-    return { rel: CR(text, lhs, lsym, others, kSym, kName), dim, gadget: g, names };
+    return { rel: CR(text, lhs, lsym, others, kSym, kName), dim, gadget: g, names, taken: Object.fromEntries([[lsym, lhs], ...others.map(([sym, id]) => [sym, id])]) };
   }
   throw new Error("no relation");
 }
@@ -254,7 +255,7 @@ function showFirst(level: number): DecisionProblem {
   }
   const c = pickOne(SIM_CONSTANTS);
   const made = inventRelation((d) => dimEq(d, qDim(c.id)));
-  const s = inventScenario({ must: c.id, gadget: made.gadget });
+  const s = inventScenario({ must: c.id, gadget: made.gadget, taken: made.taken });
   const a = dimsPart("(a)", made.rel, "show");
   // part (a) has just established the constant's dimensions, so (b) refers back to it
   const lead = s.depends.replace(/, measured in \$[^$]*\$/, " from part (a)").replace("a constant $c$ from part (a)", "the constant $c$ from part (a)");
@@ -265,7 +266,7 @@ function showFirst(level: number): DecisionProblem {
 /** a relation between a gadget's quantities that needs only a number, then a second model for the same gadget */
 function dimensionless(level: number): DecisionProblem {
   const made = inventRelation(dimZero, "k", "a constant");
-  const s = inventScenario({ gadget: made.gadget });
+  const s = inventScenario({ gadget: made.gadget, taken: made.taken });
   const q = genDimsConstFor(made.rel, false);
   const a = part("(a)", pickOne([
     "Given that this formula is dimensionally consistent, show that $k$ is dimensionless.",
@@ -302,13 +303,17 @@ function stateForce(level: number): DecisionProblem {
   return build("stateForce", s.intro, [a, b.p], b.q.data, level);
 }
 
+/** the model answer's working uses the library's letter for a quantity: write it with the question's letter instead */
+const relettered = (lines: string[], from: string, to: string): string[] =>
+  from === to ? lines : lines.map((l) => l.split(/(\\[a-zA-Z]+|[a-zA-Z])/).map((t) => (t === from ? to : t)).join(""));
+
 const RECALL = ["stiff", "visc", "surf", "dens", "press", "power", "energy"];
 function recall(level: number): DecisionProblem {
   const id = pickOne(RECALL);
   const s = scenario({ must: id }, 0.3);
   const factor = s.sit.factors.find((f) => f[0] === id)!;
   const q = genDimsNameFor(id, false, false);
-  const a = part("(a)", pickOne(W.STATE)(the(QBY[id].name), symTex(factor[3] ?? QBY[id].sym)), [mark("B1", `States $${dimTex(qDim(id))}$`)], chainModel(q.data), q.data, { subTool: "dims", options: {} }, "stateDims");
+  const a = part("(a)", pickOne(W.STATE)(the(QBY[id].name), symTex(factor[3] ?? QBY[id].sym)), [mark("B1", `States $${dimTex(qDim(id))}$`)], relettered(chainModel(q.data), symTex(QBY[id].sym), symTex(factor[3] ?? QBY[id].sym)), q.data, { subTool: "dims", options: {} }, "stateDims");
   const b = powersPart("(b)", s, "");
   return build("recall", s.intro, [a, b.p], b.q.data, level);
 }
