@@ -9,7 +9,7 @@ vi.mock("../decks/cloud", () => ({
   pushDeck: (deck: DeckDef, base?: DeckDef) => { sent.push({ deck, base }); },
   setSyncHandler: (fn: typeof handler) => { handler = fn; },
 }));
-const { saveMobileDeck, saveDeck, loadDeck, deckBase, onDeckMerged, syncAllDecks, deckSummaries, ensureDeck } = await import("../decks/store");
+const { saveMobileDeck, saveDeck, loadDeck, deckBase, onDeckMerged, syncAllDecks, deckSummaries, ensureDeck, clearSavedDecks, savedOnDevice } = await import("../decks/store");
 const cloud = await import("../decks/cloud");
 
 const el = (id: string, text: string) => ({ id, kind: "text" as const, x: 0, y: 0, w: 10, h: 10, text, size: 40 });
@@ -184,6 +184,19 @@ describe("a full device", () => {
     memory.delete("mt-fill");
     expect(saveDeck(deck("a", "c", { id: "no-room", title: "Stored" }), false)).toBe(true);
     expect(loadDeck("no-room")?.title).toBe("Stored");
+  });
+
+  it("clears only the copies the shared copy already has", async () => {
+    saveDeck(deck("a", "c", { id: "same", updatedAt: "2026-11-01T10:00:00.000Z" }), false);
+    saveDeck(deck("a", "c", { id: "mine", title: "Unsent" }), false);
+    saveDeck(deck("edited", "c", { id: "mine", title: "Unsent" }));
+    vi.mocked(cloud.fetchIndex).mockResolvedValue({ index: { same: { title: "D", summary: "", slides: 2, updatedBy: "x", updatedAt: "2026-11-01T10:00:00.000Z" } } } as never);
+    expect(await clearSavedDecks()).toEqual({ cleared: 1, kept: ["Unsent"] });
+    expect(savedOnDevice("same")).toBe(false);
+    expect(savedOnDevice("mine")).toBe(true);
+    vi.mocked(cloud.fetchIndex).mockResolvedValue(null);
+    expect(await clearSavedDecks()).toBeNull();
+    expect(savedOnDevice("mine")).toBe(true);
   });
 
   it("never drops another deck itself, and says it failed when nothing more can be freed", async () => {

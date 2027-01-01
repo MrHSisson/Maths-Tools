@@ -108,6 +108,14 @@ All 28 Dimensional Analysis sub-tools now show checked results on the audit page
 Agent: Claude Code
 Notes: Answers were recomputed from the question wording alone; written reasons were read by sample.
 
+## 2027-01-01 — Decks show whether they are saved, and saved copies can be cleared
+
+An open working copy says "Saved on this device" or "Not saved on this device". The signed-in Decks page shows how much this browser holds and has "Clear saved copies", which removes only decks that match the shared copy and names any it keeps. Not done: no indicator in the phone player (it has no top bar).
+
+Branch: `claude/confident-ritchie-4m03hx`. Files: `src/decks/store.ts`, `src/decks/DeckPage.tsx`, `src/components/DecksTab.tsx`, `src/tests/deckSync.test.ts`.
+
+Agent: Claude Code
+
 ## 2027-01-01 — A deck opens when the browser's storage is full
 
 A signed-in device whose storage was full could not store a fetched deck, and the player then said "No such deck" although the shared copy was fine (reproduced in headless Chromium with combining ratios). `src/decks/store.ts` now holds a deck it cannot store in memory for the page. Not done: nothing frees other decks' copies, and offline reopening still needs room on the device.
