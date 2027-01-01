@@ -103,6 +103,8 @@ The mark scheme supplied with PS ends after Q20(i) (PS p6). Q20(ii) has a worked
 
 ## For the owner
 
+**Answered on 1 January 2027:** exam year 2026 at present; divisor n for a population and n − 1 for a sample; the two outlier wordings mean the same; r is introduced at AS with interpretation only. Still open: where GCSE ends, and the quartile method. The list below is as first asked.
+
 Nothing was assumed beyond what is marked.
 
 **1. Where does GCSE end in statistics?** Judgements used here, all marked (J):

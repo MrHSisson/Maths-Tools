@@ -141,7 +141,7 @@ Cambridge chapter 22's testing pages (letter O) also have errors that would teac
 
 | Gap | What there is |
 |---|---|
-| AQA large data set | No source uses one. Which exam year is needed is not known |
+| AQA large data set | No source uses one. The exam year is 2026 at present |
 | Where GCSE ends | Not decided |
 | Cambridge sampling questions | To be recorded when letter O is rebuilt. No rows or answers yet |
 | Exam questions | None. Nothing here says how AQA examines the topic |

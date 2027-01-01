@@ -40,7 +40,7 @@
 
 The order is the record's. It mostly follows Hodder, with three differences: Hodder teaches box plots, then histograms, then cumulative frequency; it meets the quartile outlier test early, with ranked data; and it leaves standard deviation until after scatter diagrams.
 
-r is tagged AS, as in the record: both books meet it in Year 1. See the note under section 4.
+r is AS: it is introduced there and students only interpret its value (the owner's decision). See the note under section 4.
 
 ## 2. Already known from GCSE (J)
 
@@ -83,7 +83,7 @@ The words in quotation marks are the chapter index's summary, not AQA's own text
 | L4: "critique presentations" | GCSE (J) and AS (J); the questions on criticising a display are all GCSE (J) | [2.15](../L-data-presentation/roadmap.md) |
 | L4: "clean missing, erroneous or unusual data" | AS (J); this record's own cleaning questions are tagged AS, the sampling record's nearly all AS (J) | [L 2.12](../L-data-presentation/roadmap.md), [K 2.14](../K-sampling/roadmap.md) |
 
-**r is not in the wording of letter L.** The index names a correlation coefficient once, as an **A2** addition to O1: interpreting a given one with a p-value or critical value. So the AS tag on r rests on the books, not the index. Whether AQA expects r at AS was not checked.
+**r is AS, interpretation only** (the owner's decision). The chapter index names a correlation coefficient only as an A2 addition to O1, interpreting a given one with a p-value or critical value.
 
 The index also does not name mean absolute deviation, mid-range, stem-and-leaf diagrams or proofs about standard deviation (J). The books have them. Hodder says stem-and-leaf diagrams are not in the AQA specification.
 
@@ -114,7 +114,7 @@ All GCSE (J), with two exceptions: probability from a histogram is AS (J), and s
 | σ = √(Σx²/n − x̄²) | AS | Divisor n (Cambridge; Hodder calls it rmsd) |
 | s = √(Sxx/(n − 1)), Sxx = Σx² − nx̄² | AS | Hodder's "standard deviation" |
 | Σx = nx̄; Σx² = n(σ² + x̄²) = (n − 1)s² + nx̄² | AS | For combining or changing data. Rearranged, not printed (J) |
-| Outlier: beyond Q1 − 1.5 × IQR or Q3 + 1.5 × IQR | AS | "More than" or "at least": the books differ |
+| Outlier: beyond Q1 − 1.5 × IQR or Q3 + 1.5 × IQR | AS | "More than" and "at least" mean the same thing |
 | Outlier: more than 2 standard deviations from the mean | AS | Divisor not fixed by the rule |
 | y = a + bx: mean a + bx̄, standard deviation \|b\| times as large | AS | Not printed in these chapters (J) |
 | −1 ≤ r ≤ 1 | AS | Linear correlation only |
@@ -165,12 +165,12 @@ These are the books' warnings and the traps in their questions (J). No examiner 
 
 ### Choices that change answers
 
-None of these is decided. The other two open questions, where GCSE ends and which large data set, are in section 9.
+The divisor and the outlier wording are decided; the quartile method is not. Where GCSE ends is also open (section 9).
 
 | Question | What the books do | What the record does |
 |---|---|---|
-| Divide by n or n − 1? | Cambridge n. Hodder's chapter n − 1; its practice solutions n | Says which, or gives both |
-| Outlier: "more than" or "at least" 1.5 × IQR? | Cambridge and HR "more than"; H "at least" | Flags the two values exactly on a limit |
+| Divide by n or n − 1? | Cambridge n. Hodder's chapter n − 1; its practice solutions n | Decided: n for a population, n − 1 for a sample |
+| Outlier: "more than" or "at least" 1.5 × IQR? | Cambridge and HR "more than"; H "at least" | Decided: they mean the same thing |
 | Quartiles of a short list? | Mostly medians of the halves; Hodder also uses n/4 and 3n/4 for large or grouped sets | Lists by halves; grouped at n/4, n/2, 3n/4 |
 
 A question should name its outlier rule (J). Three practice questions name none, and for two of them the other rule gives another answer (PQ Q10, Q20(ii)).
@@ -201,7 +201,7 @@ A selection. Page numbers are PDF pages within each file. Check [the books notes
 
 | Gap | What there is |
 |---|---|
-| AQA large data set | No source uses one. Which exam year is needed is not known. Hodder uses its own cycling table |
+| AQA large data set | No source uses one. The exam year is 2026 at present. Hodder uses its own cycling table |
 | Where GCSE ends | Not decided |
 | Histograms and probability distributions (L1) | Only probability from areas. The distributions topic (N) has no audited record |
 | Regression and r | Lines are not calculated. r is read and interpreted; one Hodder exercise gets it from technology. Testing r is A2, letter O |

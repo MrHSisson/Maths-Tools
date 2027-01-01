@@ -109,7 +109,7 @@ Both books build it from deviations. The deviations from the mean add to zero, s
 | Divide by n − 1 | only as a forward reference to chapter 22 of Cambridge Year 1 (C p11) | s² (variance), s (standard deviation) |
 
 - Computing forms: σ = √(Σx²/n − (Σx/n)²), "mean of the squares minus square of the mean" (C p11); with frequencies σ² = Σfx²/n − x̄² (C p13); S<sub>xx</sub> = Σfx² − nx̄² (HR p7).
-- **The two books give different numbers for "the standard deviation" of the same data.** Which to use is an open question for the owner (section 6).
+- **The two books give different numbers for "the standard deviation" of the same data.** The owner's decision: divide by n for a population, by n − 1 for a sample (section 6).
 - A standard deviation is never negative, and is zero only when all values are equal (H p40 DP13; C MP6b).
 - A rough check: in many natural measurements about two-thirds of values lie within one standard deviation of the mean, and almost all within two (C p11).
 - Comparing two standard deviations compares consistency only when the measurements are comparable (C Ex20B Q5c, Q6b; PQ Q19).

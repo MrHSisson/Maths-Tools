@@ -41,7 +41,15 @@ Take **all** of them for each chapter, questions and solutions included. Downloa
 - Every idea is tagged **GCSE**, **AS** (new in the AS year) or **A2**. The owner must be able to see what is introduced when. Scope rests on [chapters.json](chapters.json) (`asPage`, `a2Adds`); anything judged beyond that is marked (J).
 - The owner reads on a phone: short, plain, tables of at most three columns in overviews.
 - Textbooks only: no marks (even where printed), no chains, no percentages of confidence. Reprinted exam-board questions in a textbook count as textbook questions.
-- **These are trigonometry decisions.** For any other topic, ask the owner where GCSE ends before the cases step, and write the answer here. For statistics also ask which exam year (large data set), and cover the calculator use and technology the specification names.
+- **These are trigonometry decisions.** For any other topic, ask the owner where GCSE ends before the cases step, and write the answer here. For statistics also cover the calculator use and technology the specification names.
+
+**Statistics decisions (1 January 2027):**
+
+- The exam year, for the large data set, is **2026** at present.
+- Standard deviation: divide by **n for a population** and by **n − 1 for a sample**.
+- Outliers: "more than" and "at least" 1.5 × IQR **mean the same thing**. Do not treat them as a difference between books.
+- The correlation coefficient **r is introduced at AS**, where students only interpret its value.
+- Not yet answered: where GCSE ends for statistics, and which quartile method to use. Ask again only for these.
 
 ## 5. What a finished record holds
 

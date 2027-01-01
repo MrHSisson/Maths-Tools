@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2027-01-01 — Statistics decisions recorded
+
+Harry's answers are now in the sampling and data presentation records and the A-level runbook: exam year 2026 at present; divide by n for a population and n − 1 for a sample; "more than" and "at least" 1.5 × IQR mean the same; r is introduced at AS, where students only interpret its value. Where GCSE ends and the quartile method are still open.
+
+Agent: Claude Code
+Notes: Build Log, 2027-01-01 Decision and Further Mechanics audits; sampling and data presentation knowledge bases.
+
 ## 2027-01-01 — Statistical sampling overview in the Knowledge Base
 
 A short overview of statistical sampling (7357 chapter K) is now first under that letter in the Knowledge Base reader: what is GCSE, AS and A2, the methods, what depends on what, common mistakes, printed book errors and gaps. It was written from the audited record and audited once by an agent, which fixed what it found; those fixes are not rechecked, and it is not independently approved.
