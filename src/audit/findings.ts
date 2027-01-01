@@ -73,9 +73,9 @@ export const FINDINGS: Record<string, Finding[]> = {
     { check: "Coverage", state: "note", text: "Marked legacy: no current exam question asks who does which activity. Keep it, or hide it?" },
   ],
   "network-fundamentals/terms": [
-    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every endpoint, degree and total in 3,000 questions across every level and option (options changed one at a time)." },
-    { check: "Question variation", state: "note", text: "A different network every time (300 of 300 at each level). The wording and the village setting never change: one sentence per level." },
-    { check: "Flag", state: "note", text: "Thin. Level 1 only names an arc’s ends and weight. DB1 also means node and weight in other settings, and directed networks and loops, which appear on papers; none is asked." },
+    { check: "Maths accuracy", state: "pass", text: "A separate check agreed on the totals, degrees, route type, spanning tree and traversability in 180 seeded questions." },
+    { check: "Question variation", state: "pass", text: "Level 1 has three settings (roads, rail times, cable costs) and uses both node/arc and vertex/edge. Level 3 answers come up about equally." },
+    { check: "Coverage", state: "note", text: "Rebuilt on 7-node networks. No directed networks or loops, which appear on some papers." },
   ],
   "network-fundamentals/matrix": [
     { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on the network and its table in 3,900 questions across every level and option (options changed one at a time)." },

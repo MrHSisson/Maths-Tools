@@ -154,6 +154,8 @@ export interface DecisionProblem {
   legend?: LegendItem[];
   /** TSP: the complete network of least distances (every pair joined, each weight the table entry), drawn once the table is complete */
   complete?: Network;
+  /** The prompt is set out on separate lines (one per part) */
+  promptLines?: boolean;
   /** The question hands the network over as a table only: Question mode draws the vertices without their edges. */
   vertexOnlyQuestion?: boolean;
 }

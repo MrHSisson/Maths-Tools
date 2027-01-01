@@ -59,6 +59,29 @@ it("DB3 traces every road and minimises over allowed finishes",async()=>{
   }
 });
 
+it("DB1 terminology answers agree with the drawn network",()=>{
+  for(const level of [1,2,3]) for(let seed=1;seed<=60;seed++){
+    const p=generateFromSeed(seed,()=>fundamentals(level,{subTool:"terms",options:{}}));
+    const net=p.network!, ids=net.nodes.map(v=>v.id);
+    expect(ids).toHaveLength(7);
+    expect(p.answer.text.length).toBeLessThanOrEqual(160);   // longer answers get no answer step in the shell
+    const deg=(v:string)=>net.edges.filter(e=>e.from===v||e.to===v).length;
+    const odd=ids.filter(v=>deg(v)%2);
+    if(level===1)expect(p.answer.text).toContain(String(net.edges.reduce((t,e)=>t+e.weight,0)));
+    if(level===2)for(const v of ids)expect(p.answer.text).toContain(`${v} ${deg(v)}`);
+    if(level!==3)continue;
+    const route=p.prompt.match(/Is ([A-G–]+) a path/)![1].split("–");
+    for(let i=1;i<route.length;i++)expect(net.edges.map(e=>e.id)).toContain([route[i-1],route[i]].sort().join(""));
+    const distinct=new Set(route).size, closed=route[0]===route[route.length-1];
+    expect(p.answer.text).toContain(distinct===route.length?"(i) A path":closed&&distinct===route.length-1?"(i) A cycle":"(i) Neither");
+    const arcs=p.prompt.match(/arcs ([A-G, ]+) form/)![1].split(", ");
+    const seen=new Set([ids[0]]);
+    for(let i=0;i<ids.length;i++)for(const [a,b] of arcs)if(seen.has(a)||seen.has(b)){seen.add(a);seen.add(b);}
+    expect(p.answer.text).toContain(arcs.length===6&&seen.size===7?"(ii) Yes":"(ii) No");
+    expect(p.answer.text).toContain(odd.length===0?"(iii) Eulerian":odd.length===2?"(iii) semi-Eulerian":"(iii) Neither");
+  }
+});
+
 import { cycles, practicalTour } from "../shared/decision/tspSkills";
 for(const level of [1,2,3]) it("DB4 actual road times L"+level,()=>{
   for(let seed=1;seed<=20;seed++){

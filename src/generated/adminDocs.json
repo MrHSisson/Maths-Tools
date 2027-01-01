@@ -4956,7 +4956,7 @@
     {
      "key": "terms",
      "name": "Network terminology",
-     "purpose": "Interpret nodes, arcs, degrees and weights",
+     "purpose": "Nodes, arcs, degrees, paths, trees and traversability",
      "levels": []
     },
     {
@@ -4972,7 +4972,12 @@
      "levels": []
     }
    ],
-   "changes": []
+   "changes": [
+    {
+     "date": "2027-01-01",
+     "title": "Network Fundamentals: new terminology questions"
+    }
+   ]
   },
   "network-modelling": {
    "subTools": [

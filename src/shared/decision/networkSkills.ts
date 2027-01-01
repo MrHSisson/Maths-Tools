@@ -1,4 +1,5 @@
 import { sampleBankGraph } from "./graphBank";
+import { terminology } from "./networkTerms";
 import { leastDistances } from "./tsp";
 import { generateTsp, pairsToComplete } from "./tspGenerate";
 import { solveTsp } from "./tspSolve";
@@ -77,22 +78,11 @@ export function fundamentals(level: number, ctx?: GenerateContext): DecisionProb
       "Complete the missing off-diagonal entries in the least-distance table. Give a route for each pair.",answers.join(". "),steps,
       { givenMatrix, matrixMode:lv===2?"question":"off" });
   }
+  if (ctx?.subTool !== "matrix") return terminology(lv);
   const n = o.size==="small" ? 4 : o.size==="large" ? 7 : lv+3;
   const network = n===4 ? sampleBankGraph({ use:"tspPractical", size:4 }) : sampleBankGraph({use:"mst",size:n});
   const unit = o.format==="metres" ? "metres" : "km";
   network.edges.forEach((e,i) => e.weight = (i+3+Math.floor(Math.random()*12)) * (unit==="metres" ? 15 : o.format==="decimal" || ((!o.format || o.format==="auto") && lv===3) ? .5 : 1));
-  if (ctx?.subTool==="matrix") {
-    const reverse = o.direction==="draw" || (o.direction!=="read" && Math.random()<.5);
-    return conversion(network,reverse,unit);
-  }
-  const e = choose(network.edges);
-  const a = choose([e.from,e.to]);
-  const incident = network.edges.filter(x=>x.from===a || x.to===a);
-  const total = incident.reduce((t,x)=>t+x.weight,0);
-  const steps: SolveStep[] = [{ phase:"Nodes and arcs", caption:`A node represents a village. Arc ${e.id} directly joins ${e.from} and ${e.to}. Its weight, ${e.weight} ${unit}, is the road length.`,edgeStates:marks([e.id]),nodeRoles:{[e.from]:"current",[e.to]:"current"} }];
-  if (lv===1) return lesson(network,`Dots represent villages and weights are distances in ${unit}. Name the endpoints of arc ${e.id} and interpret its weight.`,`${e.from} and ${e.to}, ${e.weight} ${unit} apart by this road.`,steps);
-  steps.push({phase:"Incident arcs",caption:`The arcs meeting ${a} are ${incident.map(x=>x.id).join(", ")}. Count each once to find degree ${incident.length}.`,edgeStates:marks(incident.map(x=>x.id)),nodeStates:{[a]:String(incident.length)}});
-  if(lv===3) steps.push({phase:"Interpret weights",caption:`Degree counts links. To find the road length, sum the weights instead. ${incident.map(x=>x.weight).join(" + ")} = ${total} ${unit}.`,edgeStates:marks(incident.map(x=>x.id))});
-  return lesson(network,`The nodes represent villages. List the roads meeting ${a} and give its degree.`+(lv===3 ? ` A council resurfaces these roads once each. Find the total length in ${unit}.`:""),
-    incident.map(x=>x.id).join(", ")+`. Degree ${incident.length}.`+(lv===3?` Total ${total} ${unit}.`:""),steps);
+  const reverse = o.direction==="draw" || (o.direction!=="read" && Math.random()<.5);
+  return conversion(network,reverse,unit);
 }

@@ -59,6 +59,13 @@ All 20 Networks sub-tools now show checked results and what the knowledge base e
 Agent: Claude Code
 Notes: Independent checks found no maths faults in Networks. Flags (no maximum spanning tree, thin modelling sub-tools, no Networks exam questions) are in src/audit/findings.ts.
 
+## 2027-01-01 — Network Fundamentals: new terminology questions
+
+Network terminology now asks: Level 1, count nodes and arcs, explain a weight and total the network (roads, rail times or cable costs); Level 2, every degree, the odd nodes and the sum of degrees; Level 3, path or cycle, spanning tree, and Eulerian or semi-Eulerian. Every network has seven nodes, and the network size and distance options no longer apply to this sub-tool.
+
+Agent: Claude Code
+Notes: Questions in src/shared/decision/networkTerms.ts. New DecisionProblem field promptLines sets a prompt out on separate lines.
+
 ## 2027-01-01 — Work, energy and power audited
 
 All 15 Work Done, Energy, Power and Elastic Strings sub-tools now show checked results on the audit page. Fixed: a greatest-height question with no ask, a slope speed question answered in metres, cranes driven along roads, “work and power” showing only the power, and “1t²”.
