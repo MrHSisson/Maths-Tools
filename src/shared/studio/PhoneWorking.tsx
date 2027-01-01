@@ -71,8 +71,8 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, parts
             );
           })}
           {answer && (
-            <li data-closing-answer="" className={`${allOpen ? "relative ml-0 rounded-xl py-2 pl-5 pr-3 text-[17px]" : "rounded-lg px-3 py-2 text-[15px]"} bg-green-50 font-semibold text-green-800 ring-1 ring-green-600/35`}>
-              {allOpen && <span aria-hidden className="absolute -left-[11px] top-2 flex h-5 w-5 items-center justify-center rounded-full bg-green-600 text-[10px] font-bold text-white ring-4 ring-white">A</span>}
+            <li data-closing-answer="" className={allOpen ? "relative pl-5 text-[17px] font-semibold text-slate-900" : "rounded-lg bg-green-50 px-3 py-2 text-[15px] font-semibold text-green-800 ring-1 ring-green-600/35"}>
+              {allOpen && <span aria-hidden className="absolute -left-[11px] top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-green-600 text-[10px] font-bold text-white ring-4 ring-white">A</span>}
               {answer.map((l, k) => <div key={k} style={{ whiteSpace: "pre-line" }}><InlineMath text={l} /></div>)}
             </li>
           )}
