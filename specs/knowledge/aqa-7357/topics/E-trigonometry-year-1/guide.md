@@ -17,7 +17,7 @@ On the wording of the [chapter index](../../chapters.json); the full table is [r
 
 **E8 (prove identities) has no AS page, yet the Year 1 books do ask for identity proofs with the two AS identities.** Those rows are tagged AS as a judgement (J).
 
-**Owner's decision (not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE, and radian measure is A2. **Reading applied here (J):** where reaching a value needs a symmetry or any-angle step (negative, obtuse or over 90°), that step is new in AS while the standard value it leads to is GCSE. This is an [open point for the owner](roadmap.md) (section 6).
+**Owner's decision (not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE, and radian measure is A2. **Also the owner's decision (1 January 2027):** GCSE goes up to 90° only. So where reaching a value needs a symmetry or any-angle step (negative, obtuse or over 90°), that step is new in AS while the standard value it leads to is GCSE.
 
 ## The files
 

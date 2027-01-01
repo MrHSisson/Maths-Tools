@@ -48,4 +48,4 @@ Each was checked on the source pages concerned before it was applied; none was r
 
 | Date | Decision | Where it applies |
 |---|---|---|
-| Given in conversation (date not recorded) | All exact trig values in degrees are known from GCSE; radian measure is A2 | guide, roadmap 1.1, cases.md. How it applies beyond 90° is open (roadmap 6) |
+| Given in conversation (date not recorded) | All exact trig values in degrees are known from GCSE; radian measure is A2 | guide, roadmap 1.1, cases.md. Confirmed by the owner (1 January 2027): GCSE exact values go up to 90° only; past that is new in AS |

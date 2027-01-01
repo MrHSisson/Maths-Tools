@@ -47,7 +47,7 @@ This is Cambridge's order. Hodder does reciprocal and inverse functions (H6) bef
 
 **Owner's decision** (not specification wording): all exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is A2, so exact values in radians are A2. The chapter index lists exact values under A2 (E3) without separating degrees from radians.
 
-**Open point for the owner: angles beyond 90°.** The records read it like this (J): the standard value is GCSE, but the step needed to reach 120°, 210° or −405° is new in AS. This is not settled, including for triangle questions with 120° or 150°. See [Year 1 roadmap](../E-trigonometry-year-1/roadmap.md), sections 1.1 and 6.
+**Owner's decision: angles beyond 90°.** GCSE goes up to 90° only. The standard value is GCSE, but the step to 120°, 210° or −405° is new in AS. See [Year 1 roadmap](../E-trigonometry-year-1/roadmap.md), section 1.1.
 
 ## 3. AS and A2 side by side
 
