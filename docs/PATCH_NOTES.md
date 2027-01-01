@@ -38,6 +38,13 @@ All 20 Networks sub-tools now show checked results and what the knowledge base e
 Agent: Claude Code
 Notes: Independent checks found no maths faults in Networks. Flags (no maximum spanning tree, thin modelling sub-tools, no Networks exam questions) are in src/audit/findings.ts.
 
+## 2027-01-01 — Work, energy and power audited
+
+All 15 Work Done, Energy, Power and Elastic Strings sub-tools now show checked results on the audit page. Fixed: a greatest-height question with no ask, a slope speed question answered in metres, cranes driven along roads, “work and power” showing only the power, and “1t²”.
+
+Agent: Claude Code
+Notes: Answers were recomputed from the question wording alone.
+
 ## 2027-01-01 — Linear Programming audited; four faults fixed
 
 All 15 Linear Programming sub-tools now show checked results on the audit page. Fixed: the "Reveal answer" for lower-bound simplex problems gave the substituted values; the Simplex data table was blank on a laptop screen; "at least 25% less than" was marked the opposite way to its natural reading; answers showed rounded decimals such as 3.3333 in place of fractions. Also "1 litres", and the phone expand button covering tables.

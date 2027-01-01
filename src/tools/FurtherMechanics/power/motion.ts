@@ -37,6 +37,9 @@ function motionAt(i: MotionInput): { v: number; a: number; F: number; B: number 
   return { v: i.V - d * (i.t - i.t2), a: -d, F: 0, B: i.m * d - i.R };
 }
 
+/** a coefficient of 1 is not written */
+const coef = (n: number): string => (n === 1 ? "" : numTex(n));
+
 export function buildMotion(i: MotionInput): MechProblemData {
   const c = CONTEXTS.find((x) => x.id === i.ctx);
   const r3 = "\\ (3\\text{ s.f.})";
@@ -53,7 +56,7 @@ export function buildMotion(i: MotionInput): MechProblemData {
   let scene;
   if (i.data === "function") {
     const cubic = i.c3 !== 0;
-    const sTex = `${cubic ? `${numTex(i.c3)}t^{3} + ` : ""}${numTex(i.c2)}t^{2} + ${numTex(i.c1)}t`;
+    const sTex = `${cubic ? `${coef(i.c3)}t^{3} + ` : ""}${coef(i.c2)}t^{2} + ${coef(i.c1)}t`;
     const vTex = `${cubic ? `${numTex(3 * i.c3)}t^{2} + ` : ""}${numTex(2 * i.c2)}t + ${numTex(i.c1)}`;
     const aTex = cubic ? `${numTex(6 * i.c3)}t + ${numTex(2 * i.c2)}` : numTex(2 * i.c2);
     prompt = `A particle of mass ${ut(i.m, "kg")} moves in a straight line ${i.R > 0 ? `against a constant resistance of ${ut(i.R, "N")}` : "with no resistance to its motion"}, driven by an engine. At time $t$ seconds its displacement from a fixed point is $s$ metres, where $s = ${sTex}$. Find the power of the engine when $t = ${i.t}$.`;

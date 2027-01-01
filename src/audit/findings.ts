@@ -464,4 +464,73 @@ export const FINDINGS: Record<string, Finding[]> = {
     { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
     { check: "Coverage", state: "note", text: "Nothing asks to explain the conditions or rebuild the matrix from the programme (a current 5-mark question)." },
   ],
+  "work-done/fd": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+  ],
+  "work-done/grav": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: a crane was the object being lifted (now “a load”)." },
+  ],
+  "work-done/angle": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: “work done and average power” showed only the power as the answer." },
+  ],
+  "work-done/several": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+    { check: "Flag", state: "note", text: "The “particle” version can have a 1,200 kg particle pushed by 40 N: unrealistic." },
+  ],
+  "work-done/variable": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "About 350 distinct in 450." },
+    { check: "Coverage", state: "note", text: "No work done from a force–distance graph (a current one-marker)." },
+  ],
+  "energy/kepe": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on all but the vector-velocity answers (the project tests cover those) in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+  ],
+  "energy/workenergy": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+    { check: "Coverage", state: "note", text: "No “energy lost, does it reach the end?” or judge-a-claim part, which current questions use." },
+  ],
+  "energy/conserve": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: the greatest-height question never said what to find, and on a slope a speed question could give a distance." },
+  ],
+  "power/avgpower": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+  ],
+  "power/forcespeed": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+    { check: "Flag", state: "note", text: "Fixed in this audit: a crane was driven along roads with a resistance of a few newtons." },
+  ],
+  "power/powerslope": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+  ],
+  "power/motion": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+    { check: "Flag", state: "note", text: "Speed–time graph and brake power questions match no current family in the record (textbook depth?). Fixed in this audit: 1t² was written instead of t²." },
+  ],
+  "elastic-strings/hooke": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+  ],
+  "elastic-strings/epe": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+  ],
+  "elastic-strings/elastic": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation, working from the wording alone, agreed on every answer in at least 900 questions." },
+    { check: "Question variation", state: "pass", text: "Almost every question is new (450 sampled across levels and options)." },
+    { check: "Coverage", state: "note", text: "No “does it reach?” or “what happens next” judgement, which most current elastic questions end with." },
+  ],
 };

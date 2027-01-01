@@ -62,11 +62,10 @@ export function buildWorkEnergy(i: WorkEnergyInput): MechProblemData {
   if (i.R0 > 0) forces.push(`a constant resistance to motion of ${ut(i.R0, "N")}`);
   if (i.ask === "force") forces.push(i.D > 0 || i.R0 > 0 ? "a further constant resisting force of $X$ N" : "a constant resisting force of $X$ N");
   if (forces.length) parts.push(`${forces.length === 1 ? "There is" : "There are"} ${forces.join(" and ")}.`);
-  if (i.ask === "work") parts.push(`The driver's engine produces a constant driving force; find the work it does.`);
+  if (i.ask === "work") parts.push("The driving force is constant.");
   if (slope) parts.push(`Take $g = ${i.g}$ m s⁻².`);
   parts.push(i.ask === "speed" ? `Find the speed at the end${i.vUnit === "km h⁻¹" ? ", in km h⁻¹" : ""}.` : i.ask === "distance" ? "Find the distance travelled." : i.ask === "force" ? "Find the value of $X$." : "Find the work done by the driving force.");
   parts.push("Give your answer to 3 significant figures.");
-  if (i.ask === "work") parts[parts.length - 2] = "Find the work done by the driving force.";
 
   const known = [
     `m = ${u(massIn(i.m, i.mUnit), i.mUnit)}`, `u = ${u(speedIn(i.u, i.vUnit), i.vUnit)}`,
