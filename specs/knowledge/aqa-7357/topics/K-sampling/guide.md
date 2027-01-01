@@ -37,8 +37,8 @@ Cambridge Year 1 chapter 22 is recorded under letter O, which is not built yet. 
 ## Before relying on it
 
 - **Two audit rounds by agents.** Round 1 found 1 blocker and 7 discrepancies ([report](agent-audit/round1-books.md)). Round 2, a fresh full audit that saw the record with those fixes, found no blocker and 13 discrepancies ([report](agent-audit/round2-books.md)). All were applied; the round 2 fixes have not been rechecked and the owner has not reviewed the record.
-- **Where GCSE ends for statistics: not answered by the owner.** Averages, percentages, diagrams, population, sample, bias and sample size are tagged GCSE (J); named sampling methods and sampling frames AS; parameter, statistic, sampling fractions, sampling error, stratified numbers and cleaning AS (J).
-- **Large data set: the exam year is 2026 at present.** No source uses an AQA data set. Hodder uses its own cycling accidents table; the practice sheet uses OCR MEI's. Nothing here prepares a student on AQA's data set.
+- **Where GCSE ends for statistics: where the national curriculum ends (the owner's decision); the tags below have not been rechecked against it.** Averages, percentages, diagrams, population, sample, bias and sample size are tagged GCSE (J); named sampling methods and sampling frames AS; parameter, statistic, sampling fractions, sampling error, stratified numbers and cleaning AS (J).
+- **Large data set: the exam year is 2027.** No source uses an AQA data set. Hodder uses its own cycling accidents table; the practice sheet uses OCR MEI's. Nothing here prepares a student on AQA's data set.
 - The specification, formula booklet and AQA's own data set were not sources. Only the statement summaries in the chapter index were used.
 - There is no exam record: nothing says how AQA examines this topic.
 - Read [books-notes.md](books-notes.md) "Read first" before using a printed example.

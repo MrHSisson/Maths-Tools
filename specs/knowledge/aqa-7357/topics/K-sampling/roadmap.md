@@ -263,7 +263,7 @@ Random numbers that can never pick the last item (H-D3); independence demanded o
 | Point | Detail |
 |---|---|
 | Large data set | Which AQA set and exam year? None is used here. The practice sheet uses OCR MEI's (PQ p1) |
-| Where GCSE ends | Not decided; all GCSE tags are (J) |
+| Where GCSE ends | Where the national curriculum ends; all GCSE tags are (J), not rechecked against it |
 | Methods beyond the two named | Whether the specification expects them by name was not checked against AQA's own document |
 | "Random sampling" | HR p1: every item has some chance, often kept for equal chances; C p9 calls four methods random |
 | Cluster sampling | One stage or two, and how groups are chosen, differ (2.9) |

@@ -45,11 +45,12 @@ Take **all** of them for each chapter, questions and solutions included. Downloa
 
 **Statistics decisions (1 January 2027):**
 
-- The exam year, for the large data set, is **2026** at present.
+- The exam year, for the large data set, is **2027**.
 - Standard deviation: divide by **n for a population** and by **n − 1 for a sample**.
 - Outliers: "more than" and "at least" 1.5 × IQR **mean the same thing**. Do not treat them as a difference between books.
 - The correlation coefficient **r is introduced at AS**, where students only interpret its value.
-- Not yet answered: where GCSE ends for statistics, and which quartile method to use. Ask again only for these.
+- **GCSE ends where the national curriculum ends** (Key stages 3 and 4, Statistics, higher tier included). Recapping any GCSE idea at AS does no harm. In outline it covers charts, time series, averages, range, quartiles and interquartile range, histograms, cumulative frequency, box plots, outliers (no named rule), scatter diagrams, correlation, lines of best fit and the limits of sampling. It does not name standard deviation, variance, r or named sampling methods.
+- Not yet answered: which quartile method to use. Ask again only for this.
 
 ## 5. What a finished record holds
 

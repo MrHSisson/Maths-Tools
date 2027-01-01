@@ -264,7 +264,7 @@ Loose wording (J): Cambridge calls the standard deviation "a measure of the aver
 | Outlier wording | "more than" (C, HR) against "at least" (H Year 1) 1.5 × IQR | Decided: they mean the same |
 | Quartiles of a short list | Both books mostly use medians of the halves; Hodder also uses positions n/4, 3n/4 for large sets and says there is no standard method | Owner |
 | Where GCSE ends for statistics | Neither book says for each idea | Owner |
-| Large data set | No source uses an AQA one; the exam year is 2026 at present | Decided: 2026 |
+| Large data set | No source uses an AQA one; the exam year is 2027 | Decided: 2027 |
 | Skew | Hodder defines it by the position of the peak; Cambridge hardly uses it | (J) describe the tail |
 | What r measures | Cambridge key point: strength of the relationship, in a section about linear correlation; Hodder: linear association | (J) say "linear" |
 | Interpolating within a class | Neither book teaches it; both read curves | (J) accept reasonable readings |

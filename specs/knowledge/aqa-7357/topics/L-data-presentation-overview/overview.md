@@ -2,7 +2,7 @@
 
 **GCSE** = already known. **AS** = first year. **A2** = added in the second year (A level only). **(J)** marks a judgement, not something a source prints. **AS (J)** is AS work that is close to GCSE.
 
-**Nothing here is A2**, on the statement summaries in the [chapter index](../../chapters.json). **Where GCSE ends has not been decided**, so every GCSE tag is a judgement. Testing a correlation coefficient is A2, but it belongs to letter O.
+**Nothing here is A2**, on the statement summaries in the [chapter index](../../chapters.json). **GCSE ends where the national curriculum ends** (the owner's decision); the GCSE tags are still judgements not rechecked against it. Testing a correlation coefficient is A2, but it belongs to letter O.
 
 ## 1. The topic on one screen
 
@@ -165,7 +165,7 @@ These are the books' warnings and the traps in their questions (J). No examiner 
 
 ### Choices that change answers
 
-The divisor and the outlier wording are decided; the quartile method is not. Where GCSE ends is also open (section 9).
+The divisor and the outlier wording are decided; the quartile method is not.
 
 | Question | What the books do | What the record does |
 |---|---|---|
@@ -201,8 +201,8 @@ A selection. Page numbers are PDF pages within each file. Check [the books notes
 
 | Gap | What there is |
 |---|---|
-| AQA large data set | No source uses one. The exam year is 2026 at present. Hodder uses its own cycling table |
-| Where GCSE ends | Not decided |
+| AQA large data set | No source uses one. The exam year is 2027. Hodder uses its own cycling table |
+| Where GCSE ends | The owner's decision: GCSE ends where the national curriculum ends; (J) tags not yet rechecked against it |
 | Histograms and probability distributions (L1) | Only probability from areas. The distributions topic (N) has no audited record |
 | Regression and r | Lines are not calculated. r is read and interpreted; one Hodder exercise gets it from technology. Testing r is A2, letter O |
 | Calculator and technology | Both publishers use statistics mode and technology. No key-by-key calculator steps |

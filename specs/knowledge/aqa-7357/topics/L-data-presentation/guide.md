@@ -40,12 +40,12 @@ Books: Cambridge Year 1 chapter 20 and Hodder Year 1 chapter 15, with Hodder's Y
 ## Before relying on it
 
 - **Audited twice, by agents.** One agent wrote the cases and book notes and another the roadmap, catalogues and this page. Two audits against the textbooks, [round 1](agent-audit/round1-books.md) and a fresh, full [round 2](agent-audit/round2-books.md), found no blockers. Their corrections are in the [register](correction-register.md); those from round 2 have not been rechecked. The owner has not reviewed it.
-- **The owner's decisions of 1 January 2027** are in the table below and the runbook section 4. Where GCSE ends and the quartile method are still open ([coverage.md](coverage.md#for-the-owner)). Case rows keep what each book does.
+- **The owner's decisions of 1 January 2027** are in the table below and the runbook section 4. GCSE ends where the national curriculum ends (runbook section 4; the (J) tags have not been rechecked against it). The quartile method is still open ([coverage.md](coverage.md#for-the-owner)). Case rows keep what each book does.
 
 | Question | What the sources do | What this record does |
 |---|---|---|
 | 1. Where does GCSE end in statistics? | Neither book says for each idea | Charts, averages, quartiles, histograms, cumulative frequency, box plots, scatter and correlation are GCSE (J); standard deviation, variance, outlier rules, cleaning and r are AS |
-| 2. Large data set: which exam year? | No source uses an AQA large data set; Hodder uses its own cycling accidents table | **Decided: 2026 at present.** Nothing here prepares a student on AQA's data set |
+| 2. Large data set: which exam year? | No source uses an AQA large data set; Hodder uses its own cycling accidents table | **Decided: 2027.** Nothing here prepares a student on AQA's data set |
 | 3. Divide by n or n − 1? | Cambridge divides by n (σ). Hodder's chapter defines standard deviation with n − 1 and calls the other the root mean squared deviation. Hodder's exam-practice solutions use n | **Decided: n for a population, n − 1 for a sample** |
 | 4. "More than" or "at least" 1.5 × IQR? | Cambridge and Hodder's review chapter: "more than". Hodder's Year 1 chapter: "at least" | **Decided: they mean the same thing.** Two values sit exactly on a fence (H T2, PQ Q20(ii)); avoid that in new questions (J) |
 | 5. Which quartile method for a short list? | Both mostly use the medians of the two halves. Hodder also uses positions n/4 and 3n/4 for large or grouped sets and says there is no standard method | Lists by halves; grouped data at n/4, n/2, 3n/4 |
