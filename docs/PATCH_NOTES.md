@@ -73,6 +73,13 @@ The method used for trigonometry is now a runbook with the exact agent instructi
 Agent: Claude Code
 Notes: specs/knowledge/aqa-7357/RUNBOOK.md and the textbook-knowledge-base skill.
 
+## 2027-01-01 — Preview builds fixed
+
+**Preview builds fixed.** Adding the statistics records made the Knowledge Base's file list in `vercel.json` longer than Vercel allows, so the branch previews failed. The list is now a short pattern that covers every topic folder, with a test on its length.
+
+Agent: Claude Code
+Notes: Build Log, 2027-01-01 Decision and Further Mechanics audits; sampling and data presentation knowledge bases.
+
 ## 2027-01-01 — Game Theory audited
 
 All 14 Game Theory sub-tools now show checked results on the audit page. On phone the whole pay-off table now shows without inner scrolling, and the notes above a table are large enough to read.

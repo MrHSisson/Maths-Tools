@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/knowledge.ts": { "includeFiles": "specs/knowledge/{reruns/{MA,MB,MC,MD,ME,DA,DB,DC,DD,DE,DF,DG},aqa-7357/topics/E-trigonometry-overview,aqa-7357/topics/E-trigonometry-year-1,aqa-7357/topics/E-radian-measure,aqa-7357/topics/E-further-trigonometry,aqa-7357/topics/K-sampling-overview,aqa-7357/topics/K-sampling,aqa-7357/topics/L-data-presentation-overview,aqa-7357/topics/L-data-presentation}/{*.md,sources.json}" }
+    "api/knowledge.ts": { "includeFiles": "specs/knowledge/{reruns/*,aqa-7357/topics/*}/{*.md,sources.json}" }
   },
   "rewrites": [
     {

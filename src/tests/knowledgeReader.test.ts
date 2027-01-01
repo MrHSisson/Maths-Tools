@@ -3,6 +3,7 @@ import { GET } from "../../api/knowledge";
 import { devCookie } from "../../api/_devSession";
 import { chapterTopics, readerTopics } from "../../api/_knowledgeTopics";
 import { isCitation } from "../knowledge/citations";
+import vercel from "../../vercel.json";
 
 afterEach(() => vi.unstubAllEnvs());
 const get = (query: string, cookie = "") => GET(new Request("https://example.org/api/knowledge?" + query, { headers: { cookie } }));
@@ -48,4 +49,9 @@ it("hides bracketed source references but keeps judgements and worked content", 
     expect(isCitation(body), body).toBe(true);
   for (const body of ["J", "J from F3", "1 + e", "A level", "i", "C-1 scored zero for it", "1/2", "no kinetic energy lost"])
     expect(isCitation(body), body).toBe(false);
+});
+
+it("keeps the deployed file pattern within Vercel's length limit", () => {
+  // Vercel rejects the whole deployment above 256 characters, which no local build notices.
+  expect(vercel.functions["api/knowledge.ts"].includeFiles.length).toBeLessThanOrEqual(256);
 });
