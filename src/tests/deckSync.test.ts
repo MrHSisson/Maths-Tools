@@ -177,6 +177,15 @@ describe("a full device", () => {
     expect(memory.has("mt-deck-base:x1")).toBe(true);                                    // but the base of the deck with unsent edits was not
   });
 
+  it("still opens a deck it cannot store, until a later save fits", () => {
+    memory.set("mt-fill", filler(LIMIT - 20));
+    expect(saveDeck(deck("a", "c", { id: "no-room" }), false)).toBe(false);
+    expect(loadDeck("no-room")?.title).toBe("D");
+    memory.delete("mt-fill");
+    expect(saveDeck(deck("a", "c", { id: "no-room", title: "Stored" }), false)).toBe(true);
+    expect(loadDeck("no-room")?.title).toBe("Stored");
+  });
+
   it("never drops another deck itself, and says it failed when nothing more can be freed", async () => {
     expect(saveDeck(deck("a", "c", { updatedAt: "2026-11-01T10:00:00.000Z" }), false)).toBe(true);   // an older copy of the deck is held here
     memory.set("mt-deck:other", filler(1400));

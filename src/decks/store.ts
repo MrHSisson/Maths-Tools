@@ -54,9 +54,12 @@ const myDeckIds = (): string[] => {
   return [...ids];
 };
 
+/** Decks the device refused to store (storage full, private window), held for this page only so they still open. */
+const unsaved = new Map<string, DeckDef>();
+
 /** The deck as this device holds it (the last copy synced or saved here), or undefined. */
 export const loadDeck = (id: string): DeckDef | undefined => {
-  const saved = read<DeckDef | undefined>(DECK_KEY(id), undefined);
+  const saved = unsaved.get(id) ?? read<DeckDef | undefined>(DECK_KEY(id), undefined);
   const deck = saved ? normaliseDeck(saved) : undefined;
   if (deck && !seen.has(id)) seen.set(id, deck);
   return deck;
@@ -96,6 +99,7 @@ setSyncHandler(({ sent, merged }) => {
 
 function keepWorkingCopy(stamped: DeckDef, share: boolean) {
   const ok = write(DECK_KEY(stamped.id), stamped);
+  if (ok) unsaved.delete(stamped.id); else unsaved.set(stamped.id, stamped);
   if (ok) touch(stamped.id);
   if (ok && share) autoVersion(stamped);
   if (ok && !read<string[]>(MINE_KEY, []).includes(stamped.id)) write(MINE_KEY, [...read<string[]>(MINE_KEY, []), stamped.id]);
@@ -139,6 +143,7 @@ function autoVersion(deck: DeckDef) {
 
 /** Delete a deck: this device's copy, and the shared copy (so it goes from every device that syncs next). */
 export const deleteDeck = (id: string) => {
+  unsaved.delete(id);
   try { localStorage.removeItem(DECK_KEY(id)); } catch { /* ignore */ }
   write(MINE_KEY, read<string[]>(MINE_KEY, []).filter((x) => x !== id));
   pushRemoveDeck(id);

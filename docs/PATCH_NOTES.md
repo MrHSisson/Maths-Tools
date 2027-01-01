@@ -108,6 +108,14 @@ All 28 Dimensional Analysis sub-tools now show checked results on the audit page
 Agent: Claude Code
 Notes: Answers were recomputed from the question wording alone; written reasons were read by sample.
 
+## 2027-01-01 — A deck opens when the browser's storage is full
+
+A signed-in device whose storage was full could not store a fetched deck, and the player then said "No such deck" although the shared copy was fine (reproduced in headless Chromium with combining ratios). `src/decks/store.ts` now holds a deck it cannot store in memory for the page. Not done: nothing frees other decks' copies, and offline reopening still needs room on the device.
+
+Branch: `claude/confident-ritchie-4m03hx`. Files: `src/decks/store.ts`, `src/tests/deckSync.test.ts`.
+
+Agent: Claude Code
+
 ## 2027-01-01 — Data presentation and interpretation overview in the Knowledge Base
 
 A short overview of data presentation and interpretation (7357 chapter L) is now first under that letter in the Knowledge Base reader: what is GCSE, AS and A2, the diagrams, the rules with numbers, what depends on what, common mistakes, printed book errors and gaps. It was written from the audited records; an agent then audited the overview once and fixed what it found; those fixes are not rechecked, and it is not independently approved.
