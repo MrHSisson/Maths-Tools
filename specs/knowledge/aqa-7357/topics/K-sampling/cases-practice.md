@@ -1,6 +1,6 @@
 # K statistical sampling: Hodder exam practice rows
 
-Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
+Status: built by agents from page images; audited twice by agents (round 2 found no blocker); round 2 fixes not rechecked; not independently approved.
 
 Row rules, source codes, level tags and counts: [cases.md](cases.md). Printed defects: [books-notes.md](books-notes.md). Questions are described in our own words.
 
@@ -39,7 +39,7 @@ Rows: PQ 4 (total 4).
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| PQ Q1 | PQ p1; PS p1 | Systematic sampling | One advantage and one disadvantage | - | Recall | AS | Easy to carry out and spreads through the list; needs a list and can follow a hidden cycle. Printed answer (likely representative; data must be listed) acceptable, though representativeness is not guaranteed (J) |
+| PQ Q1 | PQ p1; PS p1 | Systematic sampling | One advantage and one disadvantage | - | Recall | AS | Easy to carry out and spreads through the list; needs a list (or items arriving in order) and can follow a hidden cycle. Printed answer (likely representative; data must be listed) acceptable, though representativeness is not guaranteed (J) |
 | PQ Q2 | PQ p1; PS p1 | Simple random sample | Define it | - | Definition | AS | Every sample of the given size is equally likely. PS right |
 | PQ Q3 | PQ p1; PS p1 | Quota sampling | One advantage and one disadvantage | - | Recall | AS | Quick, no sampling frame; not random, so open to bias. PS right |
 | PQ Q4 | PQ p1; PS p2 | Cluster sampling | Give an example | - | Own example | AS | Choose a few towns at random and survey within them only. PS acceptable |

@@ -1,6 +1,6 @@
 # K statistical sampling: textbook cases
 
-Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
+Status: built by agents from page images; audited twice by agents (round 2 found no blocker); round 2 fixes not rechecked; not independently approved.
 
 Textbooks only: no exam record and no chains.
 
@@ -43,6 +43,8 @@ Defect codes, listed in [books-notes.md](books-notes.md): H-D = Hodder Year 1 ch
 | GCSE (J) | Averages, percentages and standard diagrams from data; judging a claim; population, sample, bias, sample size and the relevance of a question; planning what to collect |
 | AS | Naming, defining, comparing or designing sampling methods (simple random, systematic, stratified, cluster, quota, opportunity, self-selecting), and sampling frames |
 | AS (J) | Close to GCSE: sampling fractions and stratified numbers; data cleaning and outliers; a few rows about one particular large data set. A design row that needs stratified numbers or that data set takes this tag |
+
+Exceptions, where a row's tag does not follow its group or the table above: H14 Ex14.1 Q4(viii) is in the cleaning group but is GCSE (J) (reading a pattern of blanks); PQ Q7(i) is a design row on a particular data set but is AS (the random-number method does not depend on the data); H14 Ex14.1 Q8 (classing free text) is AS (J) in the summaries group, as work close to cleaning (J).
 
 ## Counts by main ask
 

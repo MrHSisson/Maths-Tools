@@ -1,6 +1,6 @@
 # K statistical sampling: coverage
 
-Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
+Status: built by agents from page images; audited twice by agents (round 2 found no blocker); round 2 fixes not rechecked; not independently approved.
 
 ## Pages viewed
 
@@ -110,4 +110,10 @@ The writer of [roadmap.md](roadmap.md), [catalogues.md](catalogues.md) and [guid
 
 - The fixer viewed as images at 95 dpi: H14 p6, p7, p11 and p13; PQ p1; C p2-11 and p25-28. HR, PS, HD1, HD2 and the other pages were not viewed again.
 - The text layer of C was searched: it has no "sampling frame", "sampling fraction", "sampling error", "self-select" or "snowball".
-- No case result was changed; one level tag was (H14 P1). The fixes have not been rechecked by a fresh agent.
+- No case result was changed; one level tag was (H14 P1). Round 2, a fresh full audit, then saw the record with these fixes and found no blocker.
+
+## Round 2 fixes
+
+- The fixer viewed as images at 95 dpi: H14 p6, p7, p9 and p11-14; HR p7, p8 and p11; HD2 p1-2; C p3, p9-23, p25 and p26. Other pages were not viewed again.
+- The printed probabilities of Cambridge's Worked examples 22.9-22.13, the opening drug example and Work it out 22.2 were recomputed by script. Exercises 22B and 22C and the testing questions of mixed practice were not solved.
+- The round 2 fixes have not been rechecked by a fresh agent.

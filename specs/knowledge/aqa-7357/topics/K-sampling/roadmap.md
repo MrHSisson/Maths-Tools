@@ -1,6 +1,6 @@
 # K statistical sampling: the combined textbook
 
-Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
+Status: built by agents from page images; audited twice by agents (round 2 found no blocker); round 2 fixes not rechecked; not independently approved.
 
 This is the readable account of the topic, put together from one Hodder chapter, the sampling part of a Hodder review chapter, one practice sheet with its solutions, and the sampling pages of one Cambridge chapter. Lookup tables, counts, diagrams and printed defects are in [catalogues.md](catalogues.md). The individual questions are in the case files listed in [cases.md](cases.md).
 
@@ -19,7 +19,7 @@ Using part of a population to find out about all of it: what to collect, who to 
 | Population, sample, bias | H14 p7-9; HR p1 | section 1, C p1-4 |
 | Sampling methods | H14 p10-12; HR p1-2 | section 1, C p4-9 |
 | Random numbers | H14 p10, Ex14.2 Q4 | C p4-5 |
-| Estimating a variance from a sample | HR p7 (standard deviation, letter L) | C p3 |
+| Variance with divisor n − 1 | HR p7 (defines variance and standard deviation, letter L) | C p3 (unbiased estimate) |
 
 ### 1.1 AS and A level
 
@@ -34,7 +34,7 @@ So, resting on that wording: **nothing in this record is A2.** Everything is eit
 
 Beyond the wording (J):
 
-- The wording names only simple random and opportunity sampling. "Including" leaves room for stratified, systematic, quota, cluster and self-selecting samples, which both books teach; they are tagged AS here.
+- The wording names only simple random and opportunity sampling. "Including" leaves room for stratified, systematic, quota and cluster samples, which both books teach, and self-selecting samples, which only Hodder does (H14 p12; HR p2); all are tagged AS here.
 - Where GCSE ends for statistics has **not been decided by the owner**, so every GCSE tag is a judgement: **GCSE (J)**.
 - Naming, defining and designing sampling methods, and the sampling frame, are tagged **AS**. **AS (J)** marks AS work that is close to GCSE: parameter, statistic, sampling fractions, sampling error, stratified numbers, data cleaning, and a few rows that rest on one particular large data set.
 - Which AQA large data set applies depends on the exam year, which the owner has not given. No source here uses an AQA one.
@@ -76,13 +76,13 @@ Greek letters are used for parameters and Roman letters for sample values (H14 p
 | Question | Example of "no" in the book |
 |---|---|
 | Are the data relevant? | asking who would be best when the vote is wanted (H14 p9) |
-| Are they unbiased? | timing a sports team to estimate everyone's running time (H14 p9) |
+| Are they unbiased? | timing a women's hockey team to estimate young women's running time (H14 p9) |
 | Does collecting distort them? | leading questions; private matters draw false answers (H14 p9) |
 | Is the right person collecting? | a teacher asking pupils about a banned habit (H14 p9) |
 | Is the sample large enough? | 30 people split over five candidates (H14 p9) |
 | Is the method suitable? | a weekday morning in the high street; a telephone directory (H14 p10) |
 
-- Cambridge's examples of biased samples: a sports team for heights, a party conference for views on tax, a surgery waiting room for sick days (C p3-4).
+- Cambridge's examples of biased samples: a basketball team for the heights of a college's students, a party conference for views on tax, a surgery waiting room for sick days (C p3-4).
 - To criticise a sample, say who is left out or over-counted **and** which way that would move the result (C p3-7; J as a rule).
 - Even an unbiased method can give an unrepresentative sample by chance (C p4, p25). Different samples can lead to different conclusions (H14 p15).
 
@@ -104,7 +104,7 @@ Greek letters are used for parameters and Roman letters for sample values (H14 p
 
 ### 2.7 Systematic sampling: AS
 
-- Take items at a fixed step through a list, from a starting point chosen at random (H14 p11; C p4).
+- Take items at a fixed step through a list, from a starting point chosen at random (H14 p11; C p4). The list can be replaced by a stream of items arriving in order (H14 Ex14.2 Q13).
 - Easy, spreads through the list, suits a spreadsheet (H14 p11; HR p2; C p9).
 - A repeating pattern in the list can wreck it: with class lists of 25 in order of merit, some steps and starts pick only top pupils (H14 p11).
 - Not a simple random sample: most sets can never be chosen (C p4, p6).
@@ -123,7 +123,7 @@ Greek letters are used for parameters and Roman letters for sample values (H14 p
 
 - The population is already in groups; only **some** groups are used (H14 p11; HR p2; C p8). In stratified sampling every group is used.
 - Cambridge: make the groups for convenience, pick some at random, study those (C p8). Hodder: take items from one or several groups, each of which should look like the whole (H14 p11), for example birds caught at a few chosen sites.
-- Taking only some members of each chosen group is still cluster sampling: choose sites, then catch some birds at each (H14 p11). Questions of this two-stage shape are H14 Ex14.2 Q5(i) and, in Cambridge, Mixed practice Q2 (C p26); neither prints an answer.
+- Taking only some members of each chosen group is still cluster sampling: choose sites, then catch some birds at each (H14 p11). Questions of this two-stage shape are H14 Ex14.2 Q5(i) and, in Cambridge, Exercise 22A Q2(c) (C p10), Q7 method A (C p11) and Mixed practice Q2 (C p26); no answers to them are in the files.
 - Cheaper and easier; less accurate than stratified, because a chosen group may be untypical (C p8-9).
 
 ### 2.10 Quota sampling: AS
@@ -139,7 +139,7 @@ Greek letters are used for parameters and Roman letters for sample values (H14 p
 
 ### 2.12 Self-selecting samples and others: AS
 
-- People volunteer, or choose whether to take part: online and phone-in polls, and people who decline or skip questions (H14 p12; HR p2). Cambridge does not name it.
+- People volunteer, or choose whether to take part: online and text-in polls, and people who decline or skip questions (H14 p12; HR p2). Cambridge does not name it.
 - Snowball sampling is named only (H14 p12).
 
 ### 2.13 Choosing and criticising a method: AS
@@ -178,7 +178,7 @@ Conditions marked (J) are not printed with the formula.
 | random whole numbers: skip any outside 1 to N and any repeat | numbers padded to the same number of digits | C p5 |
 | chance that a given member is in a simple random sample = n / N (J) | equal chances alone do not make a sample simple random (H14 p10) | not printed as a formula |
 | sampling error = estimate − true value | the true value is usually unknown (J) | H14 p8, in words |
-| s² = Σ(x − x̄)² / (n − 1) | only when estimating a population variance from a sample (letters L and O) | C p3, p25; HR p7 |
+| s² = Σ(x − x̄)² / (n − 1) | Cambridge: only when estimating a population variance from a sample, as an unbiased estimate (C p3, p25). Hodder defines variance and standard deviation this way for sample data, without that condition or the word unbiased (HR p7, p11). Letters L and O | C p3, p25; HR p7, p11 |
 
 **Rounding stratified numbers** (J, from the rows):
 
@@ -212,7 +212,7 @@ Everything in this section is judgement, drawn from the books' examples.
 **Designing a sample**
 
 1. Say what the population is and what is being measured.
-2. Is there a sampling frame? Yes: simple random, systematic or stratified. No: quota, opportunity, or cluster sampling if the groups can be listed.
+2. Is there a sampling frame? Yes: simple random, systematic or stratified. No: quota, opportunity, or cluster sampling if the groups can be listed. Systematic also works without a list when the items arrive in order, such as chips off a line (H14 Ex14.2 Q13) or passing cars (H14 Ex14.2 Q7, suggested answers, J), although H14 p11 introduces it as choosing from a frame.
 3. Do groups differ on the question, with known sizes? Stratify (or set quotas).
 4. Is the population spread out in natural groups and expensive to reach? Cluster.
 5. Small population or cheap to reach all? Consider a census (H14 Ex14.2 Q16).
@@ -252,7 +252,7 @@ Random numbers that can never pick the last item (H-D3); independence demanded o
 - Equal chances, yet not simple random (H14 DP6a).
 - A "cluster" sample that takes from every group (PQ Q8).
 - A poll that asks a different question from the one that matters (H14 DP4c).
-- Visiting or phoning at a time that misses a group (H14 DP5b; H14 P1).
+- Calling or stopping people at a time that misses a group (H14 DP5b; H14 P1).
 - A percentage that looks high only with a chosen denominator (H14 Ex14.2 Q12).
 - A mean of labels (H14 Ex14.1 Q5).
 - Stratified numbers that do not add up after rounding (PQ Q10; H14 Ex14.2 Q10(ii)).
@@ -280,4 +280,4 @@ Random numbers that can never pick the last item (H-D3); independence demanded o
 | L data presentation and interpretation | diagrams, averages, spread, outliers; L4 holds cleaning, which is taught here by Hodder |
 | M probability, N distributions | what "random" and "equally likely" mean; chances in samples with and without replacement (C p11) |
 | O hypothesis testing | a sample used to test a claim about a population; holds Cambridge chapter 22 and its sampling rows |
-| 3.21 and calculator use | the index asks for real data with technology; Exercise 14.1 expects a spreadsheet |
+| 3.21 and calculator use | section 3.21 of the specification asks for real data with technology (noted in the [7357 README](../../README.md), not in the chapter index); Exercise 14.1 expects a spreadsheet |

@@ -1,8 +1,10 @@
 # K statistical sampling: Cambridge
 
-Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
+Status: built by agents from page images; audited twice by agents (round 2 found no blocker); round 2 fixes not rechecked; not independently approved.
 
 Cambridge Year 1 chapter 22 "Statistical hypothesis testing" is recorded once, under letter O (not built yet). It has **no case rows here**. All 28 pages were viewed. O should pick up the items below; K points to them. PDF page = book page minus 486.
+
+**For whoever builds O:** [books-notes.md, "For letter O"](books-notes.md) records faults in this chapter's testing pages, two of them serious (C p15). That list may be incomplete.
 
 ## Pages and items about sampling
 

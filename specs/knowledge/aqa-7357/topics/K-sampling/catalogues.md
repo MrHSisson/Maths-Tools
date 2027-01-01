@@ -1,6 +1,6 @@
 # K statistical sampling: catalogues
 
-Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
+Status: built by agents from page images; audited twice by agents (round 2 found no blocker); round 2 fixes not rechecked; not independently approved.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md).
 
@@ -46,11 +46,12 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from the [c
 
 | Item | Where |
 |---|---|
-| Stratified, systematic, cluster, quota and self-selecting samples | H14 p10-12; HR p1-2; C p6-9 |
+| Stratified, systematic, cluster and quota samples | H14 p10-11; HR p1-2; C p6-9 |
+| Self-selecting samples (not in Cambridge) | H14 p12; HR p2 |
 | Snowball sampling (name only) | H14 p12 |
 | Sampling frame, sampling fraction, sampling error | H14 p8 |
 | Pilot study, survey design, experimental design | H14 p8, p12 |
-| Unbiased estimate of variance | C p3; HR p7 |
+| Unbiased estimate of variance | C p3 |
 | Problem solving cycle | H14 p5-6; HR p1 (section 3.21 may cover it; not checked) |
 
 ## 3. Vocabulary and notation
@@ -93,7 +94,7 @@ Conditions are set out in [roadmap.md section 3](roadmap.md); this table records
 | F3 | A simple random sample needs a sampling frame | H14 p10 | |
 | F4 | Sampling fraction = proportion of available items sampled | H14 p8 | in words |
 | F5 | Proportional stratified: numbers in proportion to group sizes | H14 p10; HR p2; C p7 (KP22.5) | Cambridge calls this stratified |
-| F6 | Systematic: regular intervals through a list, random start | H14 p11; C p6 (KP22.4); random start C p4 | KP22.4 does not mention the random start (C p4 does); cycles (H14 p11); run to the end of the list ([roadmap 3](roadmap.md), J) |
+| F6 | Systematic: regular intervals through a list (or items arriving in order, H14 Ex14.2 Q13), random start | H14 p11; C p6 (KP22.4); random start C p4 | KP22.4 does not mention the random start (C p4 does); cycles (H14 p11); run to the end of the list ([roadmap 3](roadmap.md), J) |
 | F7 | Cluster: only some groups are used | H14 p11; HR p2; C p8 (KP22.7) | C: groups made for convenience, chosen at random |
 | F8 | Quota: numbers per type, interviewer chooses, not random | H14 p11; HR p2; C p7 (KP22.6) | |
 | F9 | Opportunity: whoever is available | H14 p11; HR p2; C p5 (KP22.3) | |
@@ -102,7 +103,7 @@ Conditions are set out in [roadmap.md section 3](roadmap.md); this table records
 | F12 | Sampling error = difference between estimate and true value | H14 p8 | |
 | F13 | Larger well chosen samples are more accurate | H14 p9 | C p9: diminishing returns |
 | F14 | Random and non-random methods, with an advantage and a disadvantage of each of six | C p9 (table) | see below |
-| F15 | Unbiased variance estimate divides by n − 1 | C p3 (KP22.1), p25; HR p7 | letters L and O |
+| F15 | Unbiased variance estimate divides by n − 1 | C p3 (KP22.1), p25 | HR p7 and p11 define variance and standard deviation with n − 1, with no condition and no "unbiased"; letters L and O |
 | F16 | Outlier tests: over 2 standard deviations from the mean; over 1.5 × IQR beyond a quartile | HR p3 | letter L |
 | F17 | Population, parameter, sample, statistic | C p25 (checklist) | |
 
@@ -111,7 +112,7 @@ Conditions are set out in [roadmap.md section 3](roadmap.md); this table records
 | Method | For | Against |
 |---|---|---|
 | Simple random | unbiased method | needs a full list and replies; slow and costly; a particular sample can still be odd (C p4) |
-| Systematic | easy; spreads through the list | needs a list; not simple random; a cycle can bias it |
+| Systematic | easy; spreads through the list | needs a list or items arriving in order; not simple random; a cycle can bias it |
 | Stratified | matches the population on the chosen factors; tells about each group | needs a list with extra information; costly; which factors? |
 | Cluster | cheaper and easier | less accurate; a chosen group may be untypical |
 | Opportunity | cheap and convenient | may not generalise |
@@ -190,7 +191,7 @@ What the books ask but K's rows do not hold, from Cambridge's sampling pages (ro
 | No data set | 36 | 1 | 7 | 44 |
 
 - No row uses an AQA large data set.
-- 20 rows (H14 17, HR 3) are marked in the case files as expecting a spreadsheet or carrying the book's technology icon; all use the cycling table.
+- 21 rows (H14 18, HR 3) are marked in the case files as expecting a spreadsheet or carrying the book's technology icon; all use the cycling table.
 - Calculator or computer random numbers appear at H14 p10 and Ex14.2 Q4, and C p4-5.
 
 ## 6. Diagrams and representations
@@ -259,6 +260,8 @@ Every code is in one of the two tables below; full wording and page checks are i
 | R-D5 | HR p7 | "not a particular easy measure" |
 | R-D6 | HR p7 | accented e for an apostrophe in a name |
 | R-D7 | HR p11 | "Men" for "Mean" |
+| R-D8 | HR p8 | last stem of Figure R.10 printed "88" for 8 |
+| C-D7 | C p3 | "populations'" for "population's" |
 | C-D1 | C p5 | "respondants" |
 | C-D2 | C p6 | third answer labelled "a" |
 | C-D3 | C p9 | "in" missing |
@@ -276,6 +279,7 @@ Every code is in one of the two tables below; full wording and page checks are i
 | Opportunity | Hodder: often the weakest; Cambridge: may still estimate well |
 | Self-selecting | Hodder only |
 | Terms | sampling frame, fraction and error: Hodder only |
+| Divisor n − 1 | Cambridge: only to estimate a population variance (unbiased); Hodder: its definition of variance and standard deviation for sample data (letters L and O) |
 | Data set | the practice sheet uses OCR MEI's; Hodder's chapters use their own cycling table |
 
 ## 9. Limits
@@ -286,4 +290,4 @@ Every code is in one of the two tables below; full wording and page checks are i
 - Cambridge's chapter was read in full but has no rows here; its support and extension sheets were not supplied.
 - The review chapter's questions that belong to letter L were not solved.
 - Answers in the case files are this folder's own; open questions have one reasonable answer, marked (J).
-- Built by agents; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
+- Built by agents; audited twice by agents; round 2 fixes not rechecked; not independently approved.

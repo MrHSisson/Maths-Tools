@@ -1,6 +1,6 @@
 # K statistical sampling: books notes
 
-Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
+Status: built by agents from page images; audited twice by agents (round 2 found no blocker); round 2 fixes not rechecked; not independently approved.
 
 Textbooks only. Pages are PDF pages within each file. Source codes are in [cases.md](cases.md). Each printed defect below was checked on a zoomed or full-size page image.
 
@@ -15,6 +15,7 @@ Textbooks only. Pages are PDF pages within each file. Source codes are in [cases
 | S-D3 | PS p2 | "Quota sampling" is given for one country per region, though the question does not say how the country is chosen. |
 | R-D2 | HR p7 | A worked standard deviation uses half the true sum of squares (belongs to L). |
 
+- **For letter O:** Cambridge C p15 prints a test conclusion the wrong way round and reverses the p-value rule; see [For letter O](#for-letter-o-hypothesis-testing-cambridge-chapter-22-faults).
 - No source uses an AQA large data set. The cycling accidents table is Hodder's own teaching data. The exam-practice sheet asks about the CIA World Factbook data set used by OCR MEI, which is not in the sources.
 - The cycling data set is dirty on purpose. Its misspellings, blanks and odd values are material for cleaning, not book errors.
 
@@ -38,6 +39,7 @@ Textbooks only. Pages are PDF pages within each file. Source codes are in [cases
 | R-D5 | HR p7 | "not a particular easy measure" | "particularly" (L) |
 | R-D6 | HR p7 | Discussion point: the second dancer's name in the possessive has an accented e and no apostrophe | Apostrophe, no accent (L) |
 | R-D7 | HR p11 | Table R.5 lists "Men" as a measure of central tendency | "Mean" (L) |
+| R-D8 | HR p8 | Figure R.10: the last stem is printed "88" | 8 (L) |
 
 The other questions in the review chapter belong to L and were not solved, so defects inside their answers would not have been found.
 
@@ -57,6 +59,7 @@ Printed answers that are acceptable but weak: Q1 says systematic samples are lik
 
 | Code | Page | Printed | Right |
 |---|---|---|---|
+| C-D7 | C p3 | Worked example 22.2(b): "the UK populations' attitudes" | "the UK population's" |
 | C-D1 | C p5 | Key point 22.3: "respondants" | "respondents" |
 | C-D2 | C p6 | Worked example 22.5: the third answer is labelled "a" | "c" |
 | C-D3 | C p9 | Exercise 22A Q1: "sources of bias each sample" | "sources of bias in each sample" |
@@ -64,18 +67,30 @@ Printed answers that are acceptable but weak: Q1 says systematic samples are lik
 | C-D5 | C p10 | Exercise 22A Q3(c): compare with "the ones found in part b" | Part (a) |
 | C-D6 | C p11 | Exercise 22A Q7 D: a 20-sided die to choose two of 40 staff | A 20-sided die covers only 20 numbers: say how (for example two stages), or use random numbers 1 to 40 |
 
-### Noticed in passing on the hypothesis testing pages, for O
+## For letter O (hypothesis testing): Cambridge chapter 22 faults
 
-These pages were viewed but their questions not solved, so this list is not complete.
+**Belongs to O, not to K. Possibly incomplete:** the testing pages were not worked through as questions; Exercises 22B and 22C and the testing questions of mixed practice were not solved. Check the whole chapter again when O is built. PDF pages of the Cambridge file.
+
+### These would teach the wrong thing
+
+| Page | Printed | Right |
+|---|---|---|
+| C p15 | Worked example 22.9: p-value 0.0141 "> 0.05", so H₀ is not rejected | P(X ≥ 116) for B(200, 0.5) is 0.0141, which is **less than** 0.05: reject H₀; the data do support the theory at 5% |
+| C p15 | "Common error" box: both rules reversed (p-value below the level, do not reject; above it, reject) | p-value below the significance level: reject H₀; above it: do not reject (printed correctly on C p13 and p14) |
+| C p21 | Worked example 22.12: P(X ≥ 48) = 0.054 | 0.0641 for B(120, 0.33). Still above 5%, so the critical region X ≥ 49 is right |
+
+### Smaller slips
 
 | Page | What |
 |---|---|
-| C p12 | "youare" for "you are" |
-| C p17 | Worked example 22.10 prints P(X ≥ 35) = 1 − P(X ≥ 44); it should be P(X ≥ 45) = 1 − P(X ≤ 44). The value 0.0397 is right (recomputed) |
+| C p12 | "youare" for "you are"; "68 out 100" lacks "of" |
+| C p12, p15 | The same war-time births question gives 126 boys on C p12 and 116 in Worked example 22.9 |
+| C p15 | Worked example 22.9: the sociologist becomes "the scientist"; the side note says "critical value" for significance level |
+| C p17 | Worked example 22.10 prints P(X ≥ 35) = 1 − P(X ≥ 44); it should be P(X ≥ 45) = 1 − P(X ≤ 44). The value 0.0397 is right (recomputed). "in sample of" lacks "a" |
 | C p19 | Exercise 22B Q11 spells the student's name two ways |
 | C p21 | Worked example 22.12 calls X a proportion (it is a number) and writes X ~ (120, 0.33) without B |
-| C p25 | Checklist, step 1 of the test method: "the meaning any parameters" lacks "of" |
 | C p24 | Exercise 22C Q5: "the rejection for the test" (region); Q6: "sets ups" |
+| C p25 | Checklist, step 1 of the test method: "the meaning any parameters" lacks "of" |
 
 ## Faults of the Cambridge copy (not counted as book errors)
 
@@ -93,6 +108,7 @@ The file is marked on every page as a sample that may change. In places a small 
 | Opportunity sampling | H14 p11: often seen as weakest; useful for case studies and pilots | C p5: may still estimate well |
 | Self-selecting sample | H14 p12, HR p2 name it | Cambridge does not |
 | Sampling frame, sampling fraction, sampling error | H14 p8 names them | Cambridge does not use the terms |
+| Variance divisor | C p3, p25: divide by n − 1 only to estimate a population variance (unbiased) | HR p7, p11 define variance and standard deviation with n − 1, with no such condition and without "unbiased" (letters L and O) |
 | Population and sample numbers | H14 p8: Greek letters for parameters, Roman for sample values | C p25: "population parameter" and sample "statistic" |
 
 ## Notes on definitions and claims (J; not printed errors)
