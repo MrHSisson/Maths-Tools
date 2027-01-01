@@ -355,4 +355,51 @@ export const FINDINGS: Record<string, Finding[]> = {
     { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
     { check: "Coverage", state: "note", text: "One of three current simplex styles. No three-variable solve-and-modify (11 marks) or unknown-constant question." },
   ],
+  "cpa-exam/exAsAny": [
+    { check: "Maths accuracy", state: "pass", text: "The project tests check every answer against a separate critical-path calculation; 240 more questions gave no errors or text faults. Fixed “1 minutes”." },
+    { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
+  ],
+  "cpa-exam/exBuild": [
+    { check: "Maths accuracy", state: "pass", text: "The project tests check every answer against a separate critical-path calculation; 240 more questions gave no errors or text faults." },
+    { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
+  ],
+  "cpa-exam/exClaim": [
+    { check: "Maths accuracy", state: "pass", text: "The project tests check every answer against a separate critical-path calculation; 240 more questions gave no errors or text faults." },
+    { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
+  ],
+  "cpa-exam/exChange": [
+    { check: "Maths accuracy", state: "pass", text: "The project tests check every answer against a separate critical-path calculation; 240 more questions gave no errors or text faults. Fixed “1 minutes”." },
+    { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
+  ],
+  "cpa-exam/exClock": [
+    { check: "Maths accuracy", state: "pass", text: "The project tests check every answer against a separate critical-path calculation; 240 more questions gave no errors or text faults." },
+    { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
+    { check: "Flag", state: "note", text: "Network boxes are very small on a phone until the picture is enlarged." },
+  ],
+  "cpa-exam/exAlAny": [
+    { check: "Maths accuracy", state: "pass", text: "The project tests check every answer against a separate critical-path calculation; 240 more questions gave no errors or text faults. Fixed “1 minutes”." },
+    { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
+  ],
+  "cpa-exam/exCascade": [
+    { check: "Maths accuracy", state: "pass", text: "The project tests check every answer against a separate critical-path calculation; 240 more questions gave no errors or text faults. Fixed “1 minutes”." },
+    { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
+  ],
+  "cpa-exam/exTable": [
+    { check: "Maths accuracy", state: "pass", text: "The project tests check every answer against a separate critical-path calculation; 240 more questions gave no errors or text faults." },
+    { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
+    { check: "Coverage", state: "pass", text: "The phone expand button no longer covers the table." },
+  ],
+  "cpa-exam/exHist": [
+    { check: "Maths accuracy", state: "pass", text: "The project tests check every answer against a separate critical-path calculation; 240 more questions gave no errors or text faults." },
+    { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
+  ],
+  "cpa-exam/exShorten": [
+    { check: "Maths accuracy", state: "pass", text: "The project tests check every answer against a separate critical-path calculation; 240 more questions gave no errors or text faults." },
+    { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
+  ],
+  "cpa-exam/exAlloc": [
+    { check: "Maths accuracy", state: "pass", text: "The project tests check every answer against a separate critical-path calculation; 240 more questions gave no errors or text faults." },
+    { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
+    { check: "Flag", state: "note", text: "Redundant for the current course: worker allocation is from the earlier specification (the question says so). Left out of “Any”. Keep?" },
+  ],
 };

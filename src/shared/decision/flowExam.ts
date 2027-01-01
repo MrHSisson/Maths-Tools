@@ -9,6 +9,7 @@
 //   A-level: examAug (potentials → augmentation → prove → critique), examAugSuper (add S/T → …), examLower (lower capacities, claims, upgrades)
 // ════════════════════════════════════════════════════════════════════════════
 
+import { singular } from "./singular";
 import { flowValue, peelMissing, type Flow, type FlowMode, type FlowNet, type FlowProblemData, type FlowViewState } from "./flow";
 import { generateFlowProblem } from "./flowGenerate";
 import { CONTEXTS, PARTS, PRACTISE, interestingMinCut, pickOne, prepLower, runOf, shuf, type PartCtx } from "./flowParts";
@@ -19,15 +20,6 @@ export type ExamChain = "examCut" | "examFlow" | "examSuper" | "examTable" | "ex
 export const EXAM_CHAINS: ExamChain[] = ["examCut", "examFlow", "examSuper", "examTable"];
 const EXAM_CHAINS_A: ExamChain[] = ["examAug", "examAugSuper", "examLower", "examForced"];
 
-/** "1 litres per second" → "1 litre per second", through every sentence of the parts and their working (objects shared between parts stay shared) */
-function singular<T>(v: T, done = new Map<unknown, unknown>()): T {
-  if (typeof v === "string") return v.replace(/(^|[^\d.])1 (litres|cubic metres)\b/g, (_, before: string, unit: string) => `${before}1 ${unit.replace(/s$/, "")}`) as T;
-  if (!v || typeof v !== "object") return v;
-  if (done.has(v)) return done.get(v) as T;
-  const out: unknown = Array.isArray(v) ? v.map((x) => singular(x, done)) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, singular(x, done)]));
-  done.set(v, out);
-  return out as T;
-}
 function build(
   data: FlowProblemData, base: DecisionProblem, intro: string, parts: ExamPart[], examView: FlowViewState,
 ): DecisionProblem {

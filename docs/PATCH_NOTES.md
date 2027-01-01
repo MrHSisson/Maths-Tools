@@ -59,6 +59,13 @@ All 25 Network Flows sub-tools now show checked results and what the knowledge b
 Agent: Claude Code
 Notes: Independent max-flow and cut checks found no maths faults.
 
+## 2027-01-01 — Critical Path exam questions audited
+
+The 11 Critical Path exam styles now show checked results on the audit page. Fixed "1 minutes" in answers, and the phone expand button covering activity tables.
+
+Agent: Claude Code
+Notes: Answers are checked by the project's separate critical-path calculation.
+
 ## 2027-01-01 — Audit menu by specification, with every sub-tool
 
 The audit page's menu is now specification part (DA–DG, MA–ME), then Practice and Exam, then each sub-tool under its tool. Network Fundamentals, Network Modelling, Spanning Tree, Travelling Salesperson and Route Inspection no longer show as one "Whole tool" row, and the Dimensional Analysis exam tool is listed. The AS versions of "Max flow = min cut" and "Supersource / supersink" open the right page.
