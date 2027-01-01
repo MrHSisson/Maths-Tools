@@ -45,9 +45,39 @@ function network(): Network {
 }
 
 const name = (r: Route) => r.path.join("–");
-const costed = (net: Network, r: Route) => r.path.length === 2 ? `${name(r)} direct = ${r.cost}` : `${name(r)} = ${r.path.slice(1).map((v, i) => weightOf(net, r.path[i], v)).join(" + ")} = ${r.cost}`;
-/** the routes worth costing before the shortest: the obvious one, then the nearest rivals, the dearest first */
-const rivals = (j: Journey) => [j.obvious, ...j.all.slice(1).filter(r => r !== j.obvious).slice(0, 2).sort((x, y) => y.cost - x.cost)];
+const costed = (net: Network, r: Route) => r.path.length === 2 ? `${name(r)} = ${r.cost}` : `${name(r)} = ${r.path.slice(1).map((v, i) => weightOf(net, r.path[i], v)).join(" + ")} = ${r.cost}`;
+/** The method a student uses by inspection. Take the obvious route as the one to beat, then leave the start by its shortest arc first and keep taking the shortest
+ *  arc onwards, dropping a path the moment its total is no longer under the best so far. One step for each arc out of the start. */
+export function search(net: Network, j: Journey): { steps: SolveStep[]; lines: number; best: Route } {
+  let best = j.obvious, lines = 0;
+  const steps: SolveStep[] = [{ phase: "A route to beat", caption: `${j.direct ? `${name(j.obvious)} direct = ${j.obvious.cost}` : costed(net, j.obvious)}. Any path that gets to ${j.obvious.cost} km without being shorter can stop.`, edgeStates: marks(links(j.obvious.path)) }];
+  const onwards = (path: string[]) => net.nodes.map(v => ({ v: v.id, w: weightOf(net, path[path.length - 1], v.id) }))
+    .filter((x): x is { v: string; w: number } => x.w !== undefined && !path.includes(x.v)).sort((x, y) => x.w - y.w);
+  let tried: string[] = [], said: string[] = [];
+  /** follow one arc onwards; false once it is too long, when every later (longer) arc from the same node is too */
+  const take = (path: string[], cost: number, { v, w }: { v: string; w: number }): boolean => {
+    const next = [...path, v], total = cost + w, route: Route = { path: next, cost: total };
+    tried.push(...links(next));
+    if (total >= best.cost) {
+      said.push(next.join() === best.path.join() ? `${name(route)} is the route we have.` : `${costed(net, route)}: not under ${best.cost}, stop.`);
+      return false;
+    }
+    if (v === j.b) { best = route; said.push(`${costed(net, route)}: shortest so far.`); return true; }
+    const more = onwards(next);
+    if (!more.length) said.push(`${costed(net, route)}: dead end.`);
+    for (const m of more) if (!take(next, total, m)) break;
+    return true;
+  };
+  for (const first of onwards([j.a])) {
+    tried = []; said = [];
+    const on = take([j.a], 0, first);
+    lines += said.length;
+    steps.push({ phase: `Out along ${j.a}${first.v}`, caption: said.join("\n"), edgeStates: { ...marks(tried, "considering"), ...marks(links(best.path)) } });
+    if (!on) break;
+  }
+  steps.push({ phase: "Shortest route", caption: `Every other way out is too long, so the least distance is ${best.cost} km: ${name(best)}.`, edgeStates: marks(links(best.path)) });
+  return { steps, lines, best };
+}
 
 function journey(): DecisionProblem {
   // half the time the two nodes are joined directly and a way round is shorter
@@ -57,9 +87,10 @@ function journey(): DecisionProblem {
     const pool = journeys(net).filter(j => j.direct === direct);
     if (!pool.length) continue;
     const j = choose(pool);
-    const steps: SolveStep[] = rivals(j).map((r, i) => ({ phase: i ? "Try another" : "Try the obvious route", caption: `${costed(net, r)}`, edgeStates: marks(links(r.path), "considering") }));
-    steps.push({ phase: "Shortest route", caption: `${costed(net, j.best)}. Every other route is longer, so the least distance is ${j.best.cost} km.`, edgeStates: marks(links(j.best.path)) });
-    return lesson(net, `The weights are distances in km. Find the shortest route from ${j.a} to ${j.b}, and its length.`, `${name(j.best)}, ${j.best.cost} km`, steps);
+    const found = search(net, j);
+    // a search short enough to follow on the board
+    if (found.lines > 8) continue;
+    return lesson(net, `The weights are distances in km. Find the shortest route from ${j.a} to ${j.b}, and its length.`, `${name(found.best)}, ${found.best.cost} km`, found.steps);
   }
 }
 
@@ -84,14 +115,14 @@ function table(): DecisionProblem {
       return { values, blank, tint: blank };
     };
     const steps: SolveStep[] = tasks.flatMap((j, i) => {
-      const compared = [...rivals(j), j.best].map(r => costed(net, r)).join("\n");
-      const shortest = `Shortest: ${name(j.best)}, ${j.best.cost} km.`;
+      // practice: the method was shown at Level 1, so each pair is just its shortest route
+      const shortest = `${costed(net, j.best)} km.`;
       const done = { edgeStates: marks(links(j.best.path)) };
       const cells = keys(j).map(k => { const [r, c] = k.split("|"); return { r, c, state: "highlight" as const }; });
       return [
-        { phase: `${j.a}${j.b} · network`, focus: "network" as const, lookUp: true, caption: `${compared}\n${shortest}`, ...done, matrix: state(tasks.slice(i)) },
+        { phase: `${j.a}${j.b} · network`, focus: "network" as const, lookUp: true, caption: shortest, ...done, matrix: state(tasks.slice(i)) },
         { phase: `${j.a}${j.b} · table`, focus: "matrix" as const, caption: `Enter ${j.best.cost} for ${j.a}${j.b} and ${j.b}${j.a}.`,
-          wide: { focus: "network" as const, caption: `${compared}\n${shortest}` }, ...done, matrix: state(tasks.slice(i + 1)), matrixCells: cells },
+          wide: { focus: "network" as const, caption: shortest }, ...done, matrix: state(tasks.slice(i + 1)), matrixCells: cells },
       ];
     });
     return lesson(net, "The weights are distances in km, and the table shows least distances. Fill in the blank cells, and give the route for each.",

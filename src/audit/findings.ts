@@ -85,7 +85,7 @@ export const FINDINGS: Record<string, Finding[]> = {
   "network-fundamentals/least": [
     { check: "Maths accuracy", state: "pass", text: "A separate shortest-path check agreed on every blank and its route in 60 seeded tables; each shortest route is the only one." },
     { check: "Question variation", state: "pass", text: "Level 1 is one journey where the direct arc or the route with fewest arcs loses. Level 2 fills four (sometimes three) blank pairs, at least one joined directly and beaten by a detour." },
-    { check: "Coverage", state: "pass", text: "The working costs the obvious route and the nearest rivals before the shortest." },
+    { check: "Coverage", state: "pass", text: "Level 1 works by inspection: a route to beat, then the shortest arcs out first, stopping a path once it is no longer shorter. Level 2 is practice and states each shortest route." },
   ],
   "minimum-spanning-tree/kruskal": [
     { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on the minimum tree, its total and the order of choosing in 4,200 questions across every level and option (options changed one at a time)." },

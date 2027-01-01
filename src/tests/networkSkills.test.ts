@@ -110,6 +110,20 @@ it("DB1 least distances: the obvious route loses, and every blank is the true le
   }
 });
 
+it("DB1 least distances by inspection: the search ends on the true shortest route and stays short",()=>{
+  for(let seed=1;seed<=80;seed++){
+    const p=generateFromSeed(seed,()=>fundamentals(1,{subTool:"least",options:{}}));
+    const steps=solveLesson(p), lines=steps.slice(1,-1).flatMap(s=>s.caption.split("\n"));
+    expect(lines.length).toBeLessThanOrEqual(8);
+    const net=p.network!, ids=net.nodes.map(v=>v.id);
+    const d=ids.map(a=>ids.map(b=>a===b?0:net.edges.find(e=>e.id===[a,b].sort().join(""))?.weight??Infinity));
+    for(const k of d.keys())for(const i of d.keys())for(const j of d.keys())d[i][j]=Math.min(d[i][j],d[i][k]+d[k][j]);
+    const [a,b]=p.prompt.match(/from ([A-Z]) to ([A-Z])/)!.slice(1);
+    expect(p.answer.text).toContain(`, ${d[ids.indexOf(a)][ids.indexOf(b)]} km`);
+    expect(lines.filter(l=>l.endsWith("shortest so far.")).length).toBeGreaterThan(0);
+  }
+});
+
 it("DB1 terminology answers agree with the drawn network",()=>{
   for(const level of [1,2,3]) for(let seed=1;seed<=60;seed++){
     const p=generateFromSeed(seed,()=>fundamentals(level,{subTool:"terms",options:{}}));

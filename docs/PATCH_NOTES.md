@@ -71,7 +71,7 @@ The table now sits under the question (filled, part-filled, or empty to complete
 
 Level 3 now has pairs joined both ways (two arcs). Level 2 tints, in the table, the cells to fill and the values whose arcs need drawing; added arcs and values show in green. On a phone each working step is split: look it up on one picture, record it on the other; a laptop keeps one step per row with the large picture fixed. On a phone the table and network swipe side by side in the picture panel; on a laptop the table shrinks so the question never scrolls. Printed networks are larger.
 
-Least distances now has two levels: one shortest route where the obvious way loses, and a least-distance table with blank cells to fill and routes to give. The working costs the rival routes before the shortest. The whole-table level is gone (the travelling salesperson tool has it).
+Least distances now has two levels: one shortest route where the obvious way loses, and a least-distance table with blank cells to fill and routes to give. Level 1 teaches the method (a route to beat, shortest arcs out first, stop a path once it is no longer shorter); Level 2 is practice and just states each shortest route. The whole-table level is gone (the travelling salesperson tool has it).
 
 Agent: Claude Code
 Notes: Questions in src/shared/decision/networkTerms.ts. New DecisionProblem field promptLines sets a prompt out on separate lines.

@@ -25,7 +25,7 @@ export function skillPrintFigure(p: DecisionProblem, renderCanvas: ((p: Decision
 /** The model working a skill question prints on its answers page when its tool gives none of its own (`skillPrint.working`): the step-by-step captions. */
 export function skillPrintWorking(steps: SolveStep[]): ReactNode {
   const lines = steps.map((s) => s.caption).filter(Boolean);
-  return lines.length ? <ol style={{ margin: 0, paddingLeft: "5mm" }}>{lines.map((l, i) => <li key={i} style={{ marginBottom: "1mm" }}><InlineMath text={l} /></li>)}</ol> : null;
+  return lines.length ? <ol style={{ margin: 0, paddingLeft: "5mm" }}>{lines.map((l, i) => <li key={i} style={{ marginBottom: "1mm", whiteSpace: "pre-line" }}><InlineMath text={l} /></li>)}</ol> : null;
 }
 
 /** The answers page of a question that converts between a network and its table, or fills a table in: the finished network or table itself, not only a sentence about it. */
