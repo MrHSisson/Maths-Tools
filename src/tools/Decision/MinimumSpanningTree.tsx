@@ -127,6 +127,7 @@ export const minimumSpanningTreeProps: DecisionShellProps = {
       generate, solve,
       config: {
         pageTitle: "Minimum Spanning Tree",
+        noRotate: true,
         purpose: "Find the cheapest set of edges that joins every vertex, using Kruskal's or Prim's algorithm.",
         instruction: "Question",
         levels: 3,

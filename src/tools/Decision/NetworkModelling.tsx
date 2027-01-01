@@ -11,7 +11,7 @@ const SUB_TOOLS = [
 /** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioNetworkModelling.tsx) */
 export const networkModellingProps: DecisionShellProps = { generate: modelling, solve: solveLesson, config: {
     pageTitle:"Network Modelling", purpose:"DB5 · Explain what a network predicts, check its assumptions and refine it when circumstances change.",
-    levels:3, levelInfo:true, subTools:SUB_TOOLS,
+    levels:3, levelInfo:true, noRotate:true, subTools:SUB_TOOLS,
     levelLabels:{
       select:["Identify the objective","Calculate the minimum","Test a budget or time limit"],
       modify:["Close an unused link","Replace a selected link","Combine a closure with a price rise"],

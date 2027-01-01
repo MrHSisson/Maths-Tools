@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { useLayoutMode } from "../layoutMode";
+import { holdLayoutMode, useLayoutMode } from "../layoutMode";
 import { createPortal } from "react-dom";
 import { Maximize2, X } from "lucide-react";
 
@@ -12,6 +12,8 @@ export const NoRotate = createContext(false);
 function Viewer({ onClose, title, children, popup = false }: { onClose: () => void; title?: string; children: ReactNode; /** laptop: a pop-up card over the page (like the working), not the whole screen */ popup?: boolean }) {
   const [portrait, setPortrait] = useState(window.innerHeight > window.innerWidth);
   const noRotate = useContext(NoRotate);
+  // turning the phone must not swap the page underneath to the laptop design, which would close this
+  useEffect(() => (popup ? undefined : holdLayoutMode()), [popup]);
   useEffect(() => {
     const read = () => setPortrait(window.innerHeight > window.innerWidth);
     window.addEventListener("resize", read);

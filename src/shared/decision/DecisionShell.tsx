@@ -1285,7 +1285,15 @@ const CHIP_TONE: Record<NonNullable<StepListItem["tone"]>, { bg: string; border:
 };
 
 // A titled row of chips: Kruskal's edges in order, Prim's candidates, the tour so far…
-export function ListCard({ list }: { list: StepList }) {
+export function ListCard({ list, compact = false }: { list: StepList; /** chips only, small, with no card or title: a list inside a working step on a phone */ compact?: boolean }) {
+  if (compact) return (
+    <div className="flex flex-wrap gap-1" aria-label={list.title}>
+      {list.items.map((it, i) => {
+        const t = CHIP_TONE[it.tone ?? "pending"];
+        return <span key={i} className="whitespace-nowrap rounded-md border px-1.5 text-xs font-semibold leading-5" style={{ background: t.bg, color: t.fg, borderColor: t.border, textDecoration: t.strike ? "line-through" : undefined }}>{it.text}</span>;
+      })}
+    </div>
+  );
   if (list.prose) {
     const lines = list.items.filter((it) => it.tone !== "good"), write = list.items.filter((it) => it.tone === "good");
     return (

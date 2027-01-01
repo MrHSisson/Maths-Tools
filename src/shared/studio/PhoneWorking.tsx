@@ -67,7 +67,7 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, parts
                   {!allOpen && <span className={`mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${now ? "bg-indigo-600 text-white" : "bg-slate-200 text-slate-500"}`}>{now ? i + 1 : <Check size={10} />}</span>}
                   <span style={allOpen ? { fontSize: PAGE.caption } : undefined} className={`min-w-0 flex-1 ${roomy ? "text-[16px]" : allOpen ? "" : "text-[13px]"} leading-snug ${now && !allOpen ? "font-medium text-slate-900" : allOpen ? "text-slate-600" : `text-slate-500 ${open ? "" : "truncate"}`}`}><Prose text={captionHead(st)} /></span>
                 </button>
-                {open && <div className={allOpen ? "" : st.sxView ? "px-2.5 pb-2" : "px-2.5 pb-2 pl-8"}><StepContent st={tab ? withoutTableaus(st) : st} size={size} fresh={now} />{now && st.list?.phoneInStep && st.list.items.length > 0 && <div className="mt-2"><ListCard list={st.list} /></div>}</div>}
+                {open && <div className={allOpen ? "" : st.sxView ? "px-2.5 pb-2" : "px-2.5 pb-2 pl-8"}><StepContent st={tab ? withoutTableaus(st) : st} size={size} fresh={now} />{now && st.list?.phoneInStep && st.list.items.length > 0 && <div className="mt-1.5"><ListCard list={st.list} compact /></div>}</div>}
               </li>
             );
           })}

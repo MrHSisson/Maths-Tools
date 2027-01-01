@@ -78,7 +78,7 @@ Notes: Questions in src/shared/decision/networkTerms.ts. New DecisionProblem fie
 
 ## 2027-01-01 — Minimum Spanning Tree: two levels, with maximum trees
 
-Kruskal, Prim and Prim on a table now have two levels. Level 1 teaches the algorithm on a 5–6 node network, step by step. Level 2 is practice on an 8–9 node network set in context, with a Tree Types option (minimum, maximum, both ticked by default) at both levels; the working is there at both levels, largest edge first for a maximum tree. The setting, tie, network size and "ask for" options are gone. On a phone the edge list sits in the working step, not under the network.
+Kruskal, Prim and Prim on a table now have two levels. Level 1 teaches the algorithm on a 5–6 node network, step by step. Level 2 is practice on an 8–9 node network set in context, with a Tree Types option (minimum, maximum, both ticked by default) at both levels; the working is there at both levels, largest edge first for a maximum tree. The setting, tie, network size and "ask for" options are gone. On a phone the edge list sits in the working step, not under the network. A full-screen picture now stays open when a phone is turned, and the network tools no longer ask for it to be turned.
 
 On the Studio design the table now sits under the question, switching between table and network steps happens only on a phone, the colour key appears only in the working, and questions and worked answers can be printed.
 
