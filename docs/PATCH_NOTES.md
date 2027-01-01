@@ -94,6 +94,13 @@ All 28 Dimensional Analysis sub-tools now show checked results on the audit page
 Agent: Claude Code
 Notes: Answers were recomputed from the question wording alone; written reasons were read by sample.
 
+## 2027-01-01 — Data presentation and interpretation overview in the Knowledge Base
+
+A short overview of data presentation and interpretation (7357 chapter L) is now first under that letter in the Knowledge Base reader: what is GCSE, AS and A2, the diagrams, the rules with numbers, what depends on what, common mistakes, printed book errors and gaps. It was written from the audited records; the overview itself is not audited yet, and it is not independently approved.
+
+Agent: Claude Code
+Notes: specs/knowledge/aqa-7357/topics/L-data-presentation-overview/ (guide.md first).
+
 ## 2027-01-01 — Data presentation and interpretation in the Knowledge Base
 
 The textbook record for data presentation and interpretation (7357 chapter L) is now in the Knowledge Base reader: statistical diagrams and histograms, averages and spread, scatter diagrams and correlation, outliers and cleaning data, with no exam questions. Agents built it and audited it twice; neither audit found a blocker, the second audit's fixes are not rechecked, and it is not independently approved.
