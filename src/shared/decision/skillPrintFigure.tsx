@@ -40,6 +40,6 @@ export function skillPrintConversion(p: DecisionProblem, steps: SolveStep[]): Re
     return <div style={{ width: "100%" }}>{drawing({ caption: "", edgeStates: Object.fromEntries(added.map((e) => [e.id, "tree" as const])) })}{filled(p.givenMatrix?.blank ?? [])}</div>;
   }
   if (net && p.vertexOnlyQuestion) return drawing();
-  if (net && table) return filled([]);
+  if (net && table) return filled(p.givenMatrix?.tint ?? []);
   return skillPrintWorking(steps);
 }

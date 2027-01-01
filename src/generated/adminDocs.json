@@ -4968,7 +4968,7 @@
     {
      "key": "least",
      "name": "Least distances",
-     "purpose": "Find shortest connections and complete distance tables",
+     "purpose": "Find shortest routes and fill in a least-distance table",
      "levels": []
     }
    ],

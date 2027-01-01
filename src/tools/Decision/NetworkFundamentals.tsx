@@ -5,7 +5,7 @@ import { skillPrintConversion } from "../../shared/decision/skillPrintFigure";
 const SUB_TOOLS = [
   { key: "terms", label: "Network terminology", blurb: "Nodes, arcs, degrees, paths, trees and traversability" },
   { key: "matrix", label: "Networks and matrices", blurb: "Move between a network diagram and its table of direct distances" },
-  { key: "least", label: "Least distances", blurb: "Find shortest connections and complete distance tables" },
+  { key: "least", label: "Least distances", blurb: "Find shortest routes and fill in a least-distance table", levels: 2 },
 ];
 
 /** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioNetworkFundamentals.tsx) */
@@ -15,7 +15,7 @@ export const networkFundamentalsProps: DecisionShellProps = { generate: fundamen
     levelLabels:{
       terms:["Nodes, arcs and weights","Degrees and odd nodes","Paths, spanning trees and Eulerian networks"],
       matrix:["Convert a network or a table","Complete each from the other","Convert with directed arcs"],
-      least:["One indirect journey","Complete missing entries","Build the entire table, checking direct links"],
+      least:["One shortest route","Complete a least-distance table"],
     },
     options:[
       {key:"direction",label:"Direction",forSubTools:["matrix"],forLevels:[1,3],info:"Which representation is given?",choices:[

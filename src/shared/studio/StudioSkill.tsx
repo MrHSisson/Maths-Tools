@@ -176,7 +176,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
       return renderToStaticMarkup(<>{node}</>);
     };
     const questions = await Promise.all(skillQs.map(async (x) => ({
-      prompt: x.prompt, answer: x.answer?.text ?? "", space: "l" as const, noBox: x.matrixByQuestion,
+      prompt: x.prompt, answer: x.answer?.text ?? "", space: x.writeRoom ? ("s" as const) : ("l" as const), noBox: x.matrixByQuestion && !x.writeRoom,
       figure: await html(sp?.figure ? sp.figure(x) : skillPrintFigure(x, renderCanvas)),
       working: await html(sp?.working ? sp.working(x, solve(x)) : skillPrintWorking(solve(x))),
     })));

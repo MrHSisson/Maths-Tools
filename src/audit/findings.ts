@@ -83,9 +83,9 @@ export const FINDINGS: Record<string, Finding[]> = {
     { check: "Coverage", state: "note", text: "A dash marks a missing arc; some papers use a blank or an asterisk. Level 3 has pairs joined both ways, with a different distance each way." },
   ],
   "network-fundamentals/least": [
-    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every least distance and route in 900 questions across every level and option (options changed one at a time)." },
-    { check: "Question variation", state: "pass", text: "A different network every time (300 of 300 at each level)." },
-    { check: "Flag", state: "note", text: "Overlaps “Practical tours” and the first step of the travelling salesperson questions, which also complete a table of least distances." },
+    { check: "Maths accuracy", state: "pass", text: "A separate shortest-path check agreed on every blank and its route in 60 seeded tables; each shortest route is the only one." },
+    { check: "Question variation", state: "pass", text: "Level 1 is one journey where the direct arc or the route with fewest arcs loses. Level 2 fills four (sometimes three) blank pairs, at least one joined directly and beaten by a detour." },
+    { check: "Coverage", state: "pass", text: "The working costs the obvious route and the nearest rivals before the shortest." },
   ],
   "minimum-spanning-tree/kruskal": [
     { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on the minimum tree, its total and the order of choosing in 4,200 questions across every level and option (options changed one at a time)." },
