@@ -1,6 +1,6 @@
 # L data presentation and interpretation: chapter openings and ends
 
-Status: built by one agent from page images; not audited.
+Status: built by agents from page images; not yet audited; not independently approved.
 
 Textbooks only. Pages are PDF pages within each file. Described in our own words.
 

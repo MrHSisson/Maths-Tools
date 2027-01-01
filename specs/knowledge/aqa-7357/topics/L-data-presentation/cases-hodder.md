@@ -1,6 +1,6 @@
 # L data presentation: Hodder chapter cases
 
-Status: built by one agent from page images; not audited.
+Status: built by agents from page images; not yet audited; not independently approved.
 
 Row rules, source codes, defect codes, level tags and counts: [cases.md](cases.md). Printed defects: [books-notes.md](books-notes.md). Questions are described in our own words.
 
@@ -214,15 +214,15 @@ Rows: 21.
 | H T9 | H p30-31 | Goals scored and points of 20 teams | Scatter diagram, association, line of best fit, causation (worked in the text) | Text illustration | Bivariate data | GCSE (J) | Strong positive association (r = 0.90 by script). The table matches the 2013-14 season, not 2014-15 as stated (H-D12, J) |
 | H Ex15.5 Q1 | H p34 | Positive correlation between school success and playing video games | Why, and does playing improve results | - | Correlation is not causation | GCSE (J) | A third factor or reverse link is possible; no cause is shown |
 | H Ex15.5 Q2 | H p34 | Scatter diagram rising left to right | Describe the correlation | Multiple choice | - | GCSE (J) | A, positive |
-| H Ex15.5 Q3A | H p34 | Scatter of maths and physics marks, 14 students | Is there correlation | Judge by eye | Weak, with a gap in the pattern | AS | Weak positive (r about 0.56) |
+| H Ex15.5 Q3A | H p34 | Scatter of maths and physics marks, 14 students | Is there correlation | Judge by eye | Weak, with a gap in the pattern | GCSE (J) | Weak positive (r about 0.56) |
 | H Ex15.5 Q3B | H p34 | Scatter of used car value against mileage | Is there correlation | No scales | - | GCSE (J) | Strong negative (r about -0.96) |
-| H Ex15.5 Q3C | H p34 | Scatter of rainfall against sunshine, 8 months | Is there correlation | - | Small sample | AS | Weak negative at most (r about -0.46 on 8 points) |
+| H Ex15.5 Q3C | H p34 | Scatter of rainfall against sunshine, 8 months | Is there correlation | - | Small sample | GCSE (J) | Weak negative at most (r about -0.46 on 8 points) |
 | H Ex15.5 Q3D | H p34 | Scatter of ice cream sold against mean temperature | Is there correlation | - | - | GCSE (J) | Positive (r about 0.80) |
 | H Ex15.5 Q4(i) | H p34-35 | Scatter of mass against wingspan of 100 blackbirds | Describe the correlation | - | Wide scatter | GCSE (J) | Weak to moderate positive |
 | H Ex15.5 Q4(iv)(a) | H p35 | Suggested line y = x - 27 | Mass at 125 mm; is it consistent with the diagram | Line given | Use a model | AS | 98 g; birds at 125 mm range about 88 to 108 g, so yes |
 | H Ex15.5 Q4(iv)(b) | H p35 | The same | A realistic margin of error, justified | Open | Spread about the line | AS (J) | About plus or minus 10 g; a few birds are 30 g away |
 | H Ex15.5 Q5(i) | H p35 | Scatter of June rainfall T against maximum temperature C, 25 summers 1991 to 2015 | Why a scatter diagram is suitable | - | - | GCSE (J) | Bivariate data: two measurements on each June |
-| H Ex15.5 Q5(ii) | H p35 | The same | Describe the relationship | - | - | AS | Moderate positive (r about 0.63; 24 separate crosses seen for 25 years) |
+| H Ex15.5 Q5(ii) | H p35 | The same | Describe the relationship | - | - | GCSE (J) | Moderate positive (r about 0.63; 24 separate crosses seen for 25 years) |
 | H Ex15.5 Q5(iv) | H p35 | Regression line T = 16C - 83 | Temperature for June 1990 with rainfall 166.1 mm | Line given | Used backwards, for a year outside the data | AS (J) | C = 15.6. The arithmetic works, but the line is for T from C and 1990 is before the data (H-D14) |
 | H Ex15.5 Q5(v) | H p35 | The same; June 1975 maximum was 22 °C | Estimate the rainfall and say if it is good | - | Extrapolation | AS (J) | 269 mm; poor: 22 °C is beyond the data (about 20) and 1975 is outside the period |
 | H Ex15.5 Q6(i)(a) | H p35 | Scatter of weight against length of 15 elephant seals | Why two distinct groups | - | Subgroups in a population | AS | Two kinds of seal, most likely females (2.6 to 3.1 m) and males (4.2 to 6 m), or ages |

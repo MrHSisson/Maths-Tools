@@ -1,6 +1,6 @@
 # L data presentation: Hodder exam practice cases
 
-Status: built by one agent from page images; not audited.
+Status: built by agents from page images; not yet audited; not independently approved.
 
 Row rules, source codes, defect codes, level tags and counts: [cases.md](cases.md). Printed defects: [books-notes.md](books-notes.md). Questions are described in our own words.
 
@@ -73,9 +73,9 @@ Rows: 8.
 | PQ Q6 | PQ p2 | Scatter diagram of 16 points in two clusters | Describe the correlation and explain | 2 marks | Two groups inside one data set | AS | Two separate clusters with little correlation inside either (r about 0.0 and 0.5), although all points together give r about 0.85. Printed "no correlation" is a judgement about the groups; "positive overall" should be discussed (J). The mark tag is printed twice (PQ-D11) |
 | PQ Q8(i) | PQ p3 | Scatter of left-hand against right-hand reaction scores, 20 people | Describe the correlation | 1 mark | - | GCSE (J) | Positive (r about 0.78). Printed right |
 | PQ Q8(ii) | PQ p3 | The same; a right-hand score of 4 | Estimate the left-hand score and comment on reliability | 2 marks | Interpolation | GCSE (J) | About 4.5 (least squares 4.45); within the data but the scatter is wide. Printed 4 plus or minus 1 agrees |
-| PQ Q17(i) | PQ p6 | Scatter of salary at 25 against height at 16, 20 people (19 points visible) | Describe the correlation | 1 mark | Broken axes | GCSE (J) | Positive (r about 0.66). Printed right |
-| PQ Q17(ii) | PQ p6 | The same | Estimate salary for a height of 172 cm | 1 mark | Interpolation | GCSE (J) | About £970 (least squares 966). Printed £1000 plus or minus 50 agrees |
-| PQ Q17(iii) | PQ p6 | The same | Estimate salary for a height of 140 cm | 1 mark | Far outside the data | GCSE (J) | No reliable estimate; the least squares line gives about £380. Printed £100 plus or minus 50 depends on one steep line by eye (PQ-D8) |
+| PQ Q17(i) | PQ p6 | Scatter of salary at 25 against height at 16, 20 people | Describe the correlation | 1 mark | Broken axes | GCSE (J) | Positive (r about 0.69). Printed right |
+| PQ Q17(ii) | PQ p6 | The same | Estimate salary for a height of 172 cm | 1 mark | Interpolation | GCSE (J) | About £960 (least squares 962). Printed £1000 plus or minus 50 agrees |
+| PQ Q17(iii) | PQ p6 | The same | Estimate salary for a height of 140 cm | 1 mark | Far outside the data | GCSE (J) | No reliable estimate; the least squares line gives about £330. Printed £100 plus or minus 50 depends on one steep line by eye (PQ-D8) |
 | PQ Q17(iv) | PQ p6 | The same | Which estimate is better and why | 2 marks | Interpolation against extrapolation | GCSE (J) | 172 cm: inside the data. Printed right |
 | PQ Q17(v) | PQ p6 | The same | Does height affect pay; justify | 2 marks | Causation | GCSE (J) | Correlation alone cannot show it. The solution states flatly that height does not affect salary and then suggests how it might (PQ-D9) |
 

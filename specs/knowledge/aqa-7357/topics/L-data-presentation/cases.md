@@ -1,6 +1,6 @@
 # L data presentation and interpretation: textbook cases
 
-Status: built by one agent from page images; not audited.
+Status: built by agents from page images; not yet audited; not independently approved.
 
 Textbooks only: no exam record and no chains.
 
@@ -67,7 +67,7 @@ Judged from `chapters.json` (every L statement is marked for AS, and none has an
 
 | Level | C | H | HR | PQ | All |
 |---|---|---|---|---|---|
-| GCSE (J) | 81 | 134 | 26 | 22 | 263 |
-| AS | 69 | 44 | 12 | 7 | 132 |
+| GCSE (J) | 81 | 137 | 26 | 22 | 266 |
+| AS | 69 | 41 | 12 | 7 | 129 |
 | AS (J) | 7 | 5 | 0 | 1 | 13 |
 | **Total** | 157 | 183 | 38 | 30 | 408 |

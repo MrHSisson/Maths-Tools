@@ -1,6 +1,6 @@
 # L data presentation and interpretation: coverage
 
-Status: built by one agent from page images; not audited.
+Status: built by agents from page images; not yet audited; not independently approved.
 
 ## Pages viewed
 
@@ -16,6 +16,23 @@ Every page of every file was rendered with pdftoppm at 95 dpi and viewed as an i
 | PQ | 7 | 7 |
 | PS | 6 | 6 |
 | **Total** | **107** | **107** |
+
+## Second viewing, at synthesis
+
+A second agent wrote [roadmap.md](roadmap.md), [catalogues.md](catalogues.md) and [guide.md](guide.md). It read every file of this folder and viewed all 107 pages again, rendered at 90 dpi, with higher-resolution views of doubtful graphs. The seven file hashes matched.
+
+| C | H | HR | HD1 | HD2 | PQ | PS | Total |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 33 | 44 | 13 | 2 | 2 | 7 | 6 | 107 of 107 |
+
+What it checked beyond viewing:
+
+- Recounted the 408 rows by main ask, source and level by script, and placed each row in exactly one of the 80 styles of [catalogues 5](catalogues.md).
+- Recomputed by script many numerical answers (means, spreads, quartiles, outlier limits, totals, frequency densities). Not every row was recomputed, and graph readings were not all measured again: those checked again on a zoomed page or from the vector data include PQ Q3, Q4, Q8, Q17, the Q6 clusters, C MP5, H E15.3, H T2 and H Ex15.5 Q5-Q6.
+- Read the page text of the teaching pages with a text tool, to confirm which page each fact is on.
+- Three faults found and fixed: [correction-register.md](correction-register.md).
+
+Not checked again: every defect code against its page, and the "Given" wording of all 408 rows. An audit should do both.
 
 ## Counts
 
@@ -49,6 +66,8 @@ Not repeated here. In [K's Hodder rows](../K-sampling/cases-hodder.md): H14 WE3 
 - Open questions (design, discussion, "comment") have no single answer; rows give one reasonable answer.
 
 ## Conventions used
+
+- Level tags follow the table in [cases.md](cases.md); outliers found by eye are tagged both GCSE (J) and AS.
 
 - Standard deviation: the divisor is stated where it matters; Cambridge uses n, Hodder n - 1.
 - Quartiles: medians of the halves for listed data; n/4, n/2, 3n/4 for grouped data.
@@ -84,6 +103,6 @@ Nothing was assumed beyond what is marked.
 
 **3. Which divisor for standard deviation?** Cambridge divides by n; Hodder's chapter defines standard deviation with n - 1 and calls the other the root mean squared deviation; Hodder's own exam-practice solutions use n. Should a tool choose one, offer both, or accept either?
 
-**4. Which outlier wording?** "More than" or "at least" 1.5 × IQR beyond the quartiles. One exam-practice value lies exactly on the fence.
+**4. Which outlier wording?** "More than" or "at least" 1.5 × IQR beyond the quartiles. Two values lie exactly on a fence: one in an exam-practice question (PQ Q20(ii)) and one in the Year 1 chapter's worked box plot, once its upper quartile is corrected (H T2).
 
 **5. Which quartile method for a short list?** Both books mostly use medians of the halves; Hodder also uses positions n/4 and 3n/4. Calculators and spreadsheets can differ again.

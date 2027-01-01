@@ -1,3 +1,68 @@
-# L Data presentation and interpretation
+# L data presentation and interpretation: entry page
 
-Status: being rebuilt from the textbooks under the [runbook](../../RUNBOOK.md). Nothing here can be relied on yet. The earlier one-reader draft is set aside in `../L-data-presentation-first-pass/`.
+**Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.**
+
+AQA A-level Mathematics 7357, chapter L "Data presentation and interpretation": diagrams for one variable, histograms, cumulative frequency and box plots, averages, quartiles, variance and standard deviation, scatter diagrams, correlation and regression lines, outliers, cleaning and criticising a display. On the wording of the [chapter index](../../chapters.json) **nothing here is A2**: each idea is new in AS or met at GCSE. Where GCSE ends has not been decided, so every GCSE tag is a judgement, marked (J).
+
+Books: Cambridge Year 1 chapter 20 and Hodder Year 1 chapter 15, with Hodder's Year 2 review chapter, data set appendices and exam practice. Collecting and sampling data is [letter K](../K-sampling/guide.md); hypothesis tests are letter O.
+
+## The files
+
+| File | What it holds |
+|---|---|
+| [roadmap.md](roadmap.md) | The combined textbook: scope, ideas in order, formulas with their conditions, choosing a method, mistakes, open points |
+| [catalogues.md](catalogues.md) | Each book's sequence, scope table, vocabulary, facts with sources, question styles with counts, diagrams, pitfalls, printed defects |
+| [cases.md](cases.md) | Index to the 408 textbook question rows |
+| [cases-cambridge.md](cases-cambridge.md) | Cambridge chapter 20, 157 rows |
+| [cases-hodder.md](cases-hodder.md) | Hodder chapter 15 and the review chapter, 221 rows |
+| [cases-practice.md](cases-practice.md) | Hodder exam practice, 30 rows |
+| [chapter-ends.md](chapter-ends.md) | Chapter openings, sections, exercises and key points |
+| [books-notes.md](books-notes.md) | Printed defects, differences between the books, warnings, vocabulary, calculator and technology |
+| [coverage.md](coverage.md) | What was read and checked, what was not, and the questions for the owner |
+| [correction-register.md](correction-register.md) | Faults found in this folder |
+
+## Where to find an answer
+
+| Question | Go to |
+|---|---|
+| Is this GCSE, AS or A2? | [roadmap 1.1 and 2](roadmap.md), [catalogues 2](catalogues.md) |
+| How is it taught, and where do the books differ? | [roadmap 2](roadmap.md), [catalogues 8.3](catalogues.md) |
+| Which formula, and when does it hold? | [roadmap 3](roadmap.md), [catalogues 4](catalogues.md) |
+| Which average, spread, diagram or outlier test? | [roadmap 4](roadmap.md) (judgement) |
+| n or n − 1? | [catalogues 8.3](catalogues.md), and question 3 below |
+| What do the books ask? | [catalogues 5](catalogues.md), then the case files by row ID |
+| Calculator and technology | [roadmap 2.16](roadmap.md), [catalogues 5.3](catalogues.md), [books-notes](books-notes.md#calculator-and-technology) |
+| What goes wrong? | [roadmap 5](roadmap.md), [catalogues 7](catalogues.md) |
+| Can this printed example be copied? | Check [catalogues 8](catalogues.md) first |
+
+## Before relying on it
+
+- **Not audited.** One agent wrote the cases and book notes and another the roadmap, catalogues and this page. No independent audit has run and the owner has not reviewed it.
+- **Five questions the owner has not answered** ([coverage.md](coverage.md#for-the-owner)). Nothing here chooses for them.
+
+| Question | What the sources do | What this record does |
+|---|---|---|
+| 1. Where does GCSE end in statistics? | Neither book says for each idea | Charts, averages, quartiles, histograms, cumulative frequency, box plots, scatter and correlation are GCSE (J); standard deviation, variance, outlier rules, cleaning and r are AS |
+| 2. Large data set: which exam year? | No source uses an AQA large data set; Hodder uses its own cycling accidents table | Nothing here prepares a student on AQA's data set |
+| 3. Divide by n or n − 1? | Cambridge divides by n (σ). Hodder's chapter defines standard deviation with n − 1 and calls the other the root mean squared deviation. Hodder's exam-practice solutions use n | Rows say which divisor, or give both |
+| 4. "More than" or "at least" 1.5 × IQR? | Cambridge and Hodder's review chapter: "more than". Hodder's Year 1 chapter: "at least" | Two values sit exactly on a fence (H T2, PQ Q20(ii)), so the choice changes those answers |
+| 5. Which quartile method for a short list? | Both mostly use the medians of the two halves. Hodder also uses positions n/4 and 3n/4 for large or grouped sets and says there is no standard method | Lists by halves; grouped data at n/4, n/2, 3n/4 |
+
+- Read [books-notes.md](books-notes.md) "Read first" before using a printed example. Several worked examples and solutions are wrong.
+- The textbooks print no answers to most exercises: the answers are this folder's own, open questions have one reasonable answer (J), and values read from graphs are estimates.
+- The specification, formula booklet and AQA's data set were not sources. Only the statement summaries in the chapter index were used.
+- There is no exam record: nothing says how AQA examines this topic.
+
+## Sources (private, not in Git)
+
+| Code | Source | PDF pages | SHA-256 (first 16) |
+|---|---|---:|---|
+| C | Cambridge A-level Maths Year 1, chapter 20 "Working with data" (a sample copy marked as subject to change) | 33 | `dbb5ea77a9521f26` |
+| H | Hodder AQA A-level Maths Year 1, chapter 15 "Data processing, presentation and interpretation" | 44 | `dd0ac171e4d4662e` |
+| HR | Hodder Year 2, review chapter "Working with data" | 13 | `4c201a322dcb896d` |
+| HD1 | Hodder Year 1, data set appendix | 2 | `a2756bace4e69fa8` |
+| HD2 | Hodder Year 2, data set appendix | 2 | `525950071829183e` |
+| PQ | Hodder exam practice, Year 1 chapter 15, questions | 7 | `d8e94a4f4d826065` |
+| PS | Worked solutions and mark scheme for PQ | 6 | `7a1a04b3da366496` |
+
+An earlier one-reader draft of this topic is superseded; do not build from it.

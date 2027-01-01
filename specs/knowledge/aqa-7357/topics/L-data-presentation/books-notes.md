@@ -1,6 +1,6 @@
 # L data presentation and interpretation: books notes
 
-Status: built by one agent from page images; not audited.
+Status: built by agents from page images; not yet audited; not independently approved.
 
 Textbooks only. Pages are PDF pages within each file. Source codes are in [cases.md](cases.md). Printed defects were checked on a zoomed or full-size page image; values behind them were recomputed by script. "(J)" marks a judgement, or a check against general knowledge and not against a source.
 
@@ -113,7 +113,7 @@ Table R.5 also leaves the spread of ranked data blank, where the Year 1 table gi
 | PQ-D5 | PS p3 | Q13(ii): later range 48 | 484 - 446 = 38 |
 | PQ-D6 | PS p3 | Q13(iii): the fall in mass answers "are the bears thinner" | Mass alone from ten bears cannot show that (J) |
 | PQ-D7 | PS p3 | Q15: "the weather from day to day" | The data are monthly totals |
-| PQ-D8 | PS p3 | Q17(iii): salary at 140 cm "£100 ± 50" | No reliable estimate; a least squares line gives about £380 |
+| PQ-D8 | PS p3 | Q17(iii): salary at 140 cm "£100 ± 50" | No reliable estimate; a least squares line gives about £330 |
 | PQ-D9 | PS p3 | Q17(v): "height does not affect salary", then a way it might | Correlation alone cannot decide |
 | PQ-D10 | PS p4 | Q20(ii): a value exactly on the fence is not an outlier | Right for "more than"; the Year 1 chapter says "at least" |
 | PQ-D11 | PQ p2 | Q6 carries "[2 marks]" twice | Once |
@@ -154,13 +154,13 @@ Hodder:
 
 ## Vocabulary and notation
 
-x̄ mean; Σ sum; σ standard deviation with divisor n; s and s² standard deviation and variance with n - 1; S<sub>xx</sub> = Σ(x - x̄)² = Σx² - nx̄²; msd and rmsd; Q1, Q2, Q3, IQR, semi-interquartile range; frequency density; class width, class boundaries, mid-value; cumulative frequency; percentile; box-and-whisker plot; outlier; fence; skew; bimodal; bivariate; scatter diagram; line of best fit; regression line; product moment correlation coefficient r; association; interpolation; extrapolation; dependent and independent variable; cleaning.
+x̄ mean; Σ sum; σ standard deviation with divisor n; s and s² standard deviation and variance with n - 1; S<sub>xx</sub> = Σ(x - x̄)² = Σx² - nx̄²; msd and rmsd; Q1, Q2, Q3, IQR, semi-interquartile range; frequency density; class width, class boundaries, mid-value; cumulative frequency; percentile; box-and-whisker plot; outlier; fence (this record's word, not the books'); skew; bimodal; bivariate; scatter diagram; line of best fit; regression line; product moment correlation coefficient r; association; interpolation and extrapolation (in the chapters only Cambridge's "extrapolation"; both words in the exam-practice solutions); dependent and independent variable; cleaning.
 
 ## Calculator and technology
 
 - Calculator statistics mode: Cambridge asks for it for means and standard deviations from lists and frequency tables (C p11, p13, p15, p17); Hodder says to make it a habit (H p39) and to find out whether the calculator gives s, σ or both (HR p7).
 - Σfx and Σfx² should be written down as the working (C p15).
-- Technology is expected for drawing diagrams and large data: spreadsheet or statistics package for cleaning, diagrams and summaries (HR p2; H p4, p12, p33). Software and calculators may place quartiles differently (H p12).
+- Technology is expected for drawing diagrams and large data: Cambridge says it should normally be used for statistical diagrams (C p7); spreadsheet or statistics package for cleaning, diagrams and summaries (HR p2; H p4, p12, p33). Software and calculators may place quartiles differently (H p12).
 - Which rows need either is marked in the Conditions or What differs column.
 
 ## Large data sets
