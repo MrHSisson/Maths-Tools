@@ -45,6 +45,13 @@ The method used for trigonometry is now a runbook with the exact agent instructi
 Agent: Claude Code
 Notes: specs/knowledge/aqa-7357/RUNBOOK.md and the textbook-knowledge-base skill.
 
+## 2027-01-01 — Network Flows audited; unit and answer wording fixed
+
+All 25 Network Flows sub-tools now show checked results and what the knowledge base expects on the audit page. Exam and reasoning answers no longer read "1 litres per second", one supersource answer lost a garbled bracket, and the AS supersource question now has a "Reveal answer".
+
+Agent: Claude Code
+Notes: Independent max-flow and cut checks found no maths faults.
+
 ## 2027-01-01 — Audit menu by specification, with every sub-tool
 
 The audit page's menu is now specification part (DA–DG, MA–ME), then Practice and Exam, then each sub-tool under its tool. Network Fundamentals, Network Modelling, Spanning Tree, Travelling Salesperson and Route Inspection no longer show as one "Whole tool" row, and the Dimensional Analysis exam tool is listed. The AS versions of "Max flow = min cut" and "Supersource / supersink" open the right page.

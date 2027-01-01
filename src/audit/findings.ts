@@ -170,4 +170,118 @@ export const FINDINGS: Record<string, Finding[]> = {
     { check: "Question variation", state: "note", text: "Level 1 is one fixed answer (a steep road). Levels 2 and 3 have one wording each." },
     { check: "Flag", state: "note", text: "The one-mark parts on papers (why the real value differs, a limitation, an assumption) vary by context; this offers one. The weakest sub-tool in Networks." },
   ],
+  "network-flows/initialFind": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on that the given flow is feasible and has the asked value in 2,400 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/missingFlow": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every missing flow, each with only one possible value in 1,800 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/potentials": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on the flow and its value in 1,800 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+    { check: "Coverage", state: "note", text: "No exam question gives the potentials and asks for the flow; it is the reverse of what papers ask. Keep as a warm-up?" },
+  ],
+  "network-flows/augment": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every augmenting path, its extra flow and the final value in 2,100 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/cutValue": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every cut value in 2,100 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+    { check: "Coverage", state: "note", text: "3 current one-mark questions are exactly this (circle or tick). No multiple-choice form." },
+  ],
+  "network-flows/cutTable": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every value in the table and what it shows in 1,500 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/maxInspect": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on that the flow shown is maximal, with its cut in 1,500 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+    { check: "Flag", state: "note", text: "Close to “Max flow = min cut (AS)”: both are the AS maximum flow with a cut, one finding the flow and one the cut." },
+  ],
+  "network-flows/maxCut": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on the maximum flow and the cut in 1,500 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+    { check: "Flag", state: "note", text: "On the site this is the AS version of “Max flow & min cut”; the audit lists it separately. See the flag on “Max flow by inspection”." },
+  ],
+  "network-flows/maxFlow": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every maximum flow in 2,100 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/nodeCap": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every restricted maximum flow, and that the restriction matters in 1,800 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/superAS": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every added arc’s capacity in 1,500 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+    { check: "Coverage", state: "pass", text: "There was no “Reveal answer”; the added arcs are now given as the answer." },
+    { check: "Flag", state: "note", text: "Thin: one step of adding totals. On papers it is one mark inside a longer question." },
+  ],
+  "network-flows/superST": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every added arc and maximum flow in 2,400 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/examAny": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every part of the styles it draws from (listed below) in 5,000 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "Picks one of the exam styles at random." },
+  ],
+  "network-flows/examCut": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on each cut value and bound in 450 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/examFlow": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on each missing flow and the proof in 450 questions across every level and option. Wording faults (“1 litres”) fixed." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/examSuper": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on sources, sinks, added arcs, cut and bound in 450 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/examTable": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every table value, maximum and drawn flow in 450 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+    { check: "Flag", state: "note", text: "Developing-tools only, and one size (Level 1). It matches one current chain: release it?" },
+  ],
+  "network-flows/examAug": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on potentials, each augmenting path, the proof and the claim in 900 questions across every level and option. Wording faults (“1 litres”) fixed." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/examAugSuper": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on added arcs, augmentation, proof and claim in 900 questions across every level and option. Wording faults (“1 litres”) fixed." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/examLower": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on the cut, both claims and the one pipe worth upgrading in 450 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+  ],
+  "network-flows/examForced": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on that the named arc really is forced, the impossible flow and the augmentation in 450 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+    { check: "Flag", state: "note", text: "Developing-tools only, and long (two figures, about 14 minutes). The one current chain like it is 11 marks. Release it?" },
+    { check: "Coverage", state: "note", text: "Some “impossible flow” model answers use a cut that is not the one giving the largest least flow. Still a valid proof." },
+  ],
+  "network-flows/reasonCuts": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every cut and bound in 450 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+    { check: "Coverage", state: "note", text: "Only one idea (what one cut tells you) unless the older ideas are switched on." },
+    { check: "Flag", state: "note", text: "Developing-tools only." },
+  ],
+  "network-flows/reasonMax": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every claim, cut and conclusion in 1,350 questions across every level and option. Wording faults (“1 litres”) fixed. A garbled bracket in one supersource answer removed." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+    { check: "Flag", state: "note", text: "Developing-tools only." },
+  ],
+  "network-flows/reasonAug": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every claim about a bigger or closed pipe in 900 questions across every level and option. Wording faults (“1 litres”) fixed." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+    { check: "Flag", state: "note", text: "Developing-tools only." },
+  ],
+  "network-flows/reasonRefine": [
+    { check: "Maths accuracy", state: "pass", text: "A separate maximum flow and cut calculation agreed on every upgrade, forced arc, impossible flow and restriction in 1,800 questions across every level and option." },
+    { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
+    { check: "Flag", state: "note", text: "Developing-tools only. Four ideas in one topic; one-mark circle or tick forms, the commonest on papers, are not offered." },
+  ],
 };

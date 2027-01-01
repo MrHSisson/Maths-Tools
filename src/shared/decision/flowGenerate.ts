@@ -629,8 +629,7 @@ function toProblem(
     if (course === "as") {
       prompt = `${bounds} ${text} Add ${what} so that there is a single source and a single sink. Give the capacity of each arc you add.`;
       const byId = Object.fromEntries(net.arcs.map((a) => [a.id, a]));
-      void byId;
-      answerText = ""; // the working's last beat already lists every added arc with its capacity
+      answerText = sp.superArcs.map((id) => `${byId[id].from} → ${byId[id].to}: ${byId[id].hi}`).join(", "); // without it the page has no "Reveal answer"
       value = undefined;
     } else {
     prompt = `${bounds} ${text} A flow of ${flowValue(net, flow)} is shown (the circled numbers). Add ${what} so that there is a single source and sink, then use flow augmentation to find the maximum flow, and confirm it with a cut.`;
