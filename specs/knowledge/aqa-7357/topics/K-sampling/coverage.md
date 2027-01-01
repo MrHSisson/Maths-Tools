@@ -1,6 +1,6 @@
 # K statistical sampling: coverage
 
-Status: built by one agent from page images; not audited.
+Status: built by agents from page images; not yet audited; not independently approved.
 
 ## Pages viewed
 
@@ -94,3 +94,14 @@ Neither of the runbook's questions for statistics has been answered. Nothing was
 | Cleaning data, outliers, missing values (specification L4) | AS, close to GCSE |
 
 **3. Where does cleaning data live?** The specification puts it under L4, but Hodder teaches it in this chapter, so its rows are here. L should point to them.
+
+## Synthesis
+
+The writer of [roadmap.md](roadmap.md), [catalogues.md](catalogues.md) and [guide.md](guide.md) was a second agent. This was not an audit.
+
+- All 63 pages were viewed again as images at 95 dpi: H14 15, HD1 2, HR 13, HD2 2, PQ 1, PS 2, C 28. Details were zoomed at 170 to 180 dpi on C p10 and HD2 p1.
+- The seven SHA-256 starts matched.
+- The cycling figures the account rests on (ages, distances, helmets, nights, days, months, times, causes, officer mean, blanks) were recomputed by a second script from the appendix tables, and the train figures by hand. No wrong figure was found.
+- Counts by group, level and source, the placing of all 90 rows in one question style each, and the defect codes in catalogues 8 were checked by script. The styles are this writer's judgement.
+- Three faults in the case files were corrected: see [correction-register.md](correction-register.md).
+- Not read: the files listed under "Not read, not solved, unresolved" above. The first-pass folder was not opened.

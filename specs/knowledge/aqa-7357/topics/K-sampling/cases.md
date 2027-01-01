@@ -1,6 +1,6 @@
 # K statistical sampling: textbook cases
 
-Status: built by one agent from page images; not audited.
+Status: built by agents from page images; not yet audited; not independently approved.
 
 Textbooks only: no exam record and no chains.
 
@@ -63,7 +63,7 @@ Defect codes, listed in [books-notes.md](books-notes.md): H-D = Hodder Year 1 ch
 
 | Level | H14 | HR | PQ | All |
 |---|---|---|---|---|
-| GCSE (J) | 31 | 3 | 2 | 36 |
-| AS | 18 | 5 | 7 | 30 |
-| AS (J) | 16 | 3 | 5 | 24 |
+| GCSE (J) | 31 | 8 | 2 | 41 |
+| AS | 18 | 1 | 7 | 26 |
+| AS (J) | 16 | 2 | 5 | 23 |
 | **Total** | 65 | 11 | 14 | 90 |

@@ -1,6 +1,6 @@
 # K statistical sampling: books notes
 
-Status: built by one agent from page images; not audited.
+Status: built by agents from page images; not yet audited; not independently approved.
 
 Textbooks only. Pages are PDF pages within each file. Source codes are in [cases.md](cases.md). Each printed defect below was checked on a zoomed or full-size page image.
 

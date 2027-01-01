@@ -1,6 +1,6 @@
 # K statistical sampling: Hodder exam practice rows
 
-Status: built by one agent from page images; not audited.
+Status: built by agents from page images; not yet audited; not independently approved.
 
 Row rules, source codes, level tags and counts: [cases.md](cases.md). Printed defects: [books-notes.md](books-notes.md). Questions are described in our own words.
 
