@@ -1,6 +1,6 @@
 # L data presentation and interpretation: coverage
 
-Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
+Status: built by agents from page images; audited twice by agents against the textbooks; round 2 fixes not rechecked; not independently approved.
 
 ## Pages viewed
 
@@ -42,6 +42,10 @@ Recounted in that pass because a row relies on the total: the stem-and-leaf diag
 
 Not recounted: the 100 blackbirds of H Ex15.5 Q4 (89 separate crosses can be told apart; points overlap). Limits of the audit itself: H-D4 and H-D12 rest on general knowledge; open tasks have no single answer; not every citation in the roadmap and catalogues was checked one by one.
 
+## Round 2 audit and corrections
+
+A fresh agent that had not seen round 1 viewed all 107 pages again and compared the 408 rows with them: [report](agent-audit/round2-books.md). No blockers, 12 discrepancies; verdict accept. All twelve were checked on the page and applied ([register](correction-register.md)). The round 2 corrections have not been rechecked.
+
 ## Counts
 
 Rows by main ask, source and level are counted in [cases.md](cases.md).
@@ -73,6 +77,10 @@ Not repeated here. In [K's Hodder rows](../K-sampling/cases-hodder.md): H14 WE3 
 - The cycling data set was read from the PDF tables of both appendices and the two compared by script; their pages were also viewed.
 - Open questions (design, discussion, "comment") have no single answer; rows give one reasonable answer.
 
+## Missing from the files
+
+The mark scheme supplied with PS ends after Q20(i) (PS p6). Q20(ii) has a worked solution (PS p4) but no mark scheme.
+
 ## Conventions used
 
 - Level tags follow the table in [cases.md](cases.md); outliers found by eye are tagged both GCSE (J) and AS.
@@ -87,7 +95,7 @@ Not repeated here. In [K's Hodder rows](../K-sampling/cases-hodder.md): H14 WE3 
 - The first-pass folder for this topic and its history were not opened.
 - Not in the files, so not read: the online cycling spreadsheet, Cambridge's Gateway sections, support and extension sheets and "Focus on... Proof 4", and Hodder's chapter 17 (bivariate data in Year 2).
 - The specification, formula booklet and any AQA large data set were not sources.
-- Cambridge chapter 22 is not a source of this letter. K's coverage notes that its Exercise 22A Q3 and Q5 also practise standard deviation; they have no row here.
+- Cambridge Year 1 chapter 22 is not a source of this letter. K's coverage notes that its Exercise 22A Q3 and Q5 also practise standard deviation; they have no row here.
 - No exam papers, mark schemes of real papers or chains: not part of this job. AQA-marked questions in Cambridge's mixed practice were read as textbook questions.
 - Cambridge Exercise 20E Q6: the printed standard deviation does not fit the visible points; the explanation by a hidden point is a guess (J).
 - Two defects rest on general knowledge, not on a source: a World Cup score (H-D4) and the season of a league table (H-D12).

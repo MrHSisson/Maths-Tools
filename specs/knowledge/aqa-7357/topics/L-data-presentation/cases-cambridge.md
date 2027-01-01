@@ -1,6 +1,6 @@
 # L data presentation: Cambridge chapter cases
 
-Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
+Status: built by agents from page images; audited twice by agents against the textbooks; round 2 fixes not rechecked; not independently approved.
 
 Row rules, source codes, defect codes, level tags and counts: [cases.md](cases.md). Printed defects: [books-notes.md](books-notes.md). Questions are described in our own words.
 

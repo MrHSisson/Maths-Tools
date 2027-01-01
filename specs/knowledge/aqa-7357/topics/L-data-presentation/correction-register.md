@@ -1,8 +1,8 @@
 # L data presentation and interpretation: correction register
 
-Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
+Status: built by agents from page images; audited twice by agents against the textbooks; round 2 fixes not rechecked; not independently approved.
 
-Audit IDs D1-D13 are those of [agent-audit/round1-books.md](agent-audit/round1-books.md).
+Audit IDs D1-D13 are those of [agent-audit/round1-books.md](agent-audit/round1-books.md); R2-1 to R2-12 are findings 1-12 of [agent-audit/round2-books.md](agent-audit/round2-books.md).
 
 Defects printed in the sources are listed in [books-notes.md](books-notes.md) and [catalogues 8](catalogues.md). This register is for faults found in this folder.
 
@@ -33,6 +33,26 @@ Defects printed in the sources are listed in [books-notes.md](books-notes.md) an
 | A-12 (D11) | roadmap 2.4 | PQ Q16 cited as a percentage axis | Removed: its axis is frequency | Yes |
 | A-13 (D12) | C Ex20C Q10 | B's levels not named | Named | Yes |
 | A-14 (D13) | all three case files | "The same ..." and similar after a row of another question | The row meant is now named in "Given" (82 rows, including ones the script on "The same" would miss, such as "The box plots"). H E15.3(ii) and H DP12b had read as referring to the wrong data | Yes |
+
+## Round 2 findings
+
+All twelve were checked on the page and accepted.
+
+| ID | File and place | Wrong | Right | Done |
+|---|---|---|---|---|
+| R2-1 | H Ex15.2 Q5(i) | "Three orders" | Two: A, C and D agree | Yes |
+| R2-2 | H Ex15.1 Q8C | "False" as the plain answer to a claim about people from a chart of households | False (J), or uncertain | Yes |
+| R2-3 | chapter-ends; roadmap 1.1, 3, 7; catalogues 9; coverage | Two different "chapter 22"s read as one | Year 1 (sample variance, C p11) and Student Book 2 (testing r, C p22) named | Yes |
+| R2-4 | chapter-ends, Hodder Year 2 | Trains task on "punctuality" | Overcrowding | Yes |
+| R2-5 | PQ Q6; roadmap 2.13 | "No correlation" called a judgement about the groups | The scheme's guidance contradicts its answer: PQ-D12, in books-notes and catalogues 8.1 | Yes |
+| R2-6 | C p2 | Two graphs of MP13 at the top of the page, unlisted | C-D35 | Yes |
+| R2-7 | H p24 | Note misquoting Example 15.3's classes, unlisted | H-D22 | Yes |
+| R2-8 | H p27, H T8 | Misplaced crosses in Figure 15.30, unlisted | H-D21; positions and heights measured on a 200 dpi crop | Yes |
+| R2-9 | H p27 and p42; H Ex15.4 Q3(i), Ex15.6 Q6(i) | 160 and 183 kg for the same patients, not cross-referenced | H-D23 | Yes |
+| R2-10 | PQ Q3 | Invalid printed reason, unlisted | PQ-D13 | Yes |
+| R2-11 | coverage; chapter-ends | Mark scheme stops after Q20(i), not said | Said | Yes |
+| R2-12 | H p15 | "8 mean 8", unlisted | H-D24 | Yes |
+| R2-note | H Ex15.5 Q7D (noted, not counted) | "Uncertain" alone | Marked (J); "False" also defensible | Yes |
 
 ## Owner's decisions
 

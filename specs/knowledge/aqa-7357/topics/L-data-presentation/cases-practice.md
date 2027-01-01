@@ -1,6 +1,6 @@
 # L data presentation: Hodder exam practice cases
 
-Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
+Status: built by agents from page images; audited twice by agents against the textbooks; round 2 fixes not rechecked; not independently approved.
 
 Row rules, source codes, defect codes, level tags and counts: [cases.md](cases.md). Printed defects: [books-notes.md](books-notes.md). Questions are described in our own words.
 
@@ -30,7 +30,7 @@ Rows: 6.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| PQ Q3 | PQ p1 | Four bar diagrams on squared grids, no scales | In which is the mode less than the mean | Multiple choice, 1 mark | More than one answer | GCSE (J) | A and B (means about 3.2 and 2.3 against a mode of 1.5 in class units). Printed A and B is right |
+| PQ Q3 | PQ p1 | Four bar diagrams on squared grids, no scales | In which is the mode less than the mean | Multiple choice, 1 mark | More than one answer | GCSE (J) | A and B (means about 3.2 and 2.3 against a mode of 1.5 in class units). Printed A and B is right; the printed reason is not a valid test (PQ-D13) |
 | PQ Q4 | PQ p1-2 | The same four diagrams (as PQ Q3) | In which is the median less than the mean | Multiple choice, 1 mark | Skew | GCSE (J) | B only, reading the touching bars as continuous classes (median 2.12, mean 2.31). Read as separate values 1 to 6, no diagram has its median below its mean (B: median 3, mean 2.81). Printed answer C is wrong either way (PQ-D1) |
 | PQ Q7 | PQ p2 | Pie chart of favourite games for 100 people; claim that 90 more prefer tennis than rounders | Explain the error | 2 marks | Degrees read as people | GCSE (J) | Sectors about 180 and 90 degrees mean 50 and 25 people: 25 more. Printed answer agrees |
 | PQ Q13(ii) | PQ p4 | As PQ Q13(i), and a box plot of masses ten years earlier (415, 458, 473, 487, 524) | Compare the two sets | 4 marks | Raw data against a box plot | GCSE (J) | Later median and quartiles lower; range 38 against 109, IQR 19 against 29. The solution and mark scheme give the later range as 48 (PQ-D5) |
@@ -70,7 +70,7 @@ Rows: 8.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| PQ Q6 | PQ p2 | Scatter diagram of 16 points in two clusters | Describe the correlation and explain | 2 marks | Two groups inside one data set | AS | Two separate clusters with little correlation inside either (r about 0.0 and 0.5), although all points together give r about 0.85. Printed "no correlation" is a judgement about the groups; "positive overall" should be discussed (J). The mark tag is printed twice (PQ-D11) |
+| PQ Q6 | PQ p2 | Scatter diagram of 16 points in two clusters | Describe the correlation and explain | 2 marks | Two groups inside one data set | AS | Two separate clusters with little correlation inside either (r about 0.0 and 0.5), although all points together give r about 0.85. Printed "no correlation", because there are two sets; the mark scheme also says to read the data set as a whole, where the correlation is strong and positive, so the guidance contradicts the answer (PQ-D12). The mark tag is printed twice (PQ-D11) |
 | PQ Q8(i) | PQ p3 | Scatter of left-hand against right-hand reaction scores, 20 people | Describe the correlation | 1 mark | - | GCSE (J) | Positive (r about 0.78). Printed right |
 | PQ Q8(ii) | PQ p3 | The same; a right-hand score of 4 | Estimate the left-hand score and comment on reliability | 2 marks | Interpolation | GCSE (J) | About 4.5 (least squares 4.45); within the data but the scatter is wide. Printed 4 plus or minus 1 agrees |
 | PQ Q17(i) | PQ p6 | Scatter of salary at 25 against height at 16, 20 people | Describe the correlation | 1 mark | Broken axes | GCSE (J) | Positive (r about 0.69). Printed right |

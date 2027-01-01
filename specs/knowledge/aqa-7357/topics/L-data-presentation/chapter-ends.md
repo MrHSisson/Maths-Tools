@@ -1,6 +1,6 @@
 # L data presentation and interpretation: chapter openings and ends
 
-Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
+Status: built by agents from page images; audited twice by agents against the textbooks; round 2 fixes not rechecked; not independently approved.
 
 Textbooks only. Pages are PDF pages within each file. Described in our own words.
 
@@ -28,7 +28,7 @@ Textbooks only. Pages are PDF pages within each file. Described in our own words
 
 Worked examples 20.1 to 20.12 sit in the sections.
 
-**Recap and link boxes.** A link back to chapter 1 for interval bracket notation (p15). Links forward to chapter 22 for a sample form of the variance (p11) and for testing a correlation coefficient (p22), and to Further Mathematics for variance (p11). "Focus on... Proof 4" proves the two standard deviation formulae equal (p11). Named but not in the file: Gateway to A Level sections S (p1) and T (p4), Support Sheet 20 (p11), Extension Sheet 20 (p33).
+**Recap and link boxes.** A link back to chapter 1 for interval bracket notation (p15). Links forward to chapter 22 of this book (Year 1) for a sample form of the variance (p11), to chapter 22 of Student Book 2 for testing a correlation coefficient (p22), and to Further Mathematics for variance (p11). "Focus on... Proof 4" proves the two standard deviation formulae equal (p11). Named but not in the file: Gateway to A Level sections S (p1) and T (p4), Support Sheet 20 (p11), Extension Sheet 20 (p33).
 
 **Checklist of learning and understanding (p29).** Histograms show centre and spread; cumulative frequency gives median and interquartile range and leads to box plots; measures of centre and spread; variance is the square of the standard deviation; grouped values are taken at the middle of the group; r runs from -1 to 1; a regression line is used only with significant linear correlation and without much extrapolation; graphs or calculations identify outliers, which may then need removing.
 
@@ -69,7 +69,7 @@ A revision chapter covering both sampling (letter K) and this letter.
 | Standard deviation from the start: Example R.1, notation, technology box | p6-7 |
 | Review exercise R.1: Q1-7 and Q9 (this letter); Q8, Q10, Q11 (K) | p8-10 |
 | Key points, ending in the formulae for mean, S<sub>xx</sub>, variance and standard deviation | p11 |
-| Problem solving: a task on train punctuality in four stages (K, except presenting the data) | p12-13 |
+| Problem solving: a task on train overcrowding in four stages (K, except presenting the data) | p12-13 |
 
 No learning outcomes list is printed.
 
@@ -79,4 +79,4 @@ Each is a two-page table of the publisher's cycling accidents data. No questions
 
 ## Hodder exam practice, chapter 15
 
-Questions (PQ p1-7): 20 questions with marks, from one-mark multiple choice to six marks; one side note says that stem-and-leaf diagrams are not expected and another that a box plot need not be constructed. No introduction or summary. Worked solutions and a mark scheme (PS p1-6); PS p1 begins with the end of the previous chapter's mark scheme.
+Questions (PQ p1-7): 20 questions with marks, from one-mark multiple choice to six marks; one side note says that stem-and-leaf diagrams are not expected and another that a box plot need not be constructed. No introduction or summary. Worked solutions and a mark scheme (PS p1-6; the scheme supplied stops after Q20(i)); PS p1 begins with the end of the previous chapter's mark scheme.

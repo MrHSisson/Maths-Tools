@@ -1,6 +1,6 @@
 # L data presentation and interpretation: books notes
 
-Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
+Status: built by agents from page images; audited twice by agents against the textbooks; round 2 fixes not rechecked; not independently approved.
 
 Textbooks only. Pages are PDF pages within each file. Source codes are in [cases.md](cases.md). Printed defects were checked on a zoomed or full-size page image; values behind them were recomputed by script. "(J)" marks a judgement, or a check against general knowledge and not against a source.
 
@@ -59,6 +59,7 @@ Book page = PDF page + 432.
 | C-D32 | C p30 | Mixed practice 1: "What a plausible value of r?" | "What is" |
 | C-D33 | C p19 | Exercise 20C Q7: histogram bar heights 5.6, 4.5, 3, 1.75, 1, 1 on classes of 5 | They give 22.5 and 8.75 calls (total 84.25); frequencies should be whole |
 | C-D34 | C p4, p15 | One egg table printed as 100 < x ≤ 120 ... (worked example 20.2) and as [100, 120) ... (worked example 20.8) | The same class ends closed both times |
+| C-D35 | C p2 | The page opens with the women's cumulative frequency curve and the men's box plot of Mixed practice 13 (p32), with no text referring to them | They belong to that question |
 
 ## Printed defects, Hodder Year 1 chapter
 
@@ -86,6 +87,10 @@ Book page = PDF page + 305.
 | H-D18 | H p38 | "a typical item of data item might be" | "item of data might be" |
 | H-D19 | H p21-22, p41 | Charts whose horizontal axis jumps without a break mark | Show the break |
 | H-D20 | H p26 | "cumulative frequncy table" | "frequency" |
+| H-D21 | H p27 | Figure 15.30: the crosses for upper boundaries 20 to 50 sit left of them (about 19.8, 24.4, 29.7, 34.4, 39.7, 44.7, 49.2); the first is at height about 18, and the last four about 425, 449, 461, 467 | Boundaries 20, 25, ... 50; first height 13; last four 429, 452, 464, 470 |
+| H-D22 | H p24 | A note says Example 15.3 writes its classes 0–, 60–, 120– | The table's classes start 0–, 30–, 60– |
+| H-D23 | H p27, p42 | The same 3152 male patients: the curve reaches the total by 160 kg (Ex15.4 Q3), and the histogram ends at 160, but the box plot and the range of 145 run to about 183 kg (Ex15.6 Q6) | A source conflict: the figures cannot all be right |
+| H-D24 | H p15 | Stem-and-leaf key "8 mean 8" | "means" |
 
 ## Printed defects, Hodder Year 2 review chapter
 
@@ -120,6 +125,8 @@ Table R.5 also leaves the spread of ranked data blank, where the Year 1 table gi
 | PQ-D9 | PS p3 | Q17(v): "height does not affect salary", then a way it might | Correlation alone cannot decide |
 | PQ-D10 | PS p4 | Q20(ii): a value exactly on the fence is not an outlier | Right for "more than"; the Year 1 chapter says "at least". The question names no rule: by 2 standard deviations 57, 98 (A) and 60 (B) are outliers |
 | PQ-D11 | PQ p2 | Q6 carries "[2 marks]" twice | Once |
+| PQ-D12 | PS p1, p4 | Q6: "no correlation" as there are two sets, with guidance to read the data set as a whole | Read as a whole the correlation is strong and positive (r about 0.85); within each cluster it is weak (J) |
+| PQ-D13 | PS p1 | Q3 reason: for the mode to be less than the mean, most of the data must be larger than the mode | Not a test: the mean depends on how far values lie from the mode. The answer, A and B, is right |
 
 ## Warnings and advice by the books
 

@@ -1,6 +1,6 @@
 # L data presentation and interpretation: the combined textbook
 
-Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
+Status: built by agents from page images; audited twice by agents against the textbooks; round 2 fixes not rechecked; not independently approved.
 
 One teaching account from Cambridge Year 1 chapter 20 (C), Hodder Year 1 chapter 15 (H), the Hodder Year 2 review chapter "Working with data" (HR) and Hodder's exam practice with its solutions (PQ, PS). Textbooks only: no exam record, and nothing here says how often anything is examined. Counts, styles and full lists are in [catalogues.md](catalogues.md); the rows are in [cases.md](cases.md).
 
@@ -34,7 +34,7 @@ Beyond the wording (J):
 
 - Much of L1 to L3 is GCSE work met again. Where GCSE ends has not been said by the owner, so every "GCSE" below is marked (J).
 - Regression lines are not calculated (L2; H p43). The product moment correlation coefficient is named and interpreted, not calculated (H p33; C p20).
-- Using a correlation coefficient in a hypothesis test is letter O (C p22 points forward to chapter 22).
+- Using a correlation coefficient in a hypothesis test is letter O (C p22 points forward to chapter 22 of Student Book 2).
 - Mean absolute deviation is taught by Hodder as a step towards standard deviation (H p37-38; HR p6-7). The statements do not name it.
 - Stem-and-leaf diagrams are used by Hodder, which says they are not in the AQA specification (H p10, p11, p15).
 - The large data set is part of the specification, but no source uses an AQA one. Hodder's "large data set" tasks use the publisher's own cycling accidents table.
@@ -106,7 +106,7 @@ Both books build it from deviations. The deviations from the mean add to zero, s
 |---|---|---|
 | Sum of squared deviations | Σ(x − x̄)² | S<sub>xx</sub> = Σ(x − x̄)² = Σx² − nx̄² |
 | Divide by n | σ² (variance), σ (standard deviation) | mean squared deviation, root mean squared deviation (rmsd) |
-| Divide by n − 1 | only as a forward reference to chapter 22 (C p11) | s² (variance), s (standard deviation) |
+| Divide by n − 1 | only as a forward reference to chapter 22 of Cambridge Year 1 (C p11) | s² (variance), s (standard deviation) |
 
 - Computing forms: σ = √(Σx²/n − (Σx/n)²), "mean of the squares minus square of the mean" (C p11); with frequencies σ² = Σfx²/n − x̄² (C p13); S<sub>xx</sub> = Σfx² − nx̄² (HR p7).
 - **The two books give different numbers for "the standard deviation" of the same data.** Which to use is an open question for the owner (section 6).
@@ -146,7 +146,7 @@ Cleaning means checking outliers, errors and missing values and putting the data
 - Correlation is **linear** association (H p31; C p20). Positive, negative, none; strong or weak.
 - r runs from −1 to 1; ±1 means all points lie on a line; r near 0 means no linear relationship, not no relationship (C p20).
 - **Correlation does not show causation**: chance or a hidden third variable may explain it (C p21; H p31).
-- **Look for separate groups and stray points** before describing: two clusters with no correlation inside either, or a few outliers, can look like correlation (C p21; H p32-33; PQ Q6; H Ex15.5 Q7E).
+- **Look for separate groups and stray points** before describing: two clusters with no correlation inside either, or a few outliers, can look like correlation (C p21; H p32-33; PQ Q6, whose mark scheme contradicts itself, PQ-D12; H Ex15.5 Q7E).
 - Pearson's and Spearman's coefficients are named; their meaning depends on sample size (H p33).
 
 ### 2.14 Lines of best fit and regression lines: by eye GCSE (J); interpreting an equation AS (J)
@@ -274,4 +274,4 @@ Loose wording (J): Cambridge calls the standard deviation "a measure of the aver
 
 - **K sampling:** where the data come from; the longer cleaning tasks of the Hodder chapters are recorded there.
 - **M probability and N distributions:** area under a histogram as probability leads to probability density, and "about two-thirds within one standard deviation" to the Normal distribution (C p11; H p40, Ex15.6 Q8).
-- **O hypothesis testing:** testing a correlation coefficient and using the sample variance (C p11, p22).
+- **O hypothesis testing:** testing a correlation coefficient (C p22, pointing to chapter 22 of Student Book 2) and using the sample variance (C p11, pointing to chapter 22 of Year 1).

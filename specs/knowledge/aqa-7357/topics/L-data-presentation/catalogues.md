@@ -1,6 +1,6 @@
 # L data presentation and interpretation: catalogues
 
-Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
+Status: built by agents from page images; audited twice by agents against the textbooks; round 2 fixes not rechecked; not independently approved.
 
 Lists and counts behind [roadmap.md](roadmap.md). Textbooks only: nothing here is evidence of how often anything is examined.
 
@@ -300,6 +300,8 @@ A printed value, answer or claim that would teach something wrong.
 | H-D8 | A solution uses a different frequency from the question |
 | H-D14 | A regression line used backwards and outside its period |
 | H-D16 | "Standard deviation" values worked with divisor n in a chapter that defines n − 1 |
+| H-D21 | Cumulative frequency points plotted in the wrong places |
+| H-D23 | Two figures of one data set end at 160 kg and about 183 kg |
 | HR-D1 | Sum of squares halved; variance and standard deviation wrong |
 | PQ-D1 | Wrong diagram and reversed reason for median below mean (the right diagram, B, needs the bars read as continuous classes) |
 | PQ-D2 | Divisor n in solutions against the chapter's n − 1 |
@@ -308,6 +310,8 @@ A printed value, answer or claim that would teach something wrong.
 | PQ-D6 | Mass alone taken to show bears are thinner (J) |
 | PQ-D8 | A confident estimate far outside the data |
 | PQ-D10 | An outlier verdict that holds under one book's wording only |
+| PQ-D12 | Marking guidance that contradicts its own answer on correlation |
+| PQ-D13 | An invalid test for the mode being less than the mean |
 
 ### 8.2 Other printed slips
 
@@ -316,9 +320,10 @@ A printed value, answer or claim that would teach something wrong.
 | C-D1, C-D2, C-D15, C-D16, C-D23, C-D29, C-D30, C-D31, C-D32 | Wording and spelling |
 | C-D33, C-D34 | Histogram heights giving non-whole counts; one table with its class ends closed on opposite sides |
 | C-D12 | Summation sign printed as "°" (may be this copy's font, J) |
-| C-D3, C-D7, C-D9, C-D10, C-D14, C-D17, C-D18, C-D27, C-D28 | Figures: line style, whisker, axis, start point, coarseness, labels, units, cut-off |
+| C-D3, C-D7, C-D9, C-D10, C-D14, C-D17, C-D18, C-D27, C-D28, C-D35 | Figures: line style, whisker, axis, start point, coarseness, labels, units, cut-off |
 | H-D1, H-D3, H-D5, H-D9, H-D10, H-D13, H-D19 | Figures and captions: labels, bar segments, side note, drop lines, axis marks |
-| H-D6, H-D17, H-D18, H-D20 | Wording and counting |
+| H-D6, H-D17, H-D18, H-D20, H-D24 | Wording and counting |
+| H-D22 | A note that misquotes the classes of its own example |
 | H-D11, H-D12, H-D15 | A wrong part reference; a wrong season (J); 99.75% for about 99.7% |
 | HR-D2, HR-D3, HR-D4, HR-D5, HR-D8, HR-D9 | Wording, spelling and one table entry |
 | HR-D6, HR-D7 | An unbelievable temperature (J); an ambiguous class |
@@ -344,5 +349,5 @@ A printed value, answer or claim that would teach something wrong.
 - Values read from graphs are estimates; tolerances a marker would allow are judgements.
 - The styles in 5.2 and the level tags are judgements. A row is a question or part of one, so counts are not counts of questions.
 - The textbooks print almost no answers to exercises; "My result" in the rows is this record's own work and has not been checked by a second reader.
-- Cambridge chapter 22 (letter O) also practises standard deviation in places (C p11 points forward to it); it has no rows here.
+- Cambridge Year 1 chapter 22 (letter O) also practises standard deviation in places (C p11 points forward to it); it has no rows here.
 - Hodder's chapter 17 (more on bivariate data) was not a source.

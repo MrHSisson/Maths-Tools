@@ -1,6 +1,6 @@
 # L data presentation and interpretation: textbook cases
 
-Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
+Status: built by agents from page images; audited twice by agents against the textbooks; round 2 fixes not rechecked; not independently approved.
 
 Textbooks only: no exam record and no chains.
 
