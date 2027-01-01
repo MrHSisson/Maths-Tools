@@ -45,8 +45,8 @@ const cellStyle = (head: boolean, state?: MatrixCellState, indirect?: boolean): 
   WebkitPrintColorAdjust: "exact",
   printColorAdjust: "exact",
 });
-/** a cell still to be filled in is tinted, so it stands apart from a dash */
-const TO_FILL = "#fef3c7";
+/** the cells a question tints: still to be filled in, or an arc still to be drawn */
+const TINT = "#fef3c7";
 /** "To" across the top and "From" down the side, as a directed table is labelled */
 const AXIS: React.CSSProperties = { fontSize: 14, fontWeight: 600, color: INK, textAlign: "center" };
 
@@ -55,6 +55,7 @@ export default function MatrixView({ network, step, directed: oneWay = false, ti
   const title = step?.matrixTitle ?? given;
   const missing = gap || (directed ? "–" : "");
   const blank = useMemo(() => new Set(step?.matrix?.blank ?? []), [step?.matrix]);
+  const tint = useMemo(() => new Set(step?.matrix?.tint ?? []), [step?.matrix]);
   const ids = useMemo(() => network.nodes.map((n) => n.id).sort(), [network]);
 
   const matrix = useMemo(() => {
@@ -125,7 +126,7 @@ export default function MatrixView({ network, step, directed: oneWay = false, ti
                 const v = matrix[r]?.[c] ?? null;
                 const st = cellStates[`${r}|${c}`] ?? (crossed.has(r) ? "dim" : undefined);
                 return (
-                  <td key={c} style={{ ...cellStyle(false, st, indirect.has(`${r}|${c}`)), ...(!st && r !== c && v === null && blank.has(`${r}|${c}`) ? { background: TO_FILL } : {}) }}>
+                  <td key={c} style={{ ...cellStyle(false, st, indirect.has(`${r}|${c}`)), ...(!st && tint.has(`${r}|${c}`) ? { background: TINT } : {}) }}>
                     {r === c ? "–" : v ?? (blank.has(`${r}|${c}`) ? "" : missing)}
                   </td>
                 );

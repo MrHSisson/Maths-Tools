@@ -230,6 +230,7 @@ export interface DistanceTable {
   values: Record<string, Record<string, number | null>>; // row → col → value (null = blank)
   indirect?: string[]; // "r|c" keys whose value is a route via other vertices, not a direct edge
   blank?: string[]; // "r|c" keys still to be filled in: left empty, where a missing arc shows a dash
+  tint?: string[]; // "r|c" keys the question draws the eye to: what is still to be done, in the table
 }
 
 // How a vertex is drawn this beat: the one the algorithm is at, or one already done.
@@ -244,6 +245,8 @@ export interface SolveStep {
   nodeStates?: Record<string, string>; // nodeId → label/annotation (Dijkstra values, CPA times)
   nodeRoles?: Record<string, NodeRole>; // nodeId → highlight
   matrixCells?: MatrixCell[];
+  lookUp?: boolean; // phone only: looks something up on one picture before the next beat records it on the other
+  wide?: { caption: string; focus: "network" | "matrix" }; // what a laptop, which shows both pictures at once, says and keeps large at this beat
   focus?: "network" | "matrix"; // which of a network and its table is the large picture at this beat (the Studio); unset: the table when the beat marks cells of it, else the network
   matrix?: DistanceTable; // override the table MatrixView shows this beat
   matrixTitle?: string; // e.g. "Table of least distances"

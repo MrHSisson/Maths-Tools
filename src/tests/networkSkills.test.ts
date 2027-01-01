@@ -76,6 +76,7 @@ it("DB1 tables agree with the drawn network, and blanks are only the cells to fi
     const shown=p.questionNetwork!.edges, given=p.givenMatrix!;
     const blank=new Set(given.blank);
     expect(blank.size).toBeGreaterThan(0);
+    for(const e of net.edges)expect(given.tint!.includes(`${e.from}|${e.to}`)).toBe(blank.has(`${e.from}|${e.to}`)||!shown.some(x=>x.id===e.id));
     expect(net.edges.length).toBeGreaterThan(shown.length);
     for(const e of net.edges){
       const inDiagram=shown.some(x=>x.id===e.id), inTable=given.values[e.from][e.to]===e.weight;

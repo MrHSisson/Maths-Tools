@@ -28,6 +28,7 @@ import { Legend, ListCard, RouteCard } from "../decision/DecisionShell";
 import { netOf } from "../decision";
 import { Figure, FigurePanel } from "./figure";
 import { SPLITS, type SplitId } from "./splits";
+import { useLayoutMode } from "../layoutMode";
 import { SplitButton } from "./SplitButton";
 import QuestionText from "../decision/QuestionText";
 import { ProjectButton } from "./ProjectCard";
@@ -96,6 +97,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const [optsOpen, setOptsOpen] = useState(false);   // the Customise sheet
   const [levelInfoOpen, setLevelInfoOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const phoneSteps = useLayoutMode().mode === "phone";
   const [splitPick, setSplitPick] = useState<{ sub: string; id: SplitId } | null>(null);   // the picture size the teacher picked, for one topic
   useEffect(() => {
     if (!aboutOpen) return;
@@ -297,7 +299,9 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     );
   }
 
-  const steps = solve(problem);
+  // a phone takes a step in two, turning between the pictures; a laptop has both on screen, so each is one step and the large picture stays put
+  const allSteps = solve(problem);
+  const steps = phoneSteps ? allSteps : allSteps.filter((s) => !s.lookUp).map((s) => (s.wide ? { ...s, ...s.wide, phase: s.phase?.split(" · ")[0] ?? s.phase } : s));
   const folded = condense ? condense(steps, problem, sub) : steps;
   const wSteps = every ? steps : folded;
   const answerText = problem.answer?.text ?? "";
