@@ -1,6 +1,6 @@
 # K statistical sampling: chapter openings and ends
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
 
 Textbooks only. Pages are PDF pages within each file.
 

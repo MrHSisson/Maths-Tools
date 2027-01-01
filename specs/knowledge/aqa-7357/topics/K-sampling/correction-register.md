@@ -1,6 +1,8 @@
 # K statistical sampling: correction register
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
+
+Round 1 ([report](agent-audit/round1-books.md)): 1 blocker, 7 discrepancies, all checked against the pages and accepted. The blocker fix has not been rechecked by a fresh agent.
 
 Defects printed in the sources are listed in [books-notes.md](books-notes.md) and [catalogues 8](catalogues.md). This register is for faults found in this folder.
 
@@ -16,6 +18,15 @@ Defects printed in the sources are listed in [books-notes.md](books-notes.md) an
 
 | ID | File and place | Wrong | Right | Done |
 |---|---|---|---|---|
+| R1-B1 | roadmap 3, under the rounding table | A generator could "accept every rounding that reaches the total": on PQ Q10 that accepts 8, 18, 24 | Sentence deleted (also out of scope for a knowledge base); the PQ Q10 table row now says that rounding is wrong. No other file gave this advice | Yes; not rechecked |
+| R1-D1 | roadmap 3, "Several exact halves" | Rounding every half up "overshoots" | It can miss the total; on H14 Ex14.2 Q10(ii) it gives 82 | Yes |
+| R1-D2 | roadmap 3, systematic step; catalogues 4 F6 | Equal chances when N is a multiple of k, which fails if the sample stops at a fixed n (N = 90, n = 27) | Run to the end of the list: chance 1/k for every member; size is n for every start only when N = nk | Yes |
+| R1-D3 | catalogues 8.3, 8.1 and F1; books-notes "Read first", differences and notes; roadmap 2.6 and 5.2 | HR p2 "alone" requires independence | C p9 implies it too | Yes |
+| R1-D4 | roadmap 2.7; catalogues F6 | Random start cited to C p6, which gives none | C p4 | Yes |
+| R1-D5 | roadmap 1.1 and 2.3; H14 P1 row; cases.md; catalogues 2; guide; coverage | Frame and designing a poll tagged AS (J) against the level table | Frame and method design AS; parameter, statistic, fraction, error AS (J). H14 P1 is AS: level counts now 41 GCSE (J), 22 AS (J), 27 AS | Yes |
+| R1-D6 | catalogues 5.2, last paragraph | Cambridge asks missing from K's rows left out choosing from a list of random numbers | Added, with the others found on re-reading C p2-11 and p25-28; now called examples, not a complete list | Yes |
+| R1-D7 | catalogues 6 | Bar chart, line chart and histogram "asked to be drawn" | H14 Ex14.1 Q6 asks for suitable diagrams; the types are marked (J) | Yes |
+| R1-note | books-notes, slips for O | C p25 slip not listed (noted in the report, not counted) | Added | Yes |
 
 ## Owner's decisions
 

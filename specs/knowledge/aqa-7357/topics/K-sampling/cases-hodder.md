@@ -1,6 +1,6 @@
 # K statistical sampling: Hodder chapter rows
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
 
 Row rules, source codes, level tags and counts: [cases.md](cases.md). Printed defects: [books-notes.md](books-notes.md). Questions are described in our own words.
 
@@ -137,7 +137,7 @@ Rows: H14 6, HR 1 (total 7).
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| H14 P1 | H14 p10 | A poll of voting intentions in a by-election | How would you choose whom to ask? (asked in the text, then discussed) | Prompt in the text | Sampling frames and biased shortcuts | AS (J) | The text rejects a morning high street (too many not in work) and a telephone directory (ex-directory and mobile-only people). Better: a random or stratified sample from the electoral register (J) |
+| H14 P1 | H14 p10 | A poll of voting intentions in a by-election | How would you choose whom to ask? (asked in the text, then discussed) | Prompt in the text | Sampling frames and biased shortcuts | AS | The text rejects a morning high street (too many not in work) and a telephone directory (ex-directory and mobile-only people). Better: a random or stratified sample from the electoral register (J) |
 | H14 Ex14.2 Q7 | H14 p13 | Ten studies: (i) children per family on an estate; (ii) late trains; (iii) households with two or more cars; (iv) constituents on solar farms; (v) people wearing spectacles; (vi) cars with worn tyres; (vii) dog owners without microchips; (viii) speeds in a motorway outside lane; (ix) friends of 18-year-old boys; (x) homework hours in a large school | Identify a suitable sampling procedure for each | Open; one ask repeated | Choice depends on whether a frame exists | AS | Suggestions (J): (i) simple random or systematic from an address list; (ii) systematic or stratified by time of day over scheduled services; (iii) stratified by area from addresses; (iv) stratified or quota by area and age, from the electoral register; (v) opportunity or systematic (every nth passer-by) at several places and times; (vi) systematic checks at several sites; (vii) cluster by areas, or random households; (viii) systematic (every nth car) at several sites and times; (ix) cluster of colleges, or quota; (x) stratified by year group from the roll |
 | H14 Ex14.2 Q14 | H14 p14 | Estimating the life of strip lights | Devise, name and describe a sampling strategy | Open | Testing destroys the item | AS | For example systematic: every nth tube over several weeks of production, run to failure (J) |
 | H14 Ex14.2 Q15 | H14 p14 | Damaged trees in a large forest, with a map | Suggest how to sample | Open | Map grid as sampling frame | AS | Number grid squares, choose squares at random, count damaged trees in each and scale up: cluster sampling (J) |

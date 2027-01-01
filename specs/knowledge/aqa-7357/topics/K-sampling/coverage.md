@@ -1,6 +1,6 @@
 # K statistical sampling: coverage
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
 
 ## Pages viewed
 
@@ -90,7 +90,7 @@ Neither of the runbook's questions for statistics has been answered. Nothing was
 | Averages, percentages, standard diagrams, judging a claim | GCSE |
 | Population, sample, bias, sample size, relevance of a question, planning what to collect | GCSE |
 | Named sampling methods, simple random sample, sampling frame, their pros and cons | AS (some may have been met at GCSE) |
-| Sampling fraction and stratified numbers | AS, close to GCSE |
+| Parameter, statistic, sampling fraction, sampling error and stratified numbers | AS, close to GCSE |
 | Cleaning data, outliers, missing values (specification L4) | AS, close to GCSE |
 
 **3. Where does cleaning data live?** The specification puts it under L4, but Hodder teaches it in this chapter, so its rows are here. L should point to them.
@@ -105,3 +105,9 @@ The writer of [roadmap.md](roadmap.md), [catalogues.md](catalogues.md) and [guid
 - Counts by group, level and source, the placing of all 90 rows in one question style each, and the defect codes in catalogues 8 were checked by script. The styles are this writer's judgement.
 - Three faults in the case files were corrected: see [correction-register.md](correction-register.md).
 - Not read: the files listed under "Not read, not solved, unresolved" above. The first-pass folder was not opened.
+
+## Round 1 fixes
+
+- The fixer viewed as images at 95 dpi: H14 p6, p7, p11 and p13; PQ p1; C p2-11 and p25-28. HR, PS, HD1, HD2 and the other pages were not viewed again.
+- The text layer of C was searched: it has no "sampling frame", "sampling fraction", "sampling error", "self-select" or "snowball".
+- No case result was changed; one level tag was (H14 P1). The fixes have not been rechecked by a fresh agent.

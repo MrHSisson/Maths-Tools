@@ -1,6 +1,6 @@
 # K statistical sampling: catalogues
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md).
 
@@ -39,8 +39,8 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from the [c
 | Naming a sampling method, and whether it is simple random | K1 | 0 | 0 | 11 | 11 |
 | Definitions, advantages and disadvantages of methods | K1 | 0 | 0 | 8 | 8 |
 | Sampling fraction and stratified numbers | K1 (J) | 0 | 8 | 0 | 8 |
-| Designing or choosing a sampling strategy | K1 | 0 | 3 | 7 | 10 |
-| **All** | | **41** | **23** | **26** | **90** |
+| Designing or choosing a sampling strategy | K1 | 0 | 2 | 8 | 10 |
+| **All** | | **41** | **22** | **27** | **90** |
 
 **In the sources but not named in K1** (J):
 
@@ -88,12 +88,12 @@ Conditions are set out in [roadmap.md section 3](roadmap.md); this table records
 
 | ID | Fact | Where printed | Caution or variant |
 |---|---|---|---|
-| F1 | Simple random sample: every sample of a given size equally likely | H14 p10; HR p2; C p4 | HR adds an independence condition that is wrong (R-D1) |
+| F1 | Simple random sample: every sample of a given size equally likely | H14 p10; HR p2; C p4 | HR adds an independence condition that is wrong (R-D1); C p9's table implies it too |
 | F2 | Equal chances for members do not make a sample simple random | H14 p10; C p4 | |
 | F3 | A simple random sample needs a sampling frame | H14 p10 | |
 | F4 | Sampling fraction = proportion of available items sampled | H14 p8 | in words |
 | F5 | Proportional stratified: numbers in proportion to group sizes | H14 p10; HR p2; C p7 (KP22.5) | Cambridge calls this stratified |
-| F6 | Systematic: regular intervals through a list, random start | H14 p11; C p6 (KP22.4) | KP22.4 does not mention the random start; cycles (H14 p11) |
+| F6 | Systematic: regular intervals through a list, random start | H14 p11; C p6 (KP22.4); random start C p4 | KP22.4 does not mention the random start (C p4 does); cycles (H14 p11); run to the end of the list ([roadmap 3](roadmap.md), J) |
 | F7 | Cluster: only some groups are used | H14 p11; HR p2; C p8 (KP22.7) | C: groups made for convenience, chosen at random |
 | F8 | Quota: numbers per type, interviewer chooses, not random | H14 p11; HR p2; C p7 (KP22.6) | |
 | F9 | Opportunity: whoever is available | H14 p11; HR p2; C p5 (KP22.3) | |
@@ -178,7 +178,7 @@ The groups follow the group headings of the case files.
 | Design | Draw a sample from a listed data set (random numbers, strata, gaps) | 0 | 0 | 3 | 3 | PQ Q6(ii); PQ Q6(iii); PQ Q7(i) |
 | **All** |  | **65** | **11** | **14** | **90** |  |
 
-What the books ask but K's rows do not hold, from Cambridge's sampling pages (rows under O): say which way a sample statistic is likely to differ from the population value (C p2-3, p10); name the method in several short descriptions (C p10-11); fill a two-factor stratified table (C p11); work out the chance of a particular sample with and without replacement (C p11); describe how to use numbered stock and random numbers (C p27).
+What the books ask but K's rows do not hold, from Cambridge's sampling pages (rows under O): say which way a sample statistic is likely to differ from the population value (C p2-3, p10); name the method in several short descriptions (C p10-11); fill a two-factor stratified table (C p11); work out the chance of a particular sample with and without replacement (C p11); describe how to use numbered stock and random numbers (C p27); pick the sample from a printed list of random numbers, skipping numbers out of range and repeats (worked example 22.3, C p5); say why one method is used or preferred instead of another (C p7-8, p11, p27); say how cluster differs from stratified sampling (C p8); say why a random sample is not feasible (C p10); say why a very small group can be a problem in a random sample, whether a systematic sample with a random start is random, and why a test cannot be used on a sample collected another way (C p27). These are examples, not a complete list (J).
 
 ### 5.3 Data sets and technology in the rows
 
@@ -207,7 +207,7 @@ What the books ask but K's rows do not hold, from Cambridge's sampling pages (ro
 | Table of methods with advantages and disadvantages | comparison | C p9 |
 | Table of counts by day and stage, with a blank and a comment in cells | data to clean | HR p13 |
 | Worked list of random numbers with skips explained | choosing from a frame | C p5 |
-| Bar chart, vertical line chart, histogram | asked to be drawn, none printed for the cycling data | H14 Ex14.1 Q6 |
+| Diagrams of the cycling data | the book asks only for suitable diagrams and prints none; bar chart, vertical line chart and histogram are this folder's choice (J) | H14 Ex14.1 Q6 |
 | Photographs | context only | H14 p1, p7; HR p12; C p1 |
 
 What a figure must get right (J): group sizes that add to the stated population; a data table that keeps its faults exactly if cleaning is the point; the return arrow of the cycle. Other diagrams in HR p3-9 belong to letter L.
@@ -240,7 +240,7 @@ Every code is in one of the two tables below; full wording and page checks are i
 |---|---|---|
 | H-D3 | H14 p12, Ex14.2 Q4 | integer part of 2500r picks 0 to 2499 → add 1, ignore repeats |
 | H-D4 | HD1 p1-2 | no sex column, though the chapter lists it → the Year 2 table has it |
-| R-D1 | HR p2 | simple random needs independent selections → every sample equally likely is the whole condition |
+| R-D1 | HR p2 | simple random needs independent selections → every sample equally likely is the whole condition (C p9 implies the same slip) |
 | R-D2 | HR p7 | S<sub>xx</sub> = 26 → 52; s = 2.40 (letter L) |
 | C-D5 | C p10, Ex22A Q3(c) | "found in part b" for the mean → part (a) |
 | C-D6 | C p11, Ex22A Q7 D | one 20-sided die for 40 staff → a method that reaches all 40 |
@@ -269,7 +269,7 @@ Every code is in one of the two tables below; full wording and page checks are i
 | Point | Detail |
 |---|---|
 | Random sampling | HR p1: every item has a non-zero chance, often kept for equal chances; C p9: four methods are "random" |
-| Simple random | HR p2 alone requires independence (R-D1) |
+| Simple random | HR p2 requires independence (R-D1); C p9 implies it (systematic is less random as selections are no longer independent), though C p4 says drawing without replacement is usual |
 | Stratified | Hodder: "proportional" is a kind of stratified; Cambridge: stratified is in proportion |
 | Cluster | Hodder: items from one or several representative groups; Cambridge: groups for convenience, chosen at random |
 | Quota | Hodder: interviewer's quota; Cambridge: opportunity sampling inside each group |
@@ -286,4 +286,4 @@ Every code is in one of the two tables below; full wording and page checks are i
 - Cambridge's chapter was read in full but has no rows here; its support and extension sheets were not supplied.
 - The review chapter's questions that belong to letter L were not solved.
 - Answers in the case files are this folder's own; open questions have one reasonable answer, marked (J).
-- Built by agents; not yet audited; not independently approved.
+- Built by agents; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.

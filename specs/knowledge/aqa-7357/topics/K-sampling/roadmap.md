@@ -1,6 +1,6 @@
 # K statistical sampling: the combined textbook
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
 
 This is the readable account of the topic, put together from one Hodder chapter, the sampling part of a Hodder review chapter, one practice sheet with its solutions, and the sampling pages of one Cambridge chapter. Lookup tables, counts, diagrams and printed defects are in [catalogues.md](catalogues.md). The individual questions are in the case files listed in [cases.md](cases.md).
 
@@ -36,7 +36,7 @@ Beyond the wording (J):
 
 - The wording names only simple random and opportunity sampling. "Including" leaves room for stratified, systematic, quota, cluster and self-selecting samples, which both books teach; they are tagged AS here.
 - Where GCSE ends for statistics has **not been decided by the owner**, so every GCSE tag is a judgement: **GCSE (J)**.
-- **AS (J)** marks AS work that is close to GCSE: sampling fractions, stratified numbers, data cleaning, and sampling frames' companions (parameter, statistic, sampling error).
+- Naming, defining and designing sampling methods, and the sampling frame, are tagged **AS**. **AS (J)** marks AS work that is close to GCSE: parameter, statistic, sampling fractions, sampling error, stratified numbers, data cleaning, and a few rows that rest on one particular large data set.
 - Which AQA large data set applies depends on the exam year, which the owner has not given. No source here uses an AQA one.
 
 ## 2. The ideas, in order
@@ -56,7 +56,7 @@ The order is Hodder's, with Cambridge's teaching set beside it (J).
 - The population can be a set of values rather than people: the prices asked for, not the cups of coffee (PQ Q5, S-D2, J).
 - Why sample: cost and time; not every member can be found; testing destroys the item (C p1-2). To run a pilot study, to estimate a population value, or to test a hypothesis (H14 p8).
 
-### 2.3 Parameter, statistic, frame, fraction, error: AS (J)
+### 2.3 Parameter, statistic, frame, fraction, error: frame AS, the rest AS (J)
 
 | Term | Meaning | Where |
 |---|---|---|
@@ -96,7 +96,7 @@ Greek letters are used for parameters and Roman letters for sample values (H14 p
 
 - Every possible sample of the chosen size is equally likely (H14 p10; C p4). Every member is then equally likely, **but not the other way round** (H14 p10).
 - Needs a sampling frame (H14 p10). Choose with a lottery machine, names from a well mixed box, or random numbers from a calculator, computer or table (H14 p10; C p4).
-- Usually without replacement (C p4). The selections are then not independent; Hodder's review chapter says they must be, which is wrong (R-D1).
+- Usually without replacement (C p4). The selections are then not independent; Hodder's review chapter says they must be, which is wrong (R-D1). Cambridge's comparison table implies the same, calling systematic sampling less random because its selections are no longer independent (C p9).
 - From random numbers: number the list, skip numbers that match nobody and numbers already used (C p5).
 - From a calculator's number r between 0 and 1, with N items: take the integer part of N × r and **add 1**, ignoring repeats. The book's version leaves the 1 out (H-D3). The chances are exactly equal only when N divides into the count of possible r values (J).
 - Not simple random: one from each class (H14 DP6a); streets first, then houses (H14 Ex14.2 Q5(ii)); a fixed step through a list, or equal numbers of each sex (C p4); anything where a person chooses (H14 Ex14.2 Q6(ii)).
@@ -104,7 +104,7 @@ Greek letters are used for parameters and Roman letters for sample values (H14 p
 
 ### 2.7 Systematic sampling: AS
 
-- Take items at a fixed step through a list, from a starting point chosen at random (H14 p11; C p6).
+- Take items at a fixed step through a list, from a starting point chosen at random (H14 p11; C p4).
 - Easy, spreads through the list, suits a spreadsheet (H14 p11; HR p2; C p9).
 - A repeating pattern in the list can wreck it: with class lists of 25 in order of merit, some steps and starts pick only top pupils (H14 p11).
 - Not a simple random sample: most sets can never be chosen (C p4, p6).
@@ -173,7 +173,7 @@ Conditions marked (J) are not printed with the formula.
 |---|---|---|
 | sampling fraction = n / N (sample size over number available) | N is the number of items available to be sampled; count the whole period first (J) | H14 p8, in words; used in H14 Ex14.2 Q4(ii), Q8(i), Q10(i), Q13(i) |
 | number from a stratum = (stratum size / N) × n = sampling fraction × stratum size | proportional stratified sampling; round to whole numbers, then check the total is n (J) | C p7 (method); H14 p10 (idea of proportion) |
-| systematic step k ≈ N / n; start at a random place in the first k | every member has the same chance when N is a multiple of k (J); beware a cycle of length related to k | examples H14 p11, Ex14.2 Q3; not printed as a formula |
+| systematic step k ≈ N / n; start at a random place in the first k, then take every kth to the end of the list | with each of the first k equally likely as the start, every member has chance 1/k (J); the sample is N / k rounded up or down, and is n for every start only when N = nk (J); stopping after a fixed n can leave the end unreachable: N = 90, n = 27, k = 3 never reaches items 82 to 90 (J); beware a cycle of length related to k | examples H14 p11, Ex14.2 Q3; not printed as a formula |
 | item number = integer part of (N × r) + 1, with 0 ≤ r < 1 | ignore repeats; exactly equal chances only when N divides the number of possible r values (J) | H14 p12 prints it without "+ 1" (H-D3) |
 | random whole numbers: skip any outside 1 to N and any repeat | numbers padded to the same number of digits | C p5 |
 | chance that a given member is in a simple random sample = n / N (J) | equal chances alone do not make a sample simple random (H14 p10) | not printed as a formula |
@@ -185,11 +185,9 @@ Conditions marked (J) are not printed with the formula.
 | Case | What to do | Row |
 |---|---|---|
 | All exact | nothing | H14 Ex14.2 Q8(ii) |
-| Rounded numbers total too much or too little | change the ones whose fractional parts are nearest a half; say that two choices can be equally good | PQ Q10 (51 for 50) |
-| Several exact halves | rounding every half up overshoots; share the places | H14 Ex14.2 Q10(ii) (82 for 80) |
+| Rounded numbers total too much or too little | change the ones whose fractional parts are nearest a half; say that two choices can be equally good. Not every rounding that reaches the total is right: 8, 18, 24 also makes 50 but is wrong | PQ Q10 (51 for 50) |
+| Several exact halves | rounding every half up can miss the total; share the places | H14 Ex14.2 Q10(ii) (82 for 80) |
 | A small group comes to one half | 0 or 1; taking 1 keeps the group in the sample; the total is then the question's to settle | H14 Ex14.2 Q9(i) |
-
-A question generator should either choose sizes that divide exactly or accept every rounding that reaches the total (J).
 
 ## 4. Choosing a method (J)
 
@@ -247,7 +245,7 @@ No examiner reports are among the sources, so nothing here is evidence of how of
 
 ### 5.2 Slips the books themselves make
 
-Random numbers that can never pick the last item (H-D3); independence demanded of a simple random sample (R-D1); one 20-sided die to choose among 40 people (C-D6); "quota" for a one-per-group sample whose choosing is not described (S-D3); repeats not mentioned when drawing random numbers (S-D1). In the review chapter, outside this topic, a worked standard deviation uses half the true sum of squares (R-D2).
+Random numbers that can never pick the last item (H-D3); independence demanded of a simple random sample (R-D1) and implied for it (C p9); one 20-sided die to choose among 40 people (C-D6); "quota" for a one-per-group sample whose choosing is not described (S-D3); repeats not mentioned when drawing random numbers (S-D1). In the review chapter, outside this topic, a worked standard deviation uses half the true sum of squares (R-D2).
 
 ### 5.3 Traps built into the questions (J)
 

@@ -1,6 +1,6 @@
 # K statistical sampling: books notes
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved.
 
 Textbooks only. Pages are PDF pages within each file. Source codes are in [cases.md](cases.md). Each printed defect below was checked on a zoomed or full-size page image.
 
@@ -8,7 +8,7 @@ Textbooks only. Pages are PDF pages within each file. Source codes are in [cases
 
 | Code | Page | What would mislead |
 |---|---|---|
-| R-D1 | HR p2 | Says simple random sampling can only happen if selections are independent. Drawing without replacement is simple random and not independent. |
+| R-D1 | HR p2 | Says simple random sampling can only happen if selections are independent. Drawing without replacement is simple random and not independent. C p9 implies the same condition. |
 | H-D3 | H14 p12 | The random-number method in Exercise 14.2 Q4 can never pick the last student and can produce 0. |
 | C-D5 | C p10 | Exercise 22A Q3(c) sends the reader to part (b) for the mean; it was found in part (a). |
 | C-D6 | C p11 | Exercise 22A Q7 method D uses one 20-sided die to choose among 40 staff. |
@@ -74,6 +74,7 @@ These pages were viewed but their questions not solved, so this list is not comp
 | C p17 | Worked example 22.10 prints P(X ≥ 35) = 1 − P(X ≥ 44); it should be P(X ≥ 45) = 1 − P(X ≤ 44). The value 0.0397 is right (recomputed) |
 | C p19 | Exercise 22B Q11 spells the student's name two ways |
 | C p21 | Worked example 22.12 calls X a proportion (it is a number) and writes X ~ (120, 0.33) without B |
+| C p25 | Checklist, step 1 of the test method: "the meaning any parameters" lacks "of" |
 | C p24 | Exercise 22C Q5: "the rejection for the test" (region); Q6: "sets ups" |
 
 ## Faults of the Cambridge copy (not counted as book errors)
@@ -85,7 +86,7 @@ The file is marked on every page as a sample that may change. In places a small 
 | Point | One says | The other says |
 |---|---|---|
 | "Random sampling" | HR p1: every item has a non-zero chance; often kept for equal chances | C p9 calls simple random, systematic, stratified and cluster the random methods |
-| Simple random sample | H14 p10 and C p4: every sample of a given size equally likely | HR p2 adds that selections must be independent (R-D1); C p4 says drawing without replacement is usual |
+| Simple random sample | H14 p10 and C p4: every sample of a given size equally likely | HR p2 adds that selections must be independent (R-D1); C p9 implies it; C p4 says drawing without replacement is usual |
 | Cluster sampling | H14 p11: take items from one or several sub-groups, each reasonably representative | C p8: make groups for convenience, choose some at random, study them |
 | Stratified sampling | H14 p10, HR p2: "proportional" stratified when numbers are in proportion | C p7: stratified means in proportion |
 | Quota sampling | H14 p11: quotas in stratified terms, interviewer chooses, not random. HR p2: numbers of each type per interviewer | C p7: opportunity sampling within each group |
@@ -101,6 +102,7 @@ The file is marked on every page as a sample that may change. In places a small 
 | C p2 | Worked example 22.1(a) calls the sample mean equally likely to be above or below the true mean; part (b) says the single college may be untypical, so this holds only for a well-chosen sample |
 | C p3 | "All measures of spread" tend to be underestimated by a sample: overstated as a general rule |
 | C p8 | Worked example 22.8 averages five countries' life expectancies for all people in the world; unweighted, small countries count as much as large ones |
+| C p9 | The table calls systematic sampling less random than simple random because selections are no longer independent, which implies simple random selections are independent; without replacement they are not |
 | C p9 | The table says a simple random sample is unbiased; the method is, but a particular sample can still be unrepresentative (C p4 says so) |
 | C p10 | Exercise 22A Q4 says "proportion of adult fish" and then gives proportions by species |
 | H14 p14 | Exercise 14.2 Q13 calls the same things production lines and machines |

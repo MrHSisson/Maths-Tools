@@ -51,5 +51,5 @@ Main letters are a judgement from chapter titles and the section index ([navigat
 | Conditional probability (M) | [topics/M-conditional-probability](topics/M-conditional-probability/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
 | Statistical distributions (N) | [topics/N-statistical-distributions](topics/N-statistical-distributions/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
 | Hypothesis testing (O) | [topics/O-hypothesis-testing](topics/O-hypothesis-testing/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
-| Sampling (K) | [topics/K-sampling](topics/K-sampling/guide.md) | Textbook knowledge base built by agents from page images; not yet audited; not independently approved; textbooks only, no exam record; Cambridge Year 1 ch 22 sampling pages are pointed to, its rows to come under O |
+| Sampling (K) | [topics/K-sampling](topics/K-sampling/guide.md) | Textbook knowledge base built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved; textbooks only, no exam record; Cambridge Year 1 ch 22 sampling pages are pointed to, its rows to come under O |
 | Data presentation (L) | [topics/L-data-presentation](topics/L-data-presentation/guide.md) | Textbook extraction only, not audited; no exam record |

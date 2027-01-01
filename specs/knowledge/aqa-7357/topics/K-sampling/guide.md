@@ -1,6 +1,6 @@
 # K statistical sampling: entry page
 
-**Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.**
+**Textbook knowledge base built by agents from page images; audit round 1 findings applied, not rechecked; round 2 not done; not independently approved. No exam record.**
 
 AQA A-level Mathematics 7357, chapter K "Statistical sampling": populations and samples, bias, the sampling methods, sampling fractions and stratified numbers, cleaning data, and what can be concluded. On the wording of the [chapter index](../../chapters.json) **nothing here is A2**: each idea is new in AS or met at GCSE. Where GCSE ends has not been decided, so every GCSE tag is a judgement, marked (J).
 
@@ -36,8 +36,8 @@ Cambridge Year 1 chapter 22 is recorded under letter O, which is not built yet. 
 
 ## Before relying on it
 
-- **No audit yet.** The rows and this account were made by agents and have not been checked by a fresh auditor or by the owner.
-- **Where GCSE ends for statistics: not answered by the owner.** Averages, percentages, diagrams, population, sample, bias and sample size are tagged GCSE (J); named sampling methods AS; sampling fractions, stratified numbers and cleaning AS (J).
+- **One audit round only.** A fresh agent found 1 blocker and 7 discrepancies ([report](agent-audit/round1-books.md)); all were applied, but no fresh agent has rechecked the fixes, round 2 has not been done and the owner has not reviewed it.
+- **Where GCSE ends for statistics: not answered by the owner.** Averages, percentages, diagrams, population, sample, bias and sample size are tagged GCSE (J); named sampling methods and sampling frames AS; parameter, statistic, sampling fractions, sampling error, stratified numbers and cleaning AS (J).
 - **Large data set: which exam year is not known.** No source uses an AQA data set. Hodder uses its own cycling accidents table; the practice sheet uses OCR MEI's. Nothing here prepares a student on AQA's data set.
 - The specification, formula booklet and AQA's own data set were not sources. Only the statement summaries in the chapter index were used.
 - There is no exam record: nothing says how AQA examines this topic.
