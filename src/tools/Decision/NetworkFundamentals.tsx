@@ -1,5 +1,6 @@
 import { DecisionShell, type DecisionShellProps } from "../../shared/decision";
 import { fundamentals, solveLesson } from "../../shared/decision/networkSkills";
+import { skillPrintConversion } from "../../shared/decision/skillPrintFigure";
 
 const SUB_TOOLS = [
   { key: "terms", label: "Network terminology", blurb: "Nodes, arcs, degrees, paths, trees and traversability" },
@@ -10,7 +11,7 @@ const SUB_TOOLS = [
 /** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioNetworkFundamentals.tsx) */
 export const networkFundamentalsProps: DecisionShellProps = { generate: fundamentals, solve: solveLesson, config: {
     pageTitle:"Network Fundamentals", purpose:"DB1 · Read a weighted network and distinguish direct links from shortest journeys.",
-    levels:3, levelInfo:true, subTools:SUB_TOOLS, matrixMissing:"–",
+    levels:3, levelInfo:true, subTools:SUB_TOOLS, matrixMissing:"–", skillSheet:true, noRotate:true, skillPrint:{ working:skillPrintConversion },
     levelLabels:{
       terms:["Nodes, arcs and weights","Degrees and odd nodes","Paths, spanning trees and Eulerian networks"],
       matrix:["Four vertices","Larger incomplete networks","Six vertices and decimal distances"],

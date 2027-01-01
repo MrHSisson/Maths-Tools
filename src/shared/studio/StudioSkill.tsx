@@ -35,7 +35,7 @@ import WorkingPopup from "./WorkingPopup";
 import { GxGraphOnly } from "../decision/GxWorking";
 import InfoTip from "./InfoTip";
 import { InStudio } from "./studioContext";
-import { WithExpand, ExpandButton } from "./Expandable";
+import { WithExpand, ExpandButton, NoRotate } from "./Expandable";
 import type { PicturePart } from "./PicturePair";
 import MixedGraph from "../decision/representations/MixedGraph";
 
@@ -464,7 +464,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
         optionsAt={(i) => groups.filter((o, k) => groups.findIndex((g) => g.key === o.key) === k && offeredAt(o, i + 1, sub)).map((o) => levelOption(o, i + 1)).filter((o) => o.choices.length > 1)
           .map((o) => { const on = optionValue(o, undefined, i + 1, sub).split(","); return { title: o.label, info: o.info, items: o.choices.map((c) => ({ label: c.label, on: on.includes(c.value) })) }; })} />}
 
-      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} parts={partsOf} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)} onTop={workingOnTop && projected}
+      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} parts={partsOf} title="Working" prompt={problem.prompt} steps={wSteps} model={answerText ? answerText.split("\n") : null} onClose={() => setWorking(false)} onTop={workingOnTop && projected}
         onShowQuestion={workingOnTop && projected ? () => setWorking(false) : () => setProjected(true)}
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}
 
@@ -480,5 +480,5 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
 export const toHub = (backHref: string) => { if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) window.history.back(); else window.location.href = backHref; };
 
 export default function StudioSkill(props: Parameters<typeof StudioSkillPage>[0]) {
-  return <InStudio.Provider value><StudioSkillPage {...props} /></InStudio.Provider>;
+  return <InStudio.Provider value><NoRotate.Provider value={!!props.config.noRotate}><StudioSkillPage {...props} /></NoRotate.Provider></InStudio.Provider>;
 }

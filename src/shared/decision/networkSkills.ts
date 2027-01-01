@@ -39,7 +39,7 @@ function conversion(network: Network, reverse: boolean, unit: string) {
   steps.push({ phase:"Check", caption:`The matrix is symmetric. Its ${seen.length * 2} numerical entries represent ${seen.length} two-way arcs. A dash off the diagonal means no direct arc.`, matrix:{values:direct}, edgeStates:{} });
   return lesson(network, reverse ? `Draw the network from this matrix of direct distances in ${unit}. A dash means no direct link.` :
     `Construct the matrix of direct distances in ${unit}, using alphabetical order. Use a dash for missing arcs and the diagonal.`,
-    `${seen.length} two-way links. Each weight occurs in the two corresponding cells.`, steps,
+    reverse ? `The network with these ${seen.length} arcs.` : `The completed matrix: ${seen.length} arcs, each weight entered twice.`, steps,
     { vertexOnlyQuestion:reverse, matrixMode:reverse ? "question" : "working" });
 }
 

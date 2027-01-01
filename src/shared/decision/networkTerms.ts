@@ -40,7 +40,7 @@ function basics(): DecisionProblem {
     { phase: "Total weight", caption: `Add every weight once: ${net.edges.map(x => x.weight).join(" + ")} = ${total}. The ${c.total} is ${c.weight(total)}.`, edgeStates: marks(all) },
   ];
   return lesson(net, `The network shows ${c.intro}. State the number of ${nodes} and ${arc}s. Explain what the weight on ${arc} ${e.id} represents. Find the total weight of the network.`,
-    `${net.nodes.length} ${nodes}, ${net.edges.length} ${arc}s. ${e.id}: ${c.weight(e.weight)}. Total weight ${c.weight(total)}.`, steps);
+    `${net.nodes.length} ${nodes} and ${net.edges.length} ${arc}s.\n${e.id}: ${c.means(e.from, e.to, c.weight(e.weight))}.\nTotal weight ${c.weight(total)}: the ${c.total}.`, steps);
 }
 
 /** Level 2: every degree, the odd nodes, and the sum of degrees. */
@@ -147,7 +147,7 @@ function judge(): DecisionProblem {
     { phase: "(iii) Traversability", caption: `Eulerian: no odd nodes. Semi-Eulerian: exactly two. Here the odd nodes are ${list(odd) || "none"}, so the network is ${type === "neither" ? "neither" : type}.`, edgeStates: {}, nodeStates: deg, nodeRoles: Object.fromEntries(odd.map(v => [v, "current" as const])) },
   ];
   return lesson(net, `Give a reason for each answer.\n(i) Is ${name} a path, a cycle or neither?\n(ii) Do the arcs ${arcs.join(", ")} form a spanning tree?\n(iii) Is the network Eulerian, semi-Eulerian or neither?`,
-    `(i) ${routeKind === "neither" ? "Neither" : "A " + routeKind}. (ii) ${treeKind === "tree" ? "Yes" : "No"}. (iii) ${type === "neither" ? "Neither" : type} (${odd.length} odd nodes).`, steps, { promptLines: true });
+    `(i) ${routeKind === "neither" ? "Neither" : "A " + routeKind}.\n(ii) ${treeKind === "tree" ? "Yes" : "No"}.\n(iii) ${type === "neither" ? "Neither" : type} (${odd.length} odd nodes).`, steps, { promptLines: true });
 }
 
 export const terminology = (level: number): DecisionProblem => level === 1 ? basics() : level === 2 ? degreeCount() : judge();

@@ -32,6 +32,8 @@ interface ExamPrintInput {
 const texHtml = (tex: string): string => { try { return katex.renderToString(tex, { throwOnError: false, output: "html" }); } catch { return esc(tex); } };
 /** text with maths between $…$ as HTML: the prose escaped, each formula typeset */
 const mathHtml = (s: string): string => s.split(/(\$[^$]+\$)/g).map((part, i) => (i % 2 === 1 ? texHtml(part.slice(1, -1)) : esc(part))).join("");
+/** maths-and-words text with its own line breaks kept */
+const linesHtml = (s: string): string => s.split("\n").map(mathHtml).join("<br>");
 
 const CSS = `
   ${FRAME_CSS}
@@ -256,6 +258,7 @@ interface SkillPrintQuestion {
 }
 /** a question's words laid out as the question card lays them out (QuestionText): an optimise-subject-to box with the signs lined up, short paragraphs, the task last */
 function questionWordsHtml(prompt: string): string {
+  if (prompt.includes("\n")) return prompt.split("\n").map((l) => `<p>${mathHtml(l)}</p>`).join("");
   const q = splitQuestion(prompt);
   const m = (t: string) => mathHtml(`$${t}$`);
   const lp = q.lp
@@ -277,11 +280,11 @@ function skillParts(title: string, subtitle: string | undefined, questions: Skil
   return {
     paper: `<div class="paper xp">
     ${xhead(title, subtitle, WHO)}
-    ${layout.fill ? questions.map((q, i) => `<section class="skillq fill ${layout.space === "grid" ? "grid" : layout.space === "lines" ? "lines" : layout.space === "none" ? "" : "dots"}"><div class="qcard"><div class="n">${i + 1}.</div><div class="words">${questionWordsHtml(q.prompt)}</div>${q.figure ? `<div class="skillfig">${q.figure}</div>` : ""}</div></section>`).join("\n") : questions.map((q, i) => `<section class="skillq${layout.perPage ? " single" : ""}"><div class="n">${i + 1}.</div><div class="intro" style="margin:0">${mathHtml(q.prompt)}</div>${q.figure ? `<div class="skillfig">${q.figure}</div>` : ""}${area(q)}</section>`).join("\n")}
+    ${layout.fill ? questions.map((q, i) => `<section class="skillq fill ${layout.space === "grid" ? "grid" : layout.space === "lines" ? "lines" : layout.space === "none" ? "" : "dots"}"><div class="qcard"><div class="n">${i + 1}.</div><div class="words">${questionWordsHtml(q.prompt)}</div>${q.figure ? `<div class="skillfig">${q.figure}</div>` : ""}</div></section>`).join("\n") : questions.map((q, i) => `<section class="skillq${layout.perPage ? " single" : ""}"><div class="n">${i + 1}.</div><div class="intro" style="margin:0">${linesHtml(q.prompt)}</div>${q.figure ? `<div class="skillfig">${q.figure}</div>` : ""}${area(q)}</section>`).join("\n")}
   </div>`,
     answers: `<div class="markscheme xp">
     ${xhead(title, subtitle, questions.some((q) => q.working) ? "Worked solutions" : "Answers")}
-    <div class="answers${questions.some((q) => q.working) ? " wide" : ""}${layout.fill ? " perpage" : ""}">${questions.map((q, i) => `<div class="a"><b>${i + 1}.</b><div>${mathHtml(q.answer)}${q.working ? `<div class="working">${q.working}</div>` : ""}</div></div>`).join("\n")}</div>
+    <div class="answers${questions.some((q) => q.working) ? " wide" : ""}${layout.fill ? " perpage" : ""}">${questions.map((q, i) => `<div class="a"><b>${i + 1}.</b><div>${linesHtml(q.answer)}${q.working ? `<div class="working">${q.working}</div>` : ""}</div></div>`).join("\n")}</div>
   </div>`,
   };
 }
