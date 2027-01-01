@@ -104,6 +104,13 @@ export const readerTopics = new Map<string, Topic>([
     sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions: index"], ["cases-cambridge", "Textbook questions: Cambridge"], ["cases-hodder", "Textbook questions: Hodder"],
       ["cases-practice", "Textbook questions: exam practice"], ["books-notes", "Textbook notes"], ...end],
   }],
+  ["K", {
+    title: "Statistical sampling",
+    status: "Textbooks only, with no exam record; Cambridge's sampling questions are to be recorded under hypothesis testing and are not here yet. Built by agents and audited twice by agents; round 2 found no blocker, and its fixes are not rechecked. Not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/K-sampling",
+    sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions: index"], ["cases-hodder", "Textbook questions: Hodder"], ["cases-practice", "Textbook questions: exam practice"],
+      ["cases-cambridge", "Cambridge sampling pages"], ["books-notes", "Textbook notes"], ...end],
+  }],
 ]);
 
 /** The topics of one chapter, in menu order. */
