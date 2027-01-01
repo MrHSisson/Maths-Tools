@@ -108,6 +108,24 @@ All 28 Dimensional Analysis sub-tools now show checked results on the audit page
 Agent: Claude Code
 Notes: Answers were recomputed from the question wording alone; written reasons were read by sample.
 
+## 2027-01-01 — Decks show whether they are saved, and saved copies can be cleared
+
+An open working copy says "Saved on this device" or "Not saved on this device". The signed-in Decks page shows how much this browser holds and has "Clear saved copies", which removes only decks that match the shared copy and names any it keeps. Not done: no indicator in the phone player (it has no top bar).
+
+Branch: `claude/confident-ritchie-4m03hx`. Files: `src/decks/store.ts`, `src/decks/DeckPage.tsx`, `src/components/DecksTab.tsx`, `src/tests/deckSync.test.ts`.
+
+Agent: Claude Code
+Notes: Build Log, 2027-01-01 Arcs and sectors deck, and decks with full storage.
+
+## 2027-01-01 — A deck opens when the browser's storage is full
+
+A signed-in device whose storage was full could not store a fetched deck, and the player then said "No such deck" although the shared copy was fine (reproduced in headless Chromium with combining ratios). `src/decks/store.ts` now holds a deck it cannot store in memory for the page. Not done: nothing frees other decks' copies, and offline reopening still needs room on the device.
+
+Branch: `claude/confident-ritchie-4m03hx`. Files: `src/decks/store.ts`, `src/tests/deckSync.test.ts`.
+
+Agent: Claude Code
+Notes: Build Log, 2027-01-01 Arcs and sectors deck, and decks with full storage.
+
 ## 2027-01-01 — Data presentation and interpretation overview in the Knowledge Base
 
 A short overview of data presentation and interpretation (7357 chapter L) is now first under that letter in the Knowledge Base reader: what is GCSE, AS and A2, the diagrams, the rules with numbers, what depends on what, common mistakes, printed book errors and gaps. It was written from the audited records; an agent then audited the overview once and fixed what it found; those fixes are not rechecked, and it is not independently approved.
@@ -135,6 +153,15 @@ The audit page's menu is now specification part (DA–DG, MA–ME), then Practic
 
 Agent: Claude Code
 Notes: Menu built in src/audit/menu.ts; src/tests/auditMenu.test.ts checks every tool lists its sub-tools. Marks saved against the old "Whole tool" row or the old flows "Explain and justify" row are no longer shown.
+
+## 2027-01-01 — Arcs, sectors and segments deck: derivations, chord figure, practice
+
+Added five slides to the shared `arcs-sectors-segments` deck (17 → 22, still unpublished): "Derive it" slides before the arc length and sector area key points (pupils try first, the proof reveals a line per click), a chords and segments slide with the chapter's figure, and a two-part practice (chord 12 cm in a circle of radius 9 cm: perimeter 25.1 cm, area 18.9 cm², rechecked). The practice is invented, not from Exercise 7E, and tagged Support (Harry's call). Figures come from the Cambridge Year 2 chapter 7 PDF in Drive.
+
+Branch: `claude/confident-ritchie-4m03hx`. Files: `specs/decks/arcs-sectors-segments/` (pictures and `add-slides.ts`), `src/decks/data/arcs-sectors-segments.json` (first repo snapshot).
+
+Agent: Claude Code
+Notes: Build Log, 2027-01-01 Arcs and sectors deck, and decks with full storage.
 
 ## 2026-12-31 — View the site as Admin or Public
 

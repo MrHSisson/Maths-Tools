@@ -54,13 +54,50 @@ const myDeckIds = (): string[] => {
   return [...ids];
 };
 
+/** Decks the device refused to store (storage full, private window), held for this page only so they still open. */
+const unsaved = new Map<string, DeckDef>();
+
 /** The deck as this device holds it (the last copy synced or saved here), or undefined. */
 export const loadDeck = (id: string): DeckDef | undefined => {
-  const saved = read<DeckDef | undefined>(DECK_KEY(id), undefined);
+  const saved = unsaved.get(id) ?? read<DeckDef | undefined>(DECK_KEY(id), undefined);
   const deck = saved ? normaliseDeck(saved) : undefined;
   if (deck && !seen.has(id)) seen.set(id, deck);
   return deck;
 };
+
+/** Whether this device has stored its current copy of a deck (false: none held, or the last write was refused). */
+export const savedOnDevice = (id: string): boolean => !unsaved.has(id) && holds(id);
+
+/** How many decks this device has stored, and roughly the room all deck keys (copies, bases, versions) take, in millions of characters. */
+export const deviceStorage = (): { decks: number; mb: number } => {
+  let chars = 0, decks = 0;
+  for (const k of keysWith("mt-deck")) {
+    try { chars += k.length + (localStorage.getItem(k)?.length ?? 0); } catch { /* ignore */ }
+    if (k.startsWith("mt-deck:")) decks++;
+  }
+  return { decks, mb: chars / 1e6 };
+};
+
+/** Removes this device's copies (with their bases and versions) of every deck that is the same as the shared copy. A deck with unsent work, or one the
+ *  shared copy does not have, is kept and named. Null (nothing removed) when the shared copy cannot be reached, as nothing can then be checked. */
+export async function clearSavedDecks(): Promise<{ cleared: number; kept: string[] } | null> {
+  const snap = await fetchIndex();
+  if (!snap) return null;
+  let cleared = 0;
+  const kept: string[] = [];
+  for (const id of myDeckIds().filter(holds)) {
+    const local = read<DeckDef | undefined>(DECK_KEY(id), undefined), base = read<DeckDef | undefined>(BASE_KEY(id), undefined);
+    const entry = snap.index[id];
+    let safe = !!entry && !!local && !!base && (local.updatedAt ?? "") <= entry.updatedAt && sameDeck(base as never, local as never);
+    if (!safe && entry && local) { const shared = await fetchDeck(id); safe = !!shared && sameDeck(shared as never, local as never); }   // no base: compare with the shared copy itself
+    if (!safe) { kept.push(local?.title ?? id); continue; }
+    drop([DECK_KEY(id), BASE_KEY(id), HIST_KEY(id)]);
+    seen.delete(id);
+    write(MINE_KEY, read<string[]>(MINE_KEY, []).filter((x) => x !== id));
+    cleared++;
+  }
+  return { cleared, kept };
+}
 
 // ── Sharing without overwriting: the base ──
 // Two people can edit one deck (Harry here, Claude from the command line). A save carries the version it STARTED from (its base), and the
@@ -96,6 +133,7 @@ setSyncHandler(({ sent, merged }) => {
 
 function keepWorkingCopy(stamped: DeckDef, share: boolean) {
   const ok = write(DECK_KEY(stamped.id), stamped);
+  if (ok) unsaved.delete(stamped.id); else unsaved.set(stamped.id, stamped);
   if (ok) touch(stamped.id);
   if (ok && share) autoVersion(stamped);
   if (ok && !read<string[]>(MINE_KEY, []).includes(stamped.id)) write(MINE_KEY, [...read<string[]>(MINE_KEY, []), stamped.id]);
@@ -139,6 +177,7 @@ function autoVersion(deck: DeckDef) {
 
 /** Delete a deck: this device's copy, and the shared copy (so it goes from every device that syncs next). */
 export const deleteDeck = (id: string) => {
+  unsaved.delete(id);
   try { localStorage.removeItem(DECK_KEY(id)); } catch { /* ignore */ }
   write(MINE_KEY, read<string[]>(MINE_KEY, []).filter((x) => x !== id));
   pushRemoveDeck(id);

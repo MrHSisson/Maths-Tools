@@ -9,7 +9,7 @@ vi.mock("../decks/cloud", () => ({
   pushDeck: (deck: DeckDef, base?: DeckDef) => { sent.push({ deck, base }); },
   setSyncHandler: (fn: typeof handler) => { handler = fn; },
 }));
-const { saveMobileDeck, saveDeck, loadDeck, deckBase, onDeckMerged, syncAllDecks, deckSummaries, ensureDeck } = await import("../decks/store");
+const { saveMobileDeck, saveDeck, loadDeck, deckBase, onDeckMerged, syncAllDecks, deckSummaries, ensureDeck, clearSavedDecks, savedOnDevice } = await import("../decks/store");
 const cloud = await import("../decks/cloud");
 
 const el = (id: string, text: string) => ({ id, kind: "text" as const, x: 0, y: 0, w: 10, h: 10, text, size: 40 });
@@ -175,6 +175,28 @@ describe("a full device", () => {
     expect(saveDeck(deck("a", "c", { id: "x3", title: "x".repeat(300) }), false)).toBe(false);   // more than the old history can make room for
     expect(memory.has("mt-deck-history:x2")).toBe(false);                                // other decks' history was freed first
     expect(memory.has("mt-deck-base:x1")).toBe(true);                                    // but the base of the deck with unsent edits was not
+  });
+
+  it("still opens a deck it cannot store, until a later save fits", () => {
+    memory.set("mt-fill", filler(LIMIT - 20));
+    expect(saveDeck(deck("a", "c", { id: "no-room" }), false)).toBe(false);
+    expect(loadDeck("no-room")?.title).toBe("D");
+    memory.delete("mt-fill");
+    expect(saveDeck(deck("a", "c", { id: "no-room", title: "Stored" }), false)).toBe(true);
+    expect(loadDeck("no-room")?.title).toBe("Stored");
+  });
+
+  it("clears only the copies the shared copy already has", async () => {
+    saveDeck(deck("a", "c", { id: "same", updatedAt: "2026-11-01T10:00:00.000Z" }), false);
+    saveDeck(deck("a", "c", { id: "mine", title: "Unsent" }), false);
+    saveDeck(deck("edited", "c", { id: "mine", title: "Unsent" }));
+    vi.mocked(cloud.fetchIndex).mockResolvedValue({ index: { same: { title: "D", summary: "", slides: 2, updatedBy: "x", updatedAt: "2026-11-01T10:00:00.000Z" } } } as never);
+    expect(await clearSavedDecks()).toEqual({ cleared: 1, kept: ["Unsent"] });
+    expect(savedOnDevice("same")).toBe(false);
+    expect(savedOnDevice("mine")).toBe(true);
+    vi.mocked(cloud.fetchIndex).mockResolvedValue(null);
+    expect(await clearSavedDecks()).toBeNull();
+    expect(savedOnDevice("mine")).toBe(true);
   });
 
   it("never drops another deck itself, and says it failed when nothing more can be freed", async () => {
