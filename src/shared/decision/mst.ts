@@ -68,8 +68,11 @@ function componentsOf(net: Network, tree: GEdge[]): string[][] {
   return Object.values(groups).map((g) => g.sort()).sort((x, y) => x[0].localeCompare(y[0]));
 }
 
-export function kruskalTrace(net: Network): KruskalRun {
-  const sorted = [...net.edges].sort(byWeight);
+/** `maximum` takes the heaviest edge first, for a maximum spanning tree */
+const order = (maximum: boolean) => (maximum ? (a: GEdge, b: GEdge) => byWeight(b, a) : byWeight);
+
+export function kruskalTrace(net: Network, maximum = false): KruskalRun {
+  const sorted = [...net.edges].sort(order(maximum));
   const entries: KruskalEntry[] = [];
   const tree: GEdge[] = [];
   let total = 0;
@@ -107,14 +110,14 @@ interface PrimRun {
   total: number;
 }
 
-export function primTrace(net: Network, start: string): PrimRun {
+export function primTrace(net: Network, start: string, maximum = false): PrimRun {
   const inTree = [start];
   const have = new Set(inTree);
   const entries: PrimEntry[] = [];
   const tree: GEdge[] = [];
   let total = 0;
   while (have.size < net.nodes.length) {
-    const candidates = net.edges.filter((e) => have.has(e.from) !== have.has(e.to)).sort(byWeight);
+    const candidates = net.edges.filter((e) => have.has(e.from) !== have.has(e.to)).sort(order(maximum));
     if (candidates.length === 0) throw new Error("primTrace: the network is not connected");
     const edge = candidates[0];
     const added = have.has(edge.from) ? edge.to : edge.from;

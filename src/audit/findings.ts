@@ -90,17 +90,17 @@ export const FINDINGS: Record<string, Finding[]> = {
   "minimum-spanning-tree/kruskal": [
     { check: "Maths accuracy", state: "pass", text: "An independent calculation agrees on the tree, the order of choosing and the total at both levels, for minimum and maximum trees." },
     { check: "Question variation", state: "pass", text: "A different network every time. Level 2 is set in context, half asking for a maximum tree." },
-    { check: "Coverage", state: "note", text: "Level 1 works through the algorithm on 5–6 nodes; Level 2 is practice on 8–9 nodes and gives only the order, total and tree. The exam follow-up of a changed link is not asked here." },
+    { check: "Coverage", state: "note", text: "Level 1 teaches the algorithm on 5–6 nodes; Level 2 is practice on 8–9 nodes, with the full working. The exam follow-up of a changed link is not asked here." },
   ],
   "minimum-spanning-tree/primNetwork": [
     { check: "Maths accuracy", state: "pass", text: "An independent calculation agrees on the tree, the order of choosing and the total at both levels, for minimum and maximum trees." },
     { check: "Question variation", state: "pass", text: "A different network every time. Level 2 is set in context, half asking for a maximum tree." },
-    { check: "Coverage", state: "note", text: "Level 1 works through the algorithm on 5–6 nodes; Level 2 is practice on 8–9 nodes and gives only the order, total and tree. Named algorithms appear only in older papers." },
+    { check: "Coverage", state: "note", text: "Level 1 teaches the algorithm on 5–6 nodes; Level 2 is practice on 8–9 nodes, with the full working. Named algorithms appear only in older papers." },
   ],
   "minimum-spanning-tree/primMatrix": [
     { check: "Maths accuracy", state: "pass", text: "An independent calculation agrees on the tree, the order of choosing and the total at both levels, for minimum and maximum trees." },
     { check: "Question variation", state: "pass", text: "A different network every time. Level 2 is set in context, half asking for a maximum tree." },
-    { check: "Coverage", state: "note", text: "Level 1 works through the algorithm on 5–6 nodes; Level 2 is practice on 8–9 nodes and gives only the order, total and tree. The table stands with the question." },
+    { check: "Coverage", state: "note", text: "Level 1 teaches the algorithm on 5–6 nodes; Level 2 is practice on 8–9 nodes, with the full working. The table stands with the question." },
   ],
   "minimum-spanning-tree/trees": [
     { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every verdict, tree and saving in 900 questions across every level and option (options changed one at a time)." },

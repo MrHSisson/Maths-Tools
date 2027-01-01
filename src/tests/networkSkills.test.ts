@@ -135,6 +135,15 @@ it("DB2 Level 2 asks for both minimum and maximum trees, and the total is the be
     let total=0;
     for(const e of sorted){const a=find(e.from),b=find(e.to); if(a!==b){group.set(a,b); total+=e.weight;}}
     expect(p.answer.value).toBe(total);
+    // the working chooses the same edges, in the same order, as the answer
+    for(const subTool of ["kruskal","primNetwork","primMatrix"]){
+      const q=generateFromSeed(seed,()=>__problem.generate(2,{subTool,options:{}}));
+      const steps=__problem.solve(q), last=steps[steps.length-1];
+      expect(steps.length).toBeGreaterThan(5);
+      expect(Object.keys(last.edgeOrder!).sort((a,b)=>+last.edgeOrder![a]- +last.edgeOrder![b])).toEqual(q.answer.edges);
+      expect(last.runningTotal).toBe(q.answer.value);
+      expect(last.phase).toBe(q.maximum?"Maximum spanning tree":"Minimum spanning tree");
+    }
     expect(p.prompt).toContain(p.maximum?"maximum spanning tree":"minimum spanning tree");
   }
   expect(seen.size).toBe(2);

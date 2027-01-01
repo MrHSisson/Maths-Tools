@@ -13,17 +13,17 @@ const sumText = (edges: GEdge[]) => `${edges.map((e) => e.weight).join(" + ")} =
 const idle = (net: Network): Record<string, EdgeState> => Object.fromEntries(net.edges.map((e) => [e.id, "idle" as EdgeState]));
 const orderBadges = (edges: GEdge[]): Record<string, string> => Object.fromEntries(edges.map((e, i) => [e.id, String(i + 1)]));
 
-function finalBeat(net: Network, tree: GEdge[], total: number, start?: string): SolveStep {
+function finalBeat(net: Network, tree: GEdge[], total: number, start?: string, maximum = false): SolveStep {
   const n = net.nodes.length;
   const states = idle(net);
   for (const e of tree) states[e.id] = "tree";
   const roles: Record<string, NodeRole> | undefined = start ? Object.fromEntries(net.nodes.map((v) => [v.id, "visited" as NodeRole])) : undefined;
   return {
     caption:
-      `${n - 1} edges join all ${n} vertices: a minimum spanning tree.\n` +
+      `${n - 1} edges join all ${n} vertices: a ${maximum ? "maximum" : "minimum"} spanning tree.\n` +
       `Order: ${tree.map(edgeName).join(", ")}\n` +
       `Total weight = ${sumText(tree)}`,
-    phase: "Minimum spanning tree",
+    phase: maximum ? "Maximum spanning tree" : "Minimum spanning tree",
     edgeStates: states,
     edgeOrder: orderBadges(tree),
     nodeRoles: roles,
@@ -33,8 +33,8 @@ function finalBeat(net: Network, tree: GEdge[], total: number, start?: string): 
 }
 
 // ── Kruskal ──────────────────────────────────────────────────────────────────
-export function solveKruskal(net: Network): SolveStep[] {
-  const run = kruskalTrace(net);
+export function solveKruskal(net: Network, maximum = false): SolveStep[] {
+  const run = kruskalTrace(net, maximum);
   const n = net.nodes.length;
   const steps: SolveStep[] = [];
   const done = new Map<string, "good" | "bad">();
@@ -46,7 +46,7 @@ export function solveKruskal(net: Network): SolveStep[] {
   const rejected = new Set<string>();
 
   steps.push({
-    caption: `Smallest edge first; add it unless it makes a cycle. Stop at ${n - 1} edges.`,
+    caption: `${maximum ? "Largest" : "Smallest"} edge first; add it unless it makes a cycle. Stop at ${n - 1} edges.`,
     phase: "Kruskal's algorithm",
     edgeStates: idle(net),
     list: listAt(),
@@ -95,15 +95,16 @@ export function solveKruskal(net: Network): SolveStep[] {
     }
   });
 
-  const fin = finalBeat(net, run.tree, run.total);
+  const fin = finalBeat(net, run.tree, run.total, undefined, maximum);
   fin.list = listAt();
   steps.push(fin);
   return steps;
 }
 
 // ── Prim on the network ──────────────────────────────────────────────────────
-export function solvePrimNetwork(net: Network, start: string): SolveStep[] {
-  const run = primTrace(net, start);
+export function solvePrimNetwork(net: Network, start: string, maximum = false): SolveStep[] {
+  const run = primTrace(net, start, maximum);
+  const best = maximum ? "largest" : "smallest", Best = maximum ? "Largest" : "Smallest";
   const n = net.nodes.length;
   const steps: SolveStep[] = [];
   const tree: GEdge[] = [];
@@ -111,7 +112,7 @@ export function solvePrimNetwork(net: Network, start: string): SolveStep[] {
     Object.fromEntries(inTree.map((v) => [v, (v === current ? "current" : "visited") as NodeRole]));
 
   steps.push({
-    caption: `Start at ${start}. Add the smallest edge from the tree to a new vertex, until all ${n} are in.`,
+    caption: `Start at ${start}. Add the ${best} edge from the tree to a new vertex, until all ${n} are in.`,
     phase: "Prim's algorithm",
     edgeStates: idle(net),
     nodeRoles: roles([start], start),
@@ -128,7 +129,7 @@ export function solvePrimNetwork(net: Network, start: string): SolveStep[] {
     states[e.id] = "tree";
     const others = en.candidates.slice(1);
     steps.push({
-      caption: others.length ? `Smallest on offer: ${label(e)} → ${en.added}.` : `Only ${label(e)} on offer → ${en.added}.`,
+      caption: others.length ? `${Best} on offer: ${label(e)} → ${en.added}.` : `Only ${label(e)} on offer → ${en.added}.`,
       phase: `Edge ${i + 1} of ${n - 1}`,
       edgeStates: states,
       edgeOrder: orderBadges(tree),
@@ -142,7 +143,7 @@ export function solvePrimNetwork(net: Network, start: string): SolveStep[] {
     });
   });
 
-  steps.push(finalBeat(net, run.tree, run.total, start));
+  steps.push(finalBeat(net, run.tree, run.total, start, maximum));
   return steps;
 }
 
@@ -150,8 +151,9 @@ export function solvePrimNetwork(net: Network, start: string): SolveStep[] {
 // The table is the question; the working numbers columns and crosses out rows as vertices join the tree. Two beats per
 // edge at Level 1: look down the numbered columns (candidates amber, smallest green), then cross out the new row and number its column.
 // With `merge` (Levels 2–3) the two are one beat.
-export function solvePrimMatrix(net: Network, start: string, merge = false): SolveStep[] {
-  const run = primTrace(net, start);
+export function solvePrimMatrix(net: Network, start: string, merge = false, maximum = false): SolveStep[] {
+  const run = primTrace(net, start, maximum);
+  const best = maximum ? "largest" : "smallest", Best = maximum ? "Largest" : "Smallest";
   const n = net.nodes.length;
   const steps: SolveStep[] = [];
   const tree: GEdge[] = [];
@@ -159,7 +161,7 @@ export function solvePrimMatrix(net: Network, start: string, merge = false): Sol
   const crossed: string[] = [start];
 
   steps.push({
-    caption: `Start at ${start}: write 1 above column ${start}, cross out row ${start}.\nRepeat: take the smallest entry in the numbered columns, ignoring crossed-out rows.`,
+    caption: `Start at ${start}: write 1 above column ${start}, cross out row ${start}.\nRepeat: take the ${best} entry in the numbered columns, ignoring crossed-out rows.`,
     phase: "Prim's algorithm on a table",
     edgeStates: idle(net),
     matrixOrder: { ...order },
@@ -186,7 +188,7 @@ export function solvePrimMatrix(net: Network, start: string, merge = false): Sol
       crossed.push(en.added);
       const states = { ...lookStates, [e.id]: "tree" as EdgeState };
       steps.push({
-        caption: `Smallest entry ${e.weight} (row ${en.added}, column ${en.from}): add ${edgeName(e)}.\nWrite ${i + 2} above column ${en.added}, cross out row ${en.added}.`,
+        caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}): add ${edgeName(e)}.\nWrite ${i + 2} above column ${en.added}, cross out row ${en.added}.`,
         phase: `Edge ${i + 1} of ${n - 1}`,
         edgeStates: states,
         matrixOrder: { ...order },
@@ -200,7 +202,7 @@ export function solvePrimMatrix(net: Network, start: string, merge = false): Sol
       return;
     }
     steps.push({
-      caption: `Smallest entry ${e.weight} (row ${en.added}, column ${en.from}).`,
+      caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}).`,
       phase: `Edge ${i + 1} of ${n - 1}`,
       lookUp: true,   // a phone turns from the table to the network between the two beats; a laptop shows one
       edgeStates: lookStates,
@@ -221,7 +223,7 @@ export function solvePrimMatrix(net: Network, start: string, merge = false): Sol
       caption: `Add ${edgeName(e)}: write ${i + 2} above column ${en.added}, cross out row ${en.added}.`,
       phase: `Edge ${i + 1} of ${n - 1}`,
       focus: "network",   // the smallest entry was found on the table; adding the edge is the tree growing, so the network is the large picture here
-      wide: { focus: "matrix", caption: `Smallest entry ${e.weight} (row ${en.added}, column ${en.from}): add ${edgeName(e)}.\nWrite ${i + 2} above column ${en.added}, cross out row ${en.added}.` },
+      wide: { focus: "matrix", caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}): add ${edgeName(e)}.\nWrite ${i + 2} above column ${en.added}, cross out row ${en.added}.` },
       edgeStates: doneStates,
       matrixOrder: { ...order },
       matrixCrossed: [...crossed],
@@ -233,7 +235,7 @@ export function solvePrimMatrix(net: Network, start: string, merge = false): Sol
     });
   });
 
-  steps.push(finalBeat(net, run.tree, run.total, start));
+  steps.push(finalBeat(net, run.tree, run.total, start, maximum));
   return steps;
 }
 

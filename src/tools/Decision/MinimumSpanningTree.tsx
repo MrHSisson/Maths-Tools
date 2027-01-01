@@ -97,32 +97,13 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
     matrixByQuestion: table,
     writeRoom: table && lv === 1,
   };
-  if (lv === 1) return problem;
-
-  // practice: the answer on the picture, without the working
-  const numbered = Object.fromEntries((kind === "kruskal" ? [] : [start, ...primTrace(flipped(network, maximum), start).entries.map((x) => x.added)]).map((v, i) => [v, String(i + 1)]));
-  problem.teachingSteps = [{
-    phase: maximum ? "Maximum spanning tree" : "Minimum spanning tree",
-    runningTotal: total,
-    totalLabel: "Weight",
-    caption: `${maximum ? "Take the largest weight at each choice.\n" : ""}Order: ${order}\nTotal weight = ${tree.map((e) => e.weight).join(" + ")} = ${total}${unit}`,
-    edgeStates: Object.fromEntries(network.edges.map((e) => [e.id, tree.some((t) => t.id === e.id) ? "tree" as const : "idle" as const])),
-    edgeOrder: Object.fromEntries(tree.map((e, i) => [e.id, String(i + 1)])),
-    ...(table ? {
-      matrixOrder: numbered,
-      matrixCells: tree.flatMap((e) => [{ r: e.from, c: e.to, state: "highlight" as const }, { r: e.to, c: e.from, state: "highlight" as const }]),
-      focus: "network" as const,
-    } : {}),
-  }];
   return problem;
 }
-/** the network with the weights it had before a maximum question turned them round, for tracing the order */
-const flipped = (net: ReturnType<typeof netOf>, maximum: boolean) => (maximum ? { ...net, edges: net.edges.map((e) => ({ ...e, weight: FLIP - e.weight })) } : net);
 
 function solve(p: DecisionProblem): SolveStep[] {
   if (p.teachingSteps) return p.teachingSteps;
-  return p.kind === "primMatrix" ? solvePrimMatrix(netOf(p), p.start!, (p.level ?? 1) > 1)
-    : p.kind === "primNetwork" ? solvePrimNetwork(netOf(p), p.start!) : solveKruskal(netOf(p));
+  return p.kind === "primMatrix" ? solvePrimMatrix(netOf(p), p.start!, (p.level ?? 1) > 1, p.maximum)
+    : p.kind === "primNetwork" ? solvePrimNetwork(netOf(p), p.start!, p.maximum) : solveKruskal(netOf(p), p.maximum);
 }
 
 const LEGEND: LegendItem[] = [
