@@ -16,7 +16,7 @@ Rows: 1.
 
 ## Histograms and frequency density
 
-Rows: 7.
+Rows: 12.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
@@ -27,6 +27,11 @@ Rows: 7.
 | H DP9 | H p24 | The worked modal class | Did the histogram need drawing | Discussion point | - | GCSE (J) | No: the densities decide it |
 | H Ex15.4 Q8 | H p30 | A large data set of the reader's choice | Effect of class width on histograms; too many or too few classes | Technology | Open | GCSE (J) | Open |
 | H Ex15.6 Q6(ii) | H p42 | The same | Number with weights between 50 and 80 kg | Area of three bars | Frequency from density | GCSE (J) | About 1480 |
+| HR R.1 Q6(i) | HR p10 | Histogram of pregnancy lengths with classes from 1 to 20 days wide, axis "births per day" | Show it covers 200 women | - | Sum of areas | GCSE (J) | 24 + 50 + 27 + 6 + 7 + 10 + 10 + 10 + 9 + 7 + 5 + 4 + 4 + 12 + 15 = 200 |
+| HR R.1 Q6(ii)(a) | HR p10 | The same; due date 280 days | Percentage born on the due date | Read a one-day bar | Which side of 280 the day lies is not stated | GCSE (J) | 4.5% reading 280 to 281 (9 births); 5% if 279 to 280 is meant (HR-D7) |
+| HR R.1 Q6(ii)(b) | HR p10 | The same; pre-term is before 260 days | Percentage pre-term | - | Whole class | GCSE (J) | 12% (24 births) |
+| HR R.1 Q6(ii)(c) | HR p10 | The same; post-term is after 287 days | Percentage post-term | Part of a class | Split a bar | GCSE (J) | About 11% (22.2 births reading from 287) |
+| HR R.1 Q6(iv) | HR p10 | The same | How "births per day" matches frequency density | Explain | Units | GCSE (J) | Frequency divided by class width in days |
 
 ## Cumulative frequency, quartiles, percentiles and box plots
 
@@ -52,7 +57,7 @@ Rows: 15.
 
 ## Reading, choosing, comparing and criticising diagrams
 
-Rows: 33.
+Rows: 41.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
@@ -89,10 +94,18 @@ Rows: 33.
 | H Ex15.4 Q5(ii) | H p29 | Histogram of birth weights, classes of 0.2 kg from 2.1 to 4.1 | Which features support three possible actions | - | Shape read for decisions | GCSE (J) | Most near 3.1 to 3.3 kg (carry on); a heavy peak 3.7 to 3.9 (induce overdue); a light peak 2.3 to 2.5 (at-risk clinic). The frequency density unit is not given |
 | H Ex15.4 Q6F | H p29 | The same | True, false or uncertain: a frequency chart or histogram could show the data | Give a reason | - | GCSE (J) | True |
 | H Ex15.6 Q5(i) | H p41 | 11 exam marks | Show them on a number line | - | - | GCSE (J) | 35, 49, 50, 52, 55, 58, 58, 61, 61, 63, 96 |
+| HR DP2 | HR p5 | A frequency chart and a histogram of the same bird song durations (31 passages) | What is the same and what differs | Discussion | Last five classes merged in the histogram | GCSE (J) | Same shape up to 50 s and area total; the chart has height = frequency in ten equal classes, the histogram has area = frequency with 50 to 100 s merged at density 0.04 |
+| HR R.1 Q1 | HR p8 | Four diagrams of 40 bats: pictogram, dot plot, pie chart, bar chart | Which one is wrong | One of four is wrong | Read and compare | GCSE (J) | The pie chart: it shows pipistrelles as about 55% of the circle (25 bats) instead of 50% |
+| HR R.1 Q2(i) | HR p8 | Back-to-back stem-and-leaf of GDP per person, 32 western and 17 eastern European countries, thousand dollars | The main point shown | Stem-and-leaf not in the AQA course | - | GCSE (J) | Western figures are much higher with no overlap above 29 |
+| HR R.1 Q4(i) | HR p9 | Gold medals per country in 2016: frequency table, 207 countries, sd 4.79 given | Describe the distribution | - | Extreme skew | GCSE (J) | Very strong positive skew: 148 have none, a few have many |
+| HR R.1 Q4(iii) | HR p9 | The same | Why a box plot is unsuitable | Explain | Median equals LQ and least | GCSE (J) | Box squashed from 0 to 1 with a very long whisker; shows almost nothing |
+| HR R.1 Q4(iv) | HR p9 | The same | Other displays and their problems | Open | Choice of diagram | GCSE (J) | Vertical line chart: 0 dwarfs the rest and the gaps to 46 are long; grouping loses detail |
+| HR R.1 Q6(iii) | HR p10 | The same | Describe the distribution and why the context gives it | - | Skew | GCSE (J) | Peak 277 to 280 with a longer tail to the left: babies come early more often than very late, which is induced |
+| HR T5 | HR p13 | Passenger counts on four stages over ten weekdays, after cleaning | Present the data helpfully for decision makers, with diagrams | Open; cleaning is recorded in K-sampling (HR T3) | Choice of display | GCSE (J) | For example box plots or a multiple line chart by stage, with the 200 and 258 seat lines marked; only C to D goes over 200 |
 
 ## Averages, range and quartiles from listed data or totals
 
-Rows: 12.
+Rows: 18.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
@@ -108,10 +121,16 @@ Rows: 12.
 | H Ex15.3 Q11 | H p19 | Cycling data set, ages | Mean, median and mode; which describes best | Technology; data set; clean first | Calculator statistics | AS | Without the 138: 29.7, 22, 9 (91 ages); with it mean 30.9. Median best for a skewed set |
 | H Ex15.4 Q6B | H p29 | The same | True, false or uncertain: the mode is 110 | Give a reason | Mode of plotted values | GCSE (J) | True of the plotted values (26 dots at 110) |
 | H Ex15.4 Q6C | H p29 | The same | True, false or uncertain: the median is at least 100 | Give a reason | 95th of 189 dots; rounding | GCSE (J) | The 95th plotted value is 100: true as plotted, uncertain if values were rounded (J). 189 dots counted |
+| HR R.1 Q2(ii) | HR p8 | The same | Mode of each region | - | Repeated leaves | GCSE (J) | Western 41 000, eastern 8 000 |
+| HR R.1 Q2(v) | HR p8 | The same | Compare the medians | - | Two medians | GCSE (J) | West 39 000, east 16 000 |
+| HR R.1 Q2(vi)(a) | HR p9 | Western mean given as 40 875 | Eastern mean | - | Mean from a stem diagram | GCSE (J) | About 15 900 (15 941). Western value confirmed |
+| HR R.1 Q2(vii) | HR p9 | UK figure 37 300 | Rank among the European countries | Values shown to the nearest thousand | Read a rank | GCSE (J) | 18 plotted values exceed 37 000, and two are 37 000: 19th (19th or 20th from the diagram alone) |
+| HR R.1 Q5A | HR p9 | The same table | True, false or uncertain: over half the gold medals went to four countries | Give a reason | Sum fx | GCSE (J) | False: 118 of 309 (38%) |
+| HR R.1 Q5F | HR p9 | The same | True, false or uncertain: mode and midrange are both 0 | Give a reason | Midrange | GCSE (J) | False: mode 0, midrange 23 |
 
 ## Standard deviation and variance from data or summaries
 
-Rows: 11.
+Rows: 18.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
@@ -126,10 +145,17 @@ Rows: 11.
 | H Ex15.6 Q5(ii) | H p41 | The same | Mean and standard deviation | - | Calculator statistics | AS | 58.0; s = 14.85 (14.16 with n) |
 | H Ex15.6 Q6(iii) | H p42 | Mean 81.7, sd 15.7 | The weights 2 sd above and below the mean | - | - | AS | 50.3 and 113.1 kg |
 | H Ex15.6 Q9 | H p43 | Cycling data set, ages | Mean and sd; compare with median and semi-interquartile range | Technology; data set; clean first | Calculator statistics | AS | Mean 29.7, sd 20.3 (n - 1); median 22, SIQR 16 (91 ages, 138 removed) |
+| HR ER1a | HR p6-7 | Ten competition marks of two dancers: 4,3,6,8,5,6,3,9,6,10 and 6,6,6,5,5,7,6,5,6,8 | Which should be chosen (worked: means, deviations, mean absolute deviation, mean squared deviation) | Worked example R.1 | Equal means, different spread | AS | Means 6; MAD 1.8 and 0.6; msd 5.2, rmsd 2.28. Worked values right; the later line quotes Sxx = 26, variance 2.89, s = 1.70 where it should be 52, 5.78, 2.40 (HR-D1) |
+| HR ER1b | HR p6 | The second dancer's marks | Check the mean absolute deviation | "Check for yourself" | - | AS | 0.6. Right |
+| HR ER1c | HR p7 | The same | Root mean squared deviation | "Find for yourself" | - | AS | sqrt(0.8) = 0.894 |
+| HR DP3 | HR p7 | The same | Variance and standard deviation (divisor n - 1) | Discussion point | Sample divisor | AS | Sxx = 8: s^2 = 0.889, s = 0.943 |
+| HR TECH1 | HR p7 | A calculator with statistics functions | Check whether it gives the n or n - 1 standard deviation | Technology prompt | Calculator statistics | AS | Open: check with a small data set |
+| HR R.1 Q7(i) | HR p10 | n = 207, sum x = 309, sum x^2 = 5183 | Standard deviation | Summary statistics | Calculator statistics | AS | 4.79 with n - 1 (4.78 with n) |
+| HR R.1 Q7(iii) | HR p10 | The same | When to prefer one form | - | - | AS | Sum of squares form for summaries or an awkward mean |
 
 ## Averages and spread from frequency tables and grouped data
 
-Rows: 25.
+Rows: 29.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
@@ -158,10 +184,14 @@ Rows: 25.
 | H Ex15.6 Q3(i) | H p41 | Frequency chart of 100 wire length errors: 6, 12, 58, 17, 7 in classes of 2 mm from -5 to 5 | Estimate the mean error | Read the chart | Negative mid-values | GCSE (J) | 0.14 mm |
 | H Ex15.6 Q3(ii) | H p41 | The same | Estimate the standard deviation | - | Calculator statistics | AS | 1.80 mm (n - 1); 1.79 with n |
 | H Ex15.6 Q3(iii) | H p41 | Raw data mean 0.09 and standard deviation 1.99 | Why the estimates differ | Explain | Grouping loses information | AS | Values in a class are taken at its mid-value |
+| HR R.1 Q2(iii) | HR p8 | The same | Modal groups: west, east, all Europe | Stems as classes | A tie | GCSE (J) | West: 30-39 and 40-49 tie (9 each); east and whole: 20-29 |
+| HR R.1 Q4(ii) | HR p9 | The same | Median and quartiles | - | From a frequency table | GCSE (J) | Median 0, LQ 0, UQ 1 |
+| HR R.1 Q5B | HR p9 | The same | True, false or uncertain: the mean is 1.5 to 1 d.p. | Give a reason | - | GCSE (J) | True: 309/207 = 1.49 |
+| HR R.1 Q5C | HR p9 | The same | True, false or uncertain: over 80% of countries won fewer than the mean | Give a reason | - | GCSE (J) | True: 169/207 = 81.6% |
 
 ## Unknowns, changed or combined data, coding and proof
 
-Rows: 6.
+Rows: 9.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
@@ -171,6 +201,9 @@ Rows: 6.
 | H Ex15.6 Q7(ii) | H p42 | The same, with the n - 1 formula | Sum of squares | Formula given | Reverse from the sd | AS | 33 819 (33 819.03) |
 | H Ex15.6 Q7(iii) | H p42 | A second set: n 81, mean 15.214, s 3.841 | n, sum x and sum x^2 combined | Raw data gone | Combining two data sets | AS | n = 202, sum x = 3196.29, sum x^2 = 53 748 |
 | H Ex15.6 Q7(iv) | H p42 | The same | Mean and sd of the combined set | - | - | AS | 15.82 g; s = 3.97 g |
+| HR R.1 Q3(i) | HR p9 | Sunflower heights: mean 162.3 cm, sd 15.2 cm | Mean and sd in metres | - | Scaling | AS | 1.623 m, 0.152 m |
+| HR R.1 Q3(ii) | HR p9 | Soup temperatures: mean 89 °F, sd 1.1 °F, conversion formula | Mean and sd in °C | Formula given | Shift and scale | AS | 31.7 °C and 0.61 °C (89 °F is far too cool for served soup, HR-D6) |
+| HR R.1 Q7(ii) | HR p10 | The two forms of Sxx | Show they are equal | Proof | Proof | AS | Expand and use sum x = n mean |
 
 ## Scatter diagrams, correlation and regression lines
 
@@ -202,7 +235,7 @@ Rows: 21.
 
 ## Outliers and cleaning data
 
-Rows: 9.
+Rows: 10.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
@@ -215,6 +248,7 @@ Rows: 9.
 | H Ex15.6 Q5(iv) | H p41 | The same | Three explanations, each with accept or reject | Open | Decide whether to clean | AS | For example a fluent speaker (keep, or treat apart), a recording error (correct), a mark from another test (reject) |
 | H Ex15.6 Q6(iv) | H p42 | The same histogram | Estimate the number of outliers | Parts of bars | Area in the tails | AS (J) | About 170 (about 45 below, 125 above) |
 | H Ex15.6 Q6(v) | H p42 | The same | Are outliers equally heavy and light; evidence | Without more calculation | Skew | AS | No: far more heavy ones; long upper tail on the histogram and box plot |
+| HR R.1 Q5E | HR p9 | The same | True, false or uncertain: seven countries are outliers by the 2 sd rule | Give a reason | Upper tail only | AS | True: limit 1.49 + 9.58 = 11.07; seven countries won 12 or more |
 
 ## Types of data, terms and definitions
 
@@ -235,7 +269,7 @@ Rows: 10.
 
 ## Investigations, sources and conclusions from data
 
-Rows: 33.
+Rows: 37.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
@@ -272,3 +306,7 @@ Rows: 33.
 | H E15.5(ii) | H p39-40 | The same | What the inspector should report | Worked example | Bimodal shape | AS | Two clusters and a large spread: something is wrong in production, to be investigated |
 | H Ex15.6 Q8 | H p42 | Rule of thumb for a Normal distribution: 68%, 95%, 99.75% within 1, 2, 3 sd | Check it on the male patient data | Read areas | Model against data | AS | About 69%, 95% and 99%: close for 1 and 2 sd, a longer tail at 3. The 99.75% should be about 99.7% (H-D15) |
 | H Ex15.6 Q10 | H p43 | A large data set of the reader's choice, a roughly symmetrical variable | Check the 68-95-99.75 figures | Technology | Open | AS | Open |
+| HR R.1 Q2(iv) | HR p8 | The same | Mode or modal group more representative | Judgement | - | GCSE (J) | Modal group |
+| HR R.1 Q2(vi)(b) | HR p9 | The same | Why these are not mean GDP per person; which means would be | Explain | Weighting by population | GCSE (J) | Each country counts once; weight by population |
+| HR R.1 Q5D | HR p9 | The same | True, false or uncertain: the smaller countries won none | Give a reason | No size data | GCSE (J) | Uncertain |
+| HR R.1 Q9 | HR p10 | Cycling data set, 13 fields | Which fields suit an average, and which average | Technology; data set | Type of data decides | AS | Age (median), distance (median), nights (median or mode; the mean is pulled by 40), time of day (mode or median), day and month (mode); names, cause, injuries and officer number no average |
