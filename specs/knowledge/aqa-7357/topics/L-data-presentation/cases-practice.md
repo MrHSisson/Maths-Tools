@@ -70,7 +70,7 @@ Rows: 8.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| PQ Q6 | PQ p2 | Scatter diagram of 16 points in two clusters | Describe the correlation and explain | 2 marks | Two groups inside one data set | AS | Two separate clusters with little correlation inside either (r about 0.0 and 0.5), although all points together give r about 0.85. Printed "no correlation" is a judgement about the groups; "positive overall" should be discussed (J) |
+| PQ Q6 | PQ p2 | Scatter diagram of 16 points in two clusters | Describe the correlation and explain | 2 marks | Two groups inside one data set | AS | Two separate clusters with little correlation inside either (r about 0.0 and 0.5), although all points together give r about 0.85. Printed "no correlation" is a judgement about the groups; "positive overall" should be discussed (J). The mark tag is printed twice (PQ-D11) |
 | PQ Q8(i) | PQ p3 | Scatter of left-hand against right-hand reaction scores, 20 people | Describe the correlation | 1 mark | - | GCSE (J) | Positive (r about 0.78). Printed right |
 | PQ Q8(ii) | PQ p3 | The same; a right-hand score of 4 | Estimate the left-hand score and comment on reliability | 2 marks | Interpolation | GCSE (J) | About 4.5 (least squares 4.45); within the data but the scatter is wide. Printed 4 plus or minus 1 agrees |
 | PQ Q17(i) | PQ p6 | Scatter of salary at 25 against height at 16, 20 people (19 points visible) | Describe the correlation | 1 mark | Broken axes | GCSE (J) | Positive (r about 0.66). Printed right |

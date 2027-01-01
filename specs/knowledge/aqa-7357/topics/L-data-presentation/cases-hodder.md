@@ -21,7 +21,7 @@ Rows: 12.
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
 | H T6 | H p20 | Lengths of 61 reigns in seven equal classes | Frequency chart (worked in the text) | Text illustration | Equal widths, so height can be frequency | GCSE (J) | 22, 16, 11, 7, 1, 3, 1: chart matches the table |
-| H E15.2 | H p21-22 | Heights of 80 bean plants in classes of width 4, 2 (seven of them) and 3 | Draw a histogram | Worked example | Three widths | GCSE (J) | Densities 0.25, 1.5, 3.5, 5.5, 9.5, 7, 6.5, 4.5, 1 per cm: table right |
+| H E15.2 | H p21-22 | Heights of 80 bean plants in classes of width 4, 2 (seven of them) and 3 | Draw a histogram | Worked example | Three widths | GCSE (J) | Densities 0.25, 1.5, 3.5, 5.5, 9.5, 7, 6.5, 4.5, 1 per cm: table right. The drawn axis jumps from 0 to 7.5 with no break mark (H-D19) |
 | H T7 | H p22 | The bean histogram | Check that each bar's area is its frequency | "Check the others yourself" | Area as frequency | GCSE (J) | Yes: for example 2 x 5.5 = 11 |
 | H E15.3(ii) | H p23-24 | The same | Find the modal class | Worked example | Highest density, not highest frequency | GCSE (J) | 30 to 60 s. Conclusion right, but the densities of the last three classes are printed 0.13, 0.07, 0.02 instead of 0.067, 0.02, 0.002, and the histogram is drawn from them (H-D7) |
 | H DP9 | H p24 | The worked modal class | Did the histogram need drawing | Discussion point | - | GCSE (J) | No: the densities decide it |
@@ -134,21 +134,21 @@ Rows: 18.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| H T10 | H p37-39 | Goals in 10 matches by two strikers: 0,0,0,3,0,1,0,0,1,5 and 2,1,1,0,0,2,1,0,1,2 | Deviations, mean absolute deviation, mean squared deviation (worked in the text) | Text illustration | Builds standard deviation | AS | Means 1; first player: MAD 1.2, msd 2.6, rmsd 1.61. Right |
-| H T11a | H p38 | The second striker's goals | Check the mean absolute deviation | "Check for yourself" | - | AS | 6/10 = 0.6. Right |
-| H T11b | H p38 | The same | Root mean squared deviation | "Find for yourself" | - | AS | sqrt(0.6) = 0.775 |
+| H T10 | H p37-39 | Goals in 10 matches by two strikers: 0,0,0,3,0,1,0,0,1,5 and 2,1,1,0,0,2,1,0,1,2 | Deviations, mean absolute deviation, mean squared deviation (worked in the text) | Text illustration; calculator statistics | Builds standard deviation | AS | Means 1; first player: MAD 1.2, msd 2.6, rmsd 1.61. Right; one sentence repeats the word item (H-D18) |
+| H T11a | H p38 | The second striker's goals | Check the mean absolute deviation | "Check for yourself"; calculator statistics | - | AS | 6/10 = 0.6. Right |
+| H T11b | H p38 | The same | Root mean squared deviation | "Find for yourself"; calculator statistics | - | AS | sqrt(0.6) = 0.775 |
 | H DP12b | H p38 | The same | When one form is better than the other | Discussion point | - | AS | Sum of squares form when the mean is not exact or only summaries are given; deviation form for small sets with a whole mean |
-| H A15.2 | H p39 | The second striker's goals | Variance and standard deviation (divisor n - 1) | Activity | Sample divisor | AS | 6/9 = 0.667; s = 0.816 |
+| H A15.2 | H p39 | The second striker's goals | Variance and standard deviation (divisor n - 1) | Activity; calculator statistics | Sample divisor | AS | 6/9 = 0.667; s = 0.816 |
 | H DP13 | H p40 | Standard deviation | Can it be negative | Discussion point | - | AS | No: it is a positive square root; zero only when all values are equal |
 | H Ex15.6 Q1 | H p41 | Calculator values of root mean squared deviation and standard deviation | Which is larger and how do you know | - | Calculator statistics; n against n - 1 | AS | The standard deviation (divisor n - 1) is larger, unless all values are equal |
 | H Ex15.6 Q2 | H p41 | Four expressions | Which does not give Sxx | Multiple choice | Formula recall | AS | D (sum of x^2 minus mean^2) |
 | H Ex15.6 Q5(ii) | H p41 | The same | Mean and standard deviation | - | Calculator statistics | AS | 58.0; s = 14.85 (14.16 with n) |
 | H Ex15.6 Q6(iii) | H p42 | Mean 81.7, sd 15.7 | The weights 2 sd above and below the mean | - | - | AS | 50.3 and 113.1 kg |
 | H Ex15.6 Q9 | H p43 | Cycling data set, ages | Mean and sd; compare with median and semi-interquartile range | Technology; data set; clean first | Calculator statistics | AS | Mean 29.7, sd 20.3 (n - 1); median 22, SIQR 16 (91 ages, 138 removed) |
-| HR ER1a | HR p6-7 | Ten competition marks of two dancers: 4,3,6,8,5,6,3,9,6,10 and 6,6,6,5,5,7,6,5,6,8 | Which should be chosen (worked: means, deviations, mean absolute deviation, mean squared deviation) | Worked example R.1 | Equal means, different spread | AS | Means 6; MAD 1.8 and 0.6; msd 5.2, rmsd 2.28. Worked values right; the later line quotes Sxx = 26, variance 2.89, s = 1.70 where it should be 52, 5.78, 2.40 (HR-D1) |
-| HR ER1b | HR p6 | The second dancer's marks | Check the mean absolute deviation | "Check for yourself" | - | AS | 0.6. Right |
-| HR ER1c | HR p7 | The same | Root mean squared deviation | "Find for yourself" | - | AS | sqrt(0.8) = 0.894 |
-| HR DP3 | HR p7 | The same | Variance and standard deviation (divisor n - 1) | Discussion point | Sample divisor | AS | Sxx = 8: s^2 = 0.889, s = 0.943 |
+| HR ER1a | HR p6-7 | Ten competition marks of two dancers: 4,3,6,8,5,6,3,9,6,10 and 6,6,6,5,5,7,6,5,6,8 | Which should be chosen (worked: means, deviations, mean absolute deviation, mean squared deviation) | Worked example R.1; calculator statistics | Equal means, different spread | AS | Means 6; MAD 1.8 and 0.6; msd 5.2, rmsd 2.28. Worked values right; the later line quotes Sxx = 26, variance 2.89, s = 1.70 where it should be 52, 5.78, 2.40 (HR-D1) |
+| HR ER1b | HR p6 | The second dancer's marks | Check the mean absolute deviation | "Check for yourself"; calculator statistics | - | AS | 0.6. Right |
+| HR ER1c | HR p7 | The same | Root mean squared deviation | "Find for yourself"; calculator statistics | - | AS | sqrt(0.8) = 0.894 |
+| HR DP3 | HR p7 | The same | Variance and standard deviation (divisor n - 1) | Discussion point; calculator statistics | Sample divisor | AS | Sxx = 8: s^2 = 0.889, s = 0.943 |
 | HR TECH1 | HR p7 | A calculator with statistics functions | Check whether it gives the n or n - 1 standard deviation | Technology prompt | Calculator statistics | AS | Open: check with a small data set |
 | HR R.1 Q7(i) | HR p10 | n = 207, sum x = 309, sum x^2 = 5183 | Standard deviation | Summary statistics | Calculator statistics | AS | 4.79 with n - 1 (4.78 with n) |
 | HR R.1 Q7(iii) | HR p10 | The same | When to prefer one form | - | - | AS | Sum of squares form for summaries or an awkward mean |
@@ -159,7 +159,7 @@ Rows: 29.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| H T4 | H p12-14 | Scores of the 64 matches of the 2014 World Cup | Frequency table, mean and median goals per team (worked in the text) | Text illustration | Mean and median from a frequency table | GCSE (J) | 128 scores, 175 goals, mean 1.37, median 1: arithmetic right. One semi-final score appears wrong (H-D4, J) and Figure 15.20 says group stage only (H-D3) |
+| H T4 | H p12-14 | Scores of the 64 matches of the 2014 World Cup | Frequency table, mean and median goals per team (worked in the text) | Text illustration; calculator statistics | Mean and median from a frequency table | GCSE (J) | 128 scores, 175 goals, mean 1.37, median 1: arithmetic right. One semi-final score appears wrong (H-D4, J) and Figure 15.20 says group stage only (H-D3) |
 | H A15.1 | H p13 | The table of match scores | Complete the tally and frequency column | Activity | From raw scores | GCSE (J) | 0 to 7 goals: 36, 44, 27, 12, 6, 2, 0, 1 |
 | H DP6 | H p15 | The ranked frequency table used for the median | Did it need to be upside down; does it matter which end is rank 1 | Discussion point | - | GCSE (J) | No: the median is the same counted from either end |
 | H T5 | H p15-16 | Stem-and-leaf of 80 aptitude scores | Group into classes and draw a bar chart (worked in the text) | Text illustration | Grouped discrete data | GCSE (J) | Frequencies 1, 2, 4, 7, 14, 15, 17, 13, 5, 2 total 80: table and chart right |
@@ -169,24 +169,24 @@ Rows: 29.
 | H Ex15.3 Q1 | H p17 | Grouped against ungrouped data | Benefits of not grouping | - | - | GCSE (J) | Exact values and statistics are kept |
 | H Ex15.3 Q4(i) | H p17 | Vertical line chart of wickets per match: 2, 5, 0, 5, 7, 5, 2 for 0 to 6 | Make the frequency table | - | Read back from the chart | GCSE (J) | n = 26 with frequencies as listed |
 | H Ex15.3 Q4(ii) | H p17 | The same | Mode and mean | - | Calculator statistics | GCSE (J) | Mode 4, mean 85/26 = 3.27 |
-| H Ex15.3 Q7(i)(b) | H p18 | The same | Mean weighted by population | - | Weighted mean | GCSE (J) | About 6960 US dollars |
-| H Ex15.3 Q8 | H p18 | Advert says average pay nearly £11; rates: 1 at £27, 2 at £19.50, 5 at £14.50, 15 at £7.50 an hour | Weighted mean; is the claim fair; a fairer description | - | Mean against median and mode | GCSE (J) | Mean £10.91, so literally right; median and mode are £7.50, fairer |
+| H Ex15.3 Q7(i)(b) | H p18 | The same | Mean weighted by population | Calculator statistics | Weighted mean | GCSE (J) | About 6960 US dollars |
+| H Ex15.3 Q8 | H p18 | Advert says average pay nearly £11; rates: 1 at £27, 2 at £19.50, 5 at £14.50, 15 at £7.50 an hour | Weighted mean; is the claim fair; a fairer description | Calculator statistics | Mean against median and mode | GCSE (J) | Mean £10.91, so literally right; median and mode are £7.50, fairer |
 | H Ex15.3 Q9(i) | H p18 | Deaths by horse kick per corps per year, 20 years: 0:144, 1:91, 2:32, 3:11, 4:2 | How many corps | - | Corps-years divided by years | GCSE (J) | 280 corps-years over 20 years: 14 |
 | H Ex15.3 Q9(ii) | H p19 | The same | Number of deaths | - | Sum of fx | GCSE (J) | 196 |
 | H Ex15.3 Q9(iii) | H p19 | The same | Mean deaths per corps per year | - | - | GCSE (J) | 0.70 |
-| H Ex15.3 Q10C | H p19 | The same | True, false or uncertain: mean 2.97 eggs a day | Give a reason | Mean from a four-column table | GCSE (J) | True: 1085/365 = 2.97 |
-| H E15.3(i) | H p23 | 79 phone call lengths in unequal classes 0 to 1000 s | Estimate the mean | Worked example | Mid-values | GCSE (J) | 9235/79 = 117 s. Right |
+| H Ex15.3 Q10C | H p19 | The same | True, false or uncertain: mean 2.97 eggs a day | Give a reason; calculator statistics | Mean from a four-column table | GCSE (J) | True: 1085/365 = 2.97 |
+| H E15.3(i) | H p23 | 79 phone call lengths in unequal classes 0 to 1000 s | Estimate the mean | Worked example; calculator statistics | Mid-values | GCSE (J) | 9235/79 = 117 s. Right |
 | H E15.4(i) | H p24-25 | Tomato masses with classes written 57-59, 59-61 | What is wrong with the classes | Worked example | Overlapping boundaries | GCSE (J) | 59 fits two classes. Right |
 | H E15.4(ii) | H p24-25 | Masses to the nearest gram, classes 57 < m <= 59 and so on | Mid-value of the first class | Worked example | Rounding moves the class boundaries | GCSE (J) | Boundaries 57.5 and 59.5, mid-value 58.5. Right |
-| H E15.4(iii) | H p24-25 | Six classes with frequencies 4, 11, 19, 8, 5, 1 as stated | Estimate the mean | Worked example | - | GCSE (J) | As stated: 3004/48 = 62.6 g. The solution uses a last frequency of 3 (3141/50 = 62.82); both round to 63 g (H-D8) |
+| H E15.4(iii) | H p24-25 | Six classes with frequencies 4, 11, 19, 8, 5, 1 as stated | Estimate the mean | Worked example; calculator statistics | - | GCSE (J) | As stated: 3004/48 = 62.6 g. The solution uses a last frequency of 3 (3141/50 = 62.82); both round to 63 g (H-D8) |
 | H Ex15.4 Q4(i) | H p28 | Masses of 270 oranges in unequal classes 60-100 to 160-220 g | Estimate the mean | - | Calculator statistics | GCSE (J) | 133.4 g |
 | H E15.5(i) | H p39-40 | 80 light bulb lifetimes in classes of width 100 h from 200 to 800 | Estimate mean and standard deviation | Worked example; divisor n - 1 | Calculator statistics | AS | Mean 481.25; Sxx 2 811 875; s = 188.7. Right (printed 481 and 189) |
-| H Ex15.6 Q3(i) | H p41 | Frequency chart of 100 wire length errors: 6, 12, 58, 17, 7 in classes of 2 mm from -5 to 5 | Estimate the mean error | Read the chart | Negative mid-values | GCSE (J) | 0.14 mm |
+| H Ex15.6 Q3(i) | H p41 | Frequency chart of 100 wire length errors: 6, 12, 58, 17, 7 in classes of 2 mm from -5 to 5 | Estimate the mean error | Read the chart; calculator statistics | Negative mid-values | GCSE (J) | 0.14 mm. The chart's horizontal axis runs 0, -5, -3 with no break mark (H-D19) |
 | H Ex15.6 Q3(ii) | H p41 | The same | Estimate the standard deviation | - | Calculator statistics | AS | 1.80 mm (n - 1); 1.79 with n |
 | H Ex15.6 Q3(iii) | H p41 | Raw data mean 0.09 and standard deviation 1.99 | Why the estimates differ | Explain | Grouping loses information | AS | Values in a class are taken at its mid-value |
 | HR R.1 Q2(iii) | HR p8 | The same | Modal groups: west, east, all Europe | Stems as classes | A tie | GCSE (J) | West: 30-39 and 40-49 tie (9 each); east and whole: 20-29 |
 | HR R.1 Q4(ii) | HR p9 | The same | Median and quartiles | - | From a frequency table | GCSE (J) | Median 0, LQ 0, UQ 1 |
-| HR R.1 Q5B | HR p9 | The same | True, false or uncertain: the mean is 1.5 to 1 d.p. | Give a reason | - | GCSE (J) | True: 309/207 = 1.49 |
+| HR R.1 Q5B | HR p9 | The same | True, false or uncertain: the mean is 1.5 to 1 d.p. | Give a reason; calculator statistics | - | GCSE (J) | True: 309/207 = 1.49 |
 | HR R.1 Q5C | HR p9 | The same | True, false or uncertain: over 80% of countries won fewer than the mean | Give a reason | - | GCSE (J) | True: 169/207 = 81.6% |
 
 ## Unknowns, changed or combined data, coding and proof
@@ -244,11 +244,11 @@ Rows: 10.
 | H Ex15.5 Q4(iii) | H p35 | A bird of wingspan 126 mm and mass 72 g | What can be said | - | Point outside the cloud | AS | Lighter than any bird plotted (least about 81 g): possibly ill or starved |
 | H Ex15.5 Q5(iii) | H p35 | The same | Which points might be outliers; comment | By eye | - | AS | About (14.5, 211): wet for a cool June |
 | H Ex15.5 Q6(i)(b) | H p35 | The same | Identify and comment on two outliers | By eye | Outliers inside a subgroup | AS | About (4.2, 2200) and (6.0, 4000): the smallest and largest of the big group |
-| H Ex15.6 Q5(iii)(a) | H p41 | The same | Show one mark is more than 2 sd from the mean | - | Outlier rule by sd | AS | 96 > 58 + 2 x 14.85 = 87.7 |
+| H Ex15.6 Q5(iii)(a) | H p41 | The same | Show one mark is more than 2 sd from the mean | Calculator statistics | Outlier rule by sd | AS | 96 > 58 + 2 x 14.85 = 87.7 |
 | H Ex15.6 Q5(iv) | H p41 | The same | Three explanations, each with accept or reject | Open | Decide whether to clean | AS | For example a fluent speaker (keep, or treat apart), a recording error (correct), a mark from another test (reject) |
 | H Ex15.6 Q6(iv) | H p42 | The same histogram | Estimate the number of outliers | Parts of bars | Area in the tails | AS (J) | About 170 (about 45 below, 125 above) |
 | H Ex15.6 Q6(v) | H p42 | The same | Are outliers equally heavy and light; evidence | Without more calculation | Skew | AS | No: far more heavy ones; long upper tail on the histogram and box plot |
-| HR R.1 Q5E | HR p9 | The same | True, false or uncertain: seven countries are outliers by the 2 sd rule | Give a reason | Upper tail only | AS | True: limit 1.49 + 9.58 = 11.07; seven countries won 12 or more |
+| HR R.1 Q5E | HR p9 | The same | True, false or uncertain: seven countries are outliers by the 2 sd rule | Give a reason; calculator statistics | Upper tail only | AS | True: limit 1.49 + 9.58 = 11.07; seven countries won 12 or more |
 
 ## Types of data, terms and definitions
 
@@ -294,7 +294,7 @@ Rows: 37.
 | H Ex15.3 Q6(ii) | H p18 | Investigating student heights | Method, collection sheet and issues | Open (sampling design, overlaps K) | Design of data collection | GCSE (J) | Open: sample the college fairly, record height and sex, consistent units and measuring method |
 | H Ex15.3 Q7(ii) | H p18 | The same | Which is more representative of a typical person | - | - | GCSE (J) | The weighted mean |
 | H Ex15.3 Q9(iv) | H p19 | The same | Which of mode, median, mean is most representative | Explain | Median and mode are 0 | GCSE (J) | The mean: mode and median are 0 and say nothing about the deaths |
-| H Ex15.3 Q10A | H p19 | Eggs a day from 8 hens over a year, frequencies by season | True, false or uncertain: one hen never laid | Give a reason | No day with 8 eggs | GCSE (J) | Uncertain: 8 never occurs, but that does not identify any hen. The question announces five statements and lists four (H-D18) |
+| H Ex15.3 Q10A | H p19 | Eggs a day from 8 hens over a year, frequencies by season | True, false or uncertain: one hen never laid | Give a reason | No day with 8 eggs | GCSE (J) | Uncertain: 8 never occurs, but that does not identify any hen. The question announces five statements and lists four (H-D17) |
 | H Ex15.3 Q10B | H p19 | The same | True, false or uncertain: days are missing | Give a reason | Add the columns | GCSE (J) | False: 90 + 92 + 92 + 91 = 365 |
 | H Ex15.3 Q12 | H p19 | A large data set of the reader's choice | Mean, median, mode for variables; which is best, always or never useful | Technology | Open | GCSE (J) | Open |
 | H Ex15.4 Q5(iii) | H p29 | The same; a clinic is chosen | What other data would support funding | Open | Further data | GCSE (J) | For example gestation, mothers' health, outcomes of light babies, costs |
