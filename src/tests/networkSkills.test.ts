@@ -3,14 +3,13 @@ import { fundamentals, solveLesson } from "../shared/decision/networkSkills";
 import { generateFromSeed } from "../shared/seededGenerate";
 
 for(const level of [1,2,3]) it("DB1 conversions and distances L"+level,()=>{
-  for(const subTool of ["terms","matrix","least"]) for(let seed=1;seed<=12;seed++){
+  for(const subTool of ["terms","least"]) for(let seed=1;seed<=12;seed++){
     const p=generateFromSeed(seed,()=>fundamentals(level,{subTool,options:{direction:seed%2?"draw":"read"}}));
     const net=p.network!, steps=solveLesson(p);
     expect(steps.length).toBeGreaterThan(0);
     expect(JSON.stringify(p)).not.toMatch(/undefined|NaN/);
     const end=steps[steps.length-1];
     if(subTool==="terms")continue;
-    if(subTool==="matrix")expect(p.vertexOnlyQuestion).toBe(Boolean(seed%2));
     const ids=net.nodes.map(v=>v.id);
     const d=ids.map(a=>ids.map(b=>a===b?0:net.edges.find(e=>e.id===[a,b].sort().join(""))?.weight??Infinity));
     if(subTool==="least")for(const k of d.keys())for(const i of d.keys())for(const j of d.keys())d[i][j]=Math.min(d[i][j],d[i][k]+d[k][j]);
@@ -55,6 +54,33 @@ it("DB3 traces every road and minimises over allowed finishes",async()=>{
       expect(referenceRoute(net,p.route as {start:string;end:string}|undefined).length).toBe(last.runningTotal);
       if(p.prompt.includes("choose the best"))for(const end of oddVertices(net).filter(v=>v!==walk[0]))
         expect(referenceRoute(net,{start:walk[0],end}).length).toBeGreaterThanOrEqual(last.runningTotal!);
+    }
+  }
+});
+
+it("DB1 tables agree with the drawn network, and blanks are only the cells to fill",()=>{
+  for(const level of [1,2,3]) for(const size of ["small","large"]) for(let seed=1;seed<=40;seed++){
+    const direction=seed%2?"draw":"read";
+    const p=generateFromSeed(seed,()=>fundamentals(level,{subTool:"matrix",options:{size,direction}}));
+    const net=p.network!, ids=net.nodes.map(v=>v.id), steps=solveLesson(p);
+    expect(size==="small"?[3,4,5]:[6,7,8]).toContain(ids.length);
+    expect(!!net.directed).toBe(level===3);
+    const arc=(a:string,b:string)=>net.edges.find(e=>(e.from===a&&e.to===b)||(!net.directed&&e.from===b&&e.to===a))?.weight??null;
+    const last=steps[steps.length-1].matrix!;
+    expect(last.blank??[]).toHaveLength(0);
+    for(const a of ids)for(const b of ids)if(a!==b){
+      expect(last.values[a][b]).toBe(arc(a,b));
+      if(net.directed&&arc(a,b)!==null)expect(arc(b,a)).toBeNull();
+    }
+    if(level!==2){expect(p.vertexOnlyQuestion).toBe(direction==="draw");continue;}
+    const shown=p.questionNetwork!.edges, given=p.givenMatrix!;
+    const blank=new Set(given.blank);
+    expect(blank.size).toBeGreaterThan(0);
+    expect(net.edges.length).toBeGreaterThan(shown.length);
+    for(const e of net.edges){
+      const inDiagram=shown.some(x=>x.id===e.id), inTable=given.values[e.from][e.to]===e.weight;
+      expect(inDiagram||inTable).toBe(true);
+      expect(blank.has(`${e.from}|${e.to}`)).toBe(!inTable);
     }
   }
 });

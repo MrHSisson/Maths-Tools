@@ -70,7 +70,8 @@ function networkBox(network: Network): Box {
   return { x: Math.min(...xs) - pad, y: Math.min(...ys) - pad - 14, w: Math.max(...xs) - Math.min(...xs) + pad * 2, h: Math.max(...ys) - Math.min(...ys) + pad * 2 + 14 };
 }
 
-export default function NetworkView({ network, drawingNetwork, step, directed = false, showWeights = true, qIndex, background = "#f8fafc", box, onNodeDown, onWeightClick }: NetworkViewProps) {
+export default function NetworkView({ network, drawingNetwork, step, directed: oneWay = false, showWeights = true, qIndex, background = "#f8fafc", box, onNodeDown, onWeightClick }: NetworkViewProps) {
+  const directed = oneWay || !!network.directed;
   const nodeById = useMemo(() => {
     const m: Record<string, { id: string; x: number; y: number }> = {};
     for (const n of network.nodes) m[n.id] = n;

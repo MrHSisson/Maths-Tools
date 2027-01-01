@@ -39,6 +39,8 @@ export interface GEdge {
 export interface Network {
   nodes: GNode[];
   edges: GEdge[];
+  /** every arc is one-way: drawn with arrows, and its table is read From (row) To (column) */
+  directed?: boolean;
 }
 
 // ── A hand-authored SHAPE with declared degrees of freedom ──────────────────
@@ -158,6 +160,8 @@ export interface DecisionProblem {
   promptLines?: boolean;
   /** The question hands the network over as a table only: Question mode draws the vertices without their edges. */
   vertexOnlyQuestion?: boolean;
+  /** The part of the network Question mode draws, when the student is to add the rest */
+  questionNetwork?: Network;
 }
 
 // ── An exam-style question ───────────────────────────────────────────────────
@@ -223,6 +227,7 @@ export interface MatrixCell {
 export interface DistanceTable {
   values: Record<string, Record<string, number | null>>; // row → col → value (null = blank)
   indirect?: string[]; // "r|c" keys whose value is a route via other vertices, not a direct edge
+  blank?: string[]; // "r|c" keys still to be filled in: left empty, where a missing arc shows a dash
 }
 
 // How a vertex is drawn this beat: the one the algorithm is at, or one already done.

@@ -6,5 +6,7 @@ Network terminology now asks: Level 1, count nodes and arcs, explain a weight an
 
 From the audit: the working on Studio pages (every Decision and Mechanics skill tool) now ends with the answer, and the step line stops at the last step. Network Fundamentals can print questions (with their tables) and no longer asks for the phone to be turned in full screen.
 
+Networks and matrices was rebuilt the same way: Level 1 converts a network to a table or back, Level 2 completes a part-drawn network and a part-filled table from each other, Level 3 is Level 1 with directed arcs and a From / To table. The one size option is small (3–5 nodes) or large (6–8). Cells still to be filled are now empty, not dashed. Studio pages now show a question’s part-filled table (Least distances Level 2 was showing direct distances).
+
 Agent: Claude Code
 Notes: Questions in src/shared/decision/networkTerms.ts. New DecisionProblem field promptLines sets a prompt out on separate lines.

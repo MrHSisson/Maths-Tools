@@ -471,7 +471,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     };
   })();
 
-  const questionNet = problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem); // a table-only question draws just the vertices
+  const questionNet = problem.questionNetwork ?? (problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem)); // a table-only question draws just the vertices
   // a problem with no network draws only through its tool's own `renderCanvas`
   const shownCanvas = (st: SolveStep | undefined) =>
     renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView drawingNetwork={st?.network ?? netOf(problem)} network={st?.network ?? (!st ? questionNet : netOf(problem))} step={st} background="#ffffff" /> : null;

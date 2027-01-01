@@ -78,9 +78,9 @@ export const FINDINGS: Record<string, Finding[]> = {
     { check: "Coverage", state: "note", text: "Rebuilt on 7-node networks. No directed networks or loops, which appear on some papers." },
   ],
   "network-fundamentals/matrix": [
-    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on the network and its table in 3,900 questions across every level and option (options changed one at a time)." },
-    { check: "Question variation", state: "pass", text: "A different network every time (300 of 300 at each level). Draws both ways, table to network and network to table." },
-    { check: "Coverage", state: "note", text: "The table is always symmetrical with a dash for a missing arc. Papers also use part-filled tables, From/To tables and asterisks." },
+    { check: "Maths accuracy", state: "pass", text: "A separate check agreed on the network and its table in 240 seeded questions across every level and size." },
+    { check: "Question variation", state: "pass", text: "Level 1 converts either way, Level 2 completes a part-drawn network and a part-filled table, Level 3 is directed with a From / To table. Small (3–5) or large (6–8 nodes)." },
+    { check: "Coverage", state: "note", text: "A dash marks a missing arc; some papers use a blank or an asterisk. No pair has arcs in both directions." },
   ],
   "network-fundamentals/least": [
     { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every least distance and route in 900 questions across every level and option (options changed one at a time)." },

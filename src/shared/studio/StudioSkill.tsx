@@ -245,7 +245,9 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   };
 
   // the picture as the old page drew it: the tool's own canvas, or the network; with the matrix, the key and the tool's footer beneath
-  const questionNet = () => (problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem));   // a table-only question draws just the vertices
+  const questionNet = () => problem.questionNetwork ?? (problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem));
+  // the table a question gives (part-filled) stands until the working starts
+  const tableStep = (st: SolveStep | undefined): SolveStep | undefined => st ?? (problem.givenMatrix ? { edgeStates: {}, caption: "", matrix: problem.givenMatrix } : undefined);   // a table-only question draws just the vertices
   const matrixMode = problem.matrixMode ?? (config.hideMatrix ? "off" : config.questionMatrix ? "question" : "working");
   const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView drawingNetwork={st?.network ?? netOf(problem)} network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null);
   // a network and its matrix are two pictures at a step: the phone swipes between them as pages, the laptop keeps the network large and puts the matrix over the steps (PicturePair)
@@ -261,7 +263,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     const canvas = canvasOf(st);
     if (!canvas || !problem.network || !(matrixMode === "question" || (matrixMode === "working" && !!st))) return null;
     const aboutTable = st?.focus ? st.focus === "matrix" : !!st?.matrixCells?.length;   // a step that marks cells of the table is about the table, unless it says which picture it is about
-    return [{ key: "network", title: "Network", current: !aboutTable, node: canvas }, { key: "matrix", title: "Table", current: aboutTable, natural: true, node: <MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /> }];
+    return [{ key: "network", title: "Network", current: !aboutTable, node: canvas }, { key: "matrix", title: "Table", current: aboutTable, natural: true, node: <MatrixView network={netOf(problem)} step={tableStep(st)} bare missing={config.matrixMissing} /> }];
   };
   const shown = (st: SolveStep | undefined): ReactNode => {
     const canvas = canvasOf(st);
@@ -274,7 +276,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
         {/* a table-only question: the vertices are to be drawn on, so they keep a readable box (beside the table on the laptop) instead of the strip the table leaves */}
         <div className={problem.vertexOnlyQuestion && !st && matrix ? "flex shrink-0 flex-col gap-2 lg:min-h-0 lg:shrink lg:grow lg:flex-row lg:items-center" : "contents"}>
           <div className={problem.vertexOnlyQuestion && !st && matrix ? "relative h-[220px] shrink-0 lg:h-full lg:min-w-0 lg:flex-1 lg:shrink" : "relative min-h-0 flex-1"}>{canvas}</div>
-          {matrix && <div className="mx-auto max-w-full shrink-0 overflow-x-auto"><MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /></div>}
+          {matrix && <div className="mx-auto max-w-full shrink-0 overflow-x-auto"><MatrixView network={netOf(problem)} step={tableStep(st)} bare missing={config.matrixMissing} /></div>}
         </div>
         {st?.list && st.list.items.length > 0 && <ListCard list={st.list} />}
         {st?.route && st.route.length > 0 && <RouteCard route={st.route} />}

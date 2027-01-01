@@ -4962,7 +4962,7 @@
     {
      "key": "matrix",
      "name": "Networks and matrices",
-     "purpose": "Convert between diagrams and tables of direct distances",
+     "purpose": "Move between a network diagram and its table of direct distances",
      "levels": []
     },
     {

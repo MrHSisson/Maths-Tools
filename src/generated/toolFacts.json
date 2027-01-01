@@ -1661,7 +1661,7 @@
    "shell": "DecisionShell",
    "subTools": 3,
    "levels": 3,
-   "lines": 34,
+   "lines": 32,
    "depth": false,
    "lessons": false,
    "workedSplit": false,

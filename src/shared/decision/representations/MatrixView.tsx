@@ -41,7 +41,11 @@ const cellStyle = (head: boolean, diag: boolean, state?: MatrixCellState, indire
   transition: "background 220ms, color 220ms",
 });
 
-export default function MatrixView({ network, step, directed = false, title = "Distance matrix", bare = false, missing = "" }: MatrixViewProps) {
+export default function MatrixView({ network, step, directed: oneWay = false, title: given, bare = false, missing: gap = "" }: MatrixViewProps) {
+  const directed = oneWay || !!network.directed;
+  const title = given ?? (directed ? "From (row) / To (column)" : "Distance matrix");
+  const missing = gap || (directed ? "–" : "");
+  const blank = useMemo(() => new Set(step?.matrix?.blank ?? []), [step?.matrix]);
   const ids = useMemo(() => network.nodes.map((n) => n.id).sort(), [network]);
 
   const matrix = useMemo(() => {
@@ -112,7 +116,7 @@ export default function MatrixView({ network, step, directed = false, title = "D
                 const st = cellStates[`${r}|${c}`] ?? (crossed.has(r) ? "dim" : undefined);
                 return (
                   <td key={c} style={cellStyle(false, r === c, st, indirect.has(`${r}|${c}`))}>
-                    {r === c ? "–" : v ?? missing}
+                    {r === c ? "–" : v ?? (blank.has(`${r}|${c}`) ? "" : missing)}
                   </td>
                 );
               })}

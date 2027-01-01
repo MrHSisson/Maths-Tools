@@ -1,4 +1,4 @@
-import { sampleBankGraph } from "./graphBank";
+import { matrixQuestion } from "./networkMatrix";
 import { terminology } from "./networkTerms";
 import { leastDistances } from "./tsp";
 import { generateTsp, pairsToComplete } from "./tspGenerate";
@@ -13,35 +13,6 @@ export const links = (path: string[]) => path.slice(1).map((v,i) => [path[i],v].
 export const lesson = (network: Network, prompt: string, text: string, teachingSteps: SolveStep[], extra: Partial<DecisionProblem> = {}): DecisionProblem =>
   ({ network, prompt, answer: { text }, teachingSteps, matrixMode: "off", ...extra });
 export const solveLesson = (problem: DecisionProblem) => problem.teachingSteps!;
-
-function conversion(network: Network, reverse: boolean, unit: string) {
-  const { ids, direct } = leastDistances(network);
-  const steps: SolveStep[] = [];
-  const values: DistanceTable["values"] = Object.fromEntries(ids.map(r => [r, Object.fromEntries(ids.map(c => [c,null]))]));
-  const seen: Network["edges"] = [];
-  for (const r of ids) {
-    const row = network.edges.filter(e => e.from === r);
-    if (!row.length) continue;
-    for (const e of row) {
-      values[r][e.to] = values[e.to][r] = e.weight;
-      seen.push(e);
-    }
-    const items = row.map(e => e.id + " = " + e.weight).join(", ");
-    steps.push({
-      phase: "Row " + r,
-      caption: (reverse ? "Draw each new direct link once. " : "Enter each direct weight in both directions. ") + items + ".",
-      network: reverse ? { nodes: network.nodes, edges: [...seen] } : undefined,
-      edgeStates: marks(row.map(e => e.id)),
-      matrix: { values: reverse ? direct : structuredClone(values) },
-      matrixCells: row.flatMap(e => [{ r, c:e.to, state:"highlight" as const }, {r:e.to,c:r,state:"highlight" as const}]),
-    });
-  }
-  steps.push({ phase:"Check", caption:`The matrix is symmetric. Its ${seen.length * 2} numerical entries represent ${seen.length} two-way arcs. A dash off the diagonal means no direct arc.`, matrix:{values:direct}, edgeStates:{} });
-  return lesson(network, reverse ? `Draw the network from this matrix of direct distances in ${unit}. A dash means no direct link.` :
-    `Construct the matrix of direct distances in ${unit}, using alphabetical order. Use a dash for missing arcs and the diagonal.`,
-    reverse ? `The network with these ${seen.length} arcs.` : `The completed matrix: ${seen.length} arcs, each weight entered twice.`, steps,
-    { vertexOnlyQuestion:reverse, matrixMode:reverse ? "question" : "working" });
-}
 
 export function fundamentals(level: number, ctx?: GenerateContext): DecisionProblem {
   const lv = levelOf(level);
@@ -59,7 +30,7 @@ export function fundamentals(level: number, ctx?: GenerateContext): DecisionProb
     const tasks = lv===1 ? [choose(pairs)] : pairs.slice(0,2);
     const values = structuredClone(ld.dist) as DistanceTable["values"];
     for (const [a,b] of tasks) values[a][b]=values[b][a]=null;
-    const givenMatrix = lv===2 ? {values:structuredClone(values)} : undefined;
+    const givenMatrix = lv===2 ? {values:structuredClone(values), blank:tasks.flatMap(([a,b])=>[`${a}|${b}`,`${b}|${a}`])} : undefined;
     const steps: SolveStep[] = [];
     const answers = tasks.map(([a,b]) => {
       const path = ld.path[a][b];
@@ -78,11 +49,5 @@ export function fundamentals(level: number, ctx?: GenerateContext): DecisionProb
       "Complete the missing off-diagonal entries in the least-distance table. Give a route for each pair.",answers.join(". "),steps,
       { givenMatrix, matrixMode:lv===2?"question":"off" });
   }
-  if (ctx?.subTool !== "matrix") return terminology(lv);
-  const n = o.size==="small" ? 4 : o.size==="large" ? 7 : lv+3;
-  const network = n===4 ? sampleBankGraph({ use:"tspPractical", size:4 }) : sampleBankGraph({use:"mst",size:n});
-  const unit = o.format==="metres" ? "metres" : "km";
-  network.edges.forEach((e,i) => e.weight = (i+3+Math.floor(Math.random()*12)) * (unit==="metres" ? 15 : o.format==="decimal" || ((!o.format || o.format==="auto") && lv===3) ? .5 : 1));
-  const reverse = o.direction==="draw" || (o.direction!=="read" && Math.random()<.5);
-  return conversion(network,reverse,unit);
+  return ctx?.subTool === "matrix" ? matrixQuestion(lv, o) : terminology(lv);
 }
