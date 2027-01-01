@@ -108,7 +108,7 @@ export default function MatrixView({ network, step, directed: oneWay = false, ti
           <tr>
             <th style={cellStyle(true)}></th>
             {ids.map((c) => (
-              <th key={c} style={{ ...cellStyle(true), position: "relative", background: order?.[c] ? "#bbf7d0" : "#ffffff" }}>
+              <th key={c} style={{ ...cellStyle(true), background: order?.[c] ? "#bbf7d0" : undefined }}>
                 {order && (
                   // the number a vertex was chosen at, written over its column (Prim on a matrix)
                   <div style={{ height: 16, fontSize: 12, fontWeight: 800, color: "#15803d", lineHeight: "16px" }}>{order[c] ?? ""}</div>
