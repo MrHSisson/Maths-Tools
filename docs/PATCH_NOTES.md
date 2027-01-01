@@ -136,6 +136,14 @@ The audit page's menu is now specification part (DA–DG, MA–ME), then Practic
 Agent: Claude Code
 Notes: Menu built in src/audit/menu.ts; src/tests/auditMenu.test.ts checks every tool lists its sub-tools. Marks saved against the old "Whole tool" row or the old flows "Explain and justify" row are no longer shown.
 
+## 2027-01-01 — Arcs, sectors and segments deck: derivations, chord figure, practice
+
+Added five slides to the shared `arcs-sectors-segments` deck (17 → 22, still unpublished): "Derive it" slides before the arc length and sector area key points (pupils try first, the proof reveals a line per click), a chords and segments slide with the chapter's figure, and a two-part practice (chord 12 cm in a circle of radius 9 cm: perimeter 25.1 cm, area 18.9 cm², rechecked). The practice is invented, not from Exercise 7E, and tagged Mandatory pending Harry's say. Figures come from the Cambridge Year 2 chapter 7 PDF in Drive.
+
+Branch: `claude/confident-ritchie-4m03hx`. Files: `specs/decks/arcs-sectors-segments/` (pictures and `add-slides.ts`), `src/decks/data/arcs-sectors-segments.json` (first repo snapshot).
+
+Agent: Claude Code
+
 ## 2026-12-31 — View the site as Admin or Public
 
 Logged in, the landing and tool menus now have an **Admin | Public** switch, on phone and laptop. Public shows the site as a visitor sees it, without logging out.
