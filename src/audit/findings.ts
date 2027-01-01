@@ -402,4 +402,66 @@ export const FINDINGS: Record<string, Finding[]> = {
     { check: "Question variation", state: "pass", text: "A fresh question every time (120 of 120 at each level)." },
     { check: "Flag", state: "note", text: "Redundant for the current course: worker allocation is from the earlier specification (the question says so). Left out of “Any”. Keep?" },
   ],
+  "game-payoffs/gtRead": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every pay-off, best reply and guarantee in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+  ],
+  "game-payoffs/gtBuild": [
+    { check: "Maths accuracy", state: "pass", text: "“The other player’s table” answers agreed with a separate calculation; number-game, shared-total and cycle tables were not re-derived (the project tests cover them)." },
+    { check: "Question variation", state: "pass", text: "About 330 distinct in 400 at each level: number games repeat sooner." },
+    { check: "Flag", state: "note", text: "On a phone the widest (4×4, named players) tables are slightly clipped at the sides." },
+  ],
+  "game-playsafe/gtPlaySafe": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every maximin, minimax and play-safe strategy in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+    { check: "Coverage", state: "note", text: "No “circle the play-safe strategy” one-marker, and no follow-up that exploits a play-safe opponent (current papers ask it)." },
+  ],
+  "game-playsafe/gtStable": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on stability, saddle point and value in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+    { check: "Coverage", state: "note", text: "No “which value of x gives a stable solution” (a current 7-mark question): the only letter questions are about dominance." },
+  ],
+  "game-dominance/gtFind": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every dominated row and column in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+  ],
+  "game-dominance/gtReduce": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every reduction and the stability of what is left in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+  ],
+  "game-dominance/gtRange": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every range of x in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+    { check: "Flag", state: "note", text: "No current AQA question asks for a dominance range (the letter questions are about stability). Legacy or textbook depth?" },
+  ],
+  "game-mixed/gtMix2": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every strategy and value in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+    { check: "Coverage", state: "note", text: "Never asks for the expected number of plays or an assumption (current papers do)." },
+  ],
+  "game-mixed/gtMixGraph": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every strategy and value in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+  ],
+  "game-mixed/gtMixReduce": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every reduction, strategy and value in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+  ],
+  "game-lp/gtLpShift": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on the constant, the new table and the value in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+  ],
+  "game-lp/gtLpFormulate": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every constraint of the linear programme in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+  ],
+  "game-lp/gtLpTableau": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every constraint and initial tableau row in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+  ],
+  "game-lp/gtLpRead": [
+    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every strategy and value read from the tableau in 1,200 questions." },
+    { check: "Question variation", state: "pass", text: "A new table nearly every time (400 sampled at each level)." },
+    { check: "Coverage", state: "note", text: "Nothing asks to explain the conditions or rebuild the matrix from the programme (a current 5-mark question)." },
+  ],
 };

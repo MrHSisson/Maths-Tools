@@ -312,7 +312,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const studioFig = studioFigRaw ? <WithExpand className="h-full">{studioFigRaw}</WithExpand> : null;   // a mechanics diagram: its own full screen button
   const studioExtra = qs?.studio?.extra?.(problem) ?? null;
   const showFigure = qs?.studio ? !!studioFig : stageFig || !qs?.figure || !!qs.blankCanvas?.(problem);   // else its canvas as it stands before any working (a graph's blank axes)
-  const figureNode: ReactNode = qs?.studio ? studioFig : stageFig && qs?.figure ? <WithExpand className={problem.lp || problem.sx ? "max-lg:pt-9 lg:h-full" : "lg:h-full"}><div className="max-h-[50vh] overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center" style={{ zoom: 0.8 }}>{qs.figure(problem)}</div></WithExpand> : canvasFigure;
+  const figureNode: ReactNode = qs?.studio ? studioFig : stageFig && qs?.figure ? <WithExpand className={problem.lp || problem.sx || problem.game ? "max-lg:pt-9 lg:h-full" : "lg:h-full"}><div className={`${problem.game ? "" : "max-h-[50vh]"} overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center`} style={{ zoom: 0.8 }}>{qs.figure(problem)}</div></WithExpand> : canvasFigure;
 
   // ── header pieces (shared by the laptop and phone arrangements)
   // "Topics" goes back to the hub page the student came from (the chapter, on its Practise tab), never to a menu of this tool's topics

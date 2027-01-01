@@ -52,6 +52,13 @@ The method used for trigonometry is now a runbook with the exact agent instructi
 Agent: Claude Code
 Notes: specs/knowledge/aqa-7357/RUNBOOK.md and the textbook-knowledge-base skill.
 
+## 2027-01-01 — Game Theory audited
+
+All 14 Game Theory sub-tools now show checked results on the audit page. On phone the whole pay-off table now shows without inner scrolling, and the notes above a table are large enough to read.
+
+Agent: Claude Code
+Notes: A separate calculation found no maths faults in about 16,000 questions.
+
 ## 2027-01-01 — Network Flows audited; unit and answer wording fixed
 
 All 25 Network Flows sub-tools now show checked results and what the knowledge base expects on the audit page. Exam and reasoning answers no longer read "1 litres per second", one supersource answer lost a garbled bracket, and the AS supersource question now has a "Reveal answer".
