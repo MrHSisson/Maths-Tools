@@ -7,3 +7,4 @@ A signed-in device whose storage was full could not store a fetched deck, and th
 Branch: `claude/confident-ritchie-4m03hx`. Files: `src/decks/store.ts`, `src/tests/deckSync.test.ts`.
 
 Agent: Claude Code
+Notes: Build Log, 2027-01-01 Arcs and sectors deck, and decks with full storage.

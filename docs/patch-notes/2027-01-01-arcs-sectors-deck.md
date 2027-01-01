@@ -7,3 +7,4 @@ Added five slides to the shared `arcs-sectors-segments` deck (17 → 22, still u
 Branch: `claude/confident-ritchie-4m03hx`. Files: `specs/decks/arcs-sectors-segments/` (pictures and `add-slides.ts`), `src/decks/data/arcs-sectors-segments.json` (first repo snapshot).
 
 Agent: Claude Code
+Notes: Build Log, 2027-01-01 Arcs and sectors deck, and decks with full storage.

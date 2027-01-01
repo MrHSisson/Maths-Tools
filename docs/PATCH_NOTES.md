@@ -115,6 +115,7 @@ An open working copy says "Saved on this device" or "Not saved on this device". 
 Branch: `claude/confident-ritchie-4m03hx`. Files: `src/decks/store.ts`, `src/decks/DeckPage.tsx`, `src/components/DecksTab.tsx`, `src/tests/deckSync.test.ts`.
 
 Agent: Claude Code
+Notes: Build Log, 2027-01-01 Arcs and sectors deck, and decks with full storage.
 
 ## 2027-01-01 — A deck opens when the browser's storage is full
 
@@ -123,6 +124,7 @@ A signed-in device whose storage was full could not store a fetched deck, and th
 Branch: `claude/confident-ritchie-4m03hx`. Files: `src/decks/store.ts`, `src/tests/deckSync.test.ts`.
 
 Agent: Claude Code
+Notes: Build Log, 2027-01-01 Arcs and sectors deck, and decks with full storage.
 
 ## 2027-01-01 — Data presentation and interpretation overview in the Knowledge Base
 
@@ -159,6 +161,7 @@ Added five slides to the shared `arcs-sectors-segments` deck (17 → 22, still u
 Branch: `claude/confident-ritchie-4m03hx`. Files: `specs/decks/arcs-sectors-segments/` (pictures and `add-slides.ts`), `src/decks/data/arcs-sectors-segments.json` (first repo snapshot).
 
 Agent: Claude Code
+Notes: Build Log, 2027-01-01 Arcs and sectors deck, and decks with full storage.
 
 ## 2026-12-31 — View the site as Admin or Public
 
