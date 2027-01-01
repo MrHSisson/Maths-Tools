@@ -103,7 +103,7 @@ The mark scheme supplied with PS ends after Q20(i) (PS p6). Q20(ii) has a worked
 
 ## For the owner
 
-**Answered on 1 January 2027:** exam year 2027; GCSE ends where the national curriculum ends, and recapping it at AS does no harm; divisor n for a population and n − 1 for a sample; the two outlier wordings mean the same; r is introduced at AS with interpretation only. Still open: the quartile method. The list below is as first asked.
+**Answered on 1 January 2027:** exam year 2027; GCSE ends where the national curriculum ends, and recapping it at AS does no harm; divisor n for a population and n − 1 for a sample; the two outlier wordings mean the same; r is introduced at AS with interpretation only. Quartiles: medians of the halves for a list, n/4, n/2, 3n/4 for grouped data. The list below is as first asked.
 
 Nothing was assumed beyond what is marked.
 

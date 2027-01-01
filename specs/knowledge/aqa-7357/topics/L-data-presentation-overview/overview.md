@@ -165,13 +165,13 @@ These are the books' warnings and the traps in their questions (J). No examiner 
 
 ### Choices that change answers
 
-The divisor and the outlier wording are decided; the quartile method is not.
+The divisor, the outlier wording and the quartile method are decided.
 
 | Question | What the books do | What the record does |
 |---|---|---|
 | Divide by n or n − 1? | Cambridge n. Hodder's chapter n − 1; its practice solutions n | Decided: n for a population, n − 1 for a sample |
 | Outlier: "more than" or "at least" 1.5 × IQR? | Cambridge and HR "more than"; H "at least" | Decided: they mean the same thing |
-| Quartiles of a short list? | Mostly medians of the halves; Hodder also uses n/4 and 3n/4 for large or grouped sets | Lists by halves; grouped at n/4, n/2, 3n/4 |
+| Quartiles of a short list? | Mostly medians of the halves; Hodder also uses n/4 and 3n/4 for large or grouped sets | Decided: halves for a list, n/4 for grouped data |
 
 A question should name its outlier rule (J). Three practice questions name none, and for two of them the other rule gives another answer (PQ Q10, Q20(ii)).
 

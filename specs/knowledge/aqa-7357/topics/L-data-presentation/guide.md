@@ -40,7 +40,7 @@ Books: Cambridge Year 1 chapter 20 and Hodder Year 1 chapter 15, with Hodder's Y
 ## Before relying on it
 
 - **Audited twice, by agents.** One agent wrote the cases and book notes and another the roadmap, catalogues and this page. Two audits against the textbooks, [round 1](agent-audit/round1-books.md) and a fresh, full [round 2](agent-audit/round2-books.md), found no blockers. Their corrections are in the [register](correction-register.md); those from round 2 have not been rechecked. The owner has not reviewed it.
-- **The owner's decisions of 1 January 2027** are in the table below and the runbook section 4. GCSE ends where the national curriculum ends (runbook section 4; the (J) tags have not been rechecked against it). The quartile method is still open ([coverage.md](coverage.md#for-the-owner)). Case rows keep what each book does.
+- **The owner's decisions of 1 January 2027** are in the table below and the runbook section 4. GCSE ends where the national curriculum ends (runbook section 4; the (J) tags have not been rechecked against it). Quartiles: halves for a list, n/4 for grouped data (decided) ([coverage.md](coverage.md#for-the-owner)). Case rows keep what each book does.
 
 | Question | What the sources do | What this record does |
 |---|---|---|
