@@ -24,13 +24,30 @@ The public hubs and Project plan read the same chapter data. The shared Practise
 
 These pointers do not certify what a section covers. Use the AQA documents for boundaries. Book numbers do not determine AS scope. Keep the PDFs and private file IDs out of site data. No formal Layer 1b or Layer 2 decision follows from adding a pointer.
 
+**Building or extending a record: follow [RUNBOOK.md](RUNBOOK.md).**
+
+## How the records are organised
+
+**By spec letter**, not by book order. [spec-map.json](spec-map.json) files every Cambridge and Hodder chapter (both years, all in the private Drive) under one main letter, with `also` for other letters that use it, and lists the records. The Project dashboard shows it on each chapter card.
+
+- A record is still one textbook topic (a chapter and its partner in the other book), in `topics/<letter>-<name>/`, so it can be checked page by page.
+- A chapter shared by two letters is recorded once, under its main letter; the other letter points to it.
+- A letter is finished only when all its own chapters have an audited record (both audit rounds). `draft` means a one-reader extraction.
+- Exam questions, later, are filed under their main letter and tagged with every spec point they use.
+- **New record:** add its folder and chapters to `records` in spec-map.json and a row below; `specMap.test.ts` checks the map.
+
+Main letters are a judgement from chapter titles and the section index ([navigation.json](navigation.json)); Hodder's are from titles only. Move a chapter in the map if a record shows it belongs elsewhere.
+
 ## Topic extractions
 
 | Topic | Folder | State |
 |---|---|---|
-| Radian measure (E) | [topics/E-radian-measure](topics/E-radian-measure/guide.md) | Textbook knowledge base built by agents from page images; not yet audited; not independently approved; no exam record |
+| Trigonometry overview, AS and A2 (E) | [topics/E-trigonometry-overview](topics/E-trigonometry-overview/guide.md) | Planning summary of the three audited chapter E records below, not a textbook record of its own; audited once by an agent, findings fixed; not reviewed by the owner. In the Knowledge Base reader |
+| Radian measure (E) | [topics/E-radian-measure](topics/E-radian-measure/guide.md) | Textbook knowledge base built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved; textbooks only, no exam record. In the Knowledge Base reader |
 | Radian measure (E), superseded draft | [topics/E-radian-measure-first-pass](topics/E-radian-measure-first-pass/guide.md) | Superseded first pass: do not build from it |
-| Further trigonometry (E) | [topics/E-further-trigonometry](topics/E-further-trigonometry/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
+| Further trigonometry (E) | [topics/E-further-trigonometry](topics/E-further-trigonometry/guide.md) | Textbook knowledge base built and audited by agents from page images; two audit rounds applied, no blockers found; not reviewed by the owner; textbooks only, no exam record. In the Knowledge Base reader |
+| Further trigonometry (E), superseded draft | [topics/E-further-trigonometry-first-pass](topics/E-further-trigonometry-first-pass/guide.md) | Superseded first pass: do not build from it |
+| Trigonometry, Year 1 (E) | [topics/E-trigonometry-year-1](topics/E-trigonometry-year-1/guide.md) | Textbook knowledge base built by agents from page images; two audit rounds applied; round 2 found one blocker, fixed and rechecked by an agent; not reviewed by the owner; not independently approved; textbooks only, no exam record. In the Knowledge Base reader |
 | Conditional probability (M) | [topics/M-conditional-probability](topics/M-conditional-probability/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
 | Statistical distributions (N) | [topics/N-statistical-distributions](topics/N-statistical-distributions/guide.md) | Textbook extraction only, one reader, not audited; no exam record |
 | Hypothesis testing (O) | [topics/O-hypothesis-testing](topics/O-hypothesis-testing/guide.md) | Textbook extraction only, one reader, not audited; no exam record |

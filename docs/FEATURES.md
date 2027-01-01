@@ -64,7 +64,7 @@ For seeing what a visitor sees without logging out. Logged in, the landing page 
 For checking the site's phone, laptop and tablet layouts from a phone (logged in: the landing menu, or `/preview`). The **Phone** / **Laptop** button switches the same page between the two. The page is shown at the chosen screen size and shrunk to fit, and Flag saves a note as a Fix on that tool's card in the Project dashboard.
 
 ### Audit page (prototype)
-For checking Decision and Mechanics tools (Developing-tools mode, `/audit`, or **Audit tools** on the Project dashboard). It shows one sub-tool at a time, running live on a laptop and a phone screen. Accuracy, variation and coverage are checked beforehand and listed; you make three calls (looks right on laptop and phone, diagrams clear, prints well), add a note or flag a question, then go to the next. Each sub-tool is to check, to fix or done. Marks are shared by all your devices; on a phone it shows one thing at a time.
+For checking Decision and Mechanics tools (Developing-tools mode, `/audit`, or **Audit tools** on the Project dashboard). It shows one sub-tool at a time, running live on a laptop and a phone screen. Accuracy, variation and coverage are checked beforehand and listed; you make three calls (looks right on laptop and phone, diagrams clear, prints well), add a note or flag a question, then go to the next. Each sub-tool is to check, to fix or done. Marks are shared by all your devices; on a phone you pick the tool, then the sub-tool, from menus, and the tool then fills the screen with your calls behind **Check**.
 
 ## Controls — what a teacher can change
 
@@ -227,3 +227,5 @@ Deck authoring includes **Lesson thread**: every slide in order with one optiona
 
 ### MC reader
 Open the Knowledge Base tab in the Project dashboard. Expand an option and choose an available chapter. Back returns to the topic list or the card you opened it from. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index.
+
+On an A-level chapter card, **Textbook chapters** lists the Cambridge and Hodder chapters that make up that specification letter, and whether each is recorded.

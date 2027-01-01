@@ -31,12 +31,47 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2027-01-01 — How A-level knowledge bases are built, written down
+
+The method used for trigonometry is now a runbook with the exact agent instructions, and a test stops a record being marked audited without both audit reports.
+
+Agent: Claude Code
+Notes: specs/knowledge/aqa-7357/RUNBOOK.md and the textbook-knowledge-base skill.
+
 ## 2026-12-31 — View the site as Admin or Public
 
 Logged in, the landing and tool menus now have an **Admin | Public** switch, on phone and laptop. Public shows the site as a visitor sees it, without logging out.
 
 Agent: Claude Code
 Notes: Checked on an emulated 390px phone with a stand-in login.
+
+## 2026-12-31 — Year 1 trigonometry in the Knowledge Base
+
+The Knowledge Base reader now also has Year 1 trigonometry (A-level chapter E: angles of any size, graphs, the two identities, equations, and the sine rule, cosine rule and area of a triangle), listed first under Trigonometry. It is from textbooks only, with no exam record. It was built and audited by agents and has not been reviewed by the owner. The second audit round found one blocker (a textbook worked example that cannot be done as printed, previously recorded as right); it and nine smaller points are fixed, and a fresh agent rechecked the blocker fix and passed it.
+
+Agent: Claude Code
+Notes: Reader and menu checked at 1366x768 and 390x800 with a stand-in login and dashboard. Not yet checked on a deployment.
+
+## 2026-12-31 — Trigonometry overview, AS and A2, in the Knowledge Base
+
+The Knowledge Base reader now has a short overview of all of A-level trigonometry (chapter E) across both years, listed first under Trigonometry: the topic on one screen, what is known from GCSE, what AS introduces and A2 adds, the specification points, the key formulas with their conditions, what depends on what, mistakes and printed textbook errors to watch, and the gaps. It is written from the three textbook records, has been audited once by an agent with the findings fixed, and has not been reviewed by the owner.
+
+Agent: Claude Code
+Notes: Reader checked at 390x800 with a stand-in login. Not yet checked on a deployment.
+
+## 2026-12-31 — A-level records organised by specification letter
+
+Each A-level chapter card in the Project dashboard now lists the Cambridge and Hodder chapters that make up that part of the specification, and which have a record.
+
+Agent: Claude Code
+Notes: The map is specs/knowledge/aqa-7357/spec-map.json. Chapters are filed from their titles; only recorded ones were checked against pages.
+
+## 2026-12-31 — Radian measure in the Knowledge Base
+
+The Knowledge Base reader now has radian measure (A-level chapter E, Trigonometry), its first A-level Maths topic. It is from textbooks only, with no exam record, and was built and audited by agents, not independently approved. The second audit round's seven fixes are applied. Critical Path Analysis is also added to the reader's list of files to deploy, where it was missing.
+
+Agent: Claude Code
+Notes: Reader checked at 1366x768 and 390x800 with a stand-in login and dashboard. Not yet checked on a deployment.
 
 ## 2026-12-31 — Printed answers show the working, and networks run across the page
 
@@ -45,12 +80,26 @@ Printing a Decision question now gives its step-by-step working with the answers
 Agent: Claude Code
 Notes: Branch claude/adoring-planck-blr4hg. Critical Path working prints on its own page after the answer sheet.
 
+## 2026-12-31 — Further trigonometry in the Knowledge Base
+
+The Knowledge Base reader now also has further trigonometry (A-level chapter E, Trigonometry: compound and double angles, the R form, reciprocal and inverse functions, identities and equations), listed after radian measure. It is from textbooks only, with no exam record, and was built and audited by agents, not reviewed by the owner. The second audit round's nine fixes are applied. A chapter with more than one record now lists each under its name.
+
+Agent: Claude Code
+Notes: Reader and menu checked at 1366x768 and 390x800 with a stand-in login and dashboard. Not yet checked on a deployment.
+
 ## 2026-12-31 — Classic design for everyone while tools are audited
 
 Everyone now sees the Classic design, on phones too. The New and Studio views, printing on Decision and Mechanics tools, and the Spanning trees and Constrained trees sub-tools are available only in Developing-tools mode until they are checked.
 
 Agent: Claude Code
 Notes: Branch claude/adoring-planck-blr4hg.
+
+## 2026-12-31 — Simpler phone audit and shorter bottom buttons
+
+On a phone, the audit now goes tool menu, sub-tool menu, then the live tool under one bar; calls, expectations, flagging and the laptop view are behind **Check**. The bottom buttons on phone tool pages read **Working**, **Answer** and **New question**.
+
+Agent: Claude Code
+Notes: Checked on an emulated 390px phone with a stand-in login.
 
 ## 2026-12-31 — A first version of the audit page
 

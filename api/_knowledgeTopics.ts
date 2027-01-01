@@ -1,7 +1,7 @@
 // Public navigation metadata only. The chapter list itself comes from the Project dashboard.
-// Each topic reads the rebuilt records in specs/knowledge/reruns/<code>/; a section id is its file name.
-// The same folder's sources.json supplies the qualification and source link.
-type Topic = { title: string; status: string; sections: [string, string][] };
+// Each topic reads the records in specs/knowledge/reruns/<code>/, or in `folder` if it has one; a section id is its file name.
+// The same folder's sources.json supplies the qualification and, where there is one, the source link.
+type Topic = { title: string; status: string; sections: [string, string][]; folder?: string };
 
 const start: [string, string][] = [["roadmap", "Roadmap"], ["catalogues", "Lookup tables"]];
 const end: [string, string][] = [["coverage", "What was read"], ["correction-register", "Corrections"], ["guide", "About these records"]];
@@ -77,4 +77,34 @@ export const readerTopics = new Map<string, Topic>([
     status: "Built and audited by agents; the last check found no blocker. Later Codex audit findings fixed and rechecked by agents. Not independently approved.",
     sections: [...start, ["condensed", "Condensed families"], ["chapter-ends", "Chapter ends"], ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
+  // A-level 7357: keyed by the chapter letter so the dashboard's chapter row opens it. A further topic of the same chapter adds a suffix ("E-further").
+  ["E-overview", {
+    title: "Trigonometry: overview, AS and A2",
+    status: "Written from the three audited textbook records; audited once by an agent, findings fixed; not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/E-trigonometry-overview",
+    sections: [["overview", "Overview"], ["guide", "About this page"]],
+  }],
+  ["E-year-1", {
+    title: "Trigonometry: Year 1",
+    status: "Textbooks only, with no exam record. Built and audited by agents; two audit rounds applied; round 2 found one blocker, fixed and rechecked by an agent. Not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/E-trigonometry-year-1",
+    sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions: index"], ["cases-cambridge", "Textbook questions: Cambridge"], ["cases-hodder", "Textbook questions: Hodder"],
+      ["cases-practice", "Textbook questions: exam practice"], ["books-notes", "Textbook notes"], ...end],
+  }],
+  ["E", {
+    title: "Trigonometry: radian measure",
+    status: "Textbooks only, with no exam record; radian measure only, not all of chapter E. Built and audited by agents; both audit rounds applied, no blockers found in either. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/E-radian-measure",
+    sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
+  }],
+  ["E-further", {
+    title: "Trigonometry: further trigonometry",
+    status: "Textbooks only, with no exam record. Built and audited by agents; two audit rounds applied, no blockers found. Not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/E-further-trigonometry",
+    sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions: index"], ["cases-cambridge", "Textbook questions: Cambridge"], ["cases-hodder", "Textbook questions: Hodder"],
+      ["cases-practice", "Textbook questions: exam practice"], ["books-notes", "Textbook notes"], ...end],
+  }],
 ]);
+
+/** The topics of one chapter, in menu order. */
+export const chapterTopics = (code: string) => [...readerTopics.keys()].filter(key => key.split("-")[0] === code);

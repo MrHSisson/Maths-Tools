@@ -7,13 +7,14 @@ import math from "remark-math";
 import katex from "rehype-katex";
 import slug from "rehype-slug";
 import { citations } from "./citations";
+import { readerTopics } from "../../api/_knowledgeTopics";
 import { unlockDevMode, useDevMode } from "../devMode";
 import "katex/dist/katex.min.css";
 import "./reader.css";
 
 type Page = {
   topic: string; title: string; id: string; markdown: string; sections: [string, string][];
-  qualification: string; status: string; sources: string;
+  qualification: string; status: string; sources?: string;
 };
 const address = (page: Page, section: string) => "/knowledge?" + new URLSearchParams({ topic: page.topic, section });
 
@@ -21,7 +22,14 @@ function reference(href: string, page: Page) {
   if (href.startsWith("https://") || href.startsWith("#")) return href;
   const [path, anchor] = href.split("#");
   const id = path.split("/").pop()?.replace(/\.md$/, "");
-  if (id && page.sections.some(([key]) => key === id)) return address(page, id) + (anchor ? "#" + anchor : "");
+  if (!id) return;
+  // "../<folder>/x.md" is another topic's record: open it there, never the same-named section of this one
+  const [up, folder] = path.split("/");
+  const topic = up === ".."
+    ? [...readerTopics].find(([key, entry]) => (entry.folder?.split("/").pop() ?? key) === folder)?.[0]
+    : page.topic;
+  const sections = up === ".." ? readerTopics.get(topic ?? "")?.sections : page.sections;
+  if (topic && sections?.some(([key]) => key === id)) return address({ ...page, topic }, id) + (anchor ? "#" + anchor : "");
 }
 
 function SignIn() {
@@ -76,9 +84,9 @@ function Article({ page, hash, openSection }: { page: Page } & Navigation) {
         recordLink(address(page, id), title, page.id === id))}
     </nav>
     <article data-section={page.id} className={showSources ? undefined : "kb-hide-sources"}>
-      <small><span>{page.topic}</span> {page.qualification}</small>
+      <small><span>{page.topic.split("-")[0]}</span> {page.qualification}</small>
       <h1>{page.title}</h1>
-      <p className="kb-status">{page.status} <a href={page.sources} target="_blank" rel="noreferrer">Private source index</a></p>
+      <p className="kb-status">{page.status} {page.sources && <a href={page.sources} target="_blank" rel="noreferrer">Private source index</a>}</p>
       <label className="kb-sources">
         <input type="checkbox" checked={showSources} onChange={event => setShowSources(event.target.checked)} />
         Show source references

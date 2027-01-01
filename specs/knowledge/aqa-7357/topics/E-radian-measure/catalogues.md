@@ -1,6 +1,6 @@
 # E radian measure: catalogues
 
-Status: Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.
+Status: Textbook knowledge base built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved. Textbooks only: no exam record.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md).
 
@@ -34,7 +34,7 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapte
 |---|---|---|---|---|
 | Prior-knowledge checks | E3, E7, E1; B, D | yes, mostly | yes | (J): the book's own recap |
 | Radians and conversion | E1 addition "Use radians…" | no | yes | wording |
-| Exact values in radians | E3 addition; E1 addition for radians | no | yes | wording; but see roadmap section 6 |
+| Exact values in radians | E3 addition; E1 addition for radians | no | yes | owner's decision (below); consistent with the wording |
 | Related angles, graphs | E3 (symmetry, periods) with E1 radians | only in degrees (J) | yes | wording and (J) |
 | Inverse functions | E4 | no | yes | wording |
 | Solving equations | E7 with E1 radians | only in degrees (J) | yes | wording and (J) |
@@ -42,6 +42,8 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapte
 | Arc length, sector area | E1 addition "arc lengths and sector areas" | no | yes | wording |
 | Chords, segments, composite regions | E1 (both lines) | no, where radians or arcs are used (J) | yes | (J): not named |
 | Small-angle approximations | E2 | no | yes | wording |
+
+**Owner's decision (given in conversation, 31 December 2026; not specification wording):** all exact values of sin, cos and tan in degrees up to 90° are known from GCSE (past 90° is new in AS). Radian measure is not taught until A2 (the second year), so exact values in radians are A level. Where a row below or in cases.md uses an exact value in degrees, that value itself is GCSE knowledge.
 
 **In the sources but not named in E1 to E9** (J):
 
@@ -53,7 +55,7 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapte
 | Volume from a sector shape; a cone folded from a sector | H Ex2.2 Q8; C Ex7D Q22 |
 | Maximising a sector area (quadratic or differentiation) | HQ Q10(ii) |
 | Bounds for π from polygon areas; an estimate of π | HQ Q13(ii); C Ex7F Q5b |
-| Binomial expansion of a quotient of approximations (chapter D) | C p37-38, Ex7F Q7-12, MP21 |
+| Binomial expansion of a quotient or root of approximations (chapter D) | quotients: C p37-38, Ex7F Q7, Q8, Q11, Q12, MP14; roots: C Ex7F Q10, MP21 |
 | Integrating an approximation (chapter H) | C Ex7F Q10b, MP21b |
 | Proofs of the small-angle results | C p35-36; H pp.11-12 (E2 says "apply"; E8 "prove… related results") |
 | Maclaurin series (named only) | C p37 |
@@ -70,7 +72,7 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapte
 | unit circle | C p2; H p4 | |
 | quadrant; anticlockwise positive, clockwise negative | H pp.3, 5; C p3 | |
 | CAST diagram | H p5 | |
-| exact value | C pp.3-4; H p5 | "surd form (e.g. √2) or as a fraction" (H) |
+| exact value | C pp.3-4; H p5 | "surd form (e.g. √2) or as a fraction" (H); the books also give exact angles, arcs and areas as multiples of π (H p8; C p33) |
 | period, asymptote, rotational symmetry | H pp.4-5; period also C p17 | cos is "symmetrical about y-axis" (H p4) |
 | amplitude | C p17 | |
 | central value | C p19 | the mean of greatest and least |
@@ -117,7 +119,7 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapte
 | F19 | Chord = 2r sin(θ/2), or cosine rule | H p9 (Q7, a "show that"); C p31 | |
 | F20 | Minor segment = sector − triangle = ½r²(θ − sin θ) | C pp.31-33; H pp.8-9 | the same expression gives the major segment for θ > π (J) |
 | F21 | Segment perimeter r(θ + 2 sin(θ/2)) | H p9 (Q7) | |
-| F22 | θ small, radians: sin θ ≈ θ, tan θ ≈ θ, cos θ ≈ 1 − θ²/2 | C p36 (KP7.11), p40; H pp.11-12, 14, 15 | "very good" for ±0.1 (H); "given in your formula book" (C p36, not checked) |
+| F22 | θ small, radians: sin θ ≈ θ, tan θ ≈ θ, cos θ ≈ 1 − θ²/2 | C p36 (KP7.11), p40; H pp.11-12, 14, 15 | H: "very good" for ±0.1 (p12), range in the key points (p15); "given in your formula book" (C p36, not checked) |
 
 Used but not stated as facts in these sources: sin² θ + cos² θ = 1 (used in C Ex7B Q10, MP19, MP20; cited at H p12); arcsin x + arccos x = π/2 (set as a task, C Ex7B Q14b).
 
@@ -145,7 +147,7 @@ Behind the rows: Cambridge exercises 7A to 7F have 80 numbered questions and mix
 
 | Group | Style (J) | C | H | HQ | All | Rows |
 |---|---|---:|---:|---:|---:|---|
-| AS recap | Prior-knowledge check (degrees, triangle, transformation, binomial) | 5 | 0 | 0 | 5 | C BYS1; C BYS2; C BYS3; C BYS4; C BYS5 |
+| Recap | Prior-knowledge check (degrees, triangle, transformation, binomial) | 5 | 0 | 0 | 5 | C BYS1; C BYS2; C BYS3; C BYS4; C BYS5 |
 | Radians | Convert degrees to radians | 4 | 2 | 1 | 7 | C WE7.1a; C Ex7A Q2; C Ex7A Q3; C MP1; H E2.1(i); H Ex2.1 Q2; HQ Q2(i) |
 | Radians | Convert radians to degrees | 2 | 2 | 1 | 5 | C WE7.1b; C Ex7A Q4; H E2.1(ii); H Ex2.1 Q3; HQ Q2(ii) |
 | Radians | Mark angles on a unit circle | 2 | 0 | 0 | 2 | C WE7.2; C Ex7A Q1 |
@@ -212,7 +214,7 @@ Read from the "Asked" and "Conditions" columns of cases.md.
 | Ask | Rows | Which |
 |---|---:|---|
 | Show that (question rows) | 17 | C Ex7A Q11, Q12; Ex7B Q10a; MP8b(ii), MP20a, MP23b; Ex7E Q4, Q5a; Ex7F Q13b(i); H Ex2.2 Q6, Q7(i), Q7(ii); Ex2.3 Q8(i), Q8(iii); HQ Q9(i), Q11(i), Q11(ii) |
-| Prove or disprove | 5 | C Proof3, Proof4 (printed proofs); Ex7B Q12, Q14a; H Ex2.1 Q5 |
+| Prove or disprove | 7 | C Proof3, Proof4, H proof (sin, tan), H proof (cos) (printed proofs and derivations); Ex7B Q12, Q14a; H Ex2.1 Q5 |
 | Explain or give a reason | 7 | C MP15a, MP22a, MP22b; Ex7F Q13b(ii); H Ex2.3 Q7 (why), Q8(ii); H discussion (radians) |
 | Deduce | 2 | H Ex2.3 Q8(iv); HQ Q13(ii) |
 
@@ -247,7 +249,7 @@ Most rows work in radians. These give or ask for degrees, apart from the convers
 | Stretched or translated curve, some beside the dashed original | amplitude, period, shift | C pp.17-18 |
 | Graph with labelled turning points or crossings, constants to be found | a, b, d from a picture | C p18 (WE7.9), pp.21-22 (Ex7C Q5, Q6, Q8), p42 (MP10) |
 | Graph of a quantity against time | a model | C p19 (WE7.10), p21 (Q4), p22 (Q8) |
-| Circle with a height arrow and an angle | circular motion | C p20 (WE7.11), p23 (Q10, Q12: angle from the downward vertical) |
+| Circle with a height arrow, with or without an angle | circular motion | C p20 (WE7.11: angle from the x-axis), p23 (Q10: no angle marked; Q12: angle from the downward vertical) |
 | Circle with arc, sector, angle | rθ, ½r²θ, minor and major | C pp.25-28; H pp.6-7, 15 |
 | Sector drawn alone, including reflex | direct calculation | C p28 (Q13), p42 (MP8); H p9 (Fig 2.15) |
 | Blank or part-filled table | formulae in two units; r, θ, s, A | H p7 (Table 2.1), p9 (Table 2.2) |
@@ -264,7 +266,7 @@ Most rows work in radians. These give or ask for degrees, apart from the convers
 | Three worked answers side by side | find the error | C p6, p12, pp.13-14 |
 | Photograph | context only | C p1; H p1 (compass, two scales) |
 
-What a figure must get right (J): which side of the centre the angle is marked (minor or reflex); solid against dashed edges; which region is shaded; whether it is to scale. Two Cambridge figures are drawn visibly off their labels (C p33, p43) and two are wrong in substance (C-D9, C-D14).
+What a figure must get right (J): which side of the centre the angle is marked (minor or reflex); solid against dashed edges; which region is shaded; whether it is to scale. Some Cambridge figures are drawn visibly off their labels (C p33, p34, p41, p42, p43; see books-notes) and four are wrong in substance (C-D1, C-D9, C-D14, C-D21).
 
 ## 7. Errors and pitfalls, with sources
 
@@ -282,7 +284,8 @@ What a figure must get right (J): which side of the centre the angle is marked (
 | Dividing inside tan 3x; period added to x | flawed solutions | C WiO7.3 |
 | Inverse composed the other way round | warning and exercise | C p12, Ex7B Q12 |
 | Only one solution of an equation | printed warning | C p12 |
-| Early rounding changes the last figure | slip in a book | C-D5, C-D6 |
+| Early rounding changes the last figure | slip in a book | C-D6 |
+| Wrong final figure (the printed intermediates give the right one) | slip in a book | C-D5 |
 | Reflex arc used where the arc is less than half a turn | slip in the solutions | H-D7 |
 | Minor angle used for a major arc or sector; perimeter including a construction line; cancelling tan θ; one sign of tan lost; argument not squared | (J) | C Ex7D Q7, Q11, Q15; Ex7B Q11; MP3; p37 |
 
@@ -301,6 +304,7 @@ No examiner reports are among the sources, so nothing here is evidence of how of
 | H-D1 | H p8 | 22 cm² "to 3 s.f." → 22.1 |
 | H-D2 | H p15 | tan period π/2 → π |
 | C-D12 | C p38 | θ²/2 → θ²/4 in two lines |
+| C-D20 | C p17 | horizontal stretch factor 1/3 → 3 |
 
 ### 8.2 All other recorded defects
 
@@ -321,11 +325,14 @@ No examiner reports are among the sources, so nothing here is evidence of how of
 | C-D16 | p20: sub-label missing |
 | C-D17, C-D19 | p34, p44: angle sign missing |
 | C-D18 | p43: stray comma |
-| H-D3 | p14: exact equality θ = sin θ = tan θ only at 0 |
+| C-D21 | p18: x-axis mark −1 should be −π/2 |
+| C-D22 | p20: "and" for "when" |
+| H-D3 | p14: exact equality θ = sin θ = tan θ only at 0; after rounding, 0.24 for θ tested at 2 d.p. |
 | H-D4 | p10: garden data slightly inconsistent |
 | H-D5 | HQ p1: a limit written with ≈ |
 | H-D8 | HS p4: "hypotenuse" of an equilateral triangle |
 | H-D9 | HS p5: 99.04 then 99.07 |
+| H-D10 | HS p6: unmatched bracket in the Q10(ii) guidance |
 
 Faults of the supplied copies, not of the books: HQ p1 is a scan that lost some characters (HS supplies them); the HS mark scheme stops during Q13(i); C pp.9 and 24 are blank.
 
@@ -341,7 +348,6 @@ Faults of the supplied copies, not of the books: HQ p1 is a scan that lost some 
 | Range of small-angle results | only "small" (C) | ±0.1 (H) |
 | sin θ ≈ θ argument | sector and isosceles triangle (C) | two triangles, giving tan too (H) |
 | cos approximation argument | arc and chord, cosine rule (C) | arc and hypotenuse, Pythagoras (H) |
-| Exact values at AS | Year 1 knowledge, in degrees (C p1) | the chapter index lists them as an A level addition to E3 |
 | Chapter contents | includes inverse functions, equations, modelling (C) | includes CAST (H) |
 
 ## 9. Limits
@@ -350,5 +356,5 @@ Faults of the supplied copies, not of the books: HQ p1 is a scan that lost some 
 - One chapter from each of two books, plus one practice sheet. A third textbook series, review exercises elsewhere in these books, Support Sheet 7, Extension Sheet 7, "Gateway to A Level" section Z and answer pages were not supplied.
 - The AQA specification and formula booklet were not sources: scope rests on the repository's statement summaries.
 - Textbook answers in cases.md have no publisher check (the chapters print none).
-- Built by agents; not yet audited; not independently approved.
+- Built and audited by agents; both audit rounds applied, no blockers found in either; not independently approved.
 - Nothing here designs a tool.

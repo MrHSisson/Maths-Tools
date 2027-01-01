@@ -1,6 +1,6 @@
 # E radian measure: the combined textbook
 
-Status: Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.
+Status: Textbook knowledge base built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved. Textbooks only: no exam record.
 
 This is the readable account of the topic, put together from two textbook chapters and one practice sheet with its solutions. Lookup tables, counts, diagrams and printed defects are in [catalogues.md](catalogues.md). The individual questions are in [cases.md](cases.md).
 
@@ -15,7 +15,7 @@ A radian measures an angle by the length of arc it cuts off. With that unit, arc
 | Radians, conversion, exact values, graphs, symmetry | yes | yes |
 | Arcs, sectors, segments | yes | yes |
 | Small-angle approximations | yes | yes |
-| Inverse functions, solving equations, modelling | yes | no section (graphical solving in H Ex2.1 Q7-8; equations on the HQ sheet, Q1, Q8 in degrees and Q9) |
+| Inverse functions, solving equations, modelling | yes | no section (graphical solving in H Ex2.1 Q7-8; unknown angles in a stated interval by symmetry in Ex2.1 Q1 and Q10; an approximate root in Ex2.3 Q7; equations on the HQ sheet, Q1, Q8 in degrees and Q9) |
 
 ### 1.1 AS and A level
 
@@ -38,7 +38,7 @@ Beyond the wording (J):
 - Segments, chords and composite regions are not named. They combine the A level line of E1 (radians, arcs, sectors) with its AS line (cosine rule, ½ab sin C).
 - Graphs and equations are in AS through E3 and E7; written in radians they need the A level line of E1.
 - Trigonometric modelling (tides, wheels, springs) is read here as E9 with E3; changing period and amplitude is also a graph transformation (chapter B).
-- Exact values need care: see section 6.
+- **Owner's decision (given in conversation, 31 December 2026; not specification wording):** all exact values of sin, cos and tan in degrees up to 90° are known from GCSE (past 90° is new in AS). Radian measure is not taught until A2 (the second year), so exact values in radians are A level. The E3 row above quotes the index's own words, which do not separate degrees from radians.
 
 ## 2. The ideas, in the order students meet them
 
@@ -66,7 +66,8 @@ The order is Cambridge's (J). Hodder runs: radians, conversion, graphs, quadrant
 
 - Derived from half an equilateral triangle (C WE7.3; H Ex2.1 Q4) and an isosceles right-angled triangle (H Ex2.1 Q5).
 - Printed as a table at C p4 (with π), C p39 and H p15 (both without π).
-- **Exact** means a surd or fraction (H p5).
+- **Exact** means a surd or fraction (H p5), or a multiple of π for angles, arcs and areas (H p8; C p33).
+- Level (owner's decision, 1.1): exact values in degrees up to 90° are GCSE knowledge (past 90° is new in AS); in radians they are A level.
 - Other quadrants and negative angles come from symmetry (C Ex7A Q9; H Ex2.1 Q6).
 
 ### 2.4 Graphs, the unit circle and symmetry
@@ -157,7 +158,7 @@ For **small** θ **in radians**:
 - tan θ ≈ θ
 - cos θ ≈ 1 − θ²/2
 
-(C p36; H p11-12, p15.) Cambridge says these are given in the formula book (p36); that was not checked against AQA material. Hodder calls them very good for −0.1 ≤ θ ≤ 0.1 (p12, p15). Cambridge gives no range: it uses 0.4 (WE7.16, percentage error 0.115%) and shows the error growing badly for larger values (Ex7F Q6b).
+(C p36; H p11-12, p15.) Cambridge says these are given in the formula book (p36); that was not checked against AQA material. Hodder calls them very good for −0.1 ≤ θ ≤ 0.1 (p12); its key points give that range as where the approximations can be used (p15). Cambridge gives no range: it uses 0.4 (WE7.16, percentage error 0.115%) and shows the error growing badly for larger values (Ex7F Q6b).
 
 **Why they hold.** Both books compare nearly equal areas or lengths; this shows the idea and is not a rigorous proof (J).
 
@@ -168,7 +169,8 @@ For **small** θ **in radians**:
 
 - Replace θ by the whole argument: cos 3x ≈ 1 − 9x²/2 (C WE7.17a), tan(x²) ≈ x² (C Ex7F Q2).
 - Multiply out and drop terms beyond the stated order (C WE7.17b, Ex7F Q3).
-- A quotient: write it as a product with a negative power and use the binomial expansion (C p37, WE7.18, Ex7F Q7-12).
+- A quotient: write it as a product with a negative power and use the binomial expansion (C p37, WE7.18, Ex7F Q7, Q8, Q11, Q12, MP14).
+- A root: use the binomial expansion with a fractional power (C Ex7F Q10, MP21).
 - A limit as θ → 0: approximate top and bottom, then cancel the powers of θ (H E2.3; HQ Q11(ii)).
 - Other uses: estimating a number (C MP4), an integral (C Ex7F Q10b, MP21b), an approximate value of π (Ex7F Q5b), a root of an equation (H Ex2.3 Q7).
 - Degrees must be converted first (C Ex7F Q9).
@@ -191,7 +193,7 @@ For **small** θ **in radians**:
 | Domains and ranges of inverses | table in 2.5 | C p10-11 |
 | Amplitude a, period 2π/b | a, b > 0 (J) | C p17 |
 | Central value d, from d − a to d + a | a > 0 (J) | C p40 |
-| Small-angle results | θ small, in radians | C p36; H p11-12 |
+| Small-angle results | θ small, in radians; H p15 states ±0.1 | C p36; H p11-12, p15 |
 | Binomial expansion, for quotients and roots | bracket in the form (1 + u) with u small | C p37-38; recap C BYS5 |
 
 ## 4. Choosing a method (J)
@@ -254,18 +256,17 @@ Everything in this section is judgement, drawn from the worked examples.
 - Not squaring the whole argument in cos kθ ≈ 1 − (kθ)²/2.
 - Using a small-angle result for an angle that is not small (C Ex7F Q6b; H Ex2.3 Q7).
 
-The books themselves slip in two of these ways: early rounding (C-D5, C-D6) and, in the Hodder solutions, a wrongly chosen arc (H-D7).
+The books themselves slip in two of these ways: early rounding (C-D6) and, in the Hodder solutions, a wrongly chosen arc (H-D7).
 
 ## 6. Points the sources leave open
 
 | Point | Detail |
 |---|---|
-| Are exact values AS or A level? | The chapter index puts "exact values for standard angles and their multiples" in the A level addition to E3. Cambridge lists exact values beyond acute angles as Year 1 knowledge, in degrees (C p1). Check the AQA wording before relying on either |
 | Which segment? | HQ Q7 does not say; the solution takes the minor (16.4 cm²); the major (297.8 cm²) also fits the words |
 | Which circle? | C Ex7D Q17 does not give the circle of the curved edge; the drawing is a semicircle |
 | Which b? | C Ex7C Q6 has no range for b |
 | How far to expand? | C Ex7F Q8 gives no order |
-| "θ = sin θ = tan θ" | H Ex2.3 Q6 only makes sense as equal after rounding (H-D3) |
+| "θ = sin θ = tan θ" | H Ex2.3 Q6 only makes sense as equal after rounding, with θ tested at 2 d.p. values (H-D3) |
 | Data that do not fit | HQ Q14 (contradictory, H-D6); H Ex2.2 Q10 (slightly inconsistent, H-D4) |
 | How small is "small"? | "Very good" for ±0.1 (H); no range (C) |
 | π in the exact-value table | In C p4 and H's learning outcomes (p14); not in the summary tables (C p39, H p15) |

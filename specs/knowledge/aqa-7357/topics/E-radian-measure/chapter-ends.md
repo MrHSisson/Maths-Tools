@@ -1,6 +1,6 @@
 # E radian measure: how each chapter opens and closes
 
-Status: built by one agent from page images; not audited; not independently approved.
+Status: built and audited by agents from page images; both audit rounds applied, no blockers found in either; not independently approved. Textbooks only: no exam record.
 
 ## Cambridge (C, chapter 7)
 

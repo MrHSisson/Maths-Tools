@@ -1,6 +1,6 @@
 # Maths Tools — Claude Code Instructions
 
-Knowledge Base work: the records are in `specs/knowledge/reruns/<code>/`. For Decision Maths topics and any new knowledge base work, read [the handover](specs/knowledge/decision/HANDOVER.md), then [the runbook](specs/knowledge/decision/RUNBOOK.md), before planning.
+Knowledge Base work: the records are in `specs/knowledge/reruns/<code>/`. For Decision Maths topics and any new knowledge base work, read [the handover](specs/knowledge/decision/HANDOVER.md), then [the runbook](specs/knowledge/decision/RUNBOOK.md), before planning. **A-level (7357) textbook work:** [its runbook](specs/knowledge/aqa-7357/RUNBOOK.md) first; follow it in full.
 
 ## What this file is
 

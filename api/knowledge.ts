@@ -11,11 +11,12 @@ export async function GET(req: Request) {
   const topic = params.get("topic") ?? "MC";
   const entry = readerTopics.get(topic);
   if (!entry) return new Response(null, { status: 404, headers });
-  const id = params.get("section") ?? "roadmap";
+  const id = params.get("section") ?? entry.sections[0][0];
   if (!entry.sections.some(([key]) => key === id)) return new Response(null, { status: 404, headers });
+  const folder = entry.folder ?? `specs/knowledge/reruns/${topic}`;
   const [markdown, record] = await Promise.all([
-    readFile(`specs/knowledge/reruns/${topic}/${id}.md`, "utf8"),
-    readFile(`specs/knowledge/reruns/${topic}/sources.json`, "utf8"),
+    readFile(`${folder}/${id}.md`, "utf8"),
+    readFile(`${folder}/sources.json`, "utf8"),
   ]);
   const { qualification, sources } = JSON.parse(record);
   const { title, status, sections } = entry;
