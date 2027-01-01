@@ -89,17 +89,17 @@ export const FINDINGS: Record<string, Finding[]> = {
   ],
   "minimum-spanning-tree/kruskal": [
     { check: "Maths accuracy", state: "pass", text: "An independent calculation agrees on the tree, the order of choosing and the total at both levels, for minimum and maximum trees." },
-    { check: "Question variation", state: "pass", text: "A different network every time. Level 2 is set in context, half asking for a maximum tree." },
+    { check: "Question variation", state: "pass", text: "A different network every time. Level 2 is set in context; Tree Types chooses minimum, maximum or both." },
     { check: "Coverage", state: "note", text: "Level 1 teaches the algorithm on 5–6 nodes; Level 2 is practice on 8–9 nodes, with the full working. The exam follow-up of a changed link is not asked here." },
   ],
   "minimum-spanning-tree/primNetwork": [
     { check: "Maths accuracy", state: "pass", text: "An independent calculation agrees on the tree, the order of choosing and the total at both levels, for minimum and maximum trees." },
-    { check: "Question variation", state: "pass", text: "A different network every time. Level 2 is set in context, half asking for a maximum tree." },
+    { check: "Question variation", state: "pass", text: "A different network every time. Level 2 is set in context; Tree Types chooses minimum, maximum or both." },
     { check: "Coverage", state: "note", text: "Level 1 teaches the algorithm on 5–6 nodes; Level 2 is practice on 8–9 nodes, with the full working. Named algorithms appear only in older papers." },
   ],
   "minimum-spanning-tree/primMatrix": [
     { check: "Maths accuracy", state: "pass", text: "An independent calculation agrees on the tree, the order of choosing and the total at both levels, for minimum and maximum trees." },
-    { check: "Question variation", state: "pass", text: "A different network every time. Level 2 is set in context, half asking for a maximum tree." },
+    { check: "Question variation", state: "pass", text: "A different network every time. Level 2 is set in context; Tree Types chooses minimum, maximum or both." },
     { check: "Coverage", state: "note", text: "Level 1 teaches the algorithm on 5–6 nodes; Level 2 is practice on 8–9 nodes, with the full working. The table stands with the question." },
   ],
   "minimum-spanning-tree/trees": [

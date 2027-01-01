@@ -269,10 +269,12 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   };
   const shown = (st: SolveStep | undefined): ReactNode => {
     const canvas = canvasOf(st);
-    const legend = config.legendInWorking && !st ? undefined : problem.legend ?? config.legend;
+    // a phone gives the whole picture box to the network: a list marked for it is shown in the working step, and the key is left off
+    const list = st?.list && !(phoneSteps && st.list.phoneInStep) ? st.list : undefined;
+    const legend = config.legendInWorking && (!st || phoneSteps) ? undefined : problem.legend ?? config.legend;
     const footer = typeof config.canvasFooter === "function" ? config.canvasFooter(problem) : config.canvasFooter;
     const matrix = (matrixMode === "question" || (matrixMode === "working" && !!st)) && !!problem.network && !(problem.matrixByQuestion && !st);
-    if (!canvas || (!legend && !footer && !matrix && !st?.list?.items.length && !st?.route?.length && !problem.caption)) return canvas;
+    if (!canvas || (!legend && !footer && !matrix && !list?.items.length && !st?.route?.length && !problem.caption)) return canvas;
     return (
       <div className="flex h-full w-full flex-col gap-2">
         {/* a table-only question: the vertices are to be drawn on, so they keep a readable box (beside the table on the laptop) instead of the strip the table leaves */}
@@ -280,7 +282,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
           <div className={problem.vertexOnlyQuestion && !st && matrix ? "relative h-[220px] shrink-0 lg:h-full lg:min-w-0 lg:flex-1 lg:shrink" : "relative min-h-0 flex-1"}>{canvas}</div>
           {matrix && <div className="mx-auto max-w-full shrink-0 overflow-x-auto"><MatrixView network={netOf(problem)} step={tableStep(st)} bare missing={config.matrixMissing} /></div>}
         </div>
-        {st?.list && st.list.items.length > 0 && <ListCard list={st.list} />}
+        {list && list.items.length > 0 && <ListCard list={list} />}
         {st?.route && st.route.length > 0 && <RouteCard route={st.route} />}
         {problem.caption && !st && <div className="shrink-0 text-center text-sm text-slate-600">{problem.caption}</div>}
         {legend && <div className="shrink-0"><Legend items={legend} /></div>}

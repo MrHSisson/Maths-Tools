@@ -54,8 +54,8 @@ const MOST: Context[] = [
   { what: "the scenery scores of the paths between {n} viewpoints", goal: "A set of paths joining all the viewpoints is to have the greatest total score.", unit: "points" },
 ];
 const pickOne = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
-/** weights of the larger networks run 3–60: taking each from 63 turns the minimum tree, and the order it is chosen in, into the maximum tree */
-const FLIP = 63;
+/** taking each weight from the top plus the bottom of its level’s range (2–20, then 3–60) turns the minimum tree, and the order it is chosen in, into the maximum tree */
+const FLIP = { 1: 22, 2: 63 };
 
 function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const sub = ctx?.subTool ?? "kruskal";
@@ -69,8 +69,9 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const { network, start } = generateMstNetwork(lv === 1 ? 1 : 3, kind);
   const n = network.nodes.length;
   const tree = kind === "kruskal" ? kruskalTrace(network).tree : primTrace(network, start).tree;
-  const maximum = lv === 2 && Math.random() < 0.5;
-  if (maximum) for (const e of network.edges) e.weight = FLIP - e.weight;
+  // the teacher ticks minimum, maximum or both (both until changed)
+  const maximum = pickOne((ctx?.options.tree || "minimum,maximum").split(",")) === "maximum";
+  if (maximum) for (const e of network.edges) e.weight = FLIP[lv] - e.weight;
   const total = tree.reduce((t, e) => t + e.weight, 0);
   const order = tree.map(edgeName).join(", ");
   const which = maximum ? "maximum" : "minimum";
@@ -131,12 +132,19 @@ export const minimumSpanningTreeProps: DecisionShellProps = {
         levels: 3,
         levelInfo: true,
         levelLabels: {
-          default: ["Learn the algorithm", "Practise: minimum and maximum trees"],
+          default: ["Learn the algorithm", "Practise in context"],
           trees: ["Recognise a tree","Construct a tree with a given link","Compare two trees"],
           constraints: ["Forbidden link","Compulsory link","Both restrictions"],
         },
         subTools: SUB_TOOLS,
         matrixMissing: "–",
+        options: [
+          {
+            key: "tree", label: "Tree Types", info: "Which spanning trees the questions ask for.", forSubTools: ["kruskal", "primNetwork", "primMatrix"],
+            multi: true, defaultFor: () => "minimum,maximum",
+            choices: [{ value: "minimum", label: "Minimum" }, { value: "maximum", label: "Maximum" }],
+          },
+        ],
         legend: LEGEND,
         legendInWorking: true,
         skillSheet: true,

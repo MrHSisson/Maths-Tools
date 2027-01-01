@@ -40,6 +40,7 @@ export function solveKruskal(net: Network, maximum = false): SolveStep[] {
   const done = new Map<string, "good" | "bad">();
   const listAt = (currentId?: string): SolveStep["list"] => ({
     title: "Edges in order of weight",
+    phoneInStep: true,
     items: run.sorted.map<StepListItem>((e) => ({ text: chip(e), tone: e.id === currentId ? "current" : (done.get(e.id) ?? "pending") })),
   });
   const accepted: GEdge[] = [];
@@ -136,6 +137,7 @@ export function solvePrimNetwork(net: Network, start: string, maximum = false): 
       nodeRoles: roles([...en.inTree, en.added], en.added),
       list: {
         title: "Edges on offer",
+        phoneInStep: true,
         items: en.candidates.map<StepListItem>((c, k) => ({ text: chip(c), tone: k === 0 ? "good" : "pending" })),
       },
       runningTotal: en.total,

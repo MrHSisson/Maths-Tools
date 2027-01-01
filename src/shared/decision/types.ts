@@ -281,6 +281,8 @@ export interface StepListItem {
   tone?: "pending" | "current" | "good" | "bad" | "note";
 }
 export interface StepList {
+  /** on a phone, show the list inside the current working step instead of under the picture, which keeps the picture large */
+  phoneInStep?: boolean;
   title: string;
   items: StepListItem[];
   /** a long list scrolls inside a box this tall (px) instead of pushing the buttons down as it grows */

@@ -147,6 +147,10 @@ it("DB2 Level 2 asks for both minimum and maximum trees, and the total is the be
     expect(p.prompt).toContain(p.maximum?"maximum spanning tree":"minimum spanning tree");
   }
   expect(seen.size).toBe(2);
+  for(const tree of ["minimum","maximum"])for(const level of [1,2])for(let seed=1;seed<=20;seed++){
+    const p=generateFromSeed(seed,()=>__problem.generate(level,{subTool:"kruskal",options:{tree}}));
+    expect(!!p.maximum).toBe(tree==="maximum");
+  }
 });
 
 it("DB1 terminology answers agree with the drawn network",()=>{
