@@ -1,6 +1,6 @@
 # L data presentation and interpretation: books notes
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
 
 Textbooks only. Pages are PDF pages within each file. Source codes are in [cases.md](cases.md). Printed defects were checked on a zoomed or full-size page image; values behind them were recomputed by script. "(J)" marks a judgement, or a check against general knowledge and not against a source.
 
@@ -8,7 +8,7 @@ Textbooks only. Pages are PDF pages within each file. Source codes are in [cases
 
 | Code | Page | What would mislead |
 |---|---|---|
-| PQ-D1 | PS p1, p4 | The printed answer to "median less than mean" is diagram C. C has median above mean; the answer is B. The printed reason is backwards. |
+| PQ-D1 | PS p1, p4 | The printed answer to "median less than mean" is diagram C. C has median above mean; the answer is B when the touching bars are read as continuous classes (as separate values 1 to 6, no diagram qualifies). The printed reason is backwards. |
 | PQ-D2 | PS p1, p4 | Standard deviations are worked with divisor n; the same publisher's chapter defines standard deviation with n - 1. |
 | C-D20 | C p25 | Worked example 20.12 prints mean 17, sigma 21.6 and limit 60.3; the data give 28.5, 44.5 and 117.4. The verdict (145 is an outlier) survives. |
 | C-D19 | C p25 | Worked example 20.11 prints an upper quartile of 13 and calls 24 an outlier. The plot gives about 18, and there is no outlier. |
@@ -57,6 +57,8 @@ Book page = PDF page + 432.
 | C-D30 | C p22 | "For each of set of bivariate data" | "For each set" |
 | C-D31 | C p23 | Exercise 20D Q6: "times (t seconds) to run 100 m times" | The second "times" goes |
 | C-D32 | C p30 | Mixed practice 1: "What a plausible value of r?" | "What is" |
+| C-D33 | C p19 | Exercise 20C Q7: histogram bar heights 5.6, 4.5, 3, 1.75, 1, 1 on classes of 5 | They give 22.5 and 8.75 calls (total 84.25); frequencies should be whole |
+| C-D34 | C p4, p15 | One egg table printed as 100 < x ≤ 120 ... (worked example 20.2) and as [100, 120) ... (worked example 20.8) | The same class ends closed both times |
 
 ## Printed defects, Hodder Year 1 chapter
 
@@ -83,6 +85,7 @@ Book page = PDF page + 305.
 | H-D17 | H p19 | Exercise 15.3 Q10 announces five statements and lists four | Four |
 | H-D18 | H p38 | "a typical item of data item might be" | "item of data might be" |
 | H-D19 | H p21-22, p41 | Charts whose horizontal axis jumps without a break mark | Show the break |
+| H-D20 | H p26 | "cumulative frequncy table" | "frequency" |
 
 ## Printed defects, Hodder Year 2 review chapter
 
@@ -106,7 +109,7 @@ Table R.5 also leaves the spread of ranked data blank, where the Year 1 table gi
 
 | Code | Page | Printed | Right |
 |---|---|---|---|
-| PQ-D1 | PS p1, p4 | Q4: diagram C, "median less than the mean if data clustered to the right" | B (right skew). C is left skewed: median 3.70, mean 3.46 in class units |
+| PQ-D1 | PS p1, p4 | Q4: diagram C, "median less than the mean if data clustered to the right" | B (right skew). C is left skewed: median 3.70, mean 3.46 in class units. Read as separate values 1 to 6, C has median 4, mean 3.96 and no diagram has median below mean |
 | PQ-D2 | PS p1, p4 | Q9 and Q19: divisor n (8.61, 8.3) | 8.91 and 8.79 with the chapter's n - 1; a mark scheme should accept the calculator's either (J) |
 | PQ-D3 | PS p1 | Q10 working shows 1/9 under the root, then 2.729 | 2.729 is the divisor-n value; 1/9 gives 2.877 |
 | PQ-D4 | PS p2 | Q11: the solution's graphs are a differently shaped curve from the question's | Same curve; the answers are still within reading tolerance |
@@ -115,7 +118,7 @@ Table R.5 also leaves the spread of ranked data blank, where the Year 1 table gi
 | PQ-D7 | PS p3 | Q15: "the weather from day to day" | The data are monthly totals |
 | PQ-D8 | PS p3 | Q17(iii): salary at 140 cm "£100 ± 50" | No reliable estimate; a least squares line gives about £330 |
 | PQ-D9 | PS p3 | Q17(v): "height does not affect salary", then a way it might | Correlation alone cannot decide |
-| PQ-D10 | PS p4 | Q20(ii): a value exactly on the fence is not an outlier | Right for "more than"; the Year 1 chapter says "at least" |
+| PQ-D10 | PS p4 | Q20(ii): a value exactly on the fence is not an outlier | Right for "more than"; the Year 1 chapter says "at least". The question names no rule: by 2 standard deviations 57, 98 (A) and 60 (B) are outliers |
 | PQ-D11 | PQ p2 | Q6 carries "[2 marks]" twice | Once |
 
 ## Warnings and advice by the books

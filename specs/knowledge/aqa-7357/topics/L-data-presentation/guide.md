@@ -1,6 +1,6 @@
 # L data presentation and interpretation: entry page
 
-**Textbook knowledge base built by agents from page images; not yet audited; not independently approved. No exam record.**
+**Textbook knowledge base built by agents from page images; audited by agents, not independently approved. No exam record.**
 
 AQA A-level Mathematics 7357, chapter L "Data presentation and interpretation": diagrams for one variable, histograms, cumulative frequency and box plots, averages, quartiles, variance and standard deviation, scatter diagrams, correlation and regression lines, outliers, cleaning and criticising a display. On the wording of the [chapter index](../../chapters.json) **nothing here is A2**: each idea is new in AS or met at GCSE. Where GCSE ends has not been decided, so every GCSE tag is a judgement, marked (J).
 
@@ -20,6 +20,7 @@ Books: Cambridge Year 1 chapter 20 and Hodder Year 1 chapter 15, with Hodder's Y
 | [books-notes.md](books-notes.md) | Printed defects, differences between the books, warnings, vocabulary, calculator and technology |
 | [coverage.md](coverage.md) | What was read and checked, what was not, and the questions for the owner |
 | [correction-register.md](correction-register.md) | Faults found in this folder |
+| [agent-audit/round1-books.md](agent-audit/round1-books.md) | The round 1 audit report |
 
 ## Where to find an answer
 
@@ -37,7 +38,7 @@ Books: Cambridge Year 1 chapter 20 and Hodder Year 1 chapter 15, with Hodder's Y
 
 ## Before relying on it
 
-- **Not audited.** One agent wrote the cases and book notes and another the roadmap, catalogues and this page. No independent audit has run and the owner has not reviewed it.
+- **Audited once, by an agent.** One agent wrote the cases and book notes and another the roadmap, catalogues and this page. A [round 1 audit against the textbooks](agent-audit/round1-books.md) found no blockers; its corrections are in the [register](correction-register.md) and have not been rechecked. The owner has not reviewed it.
 - **Five questions the owner has not answered** ([coverage.md](coverage.md#for-the-owner)). Nothing here chooses for them.
 
 | Question | What the sources do | What this record does |

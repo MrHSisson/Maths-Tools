@@ -1,6 +1,6 @@
 # L data presentation and interpretation: the combined textbook
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
 
 One teaching account from Cambridge Year 1 chapter 20 (C), Hodder Year 1 chapter 15 (H), the Hodder Year 2 review chapter "Working with data" (HR) and Hodder's exam practice with its solutions (PQ, PS). Textbooks only: no exam record, and nothing here says how often anything is examined. Counts, styles and full lists are in [catalogues.md](catalogues.md); the rows are in [cases.md](cases.md).
 
@@ -67,7 +67,7 @@ Pictogram, dot plot, bar chart and pie chart for categories, with gaps between b
 ### 2.4 Cumulative frequency and percentiles: GCSE (J)
 
 - Cumulative frequency is the number of values up to a point (C p3). Plot it against the **upper boundary** of each class, with one extra point of zero at the lower end, and join with a smooth curve (C p4; H p26; HR p5).
-- Read the median at n/2 and the quartiles at n/4 and 3n/4 (H p26; HR p5; C p4-5). These readings are estimates (C p5; H p26). On a percentage axis read at 25%, 50% and 75% (PQ Q11, Q16).
+- Read the median at n/2 and the quartiles at n/4 and 3n/4 (H p26; HR p5; C p4-5). These readings are estimates (C p5; H p26). On a percentage axis read at 25%, 50% and 75% (PQ Q11).
 - The k-th percentile is the value that k% of the data lie below (HR p4; C p5). Read at kn/100.
 - Neither book teaches linear interpolation within a class. Several "My result" values in the rows use it as a check on a curve reading (C WE20.3, Ex20A Q1(iii); H T8).
 
@@ -89,7 +89,7 @@ A box plot shows least value, Q1, median, Q3 and greatest value (C p6; H p9; HR 
 
 Hodder: positive skew when the peak is left of the middle, negative when it is right; two distinct peaks are bimodal (H p2; HR p3). The long tail is the safer description (J): positive skew has the long tail to the right.
 
-- Typically, for a single peak with a long right tail, median < mean (C Ex20C Q7c; PQ Q4, where the printed answer is wrong, PQ-D1). This is a tendency, not a law (J).
+- Typically, for a single peak with a long right tail, median < mean (C Ex20C Q7c; PQ Q4, with its bars read as continuous classes; the printed answer is wrong, PQ-D1). This is a tendency, not a law (J).
 
 ### 2.8 Means and spread from frequency tables and grouped data: means GCSE (J), standard deviation AS
 
@@ -133,7 +133,7 @@ Two tests, both meant to **flag a value for investigation**, not to delete it (C
 
 - Hodder adds that for roughly normal data the second test picks out about the most extreme 5% (H p40).
 - Which divisor is used can change the verdict: in C Ex20E Q2 b(i) and b(ii) a value is an outlier with divisor n and not with n − 1.
-- Two values in the sources lie exactly on a quartile fence, so the wording decides them (H T2 once corrected; PQ Q20(ii)).
+- Two values in the sources lie exactly on a quartile fence, so the wording decides them (H T2 once corrected; PQ Q20(ii), which names no rule, so the choice of rule matters there too).
 - Points can also be unusual by eye on a scatter diagram (H p31-33; C p25). The rows tag this both ways, GCSE (J) (H DP11) and AS (H Ex15.5 Q4, Q5, Q6).
 
 ### 2.12 Cleaning data: AS (J)
@@ -211,7 +211,7 @@ Conditions marked (J) are not printed in the source beside the formula.
 | A histogram | a probability or a count | Areas; split a bar in proportion |
 | A box plot or quartiles | outliers | 1.5 × IQR |
 | A mean and standard deviation | outliers | 2 standard deviations |
-| Data with no rule named | outliers | State the rule used. PQ Q10 names none and its solution uses 2 standard deviations |
+| Data with no rule named | outliers | State the rule used: it can change the answer. PQ Q10, Q13(iv) and Q20(ii) name none. The solutions use 2 standard deviations for Q10 (by 1.5 IQR, 6 is not an outlier) and 1.5 IQR for the others (by 2 standard deviations, Q20(ii) has three outliers) |
 | Two data sets | compare them | One average and one spread, in context. Median with IQR; mean with standard deviation |
 | Skewed data or stray values | a typical value | Median (H p7; H Ex15.3 Q8, Q11) |
 | Categories | a summary | Modal class |
@@ -268,7 +268,7 @@ Loose wording (J): Cambridge calls the standard deviation "a measure of the aver
 | Skew | Hodder defines it by the position of the peak; Cambridge hardly uses it | (J) describe the tail |
 | What r measures | Cambridge key point: strength of the relationship, in a section about linear correlation; Hodder: linear association | (J) say "linear" |
 | Interpolating within a class | Neither book teaches it; both read curves | (J) accept reasonable readings |
-| Which rule when none is named | PQ Q10's solution assumes 2 standard deviations | (J) state the rule |
+| Which rule when none is named | PQ Q10's solution assumes 2 standard deviations; PQ Q13(iv) and Q20(ii) assume 1.5 IQR. For Q10 and Q20(ii) the other rule gives another answer | (J) state the rule |
 
 ## 7. Neighbouring topics (J)
 

@@ -1,6 +1,6 @@
 # L data presentation: Hodder exam practice cases
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
 
 Row rules, source codes, defect codes, level tags and counts: [cases.md](cases.md). Printed defects: [books-notes.md](books-notes.md). Questions are described in our own words.
 
@@ -12,7 +12,7 @@ Rows: 1.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| PQ Q12 | PQ p4 | Histogram with no vertical scale and a table with most classes and frequencies blank; 30 snow leopards | Estimate how many weigh over 55 kg | 6 marks; classes deduced from the axis | Reconstruct scale, classes and a bar not drawn | AS (J) | Classes 30-35, 35-40, 40-50, 50-60, 60-75 with 3, 4, 14, 6, 3; over 55 kg about 3 + 3 = 6. Printed right |
+| PQ Q12 | PQ p4 | Histogram with no vertical scale and a table with most classes and frequencies blank; 30 snow leopards | Estimate how many weigh over 55 kg | 6 marks; classes deduced from the axis | Reconstruct scale, classes and two bars not drawn (35-40 and 60-75) | GCSE (J) | Classes 30-35, 35-40, 40-50, 50-60, 60-75 with 3, 4, 14, 6, 3; over 55 kg about 3 + 3 = 6. Printed right |
 
 ## Cumulative frequency, quartiles, percentiles and box plots
 
@@ -31,9 +31,9 @@ Rows: 6.
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
 | PQ Q3 | PQ p1 | Four bar diagrams on squared grids, no scales | In which is the mode less than the mean | Multiple choice, 1 mark | More than one answer | GCSE (J) | A and B (means about 3.2 and 2.3 against a mode of 1.5 in class units). Printed A and B is right |
-| PQ Q4 | PQ p1-2 | The same four diagrams | In which is the median less than the mean | Multiple choice, 1 mark | Skew | GCSE (J) | B only (median 2.12, mean 2.31). Printed answer C is wrong: C has median 3.70 above mean 3.46 (PQ-D1) |
+| PQ Q4 | PQ p1-2 | The same four diagrams (as PQ Q3) | In which is the median less than the mean | Multiple choice, 1 mark | Skew | GCSE (J) | B only, reading the touching bars as continuous classes (median 2.12, mean 2.31). Read as separate values 1 to 6, no diagram has its median below its mean (B: median 3, mean 2.81). Printed answer C is wrong either way (PQ-D1) |
 | PQ Q7 | PQ p2 | Pie chart of favourite games for 100 people; claim that 90 more prefer tennis than rounders | Explain the error | 2 marks | Degrees read as people | GCSE (J) | Sectors about 180 and 90 degrees mean 50 and 25 people: 25 more. Printed answer agrees |
-| PQ Q13(ii) | PQ p4 | The same and a box plot of masses ten years earlier (415, 458, 473, 487, 524) | Compare the two sets | 4 marks | Raw data against a box plot | GCSE (J) | Later median and quartiles lower; range 38 against 109, IQR 19 against 29. The solution and mark scheme give the later range as 48 (PQ-D5) |
+| PQ Q13(ii) | PQ p4 | As PQ Q13(i), and a box plot of masses ten years earlier (415, 458, 473, 487, 524) | Compare the two sets | 4 marks | Raw data against a box plot | GCSE (J) | Later median and quartiles lower; range 38 against 109, IQR 19 against 29. The solution and mark scheme give the later range as 48 (PQ-D5) |
 | PQ Q14 | PQ p4 | Three bar charts of totals of two dice after 30, 50 and 100 throws, no scales | Match each chart to its number of throws | 2 marks | Shape, and heights are multiples of a unit | GCSE (J) | A 30, B 100, C 50 (bar heights add to 30, 100, 50 units). Printed right |
 | PQ Q15 | PQ p5 | Three years of monthly rainfall as a time series and as a horizontal frequency chart | Advise which shows the data better | 3 marks; purpose not stated | Choice of diagram | GCSE (J) | Depends on the purpose: time series for change over months, frequency chart for how often each amount occurs. The 36 values agree with the chart if classes are centred on the marked numbers. The solution speaks of day-to-day weather for monthly data (PQ-D7) |
 
@@ -86,9 +86,9 @@ Rows: 4.
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
 | PQ Q1 | PQ p1 | Four years of local weather data with rainfall entries "tr" and "n/a"; averages wanted | How to deal with each | 2 marks | Data cleaning codes | AS | A trace is rain too small to measure: record as 0 or a very small value; leave "n/a" out as missing. Printed answer agrees (PS p1) |
-| PQ Q10 | PQ p3 | 12, 15, 6, 16, 11, 15, 12, 14, 13, 11 | Standard deviation and any outliers | 4 marks; 2 sd rule assumed in the solution | Calculator statistics | AS | s = 2.73 with n (2.88 with n - 1); 6 is an outlier either way. The solution writes 1/9 but its 2.729 is the divisor-n value (PQ-D3) |
-| PQ Q13(iv) | PQ p4 | The earlier box plot | Any outliers, with calculation | 2 marks; 1.5 IQR rule | Only least and greatest can be tested | AS | Fences 414.5 and 530.5; 415 and 524 inside: none. Printed right |
-| PQ Q20(ii) | PQ p7 | The same | Are any values outliers | 2 marks; 1.5 IQR rule | One value exactly on a fence | AS | None under "more than": B's least 60 equals 81 - 21, so it would count under the chapter's "at least" wording (PQ-D10) |
+| PQ Q10 | PQ p3 | 12, 15, 6, 16, 11, 15, 12, 14, 13, 11 | Standard deviation and any outliers | 4 marks; 2 sd rule assumed in the solution | Calculator statistics | AS | s = 2.73 with n (2.88 with n - 1); 6 is an outlier by 2 sd with either divisor, but not by 1.5 IQR (quartiles 11 and 15, limits 5 and 21). The solution writes 1/9 but its 2.729 is the divisor-n value (PQ-D3) |
+| PQ Q13(iv) | PQ p4 | The earlier box plot (as PQ Q13(ii)) | Any outliers, with calculation | 2 marks; no rule named; the solution uses 1.5 IQR | Only least and greatest can be tested | AS | Fences 414.5 and 530.5; 415 and 524 inside: none. Printed right. With only a box plot, 1.5 IQR is the one usable test |
+| PQ Q20(ii) | PQ p7 | As PQ Q20(i) | Are any values outliers | 2 marks; no rule named; the solution uses 1.5 IQR | The rule changes the answer | AS | By 1.5 IQR: none under "more than", but B's least 60 equals 81 - 21, so it counts under the chapter's "at least" wording (PQ-D10). By 2 standard deviations (either divisor): 57 and 98 in A and 60 in B are outliers |
 
 ## Types of data, terms and definitions
 
@@ -104,4 +104,4 @@ Rows: 1.
 
 | ID | Page | Given | Asked | Conditions | What differs | Level | My result |
 |---|---|---|---|---|---|---|---|
-| PQ Q13(iii) | PQ p4 | The same | Is there evidence the bears are getting thinner | 2 marks | Mass is not body condition | GCSE (J) | Masses look lower (median down 13.5 kg) but ten bears and no lengths cannot show they are thinner; the printed "yes" overstates (PQ-D6, J) |
+| PQ Q13(iii) | PQ p4 | As PQ Q13(i) and PQ Q13(ii) | Is there evidence the bears are getting thinner | 2 marks | Mass is not body condition | GCSE (J) | Masses look lower (median down 13.5 kg) but ten bears and no lengths cannot show they are thinner; the printed "yes" overstates (PQ-D6, J) |

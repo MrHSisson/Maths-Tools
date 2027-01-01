@@ -1,6 +1,6 @@
 # L data presentation and interpretation: coverage
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
 
 ## Pages viewed
 
@@ -32,7 +32,15 @@ What it checked beyond viewing:
 - Read the page text of the teaching pages with a text tool, to confirm which page each fact is on.
 - Three faults found and fixed: [correction-register.md](correction-register.md).
 
-Not checked again: every defect code against its page, and the "Given" wording of all 408 rows. An audit should do both.
+Not checked again at synthesis: every defect code against its page, and the "Given" wording of all 408 rows. Both were taken up by the audit below, within its stated limits.
+
+## Round 1 audit and corrections
+
+A fresh agent viewed all 107 pages and checked the rows against them: [report](agent-audit/round1-books.md). No blockers, 13 discrepancies; verdict accept with corrections. A third agent applied them ([register](correction-register.md)): twelve accepted, one (D1) rejected. The corrections have not been rechecked.
+
+Recounted in that pass because a row relies on the total: the stem-and-leaf diagrams of H Ex15.2 Q4 (45), H Ex15.2 Q6 (48 and 32), HR R.1 Q2 (32 and 17) and PQ Q20 (30 and 30); the 189 dots of H Ex15.4 Q6; the line charts of H Ex15.3 Q3 (23) and Q4 (26); the 16 points of PQ Q6 and 20 of PQ Q8; the bird song charts of HR DP2 (31); the tables of C Ex20C Q5 (50) and Q6 (50).
+
+Not recounted: the 100 blackbirds of H Ex15.5 Q4 (89 separate crosses can be told apart; points overlap). Limits of the audit itself: H-D4 and H-D12 rest on general knowledge; open tasks have no single answer; not every citation in the roadmap and catalogues was checked one by one.
 
 ## Counts
 
@@ -103,6 +111,6 @@ Nothing was assumed beyond what is marked.
 
 **3. Which divisor for standard deviation?** Cambridge divides by n; Hodder's chapter defines standard deviation with n - 1 and calls the other the root mean squared deviation; Hodder's own exam-practice solutions use n. Should a tool choose one, offer both, or accept either?
 
-**4. Which outlier wording?** "More than" or "at least" 1.5 × IQR beyond the quartiles. Two values lie exactly on a fence: one in an exam-practice question (PQ Q20(ii)) and one in the Year 1 chapter's worked box plot, once its upper quartile is corrected (H T2).
+**4. Which outlier wording?** "More than" or "at least" 1.5 × IQR beyond the quartiles. Two values lie exactly on a fence: one in an exam-practice question (PQ Q20(ii)) and one in the Year 1 chapter's worked box plot, once its upper quartile is corrected (H T2). PQ Q20(ii) also names no rule, and by 2 standard deviations it has three outliers.
 
 **5. Which quartile method for a short list?** Both books mostly use medians of the halves; Hodder also uses positions n/4 and 3n/4. Calculators and spreadsheets can differ again.

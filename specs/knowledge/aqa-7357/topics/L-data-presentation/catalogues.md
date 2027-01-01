@@ -1,6 +1,6 @@
 # L data presentation and interpretation: catalogues
 
-Status: built by agents from page images; not yet audited; not independently approved.
+Status: built by agents from page images; audited by agents (round 1, textbooks), corrections applied but not rechecked; not independently approved.
 
 Lists and counts behind [roadmap.md](roadmap.md). Textbooks only: nothing here is evidence of how often anything is examined.
 
@@ -301,7 +301,7 @@ A printed value, answer or claim that would teach something wrong.
 | H-D14 | A regression line used backwards and outside its period |
 | H-D16 | "Standard deviation" values worked with divisor n in a chapter that defines n − 1 |
 | HR-D1 | Sum of squares halved; variance and standard deviation wrong |
-| PQ-D1 | Wrong diagram and reversed reason for median below mean |
+| PQ-D1 | Wrong diagram and reversed reason for median below mean (the right diagram, B, needs the bars read as continuous classes) |
 | PQ-D2 | Divisor n in solutions against the chapter's n − 1 |
 | PQ-D3 | 1/9 written where 2.729 needs 1/10 |
 | PQ-D5 | Range 48 for 38 |
@@ -314,10 +314,11 @@ A printed value, answer or claim that would teach something wrong.
 | Codes | Kind |
 |---|---|
 | C-D1, C-D2, C-D15, C-D16, C-D23, C-D29, C-D30, C-D31, C-D32 | Wording and spelling |
+| C-D33, C-D34 | Histogram heights giving non-whole counts; one table with its class ends closed on opposite sides |
 | C-D12 | Summation sign printed as "°" (may be this copy's font, J) |
 | C-D3, C-D7, C-D9, C-D10, C-D14, C-D17, C-D18, C-D27, C-D28 | Figures: line style, whisker, axis, start point, coarseness, labels, units, cut-off |
 | H-D1, H-D3, H-D5, H-D9, H-D10, H-D13, H-D19 | Figures and captions: labels, bar segments, side note, drop lines, axis marks |
-| H-D6, H-D17, H-D18 | Wording and counting |
+| H-D6, H-D17, H-D18, H-D20 | Wording and counting |
 | H-D11, H-D12, H-D15 | A wrong part reference; a wrong season (J); 99.75% for about 99.7% |
 | HR-D2, HR-D3, HR-D4, HR-D5, HR-D8, HR-D9 | Wording, spelling and one table entry |
 | HR-D6, HR-D7 | An unbelievable temperature (J); an ambiguous class |
