@@ -271,8 +271,11 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     if (!canvas || (!legend && !footer && !matrix && !st?.list?.items.length && !st?.route?.length && !problem.caption)) return canvas;
     return (
       <div className="flex h-full w-full flex-col gap-2">
-        <div className="relative min-h-0 flex-1">{canvas}</div>
-        {matrix && <div className="mx-auto max-w-full shrink-0 overflow-x-auto"><MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /></div>}
+        {/* a table-only question: the vertices are to be drawn on, so they keep a readable box (beside the table on the laptop) instead of the strip the table leaves */}
+        <div className={problem.vertexOnlyQuestion && !st && matrix ? "flex shrink-0 flex-col gap-2 lg:min-h-0 lg:shrink lg:grow lg:flex-row lg:items-center" : "contents"}>
+          <div className={problem.vertexOnlyQuestion && !st && matrix ? "relative h-[220px] shrink-0 lg:h-full lg:min-w-0 lg:flex-1 lg:shrink" : "relative min-h-0 flex-1"}>{canvas}</div>
+          {matrix && <div className="mx-auto max-w-full shrink-0 overflow-x-auto"><MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /></div>}
+        </div>
         {st?.list && st.list.items.length > 0 && <ListCard list={st.list} />}
         {st?.route && st.route.length > 0 && <RouteCard route={st.route} />}
         {problem.caption && !st && <div className="shrink-0 text-center text-sm text-slate-600">{problem.caption}</div>}
