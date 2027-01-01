@@ -48,7 +48,7 @@ Books: Cambridge Year 1 chapter 20 and Hodder Year 1 chapter 15, with Hodder's Y
 | 2. Large data set: which exam year? | No source uses an AQA large data set; Hodder uses its own cycling accidents table | **Decided: 2027.** Nothing here prepares a student on AQA's data set |
 | 3. Divide by n or n − 1? | Cambridge divides by n (σ). Hodder's chapter defines standard deviation with n − 1 and calls the other the root mean squared deviation. Hodder's exam-practice solutions use n | **Decided: n for a population, n − 1 for a sample** |
 | 4. "More than" or "at least" 1.5 × IQR? | Cambridge and Hodder's review chapter: "more than". Hodder's Year 1 chapter: "at least" | **Decided: they mean the same thing.** Two values sit exactly on a fence (H T2, PQ Q20(ii)); avoid that in new questions (J) |
-| 5. Which quartile method for a short list? | Both mostly use the medians of the two halves. Hodder also uses positions n/4 and 3n/4 for large or grouped sets and says there is no standard method | Lists by halves; grouped data at n/4, n/2, 3n/4 |
+| 5. Which quartile method for a short list? | Both mostly use the medians of the two halves. Hodder also uses positions n/4 and 3n/4 for large or grouped sets and says there is no standard method | **Decided: halves for a list; n/4, n/2, 3n/4 for grouped data** |
 
 - Read [books-notes.md](books-notes.md) "Read first" before using a printed example. Several worked examples and solutions are wrong.
 - The textbooks print no answers to most exercises: the answers are this folder's own, open questions have one reasonable answer (J), and values read from graphs are estimates.
