@@ -12,7 +12,7 @@ function clearance(p: Point, a: Point, b: Point) {
 
 // Place everything from the original question. Reserve space for later annotations
 // even on the first frame so that revealing the working never displaces a label.
-export function networkDrawing({ nodes, edges }: Network) {
+export function networkDrawing({ nodes, edges }: Network, directed = false) {
   const byId = new Map(nodes.map(n => [n.id, n]));
   const paths = edges.map(e => {
     const a = byId.get(e.from)!, b = byId.get(e.to)!;
@@ -28,7 +28,10 @@ export function networkDrawing({ nodes, edges }: Network) {
       return offset(a, dx*t + nx*h, dy*t + ny*h);
     };
     const control = point(.5, bend);
-    const d = bend ? `M${a.x} ${a.y} Q${control.x} ${control.y} ${b.x} ${b.y}` : `M${a.x} ${a.y} L${b.x} ${b.y}`;
+    // an arrow stops short of its vertex, so the head is not hidden under the dot
+    const from = bend ? control : a, run = distance(from, b) || 1;
+    const end = directed ? offset(b, (from.x - b.x) * 7 / run, (from.y - b.y) * 7 / run) : b;
+    const d = bend ? `M${a.x} ${a.y} Q${control.x} ${control.y} ${end.x} ${end.y}` : `M${a.x} ${a.y} L${end.x} ${end.y}`;
     const parallel = point(.5, bend + (bend < 0 ? -18 : 18));
     const copy = `M${a.x} ${a.y} Q${parallel.x} ${parallel.y} ${b.x} ${b.y}`;
     const count = bend ? 12 : 1;

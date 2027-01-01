@@ -27,23 +27,28 @@ const CELL_COLOR: Record<MatrixCellState, { fg: string; bg: string }> = {
   dim: { fg: "#cbd5e1", bg: "#f8fafc" },
 };
 
-const cellStyle = (head: boolean, diag: boolean, state?: MatrixCellState, indirect?: boolean): React.CSSProperties => ({
-  border: "1px solid #cbd5e1",
-  padding: "6px 10px",
+// The table as an exam paper prints it: ruled in black on white, bold letters, plain numbers, a dash where there is no arc. Colour only ever marks a step of the working.
+const INK = "#111827", RULE = "1px solid #475569";
+const cellStyle = (head: boolean, state?: MatrixCellState, indirect?: boolean): React.CSSProperties => ({
+  border: RULE,
+  padding: "7px clamp(3px, 1.4vw, 11px)",
   textAlign: "center",
-  minWidth: 34,
-  fontSize: 16,
-  fontWeight: head ? 800 : 600,
+  minWidth: "clamp(27px, 7.6vw, 38px)",
+  height: 34,
+  fontSize: "clamp(14px, 4vw, 17px)",
+  fontWeight: head ? 700 : 400,
   fontStyle: indirect ? "italic" : undefined,
-  color: head ? "#1e3a8a" : diag ? "#cbd5e1" : state ? CELL_COLOR[state].fg : indirect ? "#1d4ed8" : "#334155",
-  background: head ? "#e0e7ff" : state ? CELL_COLOR[state].bg : "#ffffff",
+  color: head ? INK : state ? CELL_COLOR[state].fg : indirect ? "#1d4ed8" : INK,
+  background: state ? CELL_COLOR[state].bg : "#ffffff",
   textDecoration: state === "strike" || state === "dim" ? "line-through" : undefined,
   transition: "background 220ms, color 220ms",
 });
+/** "To" across the top and "From" down the side, as a directed table is labelled */
+const AXIS: React.CSSProperties = { fontSize: 14, fontWeight: 600, color: INK, textAlign: "center" };
 
 export default function MatrixView({ network, step, directed: oneWay = false, title: given, bare = false, missing: gap = "" }: MatrixViewProps) {
   const directed = oneWay || !!network.directed;
-  const title = given ?? (directed ? "From (row) / To (column)" : "Distance matrix");
+  const title = step?.matrixTitle ?? given;
   const missing = gap || (directed ? "–" : "");
   const blank = useMemo(() => new Set(step?.matrix?.blank ?? []), [step?.matrix]);
   const ids = useMemo(() => network.nodes.map((n) => n.id).sort(), [network]);
@@ -89,15 +94,16 @@ export default function MatrixView({ network, step, directed: oneWay = false, ti
             }
       }
     >
-      <div style={{ fontSize: 12, fontWeight: 800, color: "#64748b", textTransform: "uppercase", letterSpacing: 0.7, marginBottom: 8 }}>
-        {step?.matrixTitle ?? title}
-      </div>
+      {title && <div style={{ fontSize: 14, fontWeight: 600, color: INK, marginBottom: 6 }}>{title}</div>}
+      {directed && <div style={{ ...AXIS, marginBottom: 3 }}>To</div>}
+      <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+      {directed && <div style={{ ...AXIS, writingMode: "vertical-rl", transform: "rotate(180deg)" }}>From</div>}
       <table style={{ borderCollapse: "collapse" }}>
         <thead>
           <tr>
-            <th style={cellStyle(true, false)}></th>
+            <th style={cellStyle(true)}></th>
             {ids.map((c) => (
-              <th key={c} style={{ ...cellStyle(true, false), position: "relative", background: order?.[c] ? "#bbf7d0" : "#e0e7ff" }}>
+              <th key={c} style={{ ...cellStyle(true), position: "relative", background: order?.[c] ? "#bbf7d0" : "#ffffff" }}>
                 {order && (
                   // the number a vertex was chosen at, written over its column (Prim on a matrix)
                   <div style={{ height: 16, fontSize: 12, fontWeight: 800, color: "#15803d", lineHeight: "16px" }}>{order[c] ?? ""}</div>
@@ -110,12 +116,12 @@ export default function MatrixView({ network, step, directed: oneWay = false, ti
         <tbody>
           {ids.map((r) => (
             <tr key={r}>
-              <th style={{ ...cellStyle(true, false), textDecoration: crossed.has(r) ? "line-through" : undefined, color: crossed.has(r) ? "#94a3b8" : "#1e3a8a" }}>{r}</th>
+              <th style={{ ...cellStyle(true), textDecoration: crossed.has(r) ? "line-through" : undefined, color: crossed.has(r) ? "#94a3b8" : INK }}>{r}</th>
               {ids.map((c) => {
                 const v = matrix[r]?.[c] ?? null;
                 const st = cellStates[`${r}|${c}`] ?? (crossed.has(r) ? "dim" : undefined);
                 return (
-                  <td key={c} style={cellStyle(false, r === c, st, indirect.has(`${r}|${c}`))}>
+                  <td key={c} style={cellStyle(false, st, indirect.has(`${r}|${c}`))}>
                     {r === c ? "–" : v ?? (blank.has(`${r}|${c}`) ? "" : missing)}
                   </td>
                 );
@@ -124,6 +130,7 @@ export default function MatrixView({ network, step, directed: oneWay = false, ti
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

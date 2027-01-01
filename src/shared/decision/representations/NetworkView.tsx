@@ -1,5 +1,5 @@
 import { networkDrawing } from "../networkDrawing";
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import type { EdgeState, Network, NodeRole, SolveStep } from "../types";
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -77,9 +77,10 @@ export default function NetworkView({ network, drawingNetwork, step, directed: o
     for (const n of network.nodes) m[n.id] = n;
     return m;
   }, [network.nodes]);
-  // Directed arcs need the arrowheads and endpoint clearance of the line renderer.
   const layout = drawingNetwork ?? network;
-  const drawing = useMemo(() => directed ? undefined : networkDrawing(layout), [directed, layout]);
+  const drawing = useMemo(() => networkDrawing(layout, directed), [directed, layout]);
+  const arrow = `dm-arrow${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const inkOf = (st: EdgeState) => (st === "idle" ? "#334155" : EDGE_STYLE[st].stroke);
   const frame = box ?? drawing?.frame ?? networkBox(network);
   const stateOf = (edgeId: string): EdgeState => step?.edgeStates[edgeId] ?? "idle";
 
@@ -93,9 +94,11 @@ export default function NetworkView({ network, drawingNetwork, step, directed: o
       >
         {directed && (
           <defs>
-            <marker id="dm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
-            </marker>
+            {(Object.keys(EDGE_STYLE) as EdgeState[]).map((st) => (
+              <marker key={st} id={`${arrow}-${st}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill={inkOf(st)} />
+              </marker>
+            ))}
           </defs>
         )}
 
@@ -121,8 +124,8 @@ export default function NetworkView({ network, drawingNetwork, step, directed: o
           const my = road?.y ?? a.y + dy * lt;
           return (
             <g key={e.id} style={{ transition: "opacity 220ms" }} opacity={sty.opacity}>
-              {road ? <path d={road.d} fill="none" stroke={st === "idle" ? "#334155" : sty.stroke}
-                strokeWidth={st === "idle" ? 1.8 : sty.width} strokeLinecap="round" strokeDasharray={sty.dash} /> : <line
+              {road ? <path d={road.d} fill="none" stroke={inkOf(st)}
+                strokeWidth={st === "idle" ? 1.8 : sty.width} strokeLinecap="round" strokeDasharray={sty.dash} markerEnd={directed ? `url(#${arrow}-${st})` : undefined} /> : <line
                 x1={x1}
                 y1={y1}
                 x2={x2}
@@ -131,7 +134,7 @@ export default function NetworkView({ network, drawingNetwork, step, directed: o
                 strokeWidth={sty.width}
                 strokeLinecap="round"
                 strokeDasharray={sty.dash}
-                markerEnd={directed ? "url(#dm-arrow)" : undefined}
+                markerEnd={directed ? `url(#${arrow}-${st})` : undefined}
                 style={{ transition: "stroke 220ms, stroke-width 220ms" }}
               />}
               {road && step?.copies?.includes(e.id) && <path d={road.copy} fill="none" stroke="#7c3aed" strokeWidth={2.5} strokeDasharray="7 4" />}

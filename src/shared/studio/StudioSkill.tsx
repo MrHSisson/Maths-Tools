@@ -249,7 +249,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   // the table a question gives (part-filled) stands until the working starts
   const tableStep = (st: SolveStep | undefined): SolveStep | undefined => st ?? (problem.givenMatrix ? { edgeStates: {}, caption: "", matrix: problem.givenMatrix } : undefined);   // a table-only question draws just the vertices
   const matrixMode = problem.matrixMode ?? (config.hideMatrix ? "off" : config.questionMatrix ? "question" : "working");
-  const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView drawingNetwork={st?.network ?? netOf(problem)} network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null);
+  const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView drawingNetwork={problem.matrixByQuestion ? netOf(problem) : st?.network ?? netOf(problem)} network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null);
   // a network and its matrix are two pictures at a step: the phone swipes between them as pages, the laptop keeps the network large and puts the matrix over the steps (PicturePair)
   const partsOf = (st: SolveStep | undefined): PicturePart[] | null => {
     // a game with its graph drawn: the pay-off table and the graph are two pictures, the graph the one a step is about
@@ -269,7 +269,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     const canvas = canvasOf(st);
     const legend = problem.legend ?? config.legend;
     const footer = typeof config.canvasFooter === "function" ? config.canvasFooter(problem) : config.canvasFooter;
-    const matrix = (matrixMode === "question" || (matrixMode === "working" && !!st)) && !!problem.network;
+    const matrix = (matrixMode === "question" || (matrixMode === "working" && !!st)) && !!problem.network && !(problem.matrixByQuestion && !st);
     if (!canvas || (!legend && !footer && !matrix && !st?.list?.items.length && !st?.route?.length && !problem.caption)) return canvas;
     return (
       <div className="flex h-full w-full flex-col gap-2">
@@ -308,7 +308,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const qs = config.questionStage;
   const stageFig = !!qs?.figure && (!qs.hasFigure || qs.hasFigure(problem)) && (!qs.figureInStudio || qs.figureInStudio(problem));   // the tool's own question picture (a table, a given graph)
   // the canvas before any working: a graph's blank axes on their own (not the old page's "your graph and working build up here"), any other tool's canvas as it is
-  const canvasFigure = problem.gx ? <WithExpand className="h-[min(46vh,420px,80vw)] lg:h-full"><GxGraphOnly p={problem} step={undefined} /></WithExpand> : <div className="h-[min(46vh,420px)] overflow-y-auto lg:h-full lg:overflow-visible"><Figure problem={problem} shown={shown} step={undefined} height="100%" /></div>;
+  const canvasFigure = problem.gx ? <WithExpand className="h-[min(46vh,420px,80vw)] lg:h-full"><GxGraphOnly p={problem} step={undefined} /></WithExpand> : <div className={`${problem.matrixByQuestion ? "h-[min(72vw,420px)]" : "h-[min(46vh,420px)]"} overflow-y-auto lg:h-full lg:overflow-visible`}><Figure problem={problem} shown={shown} step={undefined} height="100%" /></div>;
   // a tool with its own Studio question layout (mechanics: the diagram alone in its cell, the givens under the words) uses that; otherwise its question figure or its canvas as it stands
   const studioFigRaw = qs?.studio ? (qs.studio.figure?.(problem, false) ?? null) : null;
   const studioFig = studioFigRaw ? <WithExpand className="h-full">{studioFigRaw}</WithExpand> : null;   // a mechanics diagram: its own full screen button
@@ -426,6 +426,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
             <div className="lg:flex lg:min-h-0 lg:flex-1 lg:items-stretch lg:gap-6">
               <div className="relative min-w-0 lg:order-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
                 <QuestionText centre={!showFigure} prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-xl xl:text-2xl"} compact={showFigure} flat />
+                {problem.matrixByQuestion && matrixMode === "question" && <div className="mt-4 overflow-x-auto"><div className="mx-auto w-max"><MatrixView network={netOf(problem)} step={tableStep(undefined)} bare missing={config.matrixMissing} /></div></div>}
                 {studioExtra && <div className="mt-4">{studioExtra}</div>}
               </div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}

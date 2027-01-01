@@ -1,15 +1,13 @@
 // DB1 representations (Network Fundamentals): a network as a diagram and as a table of direct distances.
 // L1 converts one way or the other; L2 completes a part-drawn network and a part-filled table from each other; L3 is L1 with directed arcs (From / To).
-import { GRAPH_BANK, sampleBankGraph } from "./graphBank";
+import { sampleBankGraph } from "./graphBank";
 import { marks, lesson } from "./networkSkills";
 import type { DecisionProblem, DistanceTable, GEdge, Network, SolveStep } from "./types";
 
 const int = (lo: number, hi: number) => lo + Math.floor(Math.random() * (hi - lo + 1));
 const shuffled = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = int(0, i); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const list = (a: string[]) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
-const ROADS = GRAPH_BANK.filter(g => g.id.startsWith("road-")).map(g => g.id);
-
-/** a small (3–5 node) or large (6–8 node) network; directed ones avoid the drawings that rely on curved roads, since arrows are drawn straight */
+/** a small (3–5 node) or large (6–8 node) network */
 function network(large: boolean, directed: boolean): Network {
   const size = large ? int(6, 8) : int(3, 5);
   let net: Network;
@@ -18,7 +16,8 @@ function network(large: boolean, directed: boolean): Network {
     const pairs = shuffled([["A", "B"], ["A", "C"], ["B", "C"]]).slice(0, int(2, 3));
     net = { nodes, edges: pairs.map(([from, to]) => ({ id: from + to, from, to, weight: 0 })).sort((a, b) => a.id.localeCompare(b.id)) };
   } else {
-    net = sampleBankGraph({ use: size < 6 ? "tspPractical" : "routeInspection", size, ...(directed ? { exclude: ROADS } : {}) });
+    // most of the optional arcs are kept, so the table is not mostly dashes
+    net = sampleBankGraph({ use: size < 6 ? "tspPractical" : "routeInspection", size, optionalChance: 0.85 });
   }
   const edges: GEdge[] = net.edges.map(e => {
     const weight = int(2, 20);
@@ -47,6 +46,7 @@ function convert(net: Network, draw: boolean): DecisionProblem {
   const filled = new Set<string>();
   const drawn: GEdge[] = [];
   const empty = () => ids.flatMap(r => ids.filter(c => c !== r && !filled.has(`${r}|${c}`)).map(c => `${r}|${c}`));
+  const empty0 = empty();
   const steps: SolveStep[] = [];
   for (const r of ids) {
     // the cells this row settles: its own row, and for a two-way network the matching column
@@ -78,9 +78,10 @@ function convert(net: Network, draw: boolean): DecisionProblem {
   const what = net.directed ? "directed network" : "network";
   const prompt = draw
     ? (net.directed ? "Draw the directed network shown by this table of direct distances in km. Rows are From and columns are To. A dash means no direct arc." : "Draw the network shown by this table of direct distances in km. A dash means no direct arc.")
-    : (net.directed ? "Write the From / To table of direct distances in km for this directed network. Use a dash where there is no direct arc." : "Write the table of direct distances in km for this network. Use a dash where there is no direct arc.");
+    : (net.directed ? "Complete the table of direct distances in km for this directed network. Use a dash where there is no direct arc." : "Complete the table of direct distances in km for this network. Use a dash where there is no direct arc.");
   return lesson(net, prompt, draw ? `The ${what} with these ${m} arcs.` : `The completed table: ${m} arcs, ${net.directed ? m : 2 * m} numbers.`, steps,
-    { vertexOnlyQuestion: draw, matrixMode: draw ? "question" : "working" });
+    // either way the table stands with the question: filled to draw from, or empty to complete
+    { vertexOnlyQuestion: draw, matrixMode: "question", matrixByQuestion: true, givenMatrix: draw ? undefined : table(net, [], empty0) });
 }
 
 /** L2: each arc is in the diagram, the table or both; the student completes one from the other */
@@ -100,7 +101,7 @@ function complete(net: Network): DecisionProblem {
   ];
   return lesson(net, "The diagram and the table of direct distances in km show the same network, but each is incomplete. Add the missing arcs to the diagram and fill in the blank cells. A dash means no direct arc.",
     `Draw ${withWeights(onlyTable)}.\nEnter ${withWeights(onlyDiagram)}.`, steps,
-    { givenMatrix: given, matrixMode: "question", questionNetwork: { nodes: net.nodes, edges: net.edges.filter(e => !onlyTable.includes(e)) } });
+    { givenMatrix: given, matrixMode: "question", matrixByQuestion: true, questionNetwork: { nodes: net.nodes, edges: net.edges.filter(e => !onlyTable.includes(e)) } });
 }
 
 export function matrixQuestion(level: number, options: Record<string, string>): DecisionProblem {

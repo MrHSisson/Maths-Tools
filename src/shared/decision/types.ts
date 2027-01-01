@@ -160,6 +160,8 @@ export interface DecisionProblem {
   promptLines?: boolean;
   /** The question hands the network over as a table only: Question mode draws the vertices without their edges. */
   vertexOnlyQuestion?: boolean;
+  /** The question's table stands with the words, not in the picture, and the picture keeps one layout through the working */
+  matrixByQuestion?: boolean;
   /** The part of the network Question mode draws, when the student is to add the rest */
   questionNetwork?: Network;
 }
