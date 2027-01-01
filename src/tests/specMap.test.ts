@@ -15,6 +15,13 @@ describe("7357 spec map", () => {
   it("gives every spec letter at least one chapter", () => {
     for (const l of letters) expect(chaptersOf(l).own.length + chaptersOf(l).shared.length).toBeGreaterThan(0);
   });
+  // The runbook's "done": a record cannot be called audited without its files and both audit reports.
+  it("calls a record audited only when it is complete", () => {
+    const files = ["guide", "roadmap", "catalogues", "cases", "books-notes", "chapter-ends", "coverage", "correction-register"].map(f => `${f}.md`)
+      .concat("sources.json", "agent-audit/round1-books.md", "agent-audit/round2-books.md");
+    for (const r of map.records.filter(r => r.state === "audited"))
+      expect(files.filter(f => !existsSync(`specs/knowledge/aqa-7357/topics/${r.folder}/${f}`)), r.folder).toEqual([]);
+  });
   it("points only at chapters and record folders that exist", () => {
     const keys = mapChapters.map(chapterKey);
     for (const r of map.records) {

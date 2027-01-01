@@ -47,3 +47,7 @@ Also changed when the folder was published to the reader: the guide's link to th
 | Date | Decision (not specification wording) | Handling |
 |---|---|---|
 | 31 December 2026 | All exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is not taught until A2 (the second year), so exact values in radians are A level. Given in conversation | Recorded in guide, roadmap 1.1 and 2.3 and catalogues 2. Removed from the open points (roadmap 6, guide) and from catalogues 8.3. "AS recap" labels on the prior-knowledge checks now read "recap" |
+
+## 1 January 2027
+
+The owner confirmed that the GCSE exact values stop at 90°; past that is new in AS. The statements of the owner's decision were updated to say so. No row answer changed.

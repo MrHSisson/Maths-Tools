@@ -24,6 +24,8 @@ The public hubs and Project plan read the same chapter data. The shared Practise
 
 These pointers do not certify what a section covers. Use the AQA documents for boundaries. Book numbers do not determine AS scope. Keep the PDFs and private file IDs out of site data. No formal Layer 1b or Layer 2 decision follows from adding a pointer.
 
+**Building or extending a record: follow [RUNBOOK.md](RUNBOOK.md).**
+
 ## How the records are organised
 
 **By spec letter**, not by book order. [spec-map.json](spec-map.json) files every Cambridge and Hodder chapter (both years, all in the private Drive) under one main letter, with `also` for other letters that use it, and lists the records. The Project dashboard shows it on each chapter card.

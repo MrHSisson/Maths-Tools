@@ -40,3 +40,7 @@ Defects printed in the sources are listed in [books-notes.md](books-notes.md) an
 
 | Date | Decision | Where it applies |
 |---|---|---|
+
+## 1 January 2027
+
+The owner confirmed that the GCSE exact values stop at 90°; past that is new in AS. The statements of the owner's decision were updated to say so. No row answer changed.

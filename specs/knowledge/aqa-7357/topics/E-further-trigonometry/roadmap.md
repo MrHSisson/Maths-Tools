@@ -43,7 +43,7 @@ Beyond the wording (J):
 - Using tan = sin/cos to tidy an expression is AS through E5, even though E8's proofs are listed as A level.
 - Radian work, including solving equations in radians, needs the A level line of E1.
 - Half angle, triple angle and the two sum results such as sin(A + B) + sin(A − B) are not named; they are consequences of E6.
-- **Owner's decision (given in conversation; not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is not taught until A2 (the second year), so exact values in radians are A level. The E3 row above quotes the index's own words, which do not separate degrees from radians.
+- **Owner's decision (given in conversation; not specification wording):** all exact values of sin, cos and tan in degrees up to 90° are known from GCSE (past 90° is new in AS). Radian measure is not taught until A2 (the second year), so exact values in radians are A level. The E3 row above quotes the index's own words, which do not separate degrees from radians.
 
 ## 2. The ideas, in order
 

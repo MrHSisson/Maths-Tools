@@ -38,7 +38,7 @@ Beyond the wording (J):
 - Segments, chords and composite regions are not named. They combine the A level line of E1 (radians, arcs, sectors) with its AS line (cosine rule, ½ab sin C).
 - Graphs and equations are in AS through E3 and E7; written in radians they need the A level line of E1.
 - Trigonometric modelling (tides, wheels, springs) is read here as E9 with E3; changing period and amplitude is also a graph transformation (chapter B).
-- **Owner's decision (given in conversation, 31 December 2026; not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is not taught until A2 (the second year), so exact values in radians are A level. The E3 row above quotes the index's own words, which do not separate degrees from radians.
+- **Owner's decision (given in conversation, 31 December 2026; not specification wording):** all exact values of sin, cos and tan in degrees up to 90° are known from GCSE (past 90° is new in AS). Radian measure is not taught until A2 (the second year), so exact values in radians are A level. The E3 row above quotes the index's own words, which do not separate degrees from radians.
 
 ## 2. The ideas, in the order students meet them
 
@@ -67,7 +67,7 @@ The order is Cambridge's (J). Hodder runs: radians, conversion, graphs, quadrant
 - Derived from half an equilateral triangle (C WE7.3; H Ex2.1 Q4) and an isosceles right-angled triangle (H Ex2.1 Q5).
 - Printed as a table at C p4 (with π), C p39 and H p15 (both without π).
 - **Exact** means a surd or fraction (H p5), or a multiple of π for angles, arcs and areas (H p8; C p33).
-- Level (owner's decision, 1.1): exact values in degrees are GCSE knowledge; in radians they are A level.
+- Level (owner's decision, 1.1): exact values in degrees up to 90° are GCSE knowledge (past 90° is new in AS); in radians they are A level.
 - Other quadrants and negative angles come from symmetry (C Ex7A Q9; H Ex2.1 Q6).
 
 ### 2.4 Graphs, the unit circle and symmetry

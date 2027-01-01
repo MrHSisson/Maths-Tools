@@ -1,10 +1,10 @@
 // Which textbook chapters make up each AQA 7357 spec letter, and which of them have a record. Data: specs/knowledge/aqa-7357/spec-map.json.
 import map from "../../specs/knowledge/aqa-7357/spec-map.json";
 
-export type MapState = "audited" | "draft" | "none";
+type MapState = "audited" | "draft" | "none";
 export const mapChapters = map.chapters;
 export const chapterKey = (c: { book: string; year: number; chapter: number }) => `${c.book} Y${c.year} ch${c.chapter}`;
-export const recordOf = (c: { book: string; year: number; chapter: number }) => map.records.find(r => r.chapters.includes(chapterKey(c)));
+const recordOf = (c: { book: string; year: number; chapter: number }) => map.records.find(r => r.chapters.includes(chapterKey(c)));
 export const stateOf = (c: { book: string; year: number; chapter: number }): MapState => (recordOf(c)?.state as MapState) ?? "none";
 
 /** A letter's own chapters (Cambridge then Hodder, Year 1 first), and the chapters filed elsewhere that it also uses. */

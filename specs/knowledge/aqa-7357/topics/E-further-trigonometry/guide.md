@@ -4,7 +4,7 @@
 
 AQA A-level Mathematics 7357, chapter E "Trigonometry" (the further part: compound and double angle formulae, the single-sinusoid form, reciprocal and inverse functions, identities and equations). On the wording of the [chapter index](../../chapters.json), most of it is **A level, not AS**; tan = sin/cos, sin² + cos² = 1 and solving trigonometric equations are AS, but not equations in radians or those needing A level identities (roadmap 1.1).
 
-**Owner's decision (not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is not taught until A2, so exact values in radians are A level.
+**Owner's decision (not specification wording):** all exact values of sin, cos and tan in degrees up to 90° are known from GCSE (past 90° is new in AS). Radian measure is not taught until A2, so exact values in radians are A level.
 
 ## The files
 

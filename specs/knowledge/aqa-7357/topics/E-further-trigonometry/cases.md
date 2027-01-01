@@ -31,7 +31,7 @@ Defect codes: C-D for Cambridge, H-D for every Hodder file.
 
 ## Level (the owner's decision)
 
-The topic's owner has decided that all exact values of sin, cos and tan in degrees are known from GCSE, and that radian measure is not taught until A2, so exact values in radians are A level. Rows whose working or answer needs an exact value in radians say "owner's decision". Many degree rows that recall a special value say it too, but not all; the decision covers every such row. This is the owner's decision, not a statement taken from either book.
+The topic's owner has decided that all exact values of sin, cos and tan in degrees up to 90° are known from GCSE (past 90° is new in AS), and that radian measure is not taught until A2, so exact values in radians are A level. Rows whose working or answer needs an exact value in radians say "owner's decision". Many degree rows that recall a special value say it too, but not all; the decision covers every such row. This is the owner's decision, not a statement taken from either book.
 
 ## Counts per book
 

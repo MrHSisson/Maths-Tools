@@ -155,4 +155,4 @@ No point was found where the two books state opposite mathematics, other than th
 
 ## Level
 
-Owner's decision (not a statement from either book): exact values of sin, cos and tan in degrees are known from GCSE, and radian measure is not taught until A2, so exact values in radians are A level. For comparison only: Hodder's prior knowledge box asks for exact values at 60° or π/3 (H8 p2), and Cambridge rewinds to its own chapter 7 for exact values (C1 p3).
+Owner's decision (not a statement from either book): exact values of sin, cos and tan in degrees up to 90° are known from GCSE (past 90° is new in AS), and radian measure is not taught until A2, so exact values in radians are A level. For comparison only: Hodder's prior knowledge box asks for exact values at 60° or π/3 (H8 p2), and Cambridge rewinds to its own chapter 7 for exact values (C1 p3).

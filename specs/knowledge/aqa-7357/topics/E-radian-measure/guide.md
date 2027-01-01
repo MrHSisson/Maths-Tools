@@ -4,7 +4,7 @@ Status: **Textbook knowledge base built and audited by agents from page images; 
 
 AQA A-level Mathematics 7357, chapter E (Trigonometry). On the wording in the [chapter index](../../chapters.json), radians, arc length, sector area, small-angle approximations and inverse functions are A level, not AS. Details in [roadmap.md 1.1](roadmap.md).
 
-**Owner's decision (given in conversation, 31 December 2026; not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is not taught until A2 (the second year), so exact values in radians are A level.
+**Owner's decision (given in conversation, 31 December 2026; not specification wording):** all exact values of sin, cos and tan in degrees up to 90° are known from GCSE (past 90° is new in AS). Radian measure is not taught until A2 (the second year), so exact values in radians are A level.
 
 | File | Job |
 |---|---|

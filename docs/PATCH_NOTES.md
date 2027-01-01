@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2027-01-01 — How A-level knowledge bases are built, written down
+
+The method used for trigonometry is now a runbook with the exact agent instructions, and a test stops a record being marked audited without both audit reports.
+
+Agent: Claude Code
+Notes: specs/knowledge/aqa-7357/RUNBOOK.md and the textbook-knowledge-base skill.
+
 ## 2026-12-31 — View the site as Admin or Public
 
 Logged in, the landing and tool menus now have an **Admin | Public** switch, on phone and laptop. Public shows the site as a visitor sees it, without logging out.

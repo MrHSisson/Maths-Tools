@@ -52,7 +52,7 @@ The specification wording is quoted in [roadmap.md 1.1](roadmap.md), from chapte
 | Small angles and limits | E2 | no | yes | wording |
 | Modelling and geometry | E9; E1 (sine and cosine rules are AS) | the triangle work, in degrees or with no unit, and the supporting algebra (J) | yes | wording and (J) |
 
-**Owner's decision (given in conversation; not specification wording):** all exact values of sin, cos and tan in degrees are known from GCSE. Radian measure is not taught until A2 (the second year), so exact values in radians are A level. Where a row uses an exact value in degrees, that value itself is GCSE knowledge; the identity applied to it keeps the level above.
+**Owner's decision (given in conversation; not specification wording):** all exact values of sin, cos and tan in degrees up to 90° are known from GCSE (past 90° is new in AS). Radian measure is not taught until A2 (the second year), so exact values in radians are A level. Where a row uses an exact value in degrees, that value itself is GCSE knowledge; the identity applied to it keeps the level above.
 
 **In the sources but not named in E1 to E9** (J):
 
