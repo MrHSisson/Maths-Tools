@@ -42,7 +42,7 @@ const parts: Part[] = [
     "$A = \\tfrac{1}{2}r^2(\\theta - \\sin\\theta)$", "$A = \\tfrac{1}{2}(9^2)(1.4595 - \\sin 1.4595)$", "$A = 18.9$ cm² (3 s.f.)"] },
 ];
 const practice = parts.map((p, i) => diagramB(PRACTICE, `${ID}-practice-chord-${"ab"[i]}`, `Board Work - Practice - Part (${"ab"[i]})`,
-  `${stem}\n(${"ab"[i]}) ${p.ask}`, p.steps, "Finding the angle from the chord with the cosine rule, then the segment's perimeter and area.", { size: 36, pw: 520 }));
+  `${stem}\n(${"ab"[i]}) ${p.ask}`, p.steps, "Finding the angle from the chord with the cosine rule, then the segment's perimeter and area.", { size: 36, pw: 520, tag: "Support" }));
 
 const deck = JSON.parse(readFileSync(file, "utf8")) as DeckDef;
 const added = [deriveArc, deriveSector, chords, ...practice];
