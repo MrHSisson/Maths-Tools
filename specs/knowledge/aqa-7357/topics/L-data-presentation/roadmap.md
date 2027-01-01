@@ -184,7 +184,7 @@ Hodder's "true, false or uncertain" tasks ask which conclusions the data support
 | Q1, Q3: medians of the halves | short lists; middle value left out when n is odd | H p7-8; C p11 |
 | median, Q1, Q3 at n/2, n/4, 3n/4 | large or grouped data, read from a curve | H p26; HR p5; C p4-5 |
 | IQR = Q3 − Q1 | | H p8; C p11 |
-| outlier: beyond Q1 − 1.5 IQR or Q3 + 1.5 IQR | the book's wording differs (2.11) | C p25; H p8; HR p3 |
+| outlier: beyond Q1 − 1.5 IQR or Q3 + 1.5 IQR | the books word it differently (2.11); the owner treats both as the same | C p25; H p8; HR p3 |
 | outlier: \|x − x̄\| > 2 standard deviations | divisor not fixed by the rule | C p25; H p40; HR p3 |
 | σ = √(Σ(x − x̄)²/n) = √(Σx²/n − x̄²) | divisor n | C p10-11 |
 | σ² = Σfx²/n − x̄² | frequencies; divisor n | C p13 |
@@ -260,11 +260,11 @@ Loose wording (J): Cambridge calls the standard deviation "a measure of the aver
 
 | Point | What the sources do | Who decides |
 |---|---|---|
-| Divisor for standard deviation | Cambridge n; Hodder chapter n − 1 and calls the n version rmsd; Hodder's own exam-practice solutions use n (PQ-D2) | Owner |
-| Outlier wording | "more than" (C, HR) against "at least" (H Year 1) 1.5 × IQR | Owner |
+| Divisor for standard deviation | Cambridge n; Hodder chapter n − 1 and calls the n version rmsd; Hodder's own exam-practice solutions use n (PQ-D2) | Decided: n for a population, n − 1 for a sample |
+| Outlier wording | "more than" (C, HR) against "at least" (H Year 1) 1.5 × IQR | Decided: they mean the same |
 | Quartiles of a short list | Both books mostly use medians of the halves; Hodder also uses positions n/4, 3n/4 for large sets and says there is no standard method | Owner |
 | Where GCSE ends for statistics | Neither book says for each idea | Owner |
-| Large data set | No source uses an AQA one; the exam year is needed to pick one | Owner |
+| Large data set | No source uses an AQA one; the exam year is 2026 at present | Decided: 2026 |
 | Skew | Hodder defines it by the position of the peak; Cambridge hardly uses it | (J) describe the tail |
 | What r measures | Cambridge key point: strength of the relationship, in a section about linear correlation; Hodder: linear association | (J) say "linear" |
 | Interpolating within a class | Neither book teaches it; both read curves | (J) accept reasonable readings |
