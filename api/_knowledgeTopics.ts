@@ -117,6 +117,13 @@ export const readerTopics = new Map<string, Topic>([
     sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions: index"], ["cases-hodder", "Textbook questions: Hodder"], ["cases-practice", "Textbook questions: exam practice"],
       ["cases-cambridge", "Cambridge sampling pages"], ["books-notes", "Textbook notes"], ...end],
   }],
+  ["L", {
+    title: "Data presentation and interpretation",
+    status: "Textbooks only, with no exam record. Built by agents and audited twice by agents; no blockers found, and the round 2 fixes are not rechecked. Where GCSE ends is a judgement. Not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/L-data-presentation",
+    sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions: index"], ["cases-cambridge", "Textbook questions: Cambridge"], ["cases-hodder", "Textbook questions: Hodder"],
+      ["cases-practice", "Textbook questions: exam practice"], ["books-notes", "Textbook notes"], ...end],
+  }],
 ]);
 
 /** The topics of one chapter, in menu order. */
