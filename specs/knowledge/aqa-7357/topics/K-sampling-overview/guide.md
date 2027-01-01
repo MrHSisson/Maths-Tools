@@ -1,6 +1,6 @@
 # Statistical sampling overview: about this page
 
-Status: **Written from the audited textbook record and the chapter index; this overview has not been audited; not reviewed by the owner; not independently approved.**
+Status: **Written from the audited textbook record and the chapter index; audited once by an agent, findings fixed by the same agent, fixes not rechecked; not reviewed by the owner; not independently approved.** [Audit](agent-audit/round1.md)
 
 ## What it is
 
@@ -16,4 +16,4 @@ A short overview of AQA A-level Mathematics 7357, chapter K "Statistical samplin
 
 Also used: the statement summaries in the [chapter index](../../chapters.json). No textbook page was read again for this overview, and there is no exam record.
 
-Cambridge Year 1 chapter 22 is recorded under letter O, which is not built yet.
+Cambridge Year 1 chapter 22 belongs to letter O, which has only an unaudited one-reader draft. That draft has nothing on the sampling pages.

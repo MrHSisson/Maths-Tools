@@ -106,7 +106,7 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["K-overview", {
     title: "Statistical sampling: overview, AS and A2",
-    status: "Written from the audited textbook record and the chapter index; this overview has not been audited; not reviewed by the owner. Not independently approved.",
+    status: "Written from the audited textbook record and the chapter index; audited once by an agent, findings fixed by the same agent, and those fixes are not rechecked; not reviewed by the owner. Not independently approved.",
     folder: "specs/knowledge/aqa-7357/topics/K-sampling-overview",
     sections: [["overview", "Overview"], ["guide", "About this page"]],
   }],
