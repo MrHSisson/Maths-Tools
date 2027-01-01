@@ -6,7 +6,7 @@ import MatrixView from "./representations/MatrixView";
 import { InlineMath } from "../components/MathRenderer";
 
 /** a network stacked with a table needs a box of its own: it fills whatever holds it */
-const boxed = (picture: ReactNode) => <div style={{ position: "relative", width: "100%", height: "70mm", overflow: "hidden" }}>{picture}</div>;
+const boxed = (picture: ReactNode) => <div style={{ position: "relative", width: "100%", height: "115mm", overflow: "hidden", margin: "4mm 0" }}>{picture}</div>;
 
 /** The picture a skill question prints when its tool gives no print picture of its own (`skillPrint.figure`): the one on screen, if the question is about a network.
  *  Without this the worksheet would say "the network shows…" with no network. */
@@ -32,8 +32,14 @@ export function skillPrintWorking(steps: SolveStep[]): ReactNode {
 export function skillPrintConversion(p: DecisionProblem, steps: SolveStep[]): ReactNode {
   const net = p.network && netOf(p);
   const table = steps[steps.length - 1]?.matrix;
-  if (net && table && p.questionNetwork) return <div style={{ width: "100%" }}>{boxed(<NetworkView drawingNetwork={net} network={net} background="#ffffff" />)}<div style={{ textAlign: "center" }}><MatrixView network={net} step={{ edgeStates: {}, caption: "", matrix: table }} bare missing="–" /></div></div>;
-  if (net && p.vertexOnlyQuestion) return boxed(<NetworkView drawingNetwork={net} network={net} background="#ffffff" />);
-  if (net && table) return <div style={{ textAlign: "center" }}><MatrixView network={net} step={{ edgeStates: {}, caption: "", matrix: table }} bare missing="–" /></div>;
+  const drawing = (step?: SolveStep) => boxed(<NetworkView drawingNetwork={net} network={net!} step={step} background="#ffffff" />);
+  const filled = (keys: string[]) => <div style={{ textAlign: "center" }}><MatrixView network={net!} step={{ edgeStates: {}, caption: "", matrix: table, matrixCells: keys.map((k) => { const [r, c] = k.split("|"); return { r, c, state: "highlight" as const }; }) }} bare missing="–" /></div>;
+  // green marks what the student had to add
+  if (net && table && p.questionNetwork) {
+    const added = net.edges.filter((e) => !p.questionNetwork!.edges.some((x) => x.id === e.id));
+    return <div style={{ width: "100%" }}>{drawing({ caption: "", edgeStates: Object.fromEntries(added.map((e) => [e.id, "tree" as const])) })}{filled(p.givenMatrix?.blank ?? [])}</div>;
+  }
+  if (net && p.vertexOnlyQuestion) return drawing();
+  if (net && table) return filled((p.givenMatrix?.blank ?? []).filter((k) => { const [r, c] = k.split("|"); return table.values[r]?.[c] != null; }));
   return skillPrintWorking(steps);
 }

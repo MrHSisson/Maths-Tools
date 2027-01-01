@@ -31,18 +31,22 @@ const CELL_COLOR: Record<MatrixCellState, { fg: string; bg: string }> = {
 const INK = "#111827", RULE = "1px solid #475569";
 const cellStyle = (head: boolean, state?: MatrixCellState, indirect?: boolean): React.CSSProperties => ({
   border: RULE,
-  padding: "7px clamp(3px, 1.4vw, 11px)",
+  padding: "4px clamp(3px, 1.4vw, 9px)",
   textAlign: "center",
-  minWidth: "clamp(27px, 7.6vw, 38px)",
-  height: 34,
-  fontSize: "clamp(14px, 4vw, 17px)",
+  minWidth: "clamp(27px, 7.6vw, 34px)",
+  height: 30,
+  fontSize: "clamp(14px, 4vw, 16px)",
   fontWeight: head ? 700 : 400,
   fontStyle: indirect ? "italic" : undefined,
   color: head ? INK : state ? CELL_COLOR[state].fg : indirect ? "#1d4ed8" : INK,
   background: state ? CELL_COLOR[state].bg : "#ffffff",
   textDecoration: state === "strike" || state === "dim" ? "line-through" : undefined,
   transition: "background 220ms, color 220ms",
+  WebkitPrintColorAdjust: "exact",
+  printColorAdjust: "exact",
 });
+/** a cell still to be filled in is tinted, so it stands apart from a dash */
+const TO_FILL = "#fef3c7";
 /** "To" across the top and "From" down the side, as a directed table is labelled */
 const AXIS: React.CSSProperties = { fontSize: 14, fontWeight: 600, color: INK, textAlign: "center" };
 
@@ -121,7 +125,7 @@ export default function MatrixView({ network, step, directed: oneWay = false, ti
                 const v = matrix[r]?.[c] ?? null;
                 const st = cellStates[`${r}|${c}`] ?? (crossed.has(r) ? "dim" : undefined);
                 return (
-                  <td key={c} style={cellStyle(false, st, indirect.has(`${r}|${c}`))}>
+                  <td key={c} style={{ ...cellStyle(false, st, indirect.has(`${r}|${c}`)), ...(!st && r !== c && v === null && blank.has(`${r}|${c}`) ? { background: TO_FILL } : {}) }}>
                     {r === c ? "–" : v ?? (blank.has(`${r}|${c}`) ? "" : missing)}
                   </td>
                 );

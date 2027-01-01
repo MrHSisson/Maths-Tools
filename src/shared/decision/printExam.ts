@@ -251,6 +251,8 @@ interface SkillPrintQuestion {
   answer: string;
   /** how much room to work in: s, m or l */
   space?: "s" | "m" | "l";
+  /** answered on the figure itself (a table to fill, a network to add to): no working box under it */
+  noBox?: boolean;
   /** what the question shows besides its words (a tableau, a table of data), already typeset as HTML, drawn under the prompt */
   figure?: string;
   /** the model answer's working, already typeset as HTML, drawn under the short answer on the answers page */
@@ -273,7 +275,7 @@ function questionWordsHtml(prompt: string): string {
 /** the paper and the answers page of a set of skill questions */
 function skillParts(title: string, subtitle: string | undefined, questions: SkillPrintQuestion[], layout: SkillLayout = { perPage: false, space: "auto" }): { paper: string; answers: string } {
   const area = (q: SkillPrintQuestion): string => {
-    if (layout.space === "none") return "";
+    if (layout.space === "none" || q.noBox) return "";
     const size = layout.space === "s" || layout.space === "m" || layout.space === "l" ? layout.space : q.space ?? "m";
     return `<div class="box ${size}${layout.space === "lines" ? " lines" : layout.space === "grid" ? " grid" : layout.space === "dots" ? " dots" : ""}"></div>`;
   };

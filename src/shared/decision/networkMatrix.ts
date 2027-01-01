@@ -21,11 +21,17 @@ function network(large: boolean, directed: boolean): Network {
   }
   const edges: GEdge[] = net.edges.map(e => {
     const weight = int(2, 20);
-    // one direction for each joined pair, so a pair never needs two arrows on one line
     if (!directed || Math.random() < 0.5) return { ...e, weight };
     return { ...e, weight, from: e.to, to: e.from, labelAt: e.labelAt === undefined ? undefined : 1 - e.labelAt };
   });
-  return directed ? { nodes: net.nodes, edges, directed: true } : { nodes: net.nodes, edges };
+  if (!directed) return { nodes: net.nodes, edges };
+  // some pairs are joined both ways, each way with its own distance, so A to B and B to A are different cells
+  const twins = shuffled(edges).slice(0, size < 6 ? 1 : int(2, 3)).map(e => {
+    let weight = int(2, 20);
+    while (weight === e.weight) weight = int(2, 20);
+    return { id: `${e.id}r`, from: e.to, to: e.from, weight };
+  });
+  return { nodes: net.nodes, edges: [...edges, ...twins], directed: true };
 }
 
 /** the table of a set of arcs; a pair with no arc is null (a dash), and `blank` cells are left empty */
@@ -55,24 +61,31 @@ function convert(net: Network, draw: boolean): DecisionProblem {
     const arcs = pairs.map(c => net.edges.find(e => net.directed ? e.from === r && e.to === c : e.id === [r, c].sort().join(""))).filter((e): e is GEdge => !!e);
     const none = pairs.filter(c => !arcs.some(e => e.to === c || (!net.directed && e.from === c)));
     const keys = pairs.flatMap(c => net.directed ? [`${r}|${c}`] : [`${r}|${c}`, `${c}|${r}`]);
+    const before = empty(), drawnBefore = [...drawn];
     keys.forEach(k => filled.add(k));
     drawn.push(...arcs);
     const found = arcs.map(e => `${e.from === r ? e.to : e.from} (${e.weight})`);
     const joins = arcs.length ? (net.directed ? `Arcs from ${r} go to ${list(found)}.` : `${r} joins ${list(found)}.`) : (net.directed ? `No arcs leave ${r}.` : `${r} has no new arcs.`);
-    const rest = none.length ? ` Dash for ${list(none)}.` : "";
-    steps.push({
-      phase: (net.directed ? "From " : "Row ") + r,
-      caption: draw ? `${joins} ${arcs.length ? (net.directed ? "Draw each with its arrow." : "Draw each once.") : "Nothing to draw."}` : joins + rest,
-      network: draw ? { ...net, edges: [...drawn] } : undefined,
-      edgeStates: marks(arcs.map(e => e.id)),
-      matrix: draw ? full : table(net, drawn, empty()),
-      matrixCells: highlight(keys),
-    });
+    const dashes = none.length ? `Dash for ${list(none)}.` : "";
+    const row = (net.directed ? "From " : "Row ") + r;
+    const ids2 = arcs.map(e => e.id);
+    if (draw) {
+      steps.push({ phase: `${row} · table`, focus: "matrix", caption: arcs.length ? `Read the table: ${joins}` : joins,
+        network: { ...net, edges: drawnBefore }, edgeStates: {}, matrix: full, matrixCells: highlight(keys) });
+      if (arcs.length) steps.push({ phase: `${row} · network`, focus: "network", caption: net.directed ? `Draw each with its arrow from ${r}.` : "Draw each arc once.",
+        network: { ...net, edges: [...drawn] }, edgeStates: marks(ids2), matrix: full, matrixCells: highlight(keys) });
+    } else {
+      if (arcs.length) steps.push({ phase: `${row} · network`, focus: "network", caption: `Read the network: ${joins}`,
+        edgeStates: marks(ids2), matrix: table(net, drawnBefore, before), matrixCells: [] });
+      const enter = !arcs.length ? joins : net.directed ? `Enter them along row ${r}.` : `Enter them in row ${r} and column ${r}.`;
+      steps.push({ phase: `${row} · table`, focus: "matrix", caption: [enter, dashes].filter(Boolean).join(" "),
+        edgeStates: marks(ids2), matrix: table(net, drawn, empty()), matrixCells: highlight(keys) });
+    }
   }
   const m = net.edges.length;
   steps.push({
     phase: "Check",
-    caption: net.directed ? `${m} arcs give ${m} numbers. Each arrow is read from its row to its column, so the table is not symmetrical.` : `${m} arcs give ${2 * m} numbers, because each arc is read in both directions. The table is symmetrical.`,
+    caption: net.directed ? `${m} arcs give ${m} numbers. Each arrow is read from its row to its column, so A to B and B to A are different cells.` : `${m} arcs give ${2 * m} numbers, because each arc is read in both directions. The table is symmetrical.`,
     matrix: full, edgeStates: {},
   });
   const what = net.directed ? "directed network" : "network";
@@ -94,10 +107,14 @@ function complete(net: Network): DecisionProblem {
   const given = table(net, [...both, ...onlyTable], blank);
   const full = table(net, net.edges);
   const withWeights = (a: GEdge[]) => sorted(a).map(e => `${name(net, e)} ${e.weight}`).join(", ");
+  const tableKeys = onlyTable.flatMap(e => cells(net, e)), tableIds = onlyTable.map(e => e.id), diagramIds = onlyDiagram.map(e => e.id);
+  const partDrawn: Network = { nodes: net.nodes, edges: net.edges.filter(e => !onlyTable.includes(e)) };
   const steps: SolveStep[] = [
-    { phase: "Table to diagram", caption: `The table has ${withWeights(onlyTable)}, which the diagram does not. Draw them.`, network: net, edgeStates: marks(onlyTable.map(e => e.id)), matrix: given, matrixCells: highlight(onlyTable.flatMap(e => cells(net, e))) },
-    { phase: "Diagram to table", caption: `The diagram has ${withWeights(onlyDiagram)}, where the table is blank. Enter each in both directions.`, network: net, edgeStates: marks(onlyDiagram.map(e => e.id)), matrix: full, matrixCells: highlight(blank) },
-    { phase: "Check", caption: `Both now show the same ${net.edges.length} arcs.`, network: net, edgeStates: {}, matrix: full },
+    { phase: "Missing arcs · table", focus: "matrix", caption: `The table has ${withWeights(onlyTable)}, which the diagram does not.`, network: partDrawn, edgeStates: {}, matrix: given, matrixCells: highlight(tableKeys) },
+    { phase: "Missing arcs · network", focus: "network", caption: "Draw them on the diagram.", network: net, edgeStates: marks(tableIds), matrix: given, matrixCells: highlight(tableKeys) },
+    { phase: "Missing values · network", focus: "network", caption: `The diagram has ${withWeights(onlyDiagram)}, where the table is blank.`, network: net, edgeStates: marks(diagramIds), matrix: given },
+    { phase: "Missing values · table", focus: "matrix", caption: "Enter each in both directions.", network: net, edgeStates: marks(diagramIds), matrix: full, matrixCells: highlight(blank) },
+    { phase: "Check", caption: `Both now show the same ${net.edges.length} arcs. Green marks what was added.`, network: net, edgeStates: marks(tableIds), matrix: full, matrixCells: highlight(blank) },
   ];
   return lesson(net, "The diagram and the table of direct distances in km show the same network, but each is incomplete. Add the missing arcs to the diagram and fill in the blank cells. A dash means no direct arc.",
     `Draw ${withWeights(onlyTable)}.\nEnter ${withWeights(onlyDiagram)}.`, steps,

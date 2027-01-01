@@ -68,9 +68,9 @@ it("DB1 tables agree with the drawn network, and blanks are only the cells to fi
     const arc=(a:string,b:string)=>net.edges.find(e=>(e.from===a&&e.to===b)||(!net.directed&&e.from===b&&e.to===a))?.weight??null;
     const last=steps[steps.length-1].matrix!;
     expect(last.blank??[]).toHaveLength(0);
+    if(level===3)expect(net.edges.some(e=>net.edges.some(o=>o.from===e.to&&o.to===e.from&&o.weight!==e.weight))).toBe(true);
     for(const a of ids)for(const b of ids)if(a!==b){
       expect(last.values[a][b]).toBe(arc(a,b));
-      if(net.directed&&arc(a,b)!==null)expect(arc(b,a)).toBeNull();
     }
     if(level!==2){expect(p.vertexOnlyQuestion).toBe(direction==="draw");continue;}
     const shown=p.questionNetwork!.edges, given=p.givenMatrix!;

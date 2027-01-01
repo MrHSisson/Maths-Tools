@@ -80,7 +80,7 @@ export const FINDINGS: Record<string, Finding[]> = {
   "network-fundamentals/matrix": [
     { check: "Maths accuracy", state: "pass", text: "A separate check agreed on the network and its table in 240 seeded questions across every level and size." },
     { check: "Question variation", state: "pass", text: "Level 1 converts either way, Level 2 completes a part-drawn network and a part-filled table, Level 3 is directed with a From / To table. Small (3–5) or large (6–8 nodes)." },
-    { check: "Coverage", state: "note", text: "A dash marks a missing arc; some papers use a blank or an asterisk. No pair has arcs in both directions." },
+    { check: "Coverage", state: "note", text: "A dash marks a missing arc; some papers use a blank or an asterisk. Level 3 has pairs joined both ways, with a different distance each way." },
   ],
   "network-fundamentals/least": [
     { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every least distance and route in 900 questions across every level and option (options changed one at a time)." },

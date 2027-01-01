@@ -21,7 +21,9 @@ export function networkDrawing({ nodes, edges }: Network, directed = false) {
     const side = nodes.filter(n => n !== a && n !== b).map(n => (n.x-a.x)*nx + (n.y-a.y)*ny);
     // Only bow a long supporting edge into the empty half-plane outside the hull.
     const outward = side.every(d => d > 20) ? -1 : side.every(d => d < -20) ? 1 : 0;
-    const bend = length > 265 && edges.length < nodes.length * 2
+    // two arcs between one pair (one each way) bow apart: the same bend is the opposite side for the opposite direction
+    const twin = edges.some(o => o !== e && o.from === e.to && o.to === e.from);
+    const bend = twin ? 27 : length > 265 && edges.length < nodes.length * 2
       ? outward * Math.min(66, Math.round(length * .095)) : 0;
     const point = (t: number, shift = 0) => {
       const h = bend * 4*t*(1-t) + shift;

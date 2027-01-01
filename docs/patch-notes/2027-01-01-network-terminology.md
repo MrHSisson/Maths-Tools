@@ -10,5 +10,7 @@ Networks and matrices was rebuilt the same way: Level 1 converts a network to a 
 
 The table now sits under the question (filled, part-filled, or empty to complete), tables are ruled in black like an exam paper, directed networks are drawn in the same style as the others, and these networks keep most of their optional arcs.
 
+Level 3 now has pairs joined both ways (two arcs). Cells to fill are tinted and added arcs and values show in green. Each working step is split: look it up on one picture, record it on the other. On a phone the table and network swipe side by side in the picture panel; on a laptop the table shrinks so the question never scrolls. Printed networks are larger.
+
 Agent: Claude Code
 Notes: Questions in src/shared/decision/networkTerms.ts. New DecisionProblem field promptLines sets a prompt out on separate lines.
