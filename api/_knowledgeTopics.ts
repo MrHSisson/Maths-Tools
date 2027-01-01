@@ -104,6 +104,12 @@ export const readerTopics = new Map<string, Topic>([
     sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions: index"], ["cases-cambridge", "Textbook questions: Cambridge"], ["cases-hodder", "Textbook questions: Hodder"],
       ["cases-practice", "Textbook questions: exam practice"], ["books-notes", "Textbook notes"], ...end],
   }],
+  ["K-overview", {
+    title: "Statistical sampling: overview, AS and A2",
+    status: "Written from the audited textbook record and the chapter index; this overview has not been audited; not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/K-sampling-overview",
+    sections: [["overview", "Overview"], ["guide", "About this page"]],
+  }],
   ["K", {
     title: "Statistical sampling",
     status: "Textbooks only, with no exam record; Cambridge's sampling questions are to be recorded under hypothesis testing and are not here yet. Built by agents and audited twice by agents; round 2 found no blocker, and its fixes are not rechecked. Not reviewed by the owner. Not independently approved.",
