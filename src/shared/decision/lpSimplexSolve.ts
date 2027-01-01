@@ -240,11 +240,12 @@ function conclusion(d: SxData, run: Run): LpRow[] {
   const r = readTab(run.final);
   const sp = d.spec;
   const orig = varNames(sp.c.length);
-  const lo = sp.lower ?? orig.map(() => 0);
+  // a lower bound kept as a constraint was never substituted out, so there is nothing to add back
+  const lo = (sp.lowerAsRow ? undefined : sp.lower) ?? orig.map(() => 0);
   const out: LpRow[] = [];
   const x = orig.map((_, j) => fadd(r.values[j], fr(lo[j])));
   const obj = trueObjective(d, run, r.p);
-  if (sp.lower?.some((v) => v > 0)) out.push(W(`Back to the original variables: ${orig.map((v, j) => (lo[j] > 0 ? `$${v} = ${v.toUpperCase()} + ${lo[j]} = ${frTex(x[j])}$` : `$${v} = ${frTex(x[j])}$`)).join(", ")}.`));
+  if (lo.some((v) => v > 0)) out.push(W(`Back to the original variables: ${orig.map((v, j) => (lo[j] > 0 ? `$${v} = ${v.toUpperCase()} + ${lo[j]} = ${frTex(x[j])}$` : `$${v} = ${frTex(x[j])}$`)).join(", ")}.`));
   if (sp.sense === "min") out.push(W(`$C = -P$${run.st.konst !== 0 ? " with the constant added back" : ""}: $C = ${frTex(obj)}$.`));
   else if (run.st.konst !== 0) out.push(W(`Add back the constant: $P = ${frTex(r.p)} + ${run.st.konst} = ${frTex(obj)}$.`));
   if (d.story && d.startForm === "standard") {

@@ -6,8 +6,7 @@ import { type Fr, fr, ZERO } from "./dim";
 import { type Constraint, type Op, type Var, gcdInt, lcmInt } from "./lp";
 import {
   type Fix, type LpGenOptions, type LpKind, type LpProblemData, type LpQuestion, type LpSpec, CONTEXTS, AMOUNTS, opFrom, ri, pick, weighted, shuffled, cap, list, pickOp, pickVars, letDef,
-  opWord, constraintOf, constraintText, generateLevel1,
-} from "./lpGen";
+  opWord, constraintOf, constraintText, generateLevel1, unitOf } from "./lpGen";
 
 type Gen = { prompt: string; data: Omit<LpProblemData, "level" | "point"> };
 const range = (n: number): number[] => Array.from({ length: n }, (_, i) => i);
@@ -40,7 +39,8 @@ export function genPercent(n: number, forms: string[], fx?: Fix): Gen {
     const form = f === "morless" ? pick(["more", "less"] as const) : (f as "one" | "combined" | "total");
     const a = ri(0, n - 1);
     const others = shuffled(range(n).filter((i) => i !== a));
-    const op = opFrom(fx, pickOp);
+    // "at least 25% less than" can be read either way, so a "less than" comparison is always "exactly"
+    const op: Op = form === "less" ? "=" : opFrom(fx, pickOp);
     let b: number[], p: number, m: Fr;
     if (form === "combined") { b = others.slice(0, ri(2, Math.min(3, n - 1))).sort((x, y) => x - y); p = pick(P_OF); m = fr(p, 100); }
     else if (form === "total") { b = range(n); p = pick(P_OF); m = fr(p, 100); }
@@ -108,7 +108,7 @@ export function genDecimal(n: number, fx?: Fix): Gen {
     const amount = pick(ok);
     const op = opFrom(fx, () => weighted<Op>([["≤", 6], ["<", 1.5], ["=", 1]]));
     const per = a.map((v) => fr(v, den));
-    const tail = (f: Fr, first: boolean): string => `${decStr(f)} ${res.unit}${first ? ` of ${res.of}` : ""}`;
+    const tail = (f: Fr, first: boolean): string => `${decStr(f)} ${f[0] === f[1] ? unitOf(1, res.unit) : res.unit}${first ? ` of ${res.of}` : ""}`;
     const each = sing.map((s, i) => `each ${s} ${res.verb} ${tail(per[i], i === 0)}`);
     const prompt = `${ctx.intro(vars.map((v) => v.noun))} ${letDef(vars, ctx.did)} ${cap(list(each))}. The total ${res.label} must be ${opWord(op, false)} ${amount} ${res.unit}. Write down a constraint for the ${res.topic}.`;
     const spec: LpSpec = { t: "linear", coeffs: per, op, rhs: fr(amount), kind: "resource" };

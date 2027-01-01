@@ -38,6 +38,13 @@ All 20 Networks sub-tools now show checked results and what the knowledge base e
 Agent: Claude Code
 Notes: Independent checks found no maths faults in Networks. Flags (no maximum spanning tree, thin modelling sub-tools, no Networks exam questions) are in src/audit/findings.ts.
 
+## 2027-01-01 — Linear Programming audited; four faults fixed
+
+All 15 Linear Programming sub-tools now show checked results on the audit page. Fixed: the "Reveal answer" for lower-bound simplex problems gave the substituted values; the Simplex data table was blank on a laptop screen; "at least 25% less than" was marked the opposite way to its natural reading; answers showed rounded decimals such as 3.3333 in place of fractions. Also "1 litres", and the phone expand button covering tables.
+
+Agent: Claude Code
+Notes: Graphical and simplex answers checked by a separate brute-force solver; formulating checked by reading samples.
+
 ## 2027-01-01 — How A-level knowledge bases are built, written down
 
 The method used for trigonometry is now a runbook with the exact agent instructions, and a test stops a record being marked audited without both audit reports.

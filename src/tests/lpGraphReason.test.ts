@@ -15,6 +15,11 @@ const draws = (types?: string, start?: string) => SEEDS.map((s) => withSeededRan
 const problem = (q: ReturnType<typeof gen>): DecisionProblem => ({ kind: "reason", level: 1, gx: q.data, prompt: q.prompt, answer: { text: q.answerText } });
 const key = (ls: readonly GLine[]) => regionVertices(ls).map((v) => `${v[0]}|${v[1]}`).sort().join(";");
 
+const fmtSlack = (v: number): string => {
+  if (Math.abs(v * 10000 - Math.round(v * 10000)) < 1e-6) return String(+v.toFixed(4));
+  for (let d = 2; d < 1000; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return `${Math.round(v * d)}/${d}`;
+  return String(v);
+};
 describe("a redundant constraint", () => {
   it("is one extra line: removing it leaves the region exactly as it was, and removing any other line changes it", () => {
     for (const q of draws("redundant")) {
@@ -112,7 +117,7 @@ describe("binding constraints", () => {
       expect(tight.some(Boolean)).toBe(true);
       expect(tight.some((t) => !t)).toBe(true);
       expect(q.prompt).toMatch(/binding|used up/);
-      d.lines.forEach((l, k) => { const name = "ABCDEF"[k]; expect(q.answerText).toContain(tight[k] ? `${name} is binding` : `${name} has slack ${+(l.c - (l.a * x + l.b * y)).toFixed(4)}`); });
+      d.lines.forEach((l, k) => { const name = "ABCDEF"[k]; expect(q.answerText).toContain(tight[k] ? `${name} is binding` : `${name} has slack ${fmtSlack(l.c - (l.a * x + l.b * y))}`); });
     }
   });
   it("the working ends with the binding step: an equality for each binding limit and the slack for the others", () => {

@@ -4,7 +4,7 @@
 import type { Fr } from "./dim";
 import { frTex } from "./dimTex";
 import { type GLine, type Objective, type Pt, bestCorners, countsOk, inRegion, notParallelToAnEdge, ptEq, regionVertices, toNum } from "./lpGraph";
-import { graphWindow } from "./lpGraphView";
+import { graphWindow, fmtFr } from "./lpGraphView";
 import { type GxData, type GxQuestion, type GxStart, plainPt, showOf, sloped, styleOf, texLine, usable } from "./lpGraphGen";
 import { generateSolve, objTex } from "./lpGraphSolveGen";
 import { pick, ri } from "./lpGen";
@@ -12,7 +12,6 @@ import { pick, ri } from "./lpGen";
 type Before = { lines: GLine[]; obj: Objective; best: Pt; value: Fr; vertices: Pt[] };
 interface Change { how: "objective" | "limit" | "added"; lines: GLine[]; obj: Objective; index?: number; was?: GLine }
 const ptTex = (v: Pt): string => `(${frTex(v[0])},\\,${frTex(v[1])})`;
-const plainFr = (f: Fr): string => (f[1] === 1 ? String(f[0]) : String(+(f[0] / f[1]).toFixed(4)));
 
 /** the optimum of a problem if it is single, not the origin and a value other than 0 */
 function optimum(lines: readonly GLine[], o: Objective): { best: Pt; value: Fr; vertices: Pt[] } | null {
@@ -101,5 +100,5 @@ export function generateChange(o: ChangeOptions): GxQuestion {
     obj: change.obj, best: after.best, value: after.value, methods: ["table"],
     reason: { type: "change", how: change.how, index: change.index, was: change.was, before },
   };
-  return { prompt, answerText: `New optimum P = ${plainFr(after.value)} at ${plainPt(after.best)}; the optimal point moves from ${plainPt(before.best)} to ${plainPt(after.best)}`, data };
+  return { prompt, answerText: `New optimum P = ${fmtFr(after.value)} at ${plainPt(after.best)}; the optimal point moves from ${plainPt(before.best)} to ${plainPt(after.best)}`, data };
 }

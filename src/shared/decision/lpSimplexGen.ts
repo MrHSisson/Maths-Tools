@@ -2,7 +2,7 @@
 // The numbers are DESIGNED, not drawn: pick the optimal point (whole numbers), which constraints bind there and a whole dual, then build the right-hand sides and the
 // objective from them, so the optimum is whole; then run the real algorithm and KEEP the problem only if every tableau on the way meets the level's niceness
 // budget (the denominators the textbooks use, few non-whole entries, a small number of iterations, no ties). Rejection is cheap: each run is microseconds.
-import { type Fr, fr, fsub, fmul, fdiv } from "./dim";
+import { type Fr, fr, fadd, fsub, fmul, fdiv } from "./dim";
 import { type SxCon, type SxSpec, type Run, pathStats, readTab, runSpec, unitColumns } from "./lpSimplex";
 import { CONTEXTS, ri, pick, shuffled, unitOf, weighted, list } from "./lpGen";
 import { wholeAnalysis, wholeNice } from "./lpSimplexWhole";
@@ -437,7 +437,13 @@ function answerPlain(sp: SxSpec, run: Run, kind: SxKind, at: number): string {
     return it ? `pivot: row ${it.row + 1}, column ${names[it.col - 1] ?? ""}` : "optimal: no pivot";
   }
   const r = readTab(tab);
-  return `${r.values.map((v, j) => `${names[j]} = ${fmt(v)}`).join(", ")}, P = ${fmt(r.p)}`;
+  // a solved problem is answered in its own letters: a substituted lower bound is added back, and so is the constant it took out of the objective
+  const back = kind === "solve";
+  const shift = back && !sp.lowerAsRow ? sp.lower ?? [] : [];
+  const values = r.values.map((v, j): Fr => (shift[j] ? fadd(v, fr(shift[j])) : v));
+  const P = back && run.st.konst ? fadd(r.p, fr(run.st.konst)) : r.p;
+  const C = back && sp.sense === "min" ? `, C = ${fmt(fr(-P[0], P[1]))}` : "";
+  return `${values.map((v, j) => `${names[j]} = ${fmt(v)}`).join(", ")}, P = ${fmt(P)}${C}`;
 }
 
 /** The question for a sub-tool at a level. A fixed problem is never used: the rejection loop is bounded, and a failure to find one is an error to fix, not to hide. */

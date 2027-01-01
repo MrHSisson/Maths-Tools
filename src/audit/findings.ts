@@ -284,4 +284,75 @@ export const FINDINGS: Record<string, Finding[]> = {
     { check: "Question variation", state: "pass", text: "A different network every time; one or two wordings, as on papers." },
     { check: "Flag", state: "note", text: "Developing-tools only. Four ideas in one topic; one-mark circle or tick forms, the commonest on papers, are not offered." },
   ],
+  "lp-formulate/constraint": [
+    { check: "Maths accuracy", state: "pass", text: "Sample constraints of every style read by hand and agree; the automatic wording tests pass. Fixed: “1 litres”, and “at least 25% less than” (marked the opposite way to its natural reading; now “exactly”)." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+    { check: "Flag", state: "note", text: "Not a paper question on its own: the current formulate questions ask for the whole model." },
+  ],
+  "lp-formulate/problem": [
+    { check: "Maths accuracy", state: "pass", text: "Sample problems read by hand agree. The same two wording faults were fixed here." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+    { check: "Coverage", state: "note", text: "“Make as many as possible” (2 of the 18 current questions) is switched off by default, under Single Aim." },
+    { check: "Coverage", state: "note", text: "No “state an assumption or a limitation” follow-up." },
+  ],
+  "lp-graphical/region": [
+    { check: "Maths accuracy", state: "pass", text: "A separate brute-force solver agreed on every region and corner in 1,800 questions. Corners such as 3.3333 are now written as fractions." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+  ],
+  "lp-graphical/solve": [
+    { check: "Maths accuracy", state: "pass", text: "A separate brute-force solver agreed on every optimum and point in 1,950 questions. Fractions in place of rounded decimals." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+    { check: "Coverage", state: "note", text: "No range-of-the-objective question (“for which values is only this vertex optimal?”, a current 5-mark question) and no one-mark “circle the optimal vertex”." },
+  ],
+  "lp-graphical/integer": [
+    { check: "Maths accuracy", state: "pass", text: "A separate brute-force solver agreed on every whole-number optimum in 2,250 questions." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+  ],
+  "lp-graphical/reason": [
+    { check: "Maths accuracy", state: "pass", text: "A separate brute-force solver agreed on every new optimum, binding and slack value and redundant line in 2,550 questions." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+    { check: "Coverage", state: "note", text: "Reasons about the model (assumptions, why a solution may not be usable) are not asked." },
+  ],
+  "lp-simplex/setup": [
+    { check: "Maths accuracy", state: "pass", text: "The tableau comes from the same exact engine checked below; no separate re-reading of the tableau itself." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+  ],
+  "lp-simplex/interpret": [
+    { check: "Maths accuracy", state: "pass", text: "Tableaux come from runs whose final answers a separate solver confirmed; each reading was not re-checked on its own." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+    { check: "Coverage", state: "note", text: "No “for which values of k is this optimal?” (a current 4-mark question)." },
+  ],
+  "lp-simplex/practical": [
+    { check: "Maths accuracy", state: "pass", text: "A separate brute-force solver agreed on the optimum and the best whole-number plan in 582 questions." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+  ],
+  "lp-simplex/solve": [
+    { check: "Maths accuracy", state: "pass", text: "A separate brute-force solver agreed on every final answer in 1,086 questions." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+    { check: "Coverage", state: "pass", text: "The laptop page showed an empty box where the data table should be; fixed, and the phone button no longer covers the table." },
+  ],
+  "lp-simplex/forms": [
+    { check: "Maths accuracy", state: "pass", text: "Fixed a real error: with a lower bound substituted out, “Reveal answer” gave the substituted values (y = 2, P = 18 instead of y = 5, P = 42). The working was right. A separate solver now agrees on 1,170 questions." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+  ],
+  "lp-exam/lpAny": [
+    { check: "Maths accuracy", state: "pass", text: "Draws from the three styles below." },
+    { check: "Question variation", state: "pass", text: "A fresh question each time." },
+    { check: "Flag", state: "note", text: "Lacks depth: 3 exam styles against 18 current questions in 5 families." },
+  ],
+  "lp-exam/lpF": [
+    { check: "Maths accuracy", state: "pass", text: "Same generator and engine as “Formulate a problem”; samples read by hand." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+    { check: "Coverage", state: "note", text: "Always maximises profit from a table. No “as many as possible” and no longer 10-mark chain." },
+  ],
+  "lp-exam/lpG1": [
+    { check: "Maths accuracy", state: "pass", text: "Sample questions checked by hand; built on the graphical generator checked above." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+    { check: "Coverage", state: "note", text: "Only draw then solve. Papers also finish a part-drawn graph, ask for the integer optimum and give a reason or assumption (6 to 11 marks)." },
+  ],
+  "lp-exam/lpS2": [
+    { check: "Maths accuracy", state: "pass", text: "Built on the simplex engine checked above; samples read by hand." },
+    { check: "Question variation", state: "pass", text: "A fresh question nearly every time across every level and option." },
+    { check: "Coverage", state: "note", text: "One of three current simplex styles. No three-variable solve-and-modify (11 marks) or unknown-constant question." },
+  ],
 };
