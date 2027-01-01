@@ -3,11 +3,12 @@ import { unlockDevMode } from "../devMode";
 import { useLayoutMode, usePhoneDevice } from "../shared/layoutMode";
 import type { AuditEntry as Entry } from "../../api/_audit";
 import { useAuditStore } from "./useAuditStore";
-import { ALL_TOOLS, CATEGORIES, CLASSIC_ROUTE } from "../registry";
+import { ALL_TOOLS } from "../registry";
+import { PARTS, rowSrc, subToolsOf, toolRows, type Row } from "./menu";
 import { KNOWLEDGE } from "./knowledge";
 import { FINDINGS } from "./findings";
 
-/** /audit: every Decision and Mechanics sub-tool, its live Studio page on a laptop and a phone, what the knowledge base expects, and a verdict.
+/** /audit: every Decision and Mechanics sub-tool (by specification part, Practice and Exam), its live Studio page on a laptop and a phone, what the knowledge base expects, and a verdict.
  *  A prototype: verdicts are kept on this device only. */
 
 // The teacher's three calls. Accuracy, variation and coverage are checked beforehand (findings.ts).
@@ -16,13 +17,6 @@ const SCREENS = [{ id: "laptop", label: "Laptop", w: 1366, h: 768 }, { id: "phon
 
 const EMPTY: Entry = { marks: {}, note: "", flags: [] };
 
-/** The address of a tool's Studio page (Network Flows has one that forwards to the page holding the sub-tool). */
-const studioPath = (route: string) => Object.entries(CLASSIC_ROUTE).find(([studio, classic]) => classic === route && !studio.startsWith("/studio-flow"))?.[0]
-  ?? (route === "/network-flows" ? "/studio-network-flows" : undefined);
-
-const TOOLS = CATEGORIES.filter((c) => /Decision|Further Mechanics/.test(c.name)).flatMap((c) => c.tools)
-  .filter((t) => studioPath(t.path));
-const isExam = (id: string) => /exam/.test(id);
 /** A seed in the address, so both screens open the same question and a flag can bring it back. */
 const newSeed = () => Math.floor(Math.random() * 4294967296);
 
@@ -69,7 +63,7 @@ function Screen({ spec, src, big, onBig, frame, hidden, alone }: { spec: (typeof
 const fromAddress = () => {
   const q = new URLSearchParams(window.location.search);
   const at = q.get("at") ?? "";   // the exact question being looked at when the preview viewer was left
-  return { id: q.get("tool") ?? "cpa-times", sub: q.has("tool") ? q.get("sub") ?? "" : "forward", seed: Number(q.get("seed")) || newSeed(), at: at.startsWith("/studio-") ? at : undefined };
+  return { id: q.get("tool") ?? "cpa-times", sub: q.has("tool") ? q.get("sub") ?? "" : "forward", seed: Number(q.get("seed")) || newSeed(), at: at.startsWith("/studio-") || at.startsWith("/dimensional-analysis-exam?") ? at : undefined };
 };
 
 /** /audit without a login: the password box, so the page can be opened straight from a phone. */
@@ -91,14 +85,13 @@ export default function AuditPage() {
   const { store, save, sync } = useAuditStore();
   const narrow = useLayoutMode().phone, handset = usePhoneDevice();
   const phone = narrow || handset;   // a phone turned sideways is still a phone
-  // A phone goes through menus: tools, then that tool's sub-tools, then the live tool. An address that names a tool opens it.
-  const [screen, setScreen] = useState<"tools" | "subs" | "tool">(() => new URLSearchParams(window.location.search).has("tool") ? "tool" : "tools");
+  // A phone goes through menus: specification parts, then that part's sub-tools, then the live tool. An address that names a tool opens it.
+  const [screen, setScreen] = useState<"parts" | "subs" | "tool">(() => new URLSearchParams(window.location.search).has("tool") ? "tool" : "parts");
   const [panel, setPanel] = useState<"calls" | "expects" | null>(null);
-  const [exam, setExam] = useState(false);
-  const [all, setAll] = useState(false);
-  const [subs, setSubs] = useState<Record<string, { key: string; label: string }[]>>({});
+  const [rowsByTool, setRowsByTool] = useState<Record<string, Row[]>>({});
   const [pick, setPick] = useState<{ id: string; sub: string; seed: number; at?: string }>(fromAddress);
-  const [open, setOpen] = useState(pick.id);
+  const [part, setPart] = useState(() => PARTS.find((p) => p.tools.includes(pick.id))?.id ?? "DE");
+  const [open, setOpen] = useState(part);
   const [big, setBig] = useState<string | null>(null);
   const [layout, setLayout] = useState<Layout>(loadLayout);
   const arrange = (patch: Partial<Layout>) => {
@@ -108,13 +101,13 @@ export default function AuditPage() {
   };
   const frames = useRef<Record<string, HTMLIFrameElement | null>>({});
 
-  // Each tool lists its own sub-tools; a tool that does not is audited as one row.
+  // Each tool lists its own sub-tools.
   useEffect(() => {
     let live = true;
-    void Promise.all(TOOLS.map(async (t) => {
-      const m = (await t.load()) as unknown as { __seed?: { subTools: { key: string; label: string }[] } };
-      return [t.id, m.__seed?.subTools ?? []] as const;
-    })).then((all) => { if (live) setSubs(Object.fromEntries(all)); });
+    void Promise.all(PARTS.flatMap((p) => p.tools).map(async (id) => {
+      const m = await ALL_TOOLS.find((t) => t.id === id)!.load();
+      return [id, toolRows(id, subToolsOf(m))] as const;
+    })).then((all) => { if (live) setRowsByTool(Object.fromEntries(all)); });
     return () => { live = false; };
   }, []);
 
@@ -125,8 +118,14 @@ export default function AuditPage() {
   useEffect(() => {
     window.history.replaceState(null, "", phone && screen !== "tool" ? "/audit" : `/audit?${new URLSearchParams({ tool: pick.id, sub: pick.sub, seed: String(pick.seed), ...(pick.at ? { at: pick.at } : {}) })}`);
   }, [pick, phone, screen]);
-  const src = pick.at ?? `${studioPath(tool.path)}${pick.sub ? `?tool=${pick.sub}&level=1&seed=${pick.seed}` : ""}`;
-  const label = subs[pick.id]?.find((s) => s.key === pick.sub)?.label ?? tool.name;
+  const current = rowsByTool[pick.id]?.find((r) => r.sub === pick.sub);
+  // an address with no sub-tool, or one that has gone, opens the tool's first
+  useEffect(() => {
+    const rows = rowsByTool[pick.id];
+    if (rows?.length && !rows.some((r) => r.sub === pick.sub)) setPick((p) => ({ ...p, sub: rows[0].sub, at: undefined }));
+  }, [rowsByTool, pick.id, pick.sub]);
+  const src = pick.at ?? (current ? rowSrc(current, pick.seed) : "about:blank");
+  const label = current?.label ?? tool.name;
   const kb = KNOWLEDGE[id];
   const here = (screen: string) => { const l = frames.current[screen]?.contentWindow?.location; return l ? `${l.pathname}${l.search}` : ""; };
   const flag = (screen: string) => { const at = here(screen); if (at && !entry.flags.includes(at)) update({ flags: [...entry.flags, at] }); };
@@ -137,13 +136,40 @@ export default function AuditPage() {
     return CHECKS.some((c) => m[c] === "fix") ? "to fix" : CHECKS.every((c) => m[c] === "pass") ? "done" : "to check";
   };
   const dot = (key: string) => ({ "to fix": "bg-amber-500", done: "bg-blue-700", "to check": "border border-slate-400" })[state(key)];
-  const rowsOf = (t: string) => (subs[t]?.length ? subs[t] : [{ key: "", label: "Whole tool" }]);
-  const done = (t: string) => rowsOf(t).filter((s) => state(`${t}/${s.key}`) === "done").length;
-  // The next sub-tool of this tool still to check, after the one on screen.
-  const rows = rowsOf(pick.id), at = rows.findIndex((r) => r.key === pick.sub);
-  const next = [...rows.slice(at + 1), ...rows.slice(0, at)].find((r) => state(`${pick.id}/${r.key}`) === "to check");
-  const goNext = () => { if (next) { setPick({ id: pick.id, sub: next.key, seed: newSeed() }); setPanel(null); } };
-  const progress = `${done(pick.id)} of ${rows.length} done`;
+  const keyOf = (r: Row) => `${r.tool}/${r.sub}`;
+  /** a specification part's sub-tools, Practice or Exam */
+  const sectionRows = (partId: string, exam: boolean) => PARTS.find((p) => p.id === partId)!.tools.flatMap((t) => rowsByTool[t] ?? []).filter((r) => r.exam === exam);
+  const partRows = (partId: string) => [...sectionRows(partId, false), ...sectionRows(partId, true)];
+  const count = (rows: Row[]) => `${rows.filter((r) => state(keyOf(r)) === "done").length}/${rows.length}`;
+  // The next sub-tool of this part and section still to check, after the one on screen.
+  const rows = sectionRows(part, !!current?.exam), at = rows.findIndex((r) => keyOf(r) === id);
+  const next = [...rows.slice(at + 1), ...rows.slice(0, at)].find((r) => state(keyOf(r)) === "to check");
+  const choose = (r: Row) => { setPick({ id: r.tool, sub: r.sub, seed: newSeed() }); setPanel(null); };
+  const goNext = () => { if (next) choose(next); };
+  const progress = `${part} · ${current?.exam ? "Exam" : "Practice"} · ${count(rows)} done`;
+
+  /** the Practice and Exam lists of one part, each tool's sub-tools under its name */
+  const sections = (partId: string, row: (r: Row) => ReactNode) => ([["Practice", false], ["Exam", true]] as const).map(([title, exam]) => {
+    const list = sectionRows(partId, exam);
+    return (
+      <section key={title} className="flex flex-col gap-1">
+        <h2 className={`mt-2 flex justify-between border-b border-slate-200 px-2 pb-1 font-semibold ${phone ? "text-lg" : "text-sm"}`}>
+          <span>{title}</span>{list.length > 0 && <span className="font-normal text-slate-500">{count(list)}</span>}
+        </h2>
+        {!list.length && <p className="px-2 py-1 text-sm text-slate-500">Nothing built yet</p>}
+        {PARTS.find((p) => p.id === partId)!.tools.map((t) => {
+          const mine = list.filter((r) => r.tool === t);
+          return mine.length === 0 ? null : (
+            <div key={t} className={`flex flex-col ${phone ? "gap-2" : ""}`}>
+              <h3 className="px-2 pt-2 text-xs font-semibold text-slate-500">{ALL_TOOLS.find((x) => x.id === t)!.name}</h3>
+              {mine.map(row)}
+            </div>
+          );
+        })}
+      </section>
+    );
+  });
+  const strands = [...new Set(PARTS.map((p) => p.strand))];
   const findings = FINDINGS[id];
   const mine = (
     <div className="mb-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
@@ -216,20 +242,26 @@ export default function AuditPage() {
         {action}
       </div>
     );
+    const chosen = PARTS.find((p) => p.id === part)!;
     if (screen !== "tool") return (
       <div className="flex min-h-[100dvh] flex-col bg-[#f8f9fb] text-slate-900">
-        {screen === "tools"
+        {screen === "parts"
           ? bar("Audit", () => { window.location.href = "/"; }, "Site home")
-          : bar(tool.name, () => setScreen("tools"), "All tools")}
+          : bar(`${chosen.id} ${chosen.name}`, () => setScreen("parts"), "All parts")}
         <div className="flex flex-col gap-2 p-3">
-          {screen === "tools" ? TOOLS.map((t) => (
-            <button key={t.id} type="button" className={row} onClick={() => { setPick({ id: t.id, sub: subs[t.id]?.[0]?.key ?? "", seed: newSeed() }); setScreen("subs"); }}>
-              <span className="min-w-0 flex-1">{t.name}</span><span className="text-sm font-normal text-slate-500">{done(t.id)}/{rowsOf(t.id).length}</span>
-            </button>
-          )) : rows.map((s) => (
-            <button key={s.key} type="button" className={row} onClick={() => { setPick({ id: pick.id, sub: s.key, seed: newSeed() }); setPanel(null); setScreen("tool"); }}>
-              <span className={`h-3 w-3 shrink-0 rounded-full ${dot(`${pick.id}/${s.key}`)}`} />
-              <span className="min-w-0 flex-1">{s.label}</span><span className="text-sm font-normal text-slate-500">{state(`${pick.id}/${s.key}`)}</span>
+          {screen === "parts" ? strands.map((strand) => (
+            <div key={strand} className="flex flex-col gap-2">
+              <h2 className="px-1 pt-2 text-sm font-semibold text-slate-500">{strand}</h2>
+              {PARTS.filter((p) => p.strand === strand).map((p) => (
+                <button key={p.id} type="button" className={row} onClick={() => { setPart(p.id); setScreen("subs"); }}>
+                  <span className="shrink-0 text-sm text-slate-500">{p.id}</span><span className="min-w-0 flex-1">{p.name}</span><span className="text-sm font-normal text-slate-500">{count(partRows(p.id))}</span>
+                </button>
+              ))}
+            </div>
+          )) : sections(part, (r) => (
+            <button key={keyOf(r)} type="button" className={row} onClick={() => { choose(r); setScreen("tool"); }}>
+              <span className={`h-3 w-3 shrink-0 rounded-full ${dot(keyOf(r))}`} />
+              <span className="min-w-0 flex-1">{r.label}</span><span className="text-sm font-normal text-slate-500">{state(keyOf(r))}</span>
             </button>
           ))}
         </div>
@@ -266,39 +298,36 @@ export default function AuditPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f8f9fb] text-slate-900 lg:h-screen lg:flex-row lg:overflow-hidden">
-      {!layout.list && <button type="button" className={strip} onClick={() => arrange({ list: true })} aria-label="Show the list of tools">» Tools</button>}
+      {!layout.list && <button type="button" className={strip} onClick={() => arrange({ list: true })} aria-label="Show the menu">» Menu</button>}
       <nav className={`shrink-0 overflow-auto border-r border-slate-300 bg-white p-3 lg:w-64 ${layout.list ? "" : "hidden"}`}>
         <div className="flex items-center justify-between">
           <a href="/" className="text-sm font-semibold text-blue-900">← Home</a>
-          <button type="button" className={hide} onClick={() => arrange({ list: false })} aria-label="Hide the list of tools">«</button>
+          <button type="button" className={hide} onClick={() => arrange({ list: false })} aria-label="Hide the menu">«</button>
         </div>
         <h1 className="py-2 text-2xl font-semibold">Audit</h1>
-        {all && <div className="flex gap-2 pb-3">
-          <button type="button" className={pill(!exam)} onClick={() => setExam(false)}>Sub-tools</button>
-          <button type="button" className={pill(exam)} onClick={() => setExam(true)}>Exam questions</button>
-        </div>}
-        {TOOLS.filter((t) => (all ? isExam(t.id) === exam : t.id === pick.id)).map((t) => {
-          const rows = subs[t.id]?.length ? subs[t.id] : [{ key: "", label: "Whole tool" }];
-          return (
-            <div key={t.id}>
-              <button type="button" aria-expanded={open === t.id} onClick={() => setOpen(open === t.id ? "" : t.id)} className="flex w-full justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-sm font-semibold hover:bg-slate-50">
-                <span>{t.name}</span><span className="font-normal text-slate-500">{done(t.id)}/{rows.length}</span>
-              </button>
-              {open === t.id && rows.map((s) => (
-                <button key={s.key} type="button" onClick={() => setPick({ id: t.id, sub: s.key, seed: newSeed() })} className={`flex w-full items-center gap-2 rounded-lg py-1.5 pl-4 pr-2 text-left text-sm ${pick.id === t.id && pick.sub === s.key ? "bg-blue-100 font-semibold" : "hover:bg-slate-50"}`}>
-                  <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${dot(`${t.id}/${s.key}`)}`} title={state(`${t.id}/${s.key}`)} />{s.label}
+        {strands.map((strand) => (
+          <div key={strand}>
+            <h2 className="px-2 pb-1 pt-3 text-xs font-semibold text-slate-500">{strand}</h2>
+            {PARTS.filter((p) => p.strand === strand).map((p) => (
+              <div key={p.id}>
+                <button type="button" aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? "" : p.id)} className="flex w-full justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-sm font-semibold hover:bg-slate-50">
+                  <span><span className="text-slate-500">{p.id}</span> {p.name}</span><span className="font-normal text-slate-500">{count(partRows(p.id))}</span>
                 </button>
-              ))}
-            </div>
-          );
-        })}
-        <button type="button" className="mt-3 px-2 text-sm font-semibold text-blue-900" onClick={() => setAll(!all)}>{all ? "Show only this tool" : "Show all tools"}</button>
+                {open === p.id && <div className="pb-2 pl-2">{sections(p.id, (r) => (
+                  <button key={keyOf(r)} type="button" onClick={() => { setPart(p.id); choose(r); }} className={`flex w-full items-center gap-2 rounded-lg py-1.5 pl-3 pr-2 text-left text-sm ${id === keyOf(r) ? "bg-blue-100 font-semibold" : "hover:bg-slate-50"}`}>
+                    <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${dot(keyOf(r))}`} title={state(keyOf(r))} />{r.label}
+                  </button>
+                ))}</div>}
+              </div>
+            ))}
+          </div>
+        ))}
       </nav>
 
       <main className="min-w-0 flex-1 overflow-auto p-4">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-xs text-slate-500">{tool.name} · {progress}</p>
+            <p className="text-xs text-slate-500">{progress} · {tool.name}</p>
             <h2 className="text-2xl font-semibold">{label}</h2>
           </div>
           <div className="flex gap-2" role="group" aria-label="Screens shown">

@@ -41,7 +41,16 @@ Take **all** of them for each chapter, questions and solutions included. Downloa
 - Every idea is tagged **GCSE**, **AS** (new in the AS year) or **A2**. The owner must be able to see what is introduced when. Scope rests on [chapters.json](chapters.json) (`asPage`, `a2Adds`); anything judged beyond that is marked (J).
 - The owner reads on a phone: short, plain, tables of at most three columns in overviews.
 - Textbooks only: no marks (even where printed), no chains, no percentages of confidence. Reprinted exam-board questions in a textbook count as textbook questions.
-- **These are trigonometry decisions.** For any other topic, ask the owner where GCSE ends before the cases step, and write the answer here. For statistics also ask which exam year (large data set), and cover the calculator use and technology the specification names.
+- **These are trigonometry decisions.** For any other topic, ask the owner where GCSE ends before the cases step, and write the answer here. For statistics also cover the calculator use and technology the specification names.
+
+**Statistics decisions (1 January 2027):**
+
+- The exam year, for the large data set, is **2027**.
+- Standard deviation: divide by **n for a population** and by **n − 1 for a sample**.
+- Outliers: "more than" and "at least" 1.5 × IQR **mean the same thing**. Do not treat them as a difference between books.
+- The correlation coefficient **r is introduced at AS**, where students only interpret its value.
+- **GCSE ends where the national curriculum ends** (Key stages 3 and 4, Statistics, higher tier included). Recapping any GCSE idea at AS does no harm. In outline it covers charts, time series, averages, range, quartiles and interquartile range, histograms, cumulative frequency, box plots, outliers (no named rule), scatter diagrams, correlation, lines of best fit and the limits of sampling. It does not name standard deviation, variance, r or named sampling methods.
+- **Quartiles:** medians of the lower and upper halves for a list (middle value left out when n is odd); n/4, n/2, 3n/4 read from the curve for grouped data.
 
 ## 5. What a finished record holds
 

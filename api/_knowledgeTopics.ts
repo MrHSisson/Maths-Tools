@@ -104,6 +104,32 @@ export const readerTopics = new Map<string, Topic>([
     sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions: index"], ["cases-cambridge", "Textbook questions: Cambridge"], ["cases-hodder", "Textbook questions: Hodder"],
       ["cases-practice", "Textbook questions: exam practice"], ["books-notes", "Textbook notes"], ...end],
   }],
+  ["K-overview", {
+    title: "Statistical sampling: overview, AS and A2",
+    status: "Written from the audited textbook record and the chapter index; audited once by an agent, findings fixed by the same agent, and those fixes are not rechecked; not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/K-sampling-overview",
+    sections: [["overview", "Overview"], ["guide", "About this page"]],
+  }],
+  ["K", {
+    title: "Statistical sampling",
+    status: "Textbooks only, with no exam record; Cambridge's sampling questions are to be recorded under hypothesis testing and are not here yet. Built by agents and audited twice by agents; round 2 found no blocker, and its fixes are not rechecked. Not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/K-sampling",
+    sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions: index"], ["cases-hodder", "Textbook questions: Hodder"], ["cases-practice", "Textbook questions: exam practice"],
+      ["cases-cambridge", "Cambridge sampling pages"], ["books-notes", "Textbook notes"], ...end],
+  }],
+  ["L-overview", {
+    title: "Data presentation and interpretation: overview, AS and A2",
+    status: "Written from the audited textbook records and the chapter index; audited once by an agent, findings fixed by the same agent, and those fixes are not rechecked; not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/L-data-presentation-overview",
+    sections: [["overview", "Overview"], ["guide", "About this page"]],
+  }],
+  ["L", {
+    title: "Data presentation and interpretation",
+    status: "Textbooks only, with no exam record. Built by agents and audited twice by agents; no blockers found, and the round 2 fixes are not rechecked. Where GCSE ends is a judgement. Not reviewed by the owner. Not independently approved.",
+    folder: "specs/knowledge/aqa-7357/topics/L-data-presentation",
+    sections: [...start, ["chapter-ends", "Chapter ends"], ["cases", "Textbook questions: index"], ["cases-cambridge", "Textbook questions: Cambridge"], ["cases-hodder", "Textbook questions: Hodder"],
+      ["cases-practice", "Textbook questions: exam practice"], ["books-notes", "Textbook notes"], ...end],
+  }],
 ]);
 
 /** The topics of one chapter, in menu order. */

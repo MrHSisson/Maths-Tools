@@ -117,7 +117,7 @@ export function distractors(d: Dim3, n = 3): DimOption[] {
 }
 /** the right option and the slips, in a random order, as a circle-your-answer list */
 const circleList = (correct: string, wrong: DimOption[]): DimOption[] => shuffle([{ text: correct, correct: true, why: "" }, ...wrong]);
-const circleLine = (opts: DimOption[]): string => `Circle your answer: ${opts.map((o) => M(o.text)).join("   ")}`;
+const circleLine = (opts: DimOption[]): string => `Circle your answer: ${opts.map((o) => M(o.text)).join(" $\\qquad$ ")}`;
 
 /** "Here $\rho$ is the density and $v$ is the speed." */
 const symLine = (rows: Array<{ sym: string; name: string }>): string => {

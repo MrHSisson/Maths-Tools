@@ -39,7 +39,7 @@ export function buildConserve(i: ConserveInput): MechProblemData {
   const mTxt = ut(i.m, "kg");
   const startTxt = i.starts === "rest" ? "released from rest" : i.starts === "down" ? `projected downwards with speed ${ut(i.u, "m s⁻¹")}` : `projected upwards with speed ${ut(i.u, "m s⁻¹")}`;
   if (!slope) {
-    if (i.ask === "max") parts.push(`${subject} of mass ${mTxt} is projected vertically upwards from the ground with speed ${ut(i.u, "m s⁻¹")}. Ignore air resistance. Take $g = ${g}$.`);
+    if (i.ask === "max") parts.push(`${subject} of mass ${mTxt} is projected vertically upwards from the ground with speed ${ut(i.u, "m s⁻¹")}. Ignore air resistance. Take $g = ${g}$. Find the greatest height it reaches above the ground.`);
     else if (i.starts === "up") parts.push(`${subject} of mass ${mTxt} is projected vertically upwards from the ground with speed ${ut(i.u, "m s⁻¹")}. Ignore air resistance. Take $g = ${g}$. Find its speed when it is ${ut(Math.abs(i.drop), "m")} above the ground.`);
     else parts.push(`${subject} of mass ${mTxt} is ${startTxt} from a point ${ut(i.drop, "m")} above the ground. Ignore air resistance. Take $g = ${g}$. Find its speed as it reaches the ground.`);
   } else if (i.ask === "stop") {
@@ -47,6 +47,7 @@ export function buildConserve(i: ConserveInput): MechProblemData {
   } else {
     parts.push(`${subject} of mass ${mTxt} is ${startTxt} at the top of a smooth slope ${byAngle ? `of length ${ut(i.len, "m")} inclined at ${i.alpha}° to the horizontal` : `of length ${ut(i.len, "m")} whose top is ${ut(i.drop, "m")} above its foot`}. Take $g = ${g}$. Find its speed at the bottom.`);
   }
+  if (i.chain) parts[parts.length - 1] = parts[parts.length - 1].replace(/ Find [^.]*(\.\d+[^.]*)*\.$/, "");
   if (i.chain) parts.push(`Find (a) the kinetic energy at the start, (b) the potential energy lost, (c) the kinetic energy at the bottom, (d) the speed at the bottom.`);
   parts.push("Give your answer to 3 significant figures.");
   const known = [`m = ${u(i.m, "kg")}`, ...(i.starts === "rest" ? [] : [`u = ${u(i.u, "m s⁻¹")}`]), ...(i.ask === "max" ? [] : slope ? (byAngle ? [`\\text{length} = ${u(i.len, "m")}`, `\\alpha = ${i.alpha}^\\circ`] : [`\\text{length} = ${u(i.len, "m")}`, `\\text{drop} = ${u(i.drop, "m")}`]) : [`h = ${u(Math.abs(i.drop), "m")}`]), `g = ${g}\\ \\text{m s}^{-2}`];
@@ -102,6 +103,7 @@ export function generateConserve(level: number, o: { setting: string; starts: st
   const pickIn = (s: string, f: string) => { const xs = s.split(",").filter(Boolean); return xs[Math.floor(Math.random() * xs.length)] ?? f; };
   let starts = pickIn(o.starts, "rest") as ConserveInput["starts"];
   let ask = pickIn(o.ask, "speed") as ConserveInput["ask"];
+  if (ask === "max" && slope) ask = "speed";   // a greatest height is only asked of a vertical throw
   if (ask === "max") starts = "up";
   if (ask === "stop" && (!slope || o.course !== "A2")) ask = "speed";
   if (slope && starts === "up" && ask !== "stop") starts = "down";

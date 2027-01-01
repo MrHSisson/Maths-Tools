@@ -1,55 +1,59 @@
-# Statistical sampling (AQA 7357, chapter K)
+# K statistical sampling: entry page
 
-**Status: textbook extraction only (Cambridge and Hodder).** One reader, not audited. No exam record.
+**Textbook knowledge base built by agents from page images; audited twice by agents; round 2 fixes not rechecked; not independently approved. No exam record.**
 
-Source: Cambridge Year 1 chapter 22 (private Drive), SHA-256 cb72e345bcc19b98.
+AQA A-level Mathematics 7357, chapter K "Statistical sampling": populations and samples, bias, the sampling methods, sampling fractions and stratified numbers, cleaning data, and what can be concluded. On the wording of the [chapter index](../../chapters.json) **nothing here is A2**: each idea is new in AS or met at GCSE. Where GCSE ends has not been decided, so every GCSE tag is a judgement, marked (J).
 
-## Ideas in order
+Cambridge Year 1 chapter 22 is recorded under letter O, which is not built yet. Its sampling pages are described here and listed in [cases-cambridge.md](cases-cambridge.md); their question rows will be under O.
 
-| Step | Idea | Book |
-|---|---|---|
-| 1 | Population, census, sample; why sample | Text, WE22.1 |
-| 2 | Parameter estimates; variance estimate divides by n − 1 | Key point 22.1 |
-| 3 | Bias and representativeness | WE22.2 |
-| 4 | Simple random: every sample of that size equally likely; random numbers skip repeats and out-of-range | Key point 22.2, WE22.3 |
-| 5 | Opportunity | WE22.4 |
-| 6 | Systematic | WE22.5 |
-| 7 | Stratified: groups in proportion, random within | WE22.6 |
-| 8 | Quota: groups, then opportunity | WE22.7 |
-| 9 | Cluster: some whole groups chosen at random | WE22.8 |
-| 10 | Advantages and disadvantages table | Text |
+## The files
 
-## Questions
-
-| Set | Asked |
+| File | What it holds |
 |---|---|
-| Exercise 22A 1–9 | Sources of bias; name the method; estimate spread; stratified table; compare four staff sampling plans; with and without replacement |
-| Mixed 1, 2, 7(a, b), 9 | Includes an AQA 2012 farm sampling item |
+| [roadmap.md](roadmap.md) | The combined textbook: scope, ideas in order, formulas and rounding, choosing a method, mistakes, open points |
+| [catalogues.md](catalogues.md) | Each book's sequence, scope table, vocabulary, facts with sources, question styles with counts, diagrams, pitfalls, printed defects |
+| [cases.md](cases.md) | Index to the 90 textbook question rows |
+| [cases-hodder.md](cases-hodder.md) | Hodder chapter 14 and the review chapter, 76 rows |
+| [cases-practice.md](cases-practice.md) | Hodder exam practice, 14 rows |
+| [cases-cambridge.md](cases-cambridge.md) | Cambridge chapter 22: sampling pages only, no rows |
+| [chapter-ends.md](chapter-ends.md) | Chapter openings, sections, exercises and key points |
+| [books-notes.md](books-notes.md) | Printed defects, differences between the books, warnings, vocabulary |
+| [coverage.md](coverage.md) | What was read and checked, and what was not |
+| [correction-register.md](correction-register.md) | Faults found in this folder |
 
-## Watch
+## Where to find an answer
 
-- Key point 22.3 as supplied has a spelling slip ("respondants").
-- The book uses n − 1 for an estimate and n for a data set; say which is meant.
-- Cluster sampling is in the book; check the specification wording (K1 names simple random and opportunity, among "sampling techniques") before giving it weight **(J)**.
-
-## Hodder Year 1 chapter 14 (added)
-
-Read all 15 pages (SHA-256 dc0947a9fe7a55e9). Both books are now covered.
-
-- Frames the work as a four-stage problem-solving cycle (specify, collect, process, interpret) using a cycling accident data set of 93 records.
-- **Cleaning**: outliers (one genuine, one a false answer), a missing value, and inconsistent recording (half-year ages).
-- Terms: parent population, parameter (Greek letters), sampling frame, sampling fraction, sampling error.
-- A six-question check before sampling: relevant, biased, distorted by collection, right collector, large enough, suitable procedure.
-- Methods: simple random (with the point that equal chance for each member does not make it simple random), stratified (proportional), cluster, systematic (beware cycles in the list), quota, opportunity, self-selecting.
-- Stem-and-leaf appears only as illustration; the book says AQA does not examine it.
-
-| Set | Asked |
+| Question | Go to |
 |---|---|
-| Exercise 14.1 1–11 | Outlier against error; clean and summarise the data set on a spreadsheet; write conclusions |
-| Exercise 14.2 1–17 | Name the method; sampling fraction; stratified numbers; criticise a company survey; design a sampling strategy |
+| Is this GCSE, AS or A2? | [roadmap 1.1](roadmap.md), [catalogues 2](catalogues.md) |
+| How is a method defined, and where do the books differ? | [roadmap 2](roadmap.md), [catalogues 8.3](catalogues.md) |
+| Advantages and disadvantages? | [catalogues 4](catalogues.md) |
+| Which method is this, or which should I use? | [roadmap 4](roadmap.md) (judgement) |
+| How are stratified numbers rounded? | [roadmap 3](roadmap.md) |
+| What do the books ask? | [catalogues 5](catalogues.md) |
+| What goes wrong? | [roadmap 5](roadmap.md), [catalogues 7](catalogues.md) |
+| Can this printed example be copied? | Check [catalogues 8](catalogues.md) first |
 
-Differences from Cambridge: adds self-selecting sampling, sampling frame and fraction, and data cleaning. No printed errors noticed.
+## Before relying on it
 
-## Hodder Year 1 exam practice, chapter 14 (10 questions, text only, no mark scheme)
+- **Two audit rounds by agents.** Round 1 found 1 blocker and 7 discrepancies ([report](agent-audit/round1-books.md)). Round 2, a fresh full audit that saw the record with those fixes, found no blocker and 13 discrepancies ([report](agent-audit/round2-books.md)). All were applied; the round 2 fixes have not been rechecked and the owner has not reviewed the record.
+- **Where GCSE ends for statistics: where the national curriculum ends (the owner's decision); the tags below have not been rechecked against it.** Averages, percentages, diagrams, population, sample, bias and sample size are tagged GCSE (J); named sampling methods and sampling frames AS; parameter, statistic, sampling fractions, sampling error, stratified numbers and cleaning AS (J).
+- **Large data set: the exam year is 2027.** No source uses an AQA data set. Hodder uses its own cycling accidents table; the practice sheet uses OCR MEI's. Nothing here prepares a student on AQA's data set.
+- The specification, formula booklet and AQA's own data set were not sources. Only the statement summaries in the chapter index were used.
+- There is no exam record: nothing says how AQA examines this topic.
+- Read [books-notes.md](books-notes.md) "Read first" before using a printed example.
+- Hodder prints no answers to its chapter exercises in these files: the answers are this folder's own, and open questions have one reasonable answer (J).
 
-Advantage and disadvantage of systematic and quota sampling; define simple random sampling; example of a cluster sample; name a population; bias and missing values when sampling a large data set; describe a stratified sample; tell cluster from quota selection; criticise a shop-worker's opportunity sample (3 marks); stratified counts from an age table (3 marks). The questions use another board's large data set, so AQA's own data set must be substituted when teaching.
+## Sources (private, not in Git)
+
+| Code | Source | PDF pages | SHA-256 (first 16) |
+|---|---|---:|---|
+| H14 | Hodder AQA A-level Maths Year 1, chapter 14 "Data collection" | 15 | `dc0947a9fe7a55e9` |
+| HD1 | Hodder Year 1, data set appendix | 2 | `a2756bace4e69fa8` |
+| HR | Hodder Year 2, review chapter "Working with data" | 13 | `4c201a322dcb896d` |
+| HD2 | Hodder Year 2, data set appendix | 2 | `525950071829183e` |
+| PQ | Hodder exam practice, Year 1 chapter 14, questions | 1 | `a10dec16d37e223f` |
+| PS | Worked solutions and mark scheme for PQ | 2 | `3cb9031f8b2cddee` |
+| C | Cambridge A-level Maths Year 1, chapter 22 (recorded under O) | 28 | `cb72e345bcc19b98` |
+
+An earlier one-reader draft of this topic is superseded; do not build from it.

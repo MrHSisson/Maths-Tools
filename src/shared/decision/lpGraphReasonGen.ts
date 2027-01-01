@@ -10,7 +10,8 @@ import type { Var } from "./lp";
 import { type GxData, type GxProof, type GxQuestion, type GxStart, plainPt, showOf, sloped, styleOf, texLine, usable, usesResources, words } from "./lpGraphGen";
 import { generateSolve } from "./lpGraphSolveGen";
 import { generateChange } from "./lpGraphChangeGen";
-import { constraintText } from "./lpGraphView";
+import { constraintText, fmtFr } from "./lpGraphView";
+import { fr } from "./dim";
 
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
 const lcm = (a: number, b: number): number => (a * b) / gcd(a, b);
@@ -124,7 +125,7 @@ function binding(o: ReasonOptions): GxQuestion {
   const parts = c.data.lines.map((l, k) => {
     const used = fr2(l.a * bx[0] * by[1] + l.b * by[0] * bx[1], bx[1] * by[1]);
     const slack = l.c - used;
-    return slack === 0 ? `${NAME[k]} is binding` : `${NAME[k]} has slack ${+slack.toFixed(4)}`;
+    return slack === 0 ? `${NAME[k]} is binding` : `${NAME[k]} has slack ${fmtFr(fr(Math.round(slack * bx[1] * by[1]), bx[1] * by[1]))}`;
   });
   return { prompt: `${c.prompt}${ask}`, answerText: `${c.answerText}; ${parts.join(", ")}`, data: { ...c.data, kind: "reason", reason: { type: "binding" } } };
 }

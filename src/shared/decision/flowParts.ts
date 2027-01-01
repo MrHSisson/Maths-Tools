@@ -518,7 +518,7 @@ const claimFlowCut: PartDef = { id: "claimFlowCut", idea: "claimMax", tier: "rea
 
 /** the language of supersources and supersinks, answered in words */
 const superWords: PartDef = { id: "superWords", idea: "superWords", tier: "reasoning", build: (cx) => {
-  const b = superBits(cx); if (!b) return null; const { sp, sources, sinks } = b; const U = cx.U;
+  const b = superBits(cx); if (!b) return null; const { sp, sinks } = b;
   const facility = sp.removeT && Math.random() < 0.5;
   const pic: FlowViewState = { net: sp.question, labelPos: cx.d.labelPos };
   if (facility)
@@ -528,7 +528,7 @@ const superWords: PartDef = { id: "superWords", idea: "superWords", tier: "reaso
       pic, ["The nodes the flow currently leaves at are the sinks.", "A single new vertex that they all feed into is a supersink; each sink gets a directed arc into it."])];
   return [part("(?)", `A manager claims that adding a ${sp.removeS ? "supersource" : ""}${sp.removeS && sp.removeT ? " and a " : ""}${sp.removeT ? "supersink" : ""} to the network will increase the maximum flow through it. Explain why this claim is incorrect.`,
     [mk("E1", `Explains that the ${sp.removeS ? "supersource" : "supersink"} does not change the flow out of the sources or into the sinks, so the minimum cut and the maximum flow stay the same.`)],
-    [`The added arcs carry at least all that leaves the sources${sp.removeT ? " and all that arrives at the sinks" : ""}, so they never limit the flow. The minimum cut is unchanged, so the maximum flow is unchanged (${list(sources)} → ${list(sinks)} in ${U}).`],
+    [`The added arcs carry at least all that leaves the sources${sp.removeT ? " and all that arrives at the sinks" : ""}, so they never limit the flow. The minimum cut is unchanged, so the maximum flow is unchanged.`],
     pic, ["The arcs added are given the total capacity of what leaves each source (or arrives at each sink).", "So they can never be the bottleneck: the flow is limited by the same cut as before."])];
 } };
 

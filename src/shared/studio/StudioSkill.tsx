@@ -271,8 +271,11 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     if (!canvas || (!legend && !footer && !matrix && !st?.list?.items.length && !st?.route?.length && !problem.caption)) return canvas;
     return (
       <div className="flex h-full w-full flex-col gap-2">
-        <div className="relative min-h-0 flex-1">{canvas}</div>
-        {matrix && <div className="mx-auto max-w-full shrink-0 overflow-x-auto"><MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /></div>}
+        {/* a table-only question: the vertices are to be drawn on, so they keep a readable box (beside the table on the laptop) instead of the strip the table leaves */}
+        <div className={problem.vertexOnlyQuestion && !st && matrix ? "flex shrink-0 flex-col gap-2 lg:min-h-0 lg:shrink lg:grow lg:flex-row lg:items-center" : "contents"}>
+          <div className={problem.vertexOnlyQuestion && !st && matrix ? "relative h-[220px] shrink-0 lg:h-full lg:min-w-0 lg:flex-1 lg:shrink" : "relative min-h-0 flex-1"}>{canvas}</div>
+          {matrix && <div className="mx-auto max-w-full shrink-0 overflow-x-auto"><MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /></div>}
+        </div>
         {st?.list && st.list.items.length > 0 && <ListCard list={st.list} />}
         {st?.route && st.route.length > 0 && <RouteCard route={st.route} />}
         {problem.caption && !st && <div className="shrink-0 text-center text-sm text-slate-600">{problem.caption}</div>}
@@ -309,7 +312,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const studioFig = studioFigRaw ? <WithExpand className="h-full">{studioFigRaw}</WithExpand> : null;   // a mechanics diagram: its own full screen button
   const studioExtra = qs?.studio?.extra?.(problem) ?? null;
   const showFigure = qs?.studio ? !!studioFig : stageFig || !qs?.figure || !!qs.blankCanvas?.(problem);   // else its canvas as it stands before any working (a graph's blank axes)
-  const figureNode: ReactNode = qs?.studio ? studioFig : stageFig && qs?.figure ? <WithExpand className="lg:h-full"><div className="max-h-[50vh] overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center" style={{ zoom: 0.8 }}>{qs.figure(problem)}</div></WithExpand> : canvasFigure;
+  const figureNode: ReactNode = qs?.studio ? studioFig : stageFig && qs?.figure ? <WithExpand className={problem.lp || problem.sx || problem.game ? "max-lg:pt-9 lg:h-full" : "lg:h-full"}><div className={`${problem.game ? "" : "max-h-[50vh]"} overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center`} style={{ zoom: 0.8 }}>{qs.figure(problem)}</div></WithExpand> : canvasFigure;
 
   // ── header pieces (shared by the laptop and phone arrangements)
   // "Topics" goes back to the hub page the student came from (the chapter, on its Practise tab), never to a menu of this tool's topics

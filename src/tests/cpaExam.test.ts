@@ -185,7 +185,7 @@ describe("CPA exam chains (A-level) — the answers are right", () => {
       else {
         const m = second.prompt.match(/float of activity (\w+)/)!;
         const a = p.cpa!.acts.find((x) => x.id === m[1])!;
-        expect(second.model[0]).toBe(`${ref.lf[m[1]] - ref.es[m[1]] - a.duration} ${p.cpa!.unit}`);
+        const f = ref.lf[m[1]] - ref.es[m[1]] - a.duration; expect(second.model[0]).toBe(`${f} ${f === 1 ? p.cpa!.unit.replace(/s$/, "") : p.cpa!.unit}`);
       }
       const cas = p.cpa!.extra!.cascade!;
       expect(cas.bars.map((b) => b.id).sort()).toEqual(p.cpa!.acts.map((a) => a.id).sort());

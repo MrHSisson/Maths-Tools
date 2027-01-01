@@ -9,6 +9,7 @@
 //   A-level: examAug (potentials → augmentation → prove → critique), examAugSuper (add S/T → …), examLower (lower capacities, claims, upgrades)
 // ════════════════════════════════════════════════════════════════════════════
 
+import { singular } from "./singular";
 import { flowValue, peelMissing, type Flow, type FlowMode, type FlowNet, type FlowProblemData, type FlowViewState } from "./flow";
 import { generateFlowProblem } from "./flowGenerate";
 import { CONTEXTS, PARTS, PRACTISE, interestingMinCut, pickOne, prepLower, runOf, shuf, type PartCtx } from "./flowParts";
@@ -189,7 +190,7 @@ function composeFlowExam(r: Recipe, level: 1 | 2 | 3, mode: FlowMode, facts: Rec
       intro = `${intro} ${r.second.intro(cx2)}`;
     }
     cx.built.forEach((p, i) => { p.label = `(${"abcdefghij"[i]})`; });
-    return build({ ...cx.d, mode }, base, intro, cx.built, r.view(cx));
+    return build({ ...cx.d, mode }, base, intro, singular(cx.built), r.view(cx));
   }
   throw new Error("flow exam: no suitable question found");
 }

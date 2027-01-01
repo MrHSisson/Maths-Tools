@@ -39,7 +39,7 @@ export function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefine
   const tab = v?.tab ?? d.tab;
   return (
     <div>
-      {d.context && <div style={{ maxWidth: "34em", fontSize: "0.62em", lineHeight: 1.4, color: "#334155", marginBottom: "0.9em" }}><Prose text={d.context} /></div>}
+      {d.context && <div style={{ maxWidth: "34em", fontSize: "0.8em", lineHeight: 1.4, color: "#334155", marginBottom: "0.9em" }}><Prose text={d.context} /></div>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "1.2em 2.2em", alignItems: "flex-start" }}>
         {showMain && (
           <div>

@@ -31,12 +31,110 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2027-01-01 — Statistics decisions recorded
+
+Harry's answers are now in the sampling and data presentation records and the A-level runbook: exam year 2027; GCSE ends where the national curriculum ends, with recap at AS fine; divide by n for a population and n − 1 for a sample; "more than" and "at least" 1.5 × IQR mean the same; r is introduced at AS, where students only interpret its value. Quartiles are medians of the halves for a list, and read at n/4, n/2, 3n/4 for grouped data.
+
+Agent: Claude Code
+Notes: Build Log, 2027-01-01 Decision and Further Mechanics audits; sampling and data presentation knowledge bases.
+
+## 2027-01-01 — Statistical sampling overview in the Knowledge Base
+
+A short overview of statistical sampling (7357 chapter K) is now first under that letter in the Knowledge Base reader: what is GCSE, AS and A2, the methods, what depends on what, common mistakes, printed book errors and gaps. It was written from the audited record and audited once by an agent, which fixed what it found; those fixes are not rechecked, and it is not independently approved.
+
+Agent: Claude Code
+Notes: specs/knowledge/aqa-7357/topics/K-sampling-overview/ (guide.md first).
+
+## 2027-01-01 — Statistical sampling in the Knowledge Base
+
+The textbook record for statistical sampling (7357 chapter K) is now in the Knowledge Base reader: sampling methods, bias, sampling fractions and stratified numbers, and cleaning data, with no exam questions. Agents built it and audited it twice; the second audit found no blocker, its fixes are not rechecked, and it is not independently approved.
+
+Agent: Claude Code
+Notes: specs/knowledge/aqa-7357/topics/K-sampling/ (guide.md first; books-notes.md also holds Cambridge hypothesis testing faults for letter O).
+
+## 2027-01-01 — Networks audited; table questions get a readable drawing area
+
+All 20 Networks sub-tools now show checked results and what the knowledge base expects on the audit page. "Prim's on a table" and "Networks and matrices" no longer shrink the vertices to specks beside the table. Results saved for the network, change and chart sub-tools of Critical Path Analysis show again.
+
+Agent: Claude Code
+Notes: Independent checks found no maths faults in Networks. Flags (no maximum spanning tree, thin modelling sub-tools, no Networks exam questions) are in src/audit/findings.ts.
+
+## 2027-01-01 — Work, energy and power audited
+
+All 15 Work Done, Energy, Power and Elastic Strings sub-tools now show checked results on the audit page. Fixed: a greatest-height question with no ask, a slope speed question answered in metres, cranes driven along roads, “work and power” showing only the power, and “1t²”.
+
+Agent: Claude Code
+Notes: Answers were recomputed from the question wording alone.
+
+## 2027-01-01 — Linear Programming audited; four faults fixed
+
+All 15 Linear Programming sub-tools now show checked results on the audit page. Fixed: the "Reveal answer" for lower-bound simplex problems gave the substituted values; the Simplex data table was blank on a laptop screen; "at least 25% less than" was marked the opposite way to its natural reading; answers showed rounded decimals such as 3.3333 in place of fractions. Also "1 litres", and the phone expand button covering tables.
+
+Agent: Claude Code
+Notes: Graphical and simplex answers checked by a separate brute-force solver; formulating checked by reading samples.
+
 ## 2027-01-01 — How A-level knowledge bases are built, written down
 
 The method used for trigonometry is now a runbook with the exact agent instructions, and a test stops a record being marked audited without both audit reports.
 
 Agent: Claude Code
 Notes: specs/knowledge/aqa-7357/RUNBOOK.md and the textbook-knowledge-base skill.
+
+## 2027-01-01 — Preview builds fixed
+
+**Preview builds fixed.** Adding the statistics records made the Knowledge Base's file list in `vercel.json` longer than Vercel allows, so the branch previews failed. The list is now a short pattern that covers every topic folder, with a test on its length.
+
+Agent: Claude Code
+Notes: Build Log, 2027-01-01 Decision and Further Mechanics audits; sampling and data presentation knowledge bases.
+
+## 2027-01-01 — Game Theory audited
+
+All 14 Game Theory sub-tools now show checked results on the audit page. On phone the whole pay-off table now shows without inner scrolling, and the notes above a table are large enough to read.
+
+Agent: Claude Code
+Notes: A separate calculation found no maths faults in about 16,000 questions.
+
+## 2027-01-01 — Network Flows audited; unit and answer wording fixed
+
+All 25 Network Flows sub-tools now show checked results and what the knowledge base expects on the audit page. Exam and reasoning answers no longer read "1 litres per second", one supersource answer lost a garbled bracket, and the AS supersource question now has a "Reveal answer".
+
+Agent: Claude Code
+Notes: Independent max-flow and cut checks found no maths faults.
+
+## 2027-01-01 — Dimensional Analysis audited
+
+All 28 Dimensional Analysis sub-tools now show checked results on the audit page. Fixed: exam questions that used one letter for two quantities, model answers written with a different letter from the question, answer choices running together, “1 marks”, long titles overlapping the working on phones, and audit-menu rows that opened on the wrong question type.
+
+Agent: Claude Code
+Notes: Answers were recomputed from the question wording alone; written reasons were read by sample.
+
+## 2027-01-01 — Data presentation and interpretation overview in the Knowledge Base
+
+A short overview of data presentation and interpretation (7357 chapter L) is now first under that letter in the Knowledge Base reader: what is GCSE, AS and A2, the diagrams, the rules with numbers, what depends on what, common mistakes, printed book errors and gaps. It was written from the audited records; an agent then audited the overview once and fixed what it found; those fixes are not rechecked, and it is not independently approved.
+
+Agent: Claude Code
+Notes: specs/knowledge/aqa-7357/topics/L-data-presentation-overview/ (guide.md first).
+
+## 2027-01-01 — Data presentation and interpretation in the Knowledge Base
+
+The textbook record for data presentation and interpretation (7357 chapter L) is now in the Knowledge Base reader: statistical diagrams and histograms, averages and spread, scatter diagrams and correlation, outliers and cleaning data, with no exam questions. Agents built it and audited it twice; neither audit found a blocker, the second audit's fixes are not rechecked, and it is not independently approved.
+
+Agent: Claude Code
+Notes: specs/knowledge/aqa-7357/topics/L-data-presentation/ (guide.md first; books-notes.md "Read first" before using a printed example).
+
+## 2027-01-01 — Critical Path exam questions audited
+
+The 11 Critical Path exam styles now show checked results on the audit page. Fixed "1 minutes" in answers, and the phone expand button covering activity tables.
+
+Agent: Claude Code
+Notes: Answers are checked by the project's separate critical-path calculation.
+
+## 2027-01-01 — Audit menu by specification, with every sub-tool
+
+The audit page's menu is now specification part (DA–DG, MA–ME), then Practice and Exam, then each sub-tool under its tool. Network Fundamentals, Network Modelling, Spanning Tree, Travelling Salesperson and Route Inspection no longer show as one "Whole tool" row, and the Dimensional Analysis exam tool is listed. The AS versions of "Max flow = min cut" and "Supersource / supersink" open the right page.
+
+Agent: Claude Code
+Notes: Menu built in src/audit/menu.ts; src/tests/auditMenu.test.ts checks every tool lists its sub-tools. Marks saved against the old "Whole tool" row or the old flows "Explain and justify" row are no longer shown.
 
 ## 2026-12-31 — View the site as Admin or Public
 

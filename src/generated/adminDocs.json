@@ -5482,6 +5482,10 @@
    ],
    "changes": [
     {
+     "date": "2027-01-01",
+     "title": "Network Flows audited; unit and answer wording fixed"
+    },
+    {
      "date": "2026-12-22",
      "title": "Network Flows diagrams"
     },
@@ -5496,10 +5500,6 @@
     {
      "date": "2026-10-18",
      "title": "Network Flows: Find a flow asks for a value close to the maximum"
-    },
-    {
-     "date": "2026-10-17",
-     "title": "Network Flows: one collapsible topic chooser"
     }
    ]
   },
@@ -5885,6 +5885,10 @@
     }
    ],
    "changes": [
+    {
+     "date": "2027-01-01",
+     "title": "Dimensional Analysis audited"
+    },
     {
      "date": "2026-11-14",
      "title": "Dimensional Analysis: a four-way audit and its fixes"

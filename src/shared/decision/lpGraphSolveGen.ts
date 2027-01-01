@@ -4,7 +4,7 @@
 // with one negative coefficient (the best corner is not top right), Level 3 minimises a cost. Every draw goes through Math.random; the shading is drawn last (R45).
 import { fr, type Fr } from "./dim";
 import { type Objective, type Pt, bestAmongSurrounding, bestCorners, bestWhole, isEnclosed, latticePoints, nearestWhole, notParallelToAnEdge, objValue, ptEq, regionVertices, toNum } from "./lpGraph";
-import { graphWindow } from "./lpGraphView";
+import { graphWindow, fmtFr } from "./lpGraphView";
 import { CONTEXTS, type Context, letDef, pick, ri, shuffled } from "./lpGen";
 import type { Var } from "./lp";
 import { FALLBACK, type GxData, type GxOptions, type GxQuestion, type GxStart, draw, plainPt, showOf, styleOf, term, texLine, usable, usesResources, words } from "./lpGraphGen";
@@ -16,7 +16,6 @@ const lcm = (a: number, b: number): number => (a * b) / gcd(a, b);
 /** the left side of the objective: 3x+5y */
 export const objLhs = (o: Objective): string => `${term(o.p, "x", true)}${term(o.q, "y", o.p === 0)}`;
 export const objTex = (o: Objective): string => `${o.sense === "max" ? "P" : "C"}=${objLhs(o)}`;
-const plainFr = (f: Fr): string => (f[1] === 1 ? String(f[0]) : String(+(f[0] / f[1]).toFixed(4)));
 
 interface Chosen { o: Objective; best: Pt; value: Fr; ks: [Fr, Fr] }
 function pickObjective(level: number, lines: readonly GLine[], vs: readonly Pt[], allowAxis: boolean, extra?: (o: Objective, best: Pt) => boolean): Chosen | null {
@@ -155,6 +154,6 @@ export function generateSolve(level: number, o: GxSolveOptions, integer?: { imet
       imethods: (integer.imethods.length ? integer.imethods : ["grid"]).filter((m): m is "grid" | "table" => m === "grid" || m === "table"),
     } : {}),
   };
-  if (wholeBest) return { prompt, answerText: `${maxim ? "Greatest" : "Least"} ${letter} = ${plainFr(wholeBest.value)} at ${plainPt(wholeBest.at[0])} (the optimum ${plainFr(chosen.value)} at ${plainPt(chosen.best)} is not whole)`, data };
-  return { prompt, answerText: `${quantity.charAt(0).toUpperCase()}${quantity.slice(1)} ${letter} = ${plainFr(chosen.value)} at ${plainPt(chosen.best)}`, data };
+  if (wholeBest) return { prompt, answerText: `${maxim ? "Greatest" : "Least"} ${letter} = ${fmtFr(wholeBest.value)} at ${plainPt(wholeBest.at[0])} (the optimum ${fmtFr(chosen.value)} at ${plainPt(chosen.best)} is not whole)`, data };
+  return { prompt, answerText: `${quantity.charAt(0).toUpperCase()}${quantity.slice(1)} ${letter} = ${fmtFr(chosen.value)} at ${plainPt(chosen.best)}`, data };
 }

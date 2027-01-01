@@ -158,7 +158,7 @@ export function SxTabFit({ b, fresh }: { b: SxTabView; fresh: boolean }) {
 export function SxStageFigure({ p }: { p: DecisionProblem }) {
   const blocks = questionBlocks(p);
   const span = tabSpan(blocks);
-  return <div style={{ containerType: "inline-size" }}><div style={{ display: "flex", flexDirection: "column", gap: "0.8em", fontSize: "clamp(16px, 2.6cqw, 28px)", color: INK }}>{blocks.map((b, i) => <PageBlock key={i} b={b} fresh={false} span={span} />)}</div></div>;
+  return <div style={{ width: "100%", containerType: "inline-size" }}><div style={{ display: "flex", flexDirection: "column", gap: "0.8em", fontSize: "clamp(16px, 2.6cqw, 28px)", color: INK }}>{blocks.map((b, i) => <PageBlock key={i} b={b} fresh={false} span={span} />)}</div></div>;
 }
 
 // ── the phone: the whole solution as one open page ──────────────────────────────────────────

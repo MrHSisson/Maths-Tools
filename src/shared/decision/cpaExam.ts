@@ -18,6 +18,7 @@
 //            alAlloc    times, critical paths, histogram, levelling, who does what (legacy-style: not in the current papers)
 // ═══════════════════════════════════════════════════════════════════════════
 
+import { singular } from "./singular";
 import {
   clockTime, cpaList, criticalActivities, fullGraph, generateCpa, successorsOf, withUnit,
   type CpaGenOptions, type CpaKind, type CpaLevel, type CpaProblemData, type CpaViewState,
@@ -434,7 +435,7 @@ export function generateCpaExam(level: number, chain: CpaChain | "asAny" | "alAn
       if (spec.workers) first.data.acts.forEach((a) => { a.workers = spec.workers === "several" ? 1 + Math.floor(Math.random() * 3) : 1; });
       const c: Ctx = { level: genLevel, opts: o, fixed, base: first.data, unit: first.data.unit, n: first.data.acts.length, extras: {} };
       const b = BUILDERS[ch](c);
-      const parts = b.parts;
+      const parts = singular(b.parts);
       const total = parts.reduce((s, p) => s + p.marks, 0);
       const base: CpaProblemData = { ...first.data, kind: "cpaExam", extra: { ...c.extras, examQ: b.q } };
       const exam = { id: `cpaexam${Math.floor(Math.random() * 1e9)}`, intro: b.intro, parts, totalMarks: total, minutes: Math.max(3, Math.round(total * 1.1)) };

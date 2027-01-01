@@ -4,7 +4,7 @@
 // region is large enough to draw, and it has the feature of its level and none of a higher one. Every draw is made through Math.random and nothing is remembered between
 // calls (R45); the shading is drawn last, so switching it replays the very same question.
 import { type GLine, type Objective, type Pt, countsOk, hasInterior, isEnclosed, ptKey, regionVertices, toNum } from "./lpGraph";
-import { type GWin, graphWindow } from "./lpGraphView";
+import { type GWin, fmtFr, graphWindow } from "./lpGraphView";
 import { CONTEXTS, type Context, letDef, pick, ri, shuffled, unitOf } from "./lpGen";
 import type { Var } from "./lp";
 import type { Fr } from "./dim";
@@ -170,7 +170,7 @@ const TEXOP: Record<string, string> = { "≤": "\\le", "≥": "\\ge", "<": "<", 
 export const texLine = (l: GLine): string => `${term(l.a, "x", true)}${term(l.b, "y", l.a === 0)}${TEXOP[l.op]}${l.c}`;
 /** the line itself as TeX: 5x+6y=50 */
 export const texEq = (l: GLine): string => `${term(l.a, "x", true)}${term(l.b, "y", l.a === 0)}=${l.c}`;
-export const plainPt = (v: Pt): string => `(${v[0][1] === 1 ? v[0][0] : +(v[0][0] / v[0][1]).toFixed(4)}, ${v[1][1] === 1 ? v[1][0] : +(v[1][0] / v[1][1]).toFixed(4)})`;
+export const plainPt = (v: Pt): string => `(${fmtFr(v[0])}, ${fmtFr(v[1])})`;
 
 // ── the question ─────────────────────────────────────────────────────────────
 export interface GxOptions { start: string[]; shading: string[]; show?: string; /** Draw the region only: false leaves the corners out (default true) */ corners?: boolean }

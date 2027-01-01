@@ -30,7 +30,7 @@ export const CONTEXTS: MechContext[] = [
   { id: "car", a: "a car", the: "The car", style: "driven", mass: [800, 1800, 50], force: [500, 4000, 100], dist: [200, 3000, 100], height: [5, 60, 1], speed: [8, 35, 1], large: true, serves: ["fd", "several", "vehicle", "energy", "power"] },
   { id: "van", a: "a van", the: "The van", style: "driven", mass: [1200, 3500, 100], force: [600, 3000, 100], dist: [200, 3000, 100], height: [5, 50, 1], speed: [8, 30, 1], large: true, serves: ["several", "vehicle", "energy", "power"] },
   { id: "climber", a: "a climber", the: "The climber", style: "driven", mass: [50, 100, 2], force: [0, 0, 1], dist: [5, 60, 1], height: [5, 60, 1], speed: [1, 6, 1], large: false, serves: ["grav", "energy", "power"] },
-  { id: "crane", a: "a crane", the: "The crane", style: "driven", mass: [500, 5000, 100], force: [0, 0, 1], dist: [5, 80, 1], height: [5, 80, 1], large: true, serves: ["grav", "power"] },
+  { id: "crane", a: "a load", the: "The load", style: "driven", mass: [500, 5000, 100], force: [0, 0, 1], dist: [5, 80, 1], height: [5, 80, 1], large: true, serves: ["grav"] },
   { id: "ball", a: "a ball", the: "The ball", style: "driven", mass: [0.1, 2, 0.1], force: [0, 0, 1], dist: [2, 60, 1], height: [2, 60, 1], speed: [5, 30, 1], large: false, serves: ["grav", "energy"] },
   { id: "truck", a: "a truck", the: "The truck", style: "driven", mass: [5000, 30000, 1000], force: [1000, 8000, 100], dist: [100, 1000, 50], height: [5, 40, 1], speed: [8, 30, 1], large: true, serves: ["energy", "power"] },
   { id: "stone", a: "a stone", the: "The stone", style: "driven", mass: [0.2, 3, 0.1], force: [0, 0, 1], dist: [2, 60, 1], height: [2, 60, 1], speed: [5, 30, 1], large: false, serves: ["energy"] },

@@ -83,7 +83,10 @@ export function buildAngle(i: AngleInput): MechProblemData {
   });
   // with the question the angle and its components are on the picture from the start; built up, they come last
   const scene = i.display === "given" ? stageParts(raw, { components: 0 }) : staged(raw, i.display, ["setting", "forces", "measure", "components"]);
-  return { sub: "angle", level: i.level, prompt: parts.join(" "), course: i.course, a2: true, scene, display: i.display, known, steps, answer: { value, unit, tex: unit === "°" ? `${value}^\\circ` : u(value, unit), text: ut(value, unit) }, inputs: { ...i } };
+  return { sub: "angle", level: i.level, prompt: parts.join(" "), course: i.course, a2: true, scene, display: i.display, known, steps, answer: i.ask === "power"
+    // two things are asked for, so the answer gives both
+    ? { value, unit, tex: `\\text{work } ${u(sig(Wexact, 3), "J")},\\ \\text{power } ${u(value, unit)}`, text: `work ${ut(sig(Wexact, 3), "J")}, average power ${ut(value, unit)}` }
+    : { value, unit, tex: unit === "°" ? `${value}^\\circ` : u(value, unit), text: ut(value, unit) }, inputs: { ...i } };
 }
 
 export function generateAngle(level: number, o: { ask: string; format: string; context: string; display: Common["display"]; course: "AS" | "A2" }): MechProblemData {
