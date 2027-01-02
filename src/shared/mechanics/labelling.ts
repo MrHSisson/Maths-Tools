@@ -105,7 +105,8 @@ function placeAll(scene: Scene, fontSize: number): Placement {
         if (t) {
           const an = bodyAnchors(e), { w } = bodySize(e);
           // inside the upper part of a block, clear of the weight arrow that starts at its centre
-          if (e.kind === "block" && !e.rot && textWidth(t, fontSize) + pad <= w && pillH <= bodySize(e).h / 2) fixedAt(e.id, t, add(an.centre, { x: 0, y: -12 }), e.label);
+          if (e.kind === "sphere") fixedAt(e.id, t, an.centre, e.label);
+          else if (e.kind === "block" && !e.rot && textWidth(t, fontSize) + pad <= w && pillH <= bodySize(e).h / 2) fixedAt(e.id, t, add(an.centre, { x: 0, y: -12 }), e.label);
           else {
             // too big to sit inside (or a particle): a pill that hugs the top edge and goes wherever there is room
             freeOn(e.id, t, bodyPoint(e, -w / 2, bodySize(e).h), bodyPoint(e, w / 2, bodySize(e).h), e.label);

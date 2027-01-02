@@ -1,11 +1,15 @@
 import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/components/SpecLanding";
 import { ALL_TOOLS, STUDIO_PAGE } from "../../registry";
-import { useMemo } from "react";
+import { lazy, useMemo } from "react";
 import { useRestyle } from "../../shared/useRestyle";
 import { useDevMode } from "../../devMode";
 import GlancePage from "../../shared/revision/GlancePage";
 import { glances } from "../../shared/revision/glances";
+import TopicOverview from "../../shared/revision/topic/TopicOverview";
+import momentum from "../../shared/revision/topic/MB";
 import { CHAPTERS, GENERAL_RESOURCES, CHECK_NOTES, MECHANICS_TOOLS, MECHANICS_PAIRINGS, MECHANICS_PLANNED, MECHANICS_GROUPS, MECHANICS_EXAM, MECHANICS_EXAM_PLAN, type MechSubRef } from "./mechanicsSpec";
+
+const MomentumWorkedPage = lazy(() => import("../../shared/revision/topic/MomentumWorkedPage"));
 
 // Further Mechanics: the landing page for the AQA 7367 mechanics option (MA–ME). The look and behaviour are the shared
 // SpecLanding page (the same as Decision Maths); this file supplies the words and reads each chapter's tools from the registry,
@@ -39,7 +43,7 @@ const SUMMARIES: Record<string, string> = {
 const buildChapters = (studio: boolean, dev: boolean): SpecChapter[] => CHAPTERS.map((c) => ({
   ...c,
   summary: SUMMARIES[c.id],
-  glance: dev && glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,   // a draft: Developing-tools mode until Harry has passed it
+  glance: !dev ? undefined : c.id === "MB" ? <TopicOverview topic={momentum} Worked={MomentumWorkedPage} /> : glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,   // a draft: Developing-tools mode until Harry has passed it
   statements: c.statements.map((s) => ({
     ...s,
     links: [

@@ -14,6 +14,8 @@ export interface TopicArea {
 
 export interface Topic {
   title: string;
+  /** a second, smaller line under the title in the middle */
+  more?: string;
   /** nine areas in reading order: three across the top, two either side of the title, four along the bottom */
   areas: TopicArea[];
 }

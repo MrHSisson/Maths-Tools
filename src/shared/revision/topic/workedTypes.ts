@@ -1,39 +1,29 @@
-// A worked page: one or more questions on a network, each a list of steps with the picture for that step.
-import type { MatrixCellState } from "../../decision/types";
-import type { Arc } from "./exampleNetwork";
+// A worked page: one or more questions, each a list of steps with the picture for that step. The picture's data is the topic's own.
+import type { ComponentType } from "react";
 
-export interface Picture {
-  chosen?: Arc[];                 // taken: in the tree, the tour or the route
-  looking?: Arc[];                // being compared now
-  out?: Arc[];                    // rejected or removed
-  added?: Arc[];                  // joined on afterwards
-  copies?: Arc[];                 // travelled a second time
-  extra?: Record<Arc, number>;    // arcs that are not in the network to start with
-  current?: string[];             // picked-out nodes
-  done?: string[];                // nodes already reached
-  gone?: string;                  // a deleted node
-  labels?: Record<string, string>;// text on a node
-  order?: Record<Arc, string>;    // the number an arc was chosen at
-  /** show the distance table instead of the drawing */
-  table?: {
-    shortest?: boolean;           // shortest distances, with routes through other nodes marked
-    title?: string;
-    crossed?: string[];
-    order?: Record<string, string>;
-    cells?: [string, string, MatrixCellState][];
-  };
-}
+export interface Choice<P> { name: string; value: string; picture: P }
 
-export interface Choice { name: string; value: string; picture: Picture }
-
-export interface Step {
+export interface Step<P> {
   title: string;
   text: string[];                 // paragraphs
   big?: string;                   // the result line
   note?: string;
-  choices?: Choice[];             // pick one to see it on the network
-  picture?: Picture;
-  route?: string;                 // trace this walk
+  choices?: Choice<P>[];          // pick one to see it in the picture
+  picture?: P;
+  route?: string;                 // a walk for the picture to trace
 }
 
-export interface Case { tab: string; question: string; steps: Step[] }
+export interface Case<P> { tab: string; question: string; steps: Step<P>[] }
+
+export interface PictureProps<P> {
+  current: Case<P>;               // the whole question, so a drawing can keep still between its steps
+  step: Step<P>;
+  picked?: Choice<P>;
+  run: number;                    // goes up to trace a route again
+  phone: boolean;
+}
+
+export type PictureView<P> = ComponentType<PictureProps<P>>;
+
+/** what an area card needs to open its worked page */
+export interface WorkedProps { areaId: string; title: string; topic: string; phone: boolean; onBack: () => void }

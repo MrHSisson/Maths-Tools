@@ -26,6 +26,8 @@ const CSS = `
 .op-sheet tr:first-child th,.op-sheet tr th:first-child{font-weight:700}
 .op-sheet tr:first-child th{border-bottom:1.5px solid #6b7280}
 .op-sheet td{width:28%}
+.op-sheet table.op-two td{width:auto}
+.op-sheet table.op-two tr>:first-child{width:52%}
 .op-sheet .op-ask{padding:0;text-indent:0;margin-top:.6em}
 .op-sheet .katex{font-size:1.02em}
 .op-sheet .katex .text,.op-sheet .katex .text *{font-family:Nunito,sans-serif}
@@ -58,7 +60,7 @@ function Area({ area }: { area: TopicArea }) {
         <h2>{area.title}</h2>
         {area.table && (
           <>
-            <table><tbody>{area.table.map((row, i) => <tr key={i}>{row.map((cell, j) => <Rich key={j} as={i === 0 || j === 0 ? "th" : "td"} text={cell} />)}</tr>)}</tbody></table>
+            <table className={area.table[0].length === 2 ? "op-two" : undefined}><tbody>{area.table.map((row, i) => <tr key={i}>{row.map((cell, j) => <Rich key={j} as={i === 0 || j === 0 ? "th" : "td"} text={cell} />)}</tr>)}</tbody></table>
             {area.ask && <p className="op-ask"><b>Ask yourself:</b> {area.ask}</p>}
           </>
         )}
@@ -185,7 +187,8 @@ export default function OnePageSheet({ topic }: { topic: Topic }) {
         <svg className="op-art" width={SHEET_W} height={SHEET_H} aria-hidden>
           <path d={art?.lines ?? ""} fill="none" stroke="#6b7280" strokeWidth={1.2} strokeLinecap="round" />
           <path d={cloud(cx, cy, 92, 44)} fill="none" stroke="#000" strokeWidth={2.3} strokeLinejoin="round" />
-          <text x={cx} y={cy + 12} textAnchor="middle" fontSize={32} fontWeight={700} fill="#0f172a">{topic.title}</text>
+          <text x={cx} y={cy + (topic.more ? 3 : 12)} textAnchor="middle" fontSize={topic.more ? 27 : 32} fontWeight={700} fill="#0f172a">{topic.title}</text>
+          {topic.more && <text x={cx} y={cy + 25} textAnchor="middle" fontSize={16} fontWeight={700} fill="#0f172a">{topic.more}</text>}
         </svg>
         {topic.areas.map(a => <Area key={a.id} area={a} />)}
       </>}

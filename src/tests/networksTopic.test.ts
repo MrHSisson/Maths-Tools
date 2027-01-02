@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import katex from "katex";
 import topic from "../shared/revision/topic/DB";
-import { WORKED } from "../shared/revision/topic/worked";
+import { WORKED } from "../shared/revision/topic/networkWorked";
 import { ARCS, WEIGHTS, arcOf, network } from "../shared/revision/topic/exampleNetwork";
 
 // everything here is worked out by brute force, independently of the pages

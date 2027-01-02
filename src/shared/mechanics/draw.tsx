@@ -1,6 +1,6 @@
 // Mechanics diagrams: drawing each kind of element as SVG. Pure functions from an element (and the layout's decisions) to JSX; no state.
 import type { ReactElement } from "react";
-import { bodyAnchors, bodyOutline, PARTICLE_R } from "./bodies";
+import { bodyAnchors, bodyOutline, PARTICLE_R, SPHERE_R } from "./bodies";
 import { areaPolygon, barRects, curveAt, graphAxes, graphPoint } from "./chartGeom";
 import { coilPoints, slackControl } from "./elastics";
 import { dimLine } from "./labelling";
@@ -43,6 +43,9 @@ export function BodyEl({ b, dim }: { b: Body; dim: boolean }): ReactElement {
   const o = bodyOutline(b);
   const an = bodyAnchors(b);
   const op = dim ? 0.4 : 1;
+  if (b.kind === "sphere") {
+    return <circle cx={f1(an.centre.x)} cy={f1(an.centre.y)} r={SPHERE_R} fill={b.ghost ? "none" : "#f1f5f9"} stroke={b.ghost ? INK_SOFT : INK} strokeWidth={b.ghost ? 1.8 : 2.4} strokeDasharray={b.ghost ? "5 4" : undefined} opacity={op} />;
+  }
   if (b.kind === "particle") {
     return b.ghost
       ? <circle cx={f1(an.centre.x)} cy={f1(an.centre.y)} r={PARTICLE_R} fill="none" stroke={INK_SOFT} strokeWidth={1.8} strokeDasharray="4 3" opacity={op} />

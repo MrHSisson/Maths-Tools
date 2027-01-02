@@ -3,12 +3,14 @@
 import { add, dir, mul, type Body, type Pt } from "./scene";
 
 export const PARTICLE_R = 7;
+/** A sphere in a collision picture: big enough to carry its mass inside. */
+export const SPHERE_R = 28;
 const BLOCK_W = 64;
 export const BLOCK_H = 48;
 
 interface BodyFrame { w: number; h: number }
 export const bodySize = (b: Body): BodyFrame =>
-  b.kind === "particle" ? { w: PARTICLE_R * 2, h: PARTICLE_R * 2 } : { w: b.w ?? BLOCK_W, h: b.h ?? BLOCK_H };
+  b.kind === "particle" ? { w: PARTICLE_R * 2, h: PARTICLE_R * 2 } : b.kind === "sphere" ? { w: SPHERE_R * 2, h: SPHERE_R * 2 } : { w: b.w ?? BLOCK_W, h: b.h ?? BLOCK_H };
 
 /** A point in the body's own frame (x along its surface, y up from its base), as a screen point. */
 export function bodyPoint(b: Body, x: number, y: number): Pt {
@@ -31,11 +33,11 @@ export function bodyAnchors(b: Body): BodyAnchors {
 /** The outline as screen points, for drawing and for the label placer's obstacles. A particle is a small octagon. */
 export function bodyOutline(b: Body): Pt[] {
   const { w, h } = bodySize(b);
-  if (b.kind === "particle") {
-    const c = { x: 0, y: h / 2 };
+  if (b.kind === "particle" || b.kind === "sphere") {
+    const c = { x: 0, y: h / 2 }, r = w / 2;
     return Array.from({ length: 12 }, (_, i) => {
       const a = (i / 12) * 2 * Math.PI;
-      return bodyPoint(b, c.x + Math.cos(a) * PARTICLE_R, c.y + Math.sin(a) * PARTICLE_R);
+      return bodyPoint(b, c.x + Math.cos(a) * r, c.y + Math.sin(a) * r);
     });
   }
   return [bodyPoint(b, -w / 2, 0), bodyPoint(b, w / 2, 0), bodyPoint(b, w / 2, h), bodyPoint(b, -w / 2, h)];

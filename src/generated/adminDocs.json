@@ -1090,12 +1090,12 @@
    ]
   },
   {
-   "title": "Topic overview (draft, Networks)",
+   "title": "Topic overview (draft, Networks and Momentum)",
    "level": 3,
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** getting back into a whole topic. On the Decision Maths hub, Networks › At a Glance shows nine areas round the topic's name; Each area opens a worked page on one example network, drawn as in the tools, which changes with each step. **One-page PDF** prints the topic on one A4 landscape sheet. Developing-tools mode only until checked."
+     "s": "**For:** getting back into a whole topic. At a Glance for Networks (Decision Maths) and Momentum and Collisions (Further Mechanics) shows nine areas round the topic's name. Each area opens a worked page with a picture that follows the steps: networks drawn as in the tools, collisions as mechanics diagrams. **One-page PDF** prints the topic on one A4 landscape sheet. Developing-tools mode only until checked."
     }
    ]
   },
@@ -1771,7 +1771,7 @@
         "Give each tool a clear skill and keep its options together.",
         "Keep old links working when a skill moves.",
         "Check generated answers with an independent solver.",
-        "At a Glance is being trialled on Networks as a topic overview: one content file per topic (`src/shared/revision/topic/`) feeds the web page and the one-page printable sheet. It stays in Developing-tools mode until audited."
+        "At a Glance is being trialled as a topic overview (Networks, and Momentum and Collisions in Further Mechanics): one content file per topic (`src/shared/revision/topic/`) feeds the web page and the one-page printable sheet. It stays in Developing-tools mode until audited."
        ]
       }
      ]

@@ -1,10 +1,10 @@
 // A topic at a glance: nine areas round the topic's name, as on the printed sheet. Each opens its worked
 // page; the one-page button shows the sheet to print or save.
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, useEffect, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
 import { useLayoutMode } from "../../layoutMode";
 import type { Topic } from "./types";
-import { WORKED } from "./worked";
+import type { WorkedProps } from "./workedTypes";
 import OnePageSheet, { SHEET_H, SHEET_W, cloud } from "./OnePageSheet";
 
 const card = "rounded-2xl border border-slate-300 bg-white shadow-card";
@@ -15,8 +15,6 @@ const PLACE = [
   "col-span-4 row-start-2", "col-span-4 col-start-9 row-start-2",
   "col-span-3", "col-span-3", "col-span-3", "col-span-3",
 ];
-
-const WorkedPage = lazy(() => import("./WorkedPage"));
 
 // printing shows the sheet alone, filling one A4 landscape page
 const PRINT_CSS = `
@@ -59,7 +57,7 @@ function SheetViewer({ topic, onClose }: { topic: Topic; onClose: () => void }) 
   );
 }
 
-export default function TopicOverview({ topic }: { topic: Topic }) {
+export default function TopicOverview({ topic, Worked }: { topic: Topic; Worked: ComponentType<WorkedProps> }) {
   const { phone } = useLayoutMode();
   const [open, setOpen] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
@@ -67,12 +65,12 @@ export default function TopicOverview({ topic }: { topic: Topic }) {
 
   if (area) return (
     <Suspense fallback={<p className="mt-5 text-slate-500">Loading…</p>}>
-      <WorkedPage title={area.title} topic={topic.title} cases={WORKED[area.id]} phone={phone} onBack={() => setOpen(null)} />
+      <Worked areaId={area.id} title={area.title} topic={topic.title} phone={phone} onBack={() => setOpen(null)} />
     </Suspense>
   );
 
   return (
-    <section className="mt-5 pb-6" aria-label={`${topic.title} at a glance`}>
+    <section className="mt-5 pb-6" aria-label={`${[topic.title, topic.more].filter(Boolean).join(" ")} at a glance`}>
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-slate-500">Draft, not yet checked.</p>
         <button onClick={() => setSheet(true)} className={pill}>One-page PDF</button>
@@ -87,9 +85,10 @@ export default function TopicOverview({ topic }: { topic: Topic }) {
           </button>
         ))}
         {!phone && <div className="col-span-4 col-start-5 row-start-2 grid place-items-center">
-          <svg viewBox="0 0 320 170" className="w-full max-w-[340px]" role="img" aria-label={topic.title}>
+          <svg viewBox="0 0 320 170" className="w-full max-w-[340px]" role="img" aria-label={[topic.title, topic.more].filter(Boolean).join(" ")}>
             <path d={cloud(160, 85, 135, 62)} fill="#fff" stroke="#0f172a" strokeWidth={2.5} strokeLinejoin="round" />
-            <text x={160} y={99} textAnchor="middle" fontSize={40} fontWeight={600} fill="#0f172a">{topic.title}</text>
+            <text x={160} y={topic.more ? 88 : 99} textAnchor="middle" fontSize={topic.more ? 36 : 40} fontWeight={600} fill="#0f172a">{topic.title}</text>
+            {topic.more && <text x={160} y={116} textAnchor="middle" fontSize={21} fontWeight={600} fill="#0f172a">{topic.more}</text>}
           </svg>
         </div>}
       </div>

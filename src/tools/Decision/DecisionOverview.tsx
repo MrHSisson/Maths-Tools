@@ -3,7 +3,7 @@ import TopicOverview from "../../shared/revision/topic/TopicOverview";
 import networks from "../../shared/revision/topic/DB";
 import { glances } from "../../shared/revision/glances";
 import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/components/SpecLanding";
-import { useMemo } from "react";
+import { lazy, useMemo } from "react";
 import { ALL_TOOLS, STUDIO_PAGE } from "../../registry";
 import { useRestyle } from "../../shared/useRestyle";
 import { useDevMode } from "../../devMode";
@@ -11,6 +11,8 @@ import { canvasPlan } from "../../shared/examCanvas/plan";
 import type { ExamPlan } from "../../shared/components/ExamPlanTab";
 import { FLOW_SCOPES, FLOW_MERGED } from "./flowScopes";
 import { DECISION_CHAPTERS, DECISION_GENERAL_RESOURCES, DECISION_OUT_OF_SPEC, DECISION_CHECK_NOTES, DECISION_PAIRINGS, DECISION_GROUPS, DECISION_EXAM, type SubToolRef } from "./decisionSpec";
+
+const NetworkWorkedPage = lazy(() => import("../../shared/revision/topic/NetworkWorkedPage"));
 
 // Decision Maths: the hub for the AQA 7367 Discrete option (DA–DG), and where every Decision tool is opened from (the landing page shows this
 // one card for the strand). The look and behaviour are the shared SpecLanding page; the tools listed under each chapter are read from the
@@ -62,7 +64,7 @@ const buildChapters = (studio: boolean, dev: boolean): SpecChapter[] => DECISION
   ...c,
   summary: SUMMARIES[c.id],
   // all drafts: Developing-tools mode. Networks is trialling the topic overview; the rest use the single-column page
-  glance: !dev ? undefined : c.id === "DB" ? <TopicOverview topic={networks} /> : glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,
+  glance: !dev ? undefined : c.id === "DB" ? <TopicOverview topic={networks} Worked={NetworkWorkedPage} /> : glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,
   examPlan: EXAM_PLANS[c.id],
   statements: c.statements.map(s => ({ ...s, links: [...oneEach((DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio))), ...reasonLinks(studio, s.ref)] })),
   groups: (DECISION_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map(g => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.filter(r => !(studio && r.tool === "network-flows" && r.sub === "reason")).flatMap(linkOf(studio)) })).filter(g => g.links.length > 0),

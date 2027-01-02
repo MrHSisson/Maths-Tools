@@ -1,5 +1,5 @@
 // The worked pages for Networks, by area id. Every number is checked in src/tests/networksTopic.test.ts.
-import type { Case, Choice } from "./workedTypes";
+import type { NetworkCase as Case, NetworkChoice as Choice } from "./networkTypes";
 
 const ODD = ["A", "B", "D", "E"];
 const TREE = ["BC", "AC", "DE", "BD"];          // the minimum spanning tree, in Kruskal's order

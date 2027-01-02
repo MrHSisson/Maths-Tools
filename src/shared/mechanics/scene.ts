@@ -39,7 +39,7 @@ export interface Surface extends Base {
 /** A body. `at` is the centre of its base (where it touches its surface); `rot` turns it to sit on a slope. `ghost` draws it faint and dashed (a start or end position). */
 export interface Body extends Base {
   type: "body";
-  kind: "particle" | "block";
+  kind: "particle" | "block" | "sphere";
   at: Pt;
   /** Degrees, anticlockwise on screen as a viewer sees it. 0 sits on level ground. */
   rot?: number;

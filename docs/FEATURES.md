@@ -225,8 +225,8 @@ Deck authoring includes **Lesson thread**: every slide in order with one optiona
 ### Reveal answer on a phone
 **For:** checking an answer without the full working. Worked Example on a phone has Show the working and Reveal answer as separate buttons.
 
-### Topic overview (draft, Networks)
-**For:** getting back into a whole topic. On the Decision Maths hub, Networks › At a Glance shows nine areas round the topic's name; Each area opens a worked page on one example network, drawn as in the tools, which changes with each step. **One-page PDF** prints the topic on one A4 landscape sheet. Developing-tools mode only until checked.
+### Topic overview (draft, Networks and Momentum)
+**For:** getting back into a whole topic. At a Glance for Networks (Decision Maths) and Momentum and Collisions (Further Mechanics) shows nine areas round the topic's name. Each area opens a worked page with a picture that follows the steps: networks drawn as in the tools, collisions as mechanics diagrams. **One-page PDF** prints the topic on one A4 landscape sheet. Developing-tools mode only until checked.
 
 ### MC reader
 Open the Knowledge Base tab in the Project dashboard. Expand an option and choose an available chapter. Back returns to the topic list or the card you opened it from. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index.
