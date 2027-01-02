@@ -284,7 +284,7 @@ export function validateProblem(exp: DecisionProblemExport, levels = exp.levels 
             ? { total: (netOf(p).nodes.length - 1) * 1000 - primMST(read).total, name: "maximum spanning tree weight" }
             : { total: mst.total, name: "MST weight" };
           if (new Set(netOf(p).edges.map(e => e.weight)).size !== netOf(p).edges.length) errors.push(`${where} unrequested weight tie`);
-          if (crossingEdges(netOf(p))) errors.push(`${where} drew edges that cross`);
+          if (crossingEdges(p.drawnNetwork ?? netOf(p))) errors.push(`${where} drew edges that cross`);
           const want = kind === "kruskal" ? referenceKruskalOrder(read) : referencePrimOrder(read, p.start ?? "");
           if (kind !== "kruskal" && (!p.start || !nodeIds.has(p.start))) errors.push(`${where} has no valid start vertex (${p.start})`);
           if ((p.answer.edges ?? []).join() !== want.join()) errors.push(`${where} answer.edges ${p.answer.edges?.join()} ≠ independent ${kind} order ${want.join()}`);

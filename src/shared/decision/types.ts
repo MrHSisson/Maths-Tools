@@ -110,6 +110,7 @@ export interface DecisionProblem {
   teachingSteps?: SolveStep[];
   givenMatrix?: DistanceTable;
   maximum?: boolean; // a spanning-tree question asking for the greatest total
+  drawnNetwork?: Network; // the network the picture is laid out from, when the table holds more edges than are ever drawn (Prim on a table)
   compareDeletion?: string;
   improvement?: { tour: string[]; total: number };
   /** The network the question is about. Absent for a tool whose picture is not a network (Critical Path, and Mechanics chapters): those carry their own data field and draw it through `renderCanvas`. */

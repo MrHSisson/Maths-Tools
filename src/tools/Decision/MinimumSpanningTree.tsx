@@ -6,6 +6,7 @@ import {
   DecisionShell,
   type DecisionShellProps,
   generateMstNetwork,
+  fillTable,
   kruskalTrace,
   primTrace,
   solveKruskal,
@@ -66,7 +67,10 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   // Level 1 teaches the algorithm on a small network; Level 2 is practice on a larger one in context
   const lv = level <= 1 ? 1 : 2;
   const kind = KIND[sub] ?? "kruskal";
-  const { network, start } = generateMstNetwork(lv === 1 ? 1 : 3, kind);
+  const drawn = generateMstNetwork(lv === 1 ? 1 : 3, kind);
+  const start = drawn.start;
+  // the table is never drawn in full, so it can hold many more edges: about 1.6 a vertex at Level 1 and 2.4 at Level 2
+  const network = kind === "primMatrix" ? fillTable(drawn.network, Math.round(drawn.network.nodes.length * (lv === 1 ? 1.6 : 2.4)), lv === 1 ? 20 : 60) : drawn.network;
   const n = network.nodes.length;
   const tree = kind === "kruskal" ? kruskalTrace(network).tree : primTrace(network, start).tree;
   // the teacher ticks minimum, maximum or both (both until changed)
@@ -86,6 +90,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 
   const problem: DecisionProblem = {
     network,
+    drawnNetwork: table ? { nodes: network.nodes, edges: tree } : undefined,
     level: lv,
     start: kind === "kruskal" ? undefined : start,
     kind,
@@ -118,7 +123,7 @@ const LEGEND: LegendItem[] = [
 const printAnswer = (p: DecisionProblem, steps: SolveStep[]) => (
   <div>
     {/* Prim on a table is answered on the dots: only the tree is drawn */}
-    <NetworkView drawingNetwork={netOf(p)} network={steps[steps.length - 1].network ?? netOf(p)} step={steps[steps.length - 1]} background="#ffffff" printScale />
+    <NetworkView drawingNetwork={p.drawnNetwork ?? netOf(p)} network={steps[steps.length - 1].network ?? netOf(p)} step={steps[steps.length - 1]} background="#ffffff" printScale />
     {/* each step on one line (the closing summary keeps its three), so the longest working stays on its page */}
     {skillPrintWorking(steps.map((s, i) => (i < steps.length - 1 ? { ...s, caption: s.caption.replace(/\n/g, " ") } : s)))}
   </div>

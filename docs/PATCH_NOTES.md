@@ -84,6 +84,8 @@ On the Studio design the table now sits under the question, switching between ta
 
 Prim on a table is now worked from bare dots: only the chosen edges are drawn. The table is marked as on an exam paper (numbered columns, lines through used rows, ringed entries), and on a laptop it has the whole picture area of the question, with the dots on a second page as on a phone.
 
+Prim on a table has many more edges (about five a vertex at Level 2): only the tree is drawn, so the extra ones cost nothing visually.
+
 Agent: Claude Code
 Notes: Generator in src/tools/Decision/MinimumSpanningTree.tsx; new DecisionProblem field maximum (the validator checks it). The level-by-level and exam-setting options and the two-minimum-trees exchange were removed.
 

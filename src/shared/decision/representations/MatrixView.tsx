@@ -130,7 +130,7 @@ export default function MatrixView({ network, step, directed: oneWay = false, ti
                 const st = cellStates[`${r}|${c}`] ?? (crossed.has(r) && !order ? "dim" : undefined);
                 const text = r === c ? "–" : v ?? (blank.has(`${r}|${c}`) ? "" : missing);
                 return (
-                  <td key={c} style={{ ...cellStyle(false, st, indirect.has(`${r}|${c}`)), ...(!st && tint.has(`${r}|${c}`) ? { background: TINT } : {}), ...(order && crossed.has(r) ? struck : {}) }}>
+                  <td key={c} style={{ ...cellStyle(false, st, indirect.has(`${r}|${c}`)), ...(!st && tint.has(`${r}|${c}`) ? { background: TINT } : {}), ...(order && crossed.has(r) ? { ...struck, color: INK } : {}) }}>
                     {circled.has(`${r}|${c}`) ? <span style={{ display: "inline-block", minWidth: 24, height: 24, lineHeight: "20px", border: "2px solid #15803d", borderRadius: 999, background: "#ffffff", color: "#15803d", fontWeight: 700 }}>{text}</span> : text}
                   </td>
                 );

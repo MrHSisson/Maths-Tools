@@ -153,6 +153,18 @@ it("DB2 Level 2 asks for both minimum and maximum trees, and the total is the be
   }
 });
 
+it("DB2 Prim on a table: a fuller table, and only the tree is laid out",async()=>{
+  const {__problem}=await import("../tools/Decision/MinimumSpanningTree");
+  let edges=0,nodes=0;
+  for(let seed=1;seed<=60;seed++){
+    const p=generateFromSeed(seed,()=>__problem.generate(2,{subTool:"primMatrix",options:{}}));
+    edges+=p.network!.edges.length; nodes+=p.network!.nodes.length;
+    expect(p.drawnNetwork!.edges.map(e=>e.id).sort()).toEqual([...p.answer.edges!].sort());
+    expect(new Set(p.network!.edges.map(e=>e.weight)).size).toBe(p.network!.edges.length);
+  }
+  expect(2*edges/nodes).toBeGreaterThan(4.3);
+});
+
 it("DB1 terminology answers agree with the drawn network",()=>{
   for(const level of [1,2,3]) for(let seed=1;seed<=60;seed++){
     const p=generateFromSeed(seed,()=>fundamentals(level,{subTool:"terms",options:{}}));

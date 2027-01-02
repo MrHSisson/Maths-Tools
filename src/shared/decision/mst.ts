@@ -189,3 +189,28 @@ export function generateMstNetwork(level: 1 | 2 | 3, kind: MstKind, huge = false
   }
   throw new Error("mst generator: no suitable network found");
 }
+
+/**
+ * Prim on a table only ever draws the tree, so the table can be far fuller than a network that has to be drawn. Adds edges until there are `target`,
+ * each heavier than everything on the tree path it would close: the minimum tree, and the order Prim chooses it in, stay exactly as they were.
+ */
+export function fillTable(net: Network, target: number, top: number): Network {
+  const tree = kruskalTrace(net).tree;
+  const used = new Set(net.edges.map((e) => e.weight));
+  const have = new Set(net.edges.map((e) => e.id));
+  const ids = net.nodes.map((v) => v.id);
+  const missing = shuffle(ids.flatMap((a, i) => ids.slice(i + 1).map((b) => [a, b].sort() as [string, string]))).filter(([a, b]) => !have.has(a + b));
+  const edges = [...net.edges];
+  for (const [a, b] of missing) {
+    if (edges.length >= target) break;
+    const path = treePath(tree, a, b)!;
+    const heaviest = Math.max(...path.slice(1).map((v, i) => tree.find((e) => e.id === [path[i], v].sort().join(""))!.weight));
+    const free: number[] = [];
+    for (let w = heaviest + 1; w <= top; w++) if (!used.has(w)) free.push(w);
+    if (!free.length) continue;
+    const weight = free[ri(0, free.length - 1)];
+    used.add(weight);
+    edges.push({ id: a + b, from: a, to: b, weight });
+  }
+  return { nodes: net.nodes, edges };
+}
