@@ -1,6 +1,7 @@
 // The /audit menu: every tool it lists gives its sub-tools, every sub-tool has a page that holds it, and each sits in Practice or Exam.
 import { describe, it, expect } from "vitest";
-import { PARTS, subToolsOf, toolRows } from "../audit/menu";
+import { PARTS, rowSrc, subToolsOf, TOPIC_ROWS, toolRows } from "../audit/menu";
+import { isAuditKey } from "../../api/_audit";
 import { ALL_TOOLS, STUDIO_PAGE } from "../registry";
 import { FLOW_SCOPES } from "../tools/Decision/flowScopes";
 import { DECISION_PAIRINGS, DECISION_GROUPS, DECISION_EXAM } from "../tools/Decision/decisionSpec";
@@ -35,5 +36,11 @@ describe("audit menu", () => {
       ...Object.values(DECISION_EXAM).flatMap((e) => [e.ref, ...(e.more ?? [])]),
     ];
     expect(exam.filter((r) => rows.some((x) => x.tool === r.tool && x.sub === r.sub && !x.exam)).map((r) => `${r.tool}/${r.sub}`)).toEqual([]);
+  });
+
+  it("lists each topic page's areas and sheet, under a part that exists, with a key the record accepts", () => {
+    for (const tool of ["topic-db", "topic-mb"]) expect(TOPIC_ROWS.filter((r) => r.tool === tool).map((r) => r.sub)).toHaveLength(10);
+    expect(TOPIC_ROWS.filter((r) => !isAuditKey(`${r.tool}/${r.sub}`) || !PARTS.some((p) => p.id === r.topic!.hash))).toEqual([]);
+    expect(rowSrc(TOPIC_ROWS[0], 1)).toBe("/decision-overview?section=glance&area=words#DB");
   });
 });

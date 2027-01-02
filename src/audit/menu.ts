@@ -4,9 +4,11 @@ import { CLASSIC_ROUTE, ALL_TOOLS } from "../registry";
 import { DECISION_CHAPTERS } from "../tools/Decision/decisionSpec";
 import { CHAPTERS as MECHANICS_CHAPTERS, MECHANICS_TOOLS } from "../tools/FurtherMechanics/mechanicsSpec";
 import { FLOW_MERGED, FLOW_SCOPES } from "../tools/Decision/flowScopes";
+import networks from "../shared/revision/topic/DB";
+import momentum from "../shared/revision/topic/MB";
 
 export interface Part { id: string; name: string; strand: string; tools: string[] }
-export interface Row { tool: string; sub: string; label: string; exam: boolean; path: string; extra?: Record<string, string> }
+export interface Row { tool: string; sub: string; label: string; exam: boolean; path: string; extra?: Record<string, string>; topic?: { hash: string } }
 type When = { key: string; values: string[] };
 export interface SubTool { key: string; label: string; when?: When | When[] }
 
@@ -51,5 +53,13 @@ export function toolRows(tool: string, subs: SubTool[]): Row[] {
   return [...rows, ...FLOW_SCOPES.flatMap((f) => (f.reason ? [row(f.reason.key, f.reason.label, f.path)] : []))];
 }
 
-/** The address of a sub-tool's live page, on a given question. */
-export const rowSrc = (r: Row, seed: number) => `${r.path}?${new URLSearchParams({ tool: r.sub, level: "1", seed: String(seed), ...r.extra })}`;
+/** The topic overviews (At a Glance): each area's worked page and the printable sheet are audited like sub-tools, under "topic-<part>". */
+const TOPICS = [{ part: "DB", topic: networks, path: "/decision-overview" }, { part: "MB", topic: momentum, path: "/further-mechanics" }];
+export const TOPIC_ROWS: Row[] = TOPICS.flatMap(({ part, topic, path }) =>
+  [...topic.areas.map((a) => [a.id, a.title]), ["sheet", "One-page sheet"]].map(([sub, label]) =>
+    ({ tool: `topic-${part.toLowerCase()}`, sub, label, exam: false, path, extra: { section: "glance", area: sub }, topic: { hash: part } })));
+
+/** The address of a sub-tool's live page, on a given question (a topic page has no question to choose). */
+export const rowSrc = (r: Row, seed: number) => (r.topic
+  ? `${r.path}?${new URLSearchParams(r.extra)}#${r.topic.hash}`
+  : `${r.path}?${new URLSearchParams({ tool: r.sub, level: "1", seed: String(seed), ...r.extra })}`);

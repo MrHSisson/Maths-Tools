@@ -10,7 +10,8 @@ import { coarsePointer, PREVIEW_FRAME } from "../shared/layoutMode";
 import { addFlag, customSize, framedPath, PREVIEW_SIZES, scaleOf, sizeOf, type Fit, type PreviewSize } from "./preview";
 
 const tools = CATEGORIES.flatMap(category => category.tools);
-const subOf = (path: string) => new URLSearchParams(path.split("?")[1]).get("tool");
+/** the sub-tool a page is on; a topic page is on an area */
+const subOf = (path: string) => { const q = new URLSearchParams(path.split("#")[0].split("?")[1]); return q.get("tool") ?? q.get("area"); };
 const toolAt = (path: string) => tools.find(t => t.path.toLowerCase() === path.split(/[?#]/)[0].replace(/\/$/, "").toLowerCase());
 
 const button = "flex h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-slate-700 active:bg-slate-100 disabled:opacity-35";
@@ -50,7 +51,7 @@ export default function PreviewPage() {
   const leave = () => {
     if (!audit.current) { window.location.href = path; return; }
     const [tool, sub, seed] = audit.current, at = currentPath() ?? path;
-    window.location.href = `/audit?${new URLSearchParams({ tool, sub: subOf(at) ?? sub, seed, ...(at.startsWith("/studio-") ? { at } : {}) })}`;
+    window.location.href = `/audit?${new URLSearchParams({ tool, sub: subOf(at) ?? sub, seed, ...(at.startsWith("/studio-") || at.includes("section=glance") ? { at } : {}) })}`;
   };
   const [start, setStart] = useState(() => framedPath(params.current.get("path")));
   const [path, setPath] = useState(start);

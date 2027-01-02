@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2027-01-02 — Topic pages on the audit page
+
+`/audit` now lists the Networks and Momentum topic pages: each area and the one-page sheet, on laptop and phone, with notes and flags. A new Topic pages playbook records the workflow and roadmap.
+
+Agent: Claude Code
+Notes: Branch claude/vigilant-ride-hl5bzz. The open area of an overview is now in the address (`area=`).
+
 ## 2027-01-02 — Networks topic overview (draft, Developing-tools mode)
 
 Decision Maths › Networks › At a Glance is now a topic overview: nine areas round the topic's name, each opening a worked page where the network or its distance table follows the steps, and a one-page A4 sheet to print or save. The worked pages draw networks the way the tools do. Nothing is audited, and nothing shows outside Developing-tools mode.

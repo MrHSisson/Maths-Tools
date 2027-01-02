@@ -1,6 +1,6 @@
 // A topic at a glance: nine areas round the topic's name, as on the printed sheet. Each opens its worked
 // page; the one-page button shows the sheet to print or save.
-import { Suspense, useEffect, useState, type ComponentType } from "react";
+import { Suspense, useCallback, useEffect, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
 import { useLayoutMode } from "../../layoutMode";
 import type { Topic } from "./types";
@@ -57,15 +57,25 @@ function SheetViewer({ topic, onClose }: { topic: Topic; onClose: () => void }) 
   );
 }
 
+/** The open area is kept in the address (`area`, "sheet" for the printed sheet), so a link or a flag comes back to it. */
+const areaInAddress = () => new URLSearchParams(window.location.search).get("area");
+function keepArea(area: string | null) {
+  const url = new URL(window.location.href);
+  if (area) { url.searchParams.set("section", "glance"); url.searchParams.set("area", area); } else url.searchParams.delete("area");
+  window.history.replaceState(window.history.state, "", url);
+}
+
 export default function TopicOverview({ topic, Worked }: { topic: Topic; Worked: ComponentType<WorkedProps> }) {
   const { phone } = useLayoutMode();
-  const [open, setOpen] = useState<string | null>(null);
-  const [sheet, setSheet] = useState(false);
+  const [open, setOpen] = useState(areaInAddress);
+  const show = useCallback((next: string | null) => { setOpen(next); keepArea(next); }, []);
+  const close = useCallback(() => show(null), [show]);
+  const sheet = open === "sheet";
   const area = topic.areas.find(a => a.id === open);
 
   if (area) return (
     <Suspense fallback={<p className="mt-5 text-slate-500">Loading…</p>}>
-      <Worked areaId={area.id} title={area.title} topic={topic.title} phone={phone} onBack={() => setOpen(null)} />
+      <Worked areaId={area.id} title={area.title} topic={topic.title} phone={phone} onBack={() => show(null)} />
     </Suspense>
   );
 
@@ -73,11 +83,11 @@ export default function TopicOverview({ topic, Worked }: { topic: Topic; Worked:
     <section className="mt-5 pb-6" aria-label={`${[topic.title, topic.more].filter(Boolean).join(" ")} at a glance`}>
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-slate-500">Draft, not yet checked.</p>
-        <button onClick={() => setSheet(true)} className={pill}>One-page PDF</button>
+        <button onClick={() => show("sheet")} className={pill}>One-page PDF</button>
       </div>
       <div className={`mt-3 ${phone ? "flex flex-col gap-2" : "grid grid-cols-12 gap-3.5"}`}>
         {topic.areas.map((a, i) => (
-          <button key={a.id} onClick={() => { setOpen(a.id); window.scrollTo(0, 0); }}
+          <button key={a.id} onClick={() => { show(a.id); window.scrollTo(0, 0); }}
             className={`${card} flex flex-col text-left hover:border-slate-500 hover:shadow-lift ${phone ? "px-4 py-3" : `p-5 ${PLACE[i]}`}`}>
             <span className={`block font-semibold leading-tight text-slate-900 ${phone ? "text-[17px]" : "text-xl"}`}>{a.title}</span>
             <span className="mt-1 block text-sm leading-snug text-slate-500">{a.subtitle}</span>
@@ -92,7 +102,7 @@ export default function TopicOverview({ topic, Worked }: { topic: Topic; Worked:
           </svg>
         </div>}
       </div>
-      {sheet && <SheetViewer topic={topic} onClose={() => setSheet(false)} />}
+      {sheet && <SheetViewer topic={topic} onClose={close} />}
     </section>
   );
 }

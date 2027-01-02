@@ -634,7 +634,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "For checking Decision and Mechanics tools (Developing-tools mode, `/audit`, or **Audit tools** on the Project dashboard). It shows one sub-tool at a time, running live on a laptop and a phone screen. Accuracy, variation and coverage are checked beforehand and listed; you make three calls (looks right on laptop and phone, diagrams clear, prints well), add a note or flag a question, then go to the next. Each sub-tool is to check, to fix or done. Marks are shared by all your devices; on a phone you pick the tool, then the sub-tool, from menus, and the tool then fills the screen with your calls behind **Check**."
+     "s": "For checking Decision and Mechanics tools and topic pages (Developing-tools mode, `/audit`, or **Audit tools** on the Project dashboard). It shows one sub-tool at a time, running live on a laptop and a phone screen. Accuracy, variation and coverage are checked beforehand and listed; you make three calls (looks right on laptop and phone, diagrams clear, prints well), add a note or flag a question, then go to the next. Each sub-tool is to check, to fix or done. A topic overview (At a Glance) is listed under **Topic page**: each area and the one-page sheet, with **Maths and wording right** as one of the three calls. Marks are shared by all your devices; on a phone you pick the tool, then the sub-tool, from menus, and the tool then fills the screen with your calls behind **Check**."
     }
    ]
   },
@@ -2961,6 +2961,86 @@
       {
        "t": "p",
        "s": "Keep the Studio map in each hub and onStudio in src/projectPlan/catalogue.ts aligned. Separate migration work from later design changes. Review pictures and working layouts in both views with the screen preview (`/preview`); the options are named in `docs/reference/layouts.md`."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "topic-pages",
+   "title": "Topic pages",
+   "stage": "",
+   "status": "",
+   "measure": "",
+   "updated": "",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Give a student a whole topic in one place: the overview, worked pages, key words and flashcards, all checked before anyone sees them."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "A topic has nine areas round its name. Each area opens a worked page, and the topic prints on one A4 sheet.",
+        "Nothing leaves Developing-tools mode until every item for the topic is marked done on the audit page and Harry says to publish. A mark does not publish anything by itself.",
+        "Each item is checked on laptop and phone. Its calls include whether the maths and wording are right.",
+        "Numbers are recomputed by a test. A draft checked only by its author is not presented as finished.",
+        "Pictures use the site's own drawings (networks and tables as in the tools, mechanics diagrams for mechanics).",
+        "Proposed: key words and clues are one list per topic (word or phrase, meaning, what to do about it, source) from the knowledge records. It feeds the flashcards, pop-up definitions and the topic page, and is checked once.",
+        "Proposed: the Flashcards tab becomes **Revise**, holding Key words and Flashcards. There is no fifth tab."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Add the audit list for the topic (done for any topic with an overview).",
+        "Build the topic page and its key words from the knowledge record.",
+        "Check it separately from the build: numbers, coverage against the record, wording against the sources. Ask Harry before a check that costs extra usage.",
+        "Harry audits it on laptop and phone.",
+        "Fix what the notes say. Publish only when Harry asks.",
+        "Order: Networks first, to settle the shape; then Momentum; then the other Mechanics topics, then Decision. Build no more than three topics ahead of the audit."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`src/shared/revision/topic/`",
+        "`src/audit/`",
+        "`specs/knowledge/reruns/`",
+        "`specs/flashcards/further-mechanics-mc.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "A topic is a content file (`DB.ts`, `MB.ts`), a worked-steps file, a picture component and a one-line worked page. Add it to `TOPICS` in `src/audit/menu.ts` so it can be audited. The open area is the `area` part of the address (`sheet` for the printed sheet). Older single-page drafts in `src/shared/revision/glances/` hold word and clue lists to start the key words from. Audit marks are kept by `/api/audit` under `topic-<part>/<area>`."
       }
      ]
     }
