@@ -202,3 +202,11 @@ describe("Work Done: the Course setting and the worksheet", () => {
 });
 
 void generateFd; void generateGrav; void generateAngle; void generateVariable;
+
+describe("Work Done: a value exactly half way rounds up", () => {
+  it("75 kg pulled 180 m up 30° does 66 150 J, shown as 66.2 kJ", () => {
+    const m = buildGrav({ ...base, ask: "mass", against: true, g: 9.8, setting: "slope", m: 75, mUnit: "kg", h: 0, d: 180, alpha: 30, wUnit: "kJ", method: "sin", ctx: "climber" });
+    expect(m.prompt).toContain("66.2 kJ");
+    expect(m.answer.value).toBe(75.1);
+  });
+});
