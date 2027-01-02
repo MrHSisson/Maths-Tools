@@ -15,6 +15,7 @@ Audit each sub-tool the same way in any conversation, and before a new tool is p
 - Follow-up marks (what changes, why, what it means) matter as much as running the method.
 - Nothing beyond what the exam asks, unless agreed.
 - Build full-depth tools. Recaps belong in lesson decks. Exam chains come after the sub-tools.
+- Once Harry passes it, a sub-tool stops being Developing-tools only. Once every sub-tool passes, the tool is switched on in `src/registry.ts`.
 
 ### How it looks
 - Audit the Studio design. It is what will be pushed.

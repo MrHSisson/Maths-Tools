@@ -1655,7 +1655,7 @@
    "description": "DB1 · Interpret weighted networks, convert between diagrams and matrices and find least distances",
    "category": "Decision Mathematics",
    "subject": "A-Level",
-   "enabled": false,
+   "enabled": true,
    "file": "src/tools/Decision/NetworkFundamentals.tsx",
    "kind": "tool",
    "shell": "DecisionShell",

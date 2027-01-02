@@ -1547,7 +1547,8 @@
         "Every sub-tool must be worth practising. A yes/no recognition task that another tool already asks is removed.",
         "Follow-up marks (what changes, why, what it means) matter as much as running the method.",
         "Nothing beyond what the exam asks, unless agreed.",
-        "Build full-depth tools. Recaps belong in lesson decks. Exam chains come after the sub-tools."
+        "Build full-depth tools. Recaps belong in lesson decks. Exam chains come after the sub-tools.",
+        "Once Harry passes it, a sub-tool stops being Developing-tools only. Once every sub-tool passes, the tool is switched on in `src/registry.ts`."
        ]
       },
       {
