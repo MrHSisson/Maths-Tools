@@ -63,7 +63,9 @@ describe("Prim on a table, merged beats (Levels 2–3)", () => {
         const s = steps[1 + k];
         expect(s.matrixOrder![en.added]).toBe(String(k + 2));
         expect(s.matrixCrossed).toContain(en.added);
-        expect(s.matrixCells!.filter((c) => c.state === "highlight").length).toBe(2);
+        expect(s.matrixCircled).toContain(`${en.added}|${en.from}`);
+        expect(s.matrixCircled!.length).toBe(k + 1);
+        expect(s.network!.edges.length).toBe(k + 1);   // only the chosen edges are drawn
         expect(s.runningTotal).toBe(en.total);
       });
     }

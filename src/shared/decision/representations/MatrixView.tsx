@@ -83,6 +83,9 @@ export default function MatrixView({ network, step, directed: oneWay = false, ti
 
   const crossed = useMemo(() => new Set(step?.matrixCrossed ?? []), [step?.matrixCrossed]);
   const order = step?.matrixOrder;
+  const circled = useMemo(() => new Set(step?.matrixCircled ?? []), [step?.matrixCircled]);
+  // Prim on a table is marked as a student marks the paper: a number over each chosen column, a line through each used row, a ring round each chosen entry
+  const struck: React.CSSProperties = { background: `linear-gradient(${INK}, ${INK}) center / 100% 1.5px no-repeat #ffffff` };
 
   return (
     <div
@@ -108,7 +111,7 @@ export default function MatrixView({ network, step, directed: oneWay = false, ti
           <tr>
             <th style={cellStyle(true)}></th>
             {ids.map((c) => (
-              <th key={c} style={{ ...cellStyle(true), background: order?.[c] ? "#bbf7d0" : undefined }}>
+              <th key={c} style={cellStyle(true)}>
                 {order && (
                   // the number a vertex was chosen at, written over its column (Prim on a matrix)
                   <div style={{ height: 16, fontSize: 12, fontWeight: 800, color: "#15803d", lineHeight: "16px" }}>{order[c] ?? ""}</div>
@@ -121,13 +124,14 @@ export default function MatrixView({ network, step, directed: oneWay = false, ti
         <tbody>
           {ids.map((r) => (
             <tr key={r}>
-              <th style={{ ...cellStyle(true), textDecoration: crossed.has(r) ? "line-through" : undefined, color: crossed.has(r) ? "#94a3b8" : INK }}>{r}</th>
+              <th style={{ ...cellStyle(true), ...(!crossed.has(r) ? {} : order ? struck : { textDecoration: "line-through", color: "#94a3b8" }) }}>{r}</th>
               {ids.map((c) => {
                 const v = matrix[r]?.[c] ?? null;
-                const st = cellStates[`${r}|${c}`] ?? (crossed.has(r) ? "dim" : undefined);
+                const st = cellStates[`${r}|${c}`] ?? (crossed.has(r) && !order ? "dim" : undefined);
+                const text = r === c ? "–" : v ?? (blank.has(`${r}|${c}`) ? "" : missing);
                 return (
-                  <td key={c} style={{ ...cellStyle(false, st, indirect.has(`${r}|${c}`)), ...(!st && tint.has(`${r}|${c}`) ? { background: TINT } : {}) }}>
-                    {r === c ? "–" : v ?? (blank.has(`${r}|${c}`) ? "" : missing)}
+                  <td key={c} style={{ ...cellStyle(false, st, indirect.has(`${r}|${c}`)), ...(!st && tint.has(`${r}|${c}`) ? { background: TINT } : {}), ...(order && crossed.has(r) ? struck : {}) }}>
+                    {circled.has(`${r}|${c}`) ? <span style={{ display: "inline-block", minWidth: 24, height: 24, lineHeight: "20px", border: "2px solid #15803d", borderRadius: 999, background: "#ffffff", color: "#15803d", fontWeight: 700 }}>{text}</span> : text}
                   </td>
                 );
               })}

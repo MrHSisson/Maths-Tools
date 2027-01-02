@@ -117,7 +117,8 @@ const LEGEND: LegendItem[] = [
 /** the printed answer: the tree drawn on the network, then the working */
 const printAnswer = (p: DecisionProblem, steps: SolveStep[]) => (
   <div>
-    <NetworkView drawingNetwork={netOf(p)} network={netOf(p)} step={steps[steps.length - 1]} background="#ffffff" printScale />
+    {/* Prim on a table is answered on the dots: only the tree is drawn */}
+    <NetworkView drawingNetwork={netOf(p)} network={steps[steps.length - 1].network ?? netOf(p)} step={steps[steps.length - 1]} background="#ffffff" printScale />
     {/* each step on one line (the closing summary keeps its three), so the longest working stays on its page */}
     {skillPrintWorking(steps.map((s, i) => (i < steps.length - 1 ? { ...s, caption: s.caption.replace(/\n/g, " ") } : s)))}
   </div>

@@ -273,6 +273,7 @@ export interface SolveStep {
   edgeOrder?: Record<string, string>; // edgeId → the number it was chosen at, drawn as a badge on its weight
   matrixOrder?: Record<string, string>; // vertex → the number written over its column heading (Prim on a matrix)
   matrixCrossed?: string[]; // vertices whose ROW is crossed out (Prim on a matrix)
+  matrixCircled?: string[]; // "row|column" entries chosen so far, ringed as a student rings them
   list?: StepList; // a titled row of chips (Kruskal's sorted edges, Prim's candidates, the tour…)
 }
 

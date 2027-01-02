@@ -161,10 +161,14 @@ export function solvePrimMatrix(net: Network, start: string, merge = false, maxi
   const tree: GEdge[] = [];
   const order: Record<string, string> = { [start]: "1" };
   const crossed: string[] = [start];
+  const circled: string[] = [];
+  // the student works from the dots alone: only the edges chosen so far are ever drawn (the positions come from the full network)
+  const dots = (edges: GEdge[]): Network => ({ ...net, edges: [...edges] });
 
   steps.push({
     caption: `Start at ${start}: write 1 above column ${start}, cross out row ${start}.\nRepeat: take the ${best} entry in the numbered columns, ignoring crossed-out rows.`,
     phase: "Prim's algorithm on a table",
+    network: dots([]),
     edgeStates: idle(net),
     matrixOrder: { ...order },
     matrixCrossed: [...crossed],
@@ -184,7 +188,9 @@ export function solvePrimMatrix(net: Network, start: string, merge = false, maxi
     const lookStates = idle(net);
     for (const t of tree) lookStates[t.id] = "tree";
     for (const c of en.candidates) lookStates[c.id] = "considering";
+    const chosen = cell(e, "highlight");
     if (merge) {
+      circled.push(`${chosen.r}|${chosen.c}`);
       tree.push(e);
       order[en.added] = String(i + 2);
       crossed.push(en.added);
@@ -192,10 +198,13 @@ export function solvePrimMatrix(net: Network, start: string, merge = false, maxi
       steps.push({
         caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}): add ${edgeName(e)}.\nWrite ${i + 2} above column ${en.added}, cross out row ${en.added}.`,
         phase: `Edge ${i + 1} of ${n - 1}`,
+        focus: "matrix",
+        network: dots(tree),
+        matrixCircled: [...circled],
         edgeStates: states,
         matrixOrder: { ...order },
         matrixCrossed: [...crossed],
-        matrixCells: [...en.candidates.slice(1).map((c) => cell(c, "considering")), cell(e, "highlight"), { r: cell(e, "highlight").c, c: cell(e, "highlight").r, state: "highlight" }],
+        matrixCells: en.candidates.slice(1).map((c) => cell(c, "considering")),
         edgeOrder: orderBadges(tree),
         nodeRoles: Object.fromEntries([...en.inTree, en.added].map((v) => [v, (v === en.added ? "current" : "visited") as NodeRole])),
         runningTotal: en.total,
@@ -207,15 +216,19 @@ export function solvePrimMatrix(net: Network, start: string, merge = false, maxi
       caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}).`,
       phase: `Edge ${i + 1} of ${n - 1}`,
       lookUp: true,   // a phone turns from the table to the network between the two beats; a laptop shows one
+      focus: "matrix",
+      network: dots(tree),
+      matrixCircled: [...circled, `${chosen.r}|${chosen.c}`],
       edgeStates: lookStates,
       matrixOrder: { ...order },
       matrixCrossed: [...crossed],
-      matrixCells: [...en.candidates.slice(1).map((c) => cell(c, "considering")), cell(e, "highlight")],
+      matrixCells: en.candidates.slice(1).map((c) => cell(c, "considering")),
       edgeOrder: orderBadges(tree),
       nodeRoles: Object.fromEntries(en.inTree.map((v) => [v, "visited" as NodeRole])),
       runningTotal: i === 0 ? 0 : run.entries[i - 1].total,
       totalLabel: "Weight",
     });
+    circled.push(`${chosen.r}|${chosen.c}`);
     tree.push(e);
     order[en.added] = String(i + 2);
     crossed.push(en.added);
@@ -227,9 +240,10 @@ export function solvePrimMatrix(net: Network, start: string, merge = false, maxi
       focus: "network",   // the smallest entry was found on the table; adding the edge is the tree growing, so the network is the large picture here
       wide: { focus: "matrix", caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}): add ${edgeName(e)}.\nWrite ${i + 2} above column ${en.added}, cross out row ${en.added}.` },
       edgeStates: doneStates,
+      network: dots(tree),
+      matrixCircled: [...circled],
       matrixOrder: { ...order },
       matrixCrossed: [...crossed],
-      matrixCells: [cell(e, "highlight"), { r: cell(e, "highlight").c, c: cell(e, "highlight").r, state: "highlight" }],
       edgeOrder: orderBadges(tree),
       nodeRoles: Object.fromEntries([...en.inTree, en.added].map((v) => [v, (v === en.added ? "current" : "visited") as NodeRole])),
       runningTotal: en.total,
@@ -237,8 +251,13 @@ export function solvePrimMatrix(net: Network, start: string, merge = false, maxi
     });
   });
 
-  steps.push(finalBeat(net, run.tree, run.total, start, maximum));
-  return steps;
+  // the marked-up table stays with the finished tree
+  steps.push({ ...finalBeat(net, run.tree, run.total, start, maximum), network: dots(run.tree), matrixOrder: { ...order }, matrixCrossed: [...crossed], matrixCircled: [...circled] });
+  // a beat only speaks of the edges it draws
+  return steps.map((s) => {
+    const drawn = new Set(s.network!.edges.map((e) => e.id));
+    return { ...s, edgeStates: Object.fromEntries(Object.entries(s.edgeStates).filter(([id]) => drawn.has(id))) };
+  });
 }
 
 export { treePath };

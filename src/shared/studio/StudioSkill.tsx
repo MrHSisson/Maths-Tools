@@ -328,7 +328,10 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const figureNode: ReactNode = byQuestion ? (
     <>
       <div className="lg:hidden">{/* a new question starts again at its first picture */}<SwipePair key={JSON.stringify(netOf(problem).edges)} parts={problem.vertexOnlyQuestion ? [tablePart, networkPart] : [networkPart, tablePart]} /></div>
-      <div className="hidden lg:block lg:h-full">{canvasFigure}</div>
+      {/* a question answered from the table alone: the table is what the room reads, so it takes the picture's place and the dots go under the words */}
+      <div className="hidden lg:block lg:h-full">{problem.vertexOnlyQuestion
+        ? <div className="flex h-full items-center gap-3"><div className="h-full min-w-0 flex-[3]"><Scaled node={questionTable} natural max={2.4} /></div><div className="h-full min-w-0 flex-[2]">{canvasFigure}</div></div>
+        : canvasFigure}</div>
     </>
   ) : qs?.studio ? studioFig : stageFig && qs?.figure ? <WithExpand className={problem.lp || problem.sx || problem.game ? "max-lg:pt-9 lg:h-full" : "lg:h-full"}><div className={`${problem.game ? "" : "max-h-[50vh]"} overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center`} style={{ zoom: 0.8 }}>{qs.figure(problem)}</div></WithExpand> : canvasFigure;
 
@@ -443,7 +446,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
               <div className="relative min-w-0 lg:order-2 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:overflow-y-auto">
                 <QuestionText centre={!showFigure} prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-xl xl:text-2xl"} compact={showFigure} flat />
                 {/* the table takes the room the words leave and shrinks into it, so this column never scrolls */}
-                {byQuestion && <div className="mt-3 hidden lg:block lg:min-h-0 lg:flex-1"><Scaled node={questionTable} natural max={1} /></div>}
+                {byQuestion && !problem.vertexOnlyQuestion && <div className="mt-3 hidden lg:block lg:min-h-0 lg:flex-1"><Scaled node={questionTable} natural max={1} /></div>}
                 {studioExtra && <div className="mt-4">{studioExtra}</div>}
               </div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
