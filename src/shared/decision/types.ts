@@ -249,7 +249,7 @@ export interface SolveStep {
   nodeRoles?: Record<string, NodeRole>; // nodeId → highlight
   matrixCells?: MatrixCell[];
   lookUp?: boolean; // phone only: looks something up on one picture before the next beat records it on the other
-  wide?: { caption: string; focus: "network" | "matrix" }; // what a laptop, which shows both pictures at once, says and keeps large at this beat
+  wide?: { matrixCells?: MatrixCell[]; caption: string; focus: "network" | "matrix" }; // what a laptop, which shows both pictures at once, says and keeps large at this beat
   focus?: "network" | "matrix"; // which of a network and its table is the large picture at this beat (the Studio); unset: the table when the beat marks cells of it, else the network
   matrix?: DistanceTable; // override the table MatrixView shows this beat
   matrixTitle?: string; // e.g. "Table of least distances"

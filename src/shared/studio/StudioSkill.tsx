@@ -309,7 +309,12 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const answerText = problem.answer?.text ?? "";
   // part of the answer is often the finished picture (the flow after augmenting, the graph with its best point, the tree): the last step's picture goes under the answer
   const lastStep = steps[steps.length - 1];
-  const answerPicture: ReactNode = lastStep && !problem.mech?.scene && (problem.gx || problem.network || problem.flow || problem.cpa || problem.game || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0))
+  // an answer worked on a table from bare dots is two pictures: the marked-up table and the finished tree, a page each
+  const answerPair: PicturePart[] | null = lastStep && problem.vertexOnlyQuestion && problem.matrixByQuestion ? [
+    { key: "matrix", title: "Table", natural: true, node: <MatrixView network={netOf(problem)} step={lastStep} bare missing={config.matrixMissing} /> },
+    { key: "network", title: "Network", node: <div className="relative h-full w-full">{canvasOf(lastStep)}</div> },
+  ] : null;
+  const answerPicture: ReactNode = answerPair ? <SwipePair fill parts={answerPair} /> : lastStep && !problem.mech?.scene && (problem.gx || problem.network || problem.flow || problem.cpa || problem.game || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0))
     ? (problem.gx ? <GxGraphOnly p={problem} step={lastStep} /> : shown(lastStep)) : null;
   const qs = config.questionStage;
   const stageFig = !!qs?.figure && (!qs.hasFigure || qs.hasFigure(problem)) && (!qs.figureInStudio || qs.figureInStudio(problem));   // the tool's own question picture (a table, a given graph)

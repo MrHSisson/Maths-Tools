@@ -52,12 +52,12 @@ describe("glossary", () => {
   });
 });
 
-describe("Prim on a table, merged beats (Levels 2–3)", () => {
-  it("one beat per edge: the new column is numbered and its row crossed out in the same beat", () => {
+describe("Prim on a table, the laptop's one beat per edge", () => {
+  it("the new column is numbered, its row crossed out and the entry ringed in the same beat", () => {
     for (let i = 0; i < 20; i++) {
       const { network, start } = generateMstNetwork(3, "primMatrix");
       const run = primTrace(network, start);
-      const steps = solvePrimMatrix(network, start, true);
+      const steps = solvePrimMatrix(network, start).filter((s) => !s.lookUp).map((s) => (s.wide ? { ...s, ...s.wide } : s));
       expect(steps.length).toBe(run.entries.length + 2);
       run.entries.forEach((en, k) => {
         const s = steps[1 + k];
@@ -65,7 +65,9 @@ describe("Prim on a table, merged beats (Levels 2–3)", () => {
         expect(s.matrixCrossed).toContain(en.added);
         expect(s.matrixCircled).toContain(`${en.added}|${en.from}`);
         expect(s.matrixCircled!.length).toBe(k + 1);
+        expect(s.matrixCells!.length).toBe(en.candidates.length - 1);
         expect(s.network!.edges.length).toBe(k + 1);   // only the chosen edges are drawn
+        expect(s.caption).toContain(`cross out row ${en.added}`);
         expect(s.runningTotal).toBe(en.total);
       });
     }

@@ -108,7 +108,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 
 function solve(p: DecisionProblem): SolveStep[] {
   if (p.teachingSteps) return p.teachingSteps;
-  return p.kind === "primMatrix" ? solvePrimMatrix(netOf(p), p.start!, (p.level ?? 1) > 1, p.maximum)
+  return p.kind === "primMatrix" ? solvePrimMatrix(netOf(p), p.start!, p.maximum)
     : p.kind === "primNetwork" ? solvePrimNetwork(netOf(p), p.start!, p.maximum) : solveKruskal(netOf(p), p.maximum);
 }
 
@@ -120,14 +120,18 @@ const LEGEND: LegendItem[] = [
 ];
 
 /** the printed answer: the tree drawn on the network, then the working */
-const printAnswer = (p: DecisionProblem, steps: SolveStep[]) => (
+const printAnswer = (p: DecisionProblem, all: SolveStep[]) => {
+  // paper is read like the laptop: one line for each edge, not the phone's table-then-network pair
+  const steps = all.filter((s) => !s.lookUp).map((s) => (s.wide ? { ...s, ...s.wide } : s));
+  return (
   <div>
     {/* Prim on a table is answered on the dots: only the tree is drawn */}
     <NetworkView drawingNetwork={p.drawnNetwork ?? netOf(p)} network={steps[steps.length - 1].network ?? netOf(p)} step={steps[steps.length - 1]} background="#ffffff" printScale />
     {/* each step on one line (the closing summary keeps its three), so the longest working stays on its page */}
     {skillPrintWorking(steps.map((s, i) => (i < steps.length - 1 ? { ...s, caption: s.caption.replace(/\n/g, " ") } : s)))}
   </div>
-);
+  );
+};
 
 /** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioMinimumSpanningTree.tsx) */
 export const minimumSpanningTreeProps: DecisionShellProps = {

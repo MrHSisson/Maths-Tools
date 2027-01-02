@@ -151,9 +151,9 @@ export function solvePrimNetwork(net: Network, start: string, maximum = false): 
 
 // ── Prim on a table ──────────────────────────────────────────────────────────
 // The table is the question; the working numbers columns and crosses out rows as vertices join the tree. Two beats per
-// edge at Level 1: look down the numbered columns (candidates amber, smallest green), then cross out the new row and number its column.
-// With `merge` (Levels 2–3) the two are one beat.
-export function solvePrimMatrix(net: Network, start: string, merge = false, maximum = false): SolveStep[] {
+// edge: look down the numbered columns (candidates amber, the chosen entry ringed), then cross out the new row and number its column.
+// A phone takes the two in turn, table then network; a laptop shows both pictures, so it takes the second beat only, worded for both.
+export function solvePrimMatrix(net: Network, start: string, maximum = false): SolveStep[] {
   const run = primTrace(net, start, maximum);
   const best = maximum ? "largest" : "smallest", Best = maximum ? "Largest" : "Smallest";
   const n = net.nodes.length;
@@ -189,29 +189,6 @@ export function solvePrimMatrix(net: Network, start: string, merge = false, maxi
     for (const t of tree) lookStates[t.id] = "tree";
     for (const c of en.candidates) lookStates[c.id] = "considering";
     const chosen = cell(e, "highlight");
-    if (merge) {
-      circled.push(`${chosen.r}|${chosen.c}`);
-      tree.push(e);
-      order[en.added] = String(i + 2);
-      crossed.push(en.added);
-      const states = { ...lookStates, [e.id]: "tree" as EdgeState };
-      steps.push({
-        caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}): add ${edgeName(e)}.\nWrite ${i + 2} above column ${en.added}, cross out row ${en.added}.`,
-        phase: `Edge ${i + 1} of ${n - 1}`,
-        focus: "matrix",
-        network: dots(tree),
-        matrixCircled: [...circled],
-        edgeStates: states,
-        matrixOrder: { ...order },
-        matrixCrossed: [...crossed],
-        matrixCells: en.candidates.slice(1).map((c) => cell(c, "considering")),
-        edgeOrder: orderBadges(tree),
-        nodeRoles: Object.fromEntries([...en.inTree, en.added].map((v) => [v, (v === en.added ? "current" : "visited") as NodeRole])),
-        runningTotal: en.total,
-        totalLabel: "Weight",
-      });
-      return;
-    }
     steps.push({
       caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}).`,
       phase: `Edge ${i + 1} of ${n - 1}`,
@@ -238,7 +215,7 @@ export function solvePrimMatrix(net: Network, start: string, merge = false, maxi
       caption: `Add ${edgeName(e)}: write ${i + 2} above column ${en.added}, cross out row ${en.added}.`,
       phase: `Edge ${i + 1} of ${n - 1}`,
       focus: "network",   // the smallest entry was found on the table; adding the edge is the tree growing, so the network is the large picture here
-      wide: { focus: "matrix", caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}): add ${edgeName(e)}.\nWrite ${i + 2} above column ${en.added}, cross out row ${en.added}.` },
+      wide: { focus: "matrix", matrixCells: en.candidates.slice(1).map((c) => cell(c, "considering")), caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}): add ${edgeName(e)}.\nWrite ${i + 2} above column ${en.added}, cross out row ${en.added}.` },
       edgeStates: doneStates,
       network: dots(tree),
       matrixCircled: [...circled],
