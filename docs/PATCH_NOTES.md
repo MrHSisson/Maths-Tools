@@ -59,6 +59,46 @@ All 20 Networks sub-tools now show checked results and what the knowledge base e
 Agent: Claude Code
 Notes: Independent checks found no maths faults in Networks. Flags (no maximum spanning tree, thin modelling sub-tools, no Networks exam questions) are in src/audit/findings.ts.
 
+## 2027-01-01 — Network Fundamentals: new terminology questions
+
+Network terminology now asks: Level 1, count nodes and arcs, explain a weight and total the network (roads, rail times or cable costs); Level 2, every degree, the odd nodes and the sum of degrees; Level 3, path or cycle, spanning tree, and Eulerian or semi-Eulerian. Every network has seven nodes, and the network size and distance options no longer apply to this sub-tool.
+
+From the audit: the working on Studio pages (every Decision and Mechanics skill tool) now ends with the answer, and the step line stops at the last step. Network Fundamentals can print questions (with their tables) and no longer asks for the phone to be turned in full screen.
+
+Networks and matrices was rebuilt the same way: Level 1 converts a network to a table or back, Level 2 completes a part-drawn network and a part-filled table from each other, Level 3 is Level 1 with directed arcs and a From / To table. The one size option is small (3–5 nodes) or large (6–8). Cells still to be filled are now empty, not dashed. Studio pages now show a question’s part-filled table (Least distances Level 2 was showing direct distances).
+
+The table now sits under the question (filled, part-filled, or empty to complete), tables are ruled in black like an exam paper, directed networks are drawn in the same style as the others, and these networks keep most of their optional arcs.
+
+Level 3 now has pairs joined both ways (two arcs). Level 2 tints, in the table, the cells to fill and the values whose arcs need drawing; added arcs and values show in green. On a phone each working step is split: look it up on one picture, record it on the other; a laptop keeps one step per row with the large picture fixed. On a phone the table and network swipe side by side in the picture panel; on a laptop the table shrinks so the question never scrolls. Printed networks are larger.
+
+Least distances now has two levels: one shortest route where the obvious way loses, and a least-distance table with blank cells to fill and routes to give. Level 1 teaches the method (a route to beat, shortest arcs out first, stop a path once it is no longer shorter); Level 2 is practice and just states each shortest route. The whole-table level is gone (the travelling salesperson tool has it).
+
+Agent: Claude Code
+Notes: Questions in src/shared/decision/networkTerms.ts. New DecisionProblem field promptLines sets a prompt out on separate lines.
+
+## 2027-01-01 — Minimum Spanning Tree: two levels, with maximum trees
+
+Kruskal, Prim and Prim on a table now have two levels. Level 1 teaches the algorithm on a 5–6 node network, step by step. Level 2 is practice on an 8–9 node network set in context, with a Tree Types option (minimum, maximum, both ticked by default) at both levels; the working is there at both levels, largest edge first for a maximum tree. The setting, tie, network size and "ask for" options are gone. On a phone the edge list sits in the working step, not under the network. A full-screen picture now stays open when a phone is turned, and the network tools no longer ask for it to be turned.
+
+On the Studio design the table now sits under the question, switching between table and network steps happens only on a phone, the colour key appears only in the working, and questions and worked answers can be printed. Printed networks are all drawn at one scale, so a small network prints small instead of being stretched to fill the space.
+
+Prim on a table is now worked from bare dots: only the chosen edges are drawn. The table is marked as on an exam paper (numbered columns, lines through used rows, ringed entries), and on a laptop it has the whole picture area of the question, with the dots on a second page as on a phone.
+
+Prim on a table has many more edges (about five a vertex at Level 2): only the tree is drawn, so the extra ones cost nothing visually.
+
+On a phone each edge of Prim on a table is two steps (the table, then the network), and the Reveal answer card has Table and Network pages.
+
+Spanning trees is removed: Network terminology already asks whether a set of arcs is a spanning tree.
+
+New Changing the tree (in place of Constrained trees): what a forced, free, banned or newly offered link, or a removed place, does to a tree already found (Levels 1–2), and building from a link that already exists, on a network or a table (Level 3).
+
+Network Fundamentals is audited and switched on for the public (from the next merge).
+
+Audited tools (Network Fundamentals, Minimum Spanning Tree) now open in the Studio design for everyone, with no switch back to Classic, and carry a Studio tag (from the next merge).
+
+Agent: Claude Code
+Notes: Generator in src/tools/Decision/MinimumSpanningTree.tsx; new DecisionProblem field maximum (the validator checks it). The level-by-level and exam-setting options and the two-minimum-trees exchange were removed.
+
 ## 2027-01-01 — Work, energy and power audited
 
 All 15 Work Done, Energy, Power and Elastic Strings sub-tools now show checked results on the audit page. Fixed: a greatest-height question with no ask, a slope speed question answered in metres, cranes driven along roads, “work and power” showing only the power, and “1t²”.

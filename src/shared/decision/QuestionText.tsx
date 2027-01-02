@@ -91,6 +91,12 @@ function Constraints({ lines, size }: { lines: string[]; size: string }) {
 }
 
 export default function QuestionText({ prompt, size = "text-xl xl:text-2xl", compact = false, flat = false, centre = false }: { prompt: string; /** the "maximise … subject to" block sits in the middle of the card (Studio pages) */ centre?: boolean; size?: string; compact?: boolean; /** no grey box round the maths: the question already sits on a card, so every part (words and maths) sits flat on it the same way */ flat?: boolean }): ReactNode {
+  // a prompt written on separate lines (one per part) keeps them
+  if (prompt.includes("\n")) return (
+    <div className={`min-w-0 flex flex-col ${compact ? "gap-2" : "gap-3"} text-slate-900 leading-snug ${size}`}>
+      {prompt.split("\n").map((line, i) => <p key={i} className="font-medium text-slate-800"><InlineMath text={line} /></p>)}
+    </div>
+  );
   const q = splitQuestion(prompt);
   const box = flat ? "" : "rounded-xl border border-slate-200 bg-slate-50";
   return (

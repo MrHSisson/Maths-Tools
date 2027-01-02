@@ -28,6 +28,7 @@ import { Legend, ListCard, RouteCard } from "../decision/DecisionShell";
 import { netOf } from "../decision";
 import { Figure, FigurePanel } from "./figure";
 import { SPLITS, type SplitId } from "./splits";
+import { useLayoutMode } from "../layoutMode";
 import { SplitButton } from "./SplitButton";
 import QuestionText from "../decision/QuestionText";
 import { ProjectButton } from "./ProjectCard";
@@ -35,8 +36,8 @@ import WorkingPopup from "./WorkingPopup";
 import { GxGraphOnly } from "../decision/GxWorking";
 import InfoTip from "./InfoTip";
 import { InStudio } from "./studioContext";
-import { WithExpand, ExpandButton } from "./Expandable";
-import type { PicturePart } from "./PicturePair";
+import { WithExpand, ExpandButton, NoRotate } from "./Expandable";
+import { Scaled, SwipePair, type PicturePart } from "./PicturePair";
 import MixedGraph from "../decision/representations/MixedGraph";
 
 // ═════════════════════════════════════════════════════════════════════
@@ -96,6 +97,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const [optsOpen, setOptsOpen] = useState(false);   // the Customise sheet
   const [levelInfoOpen, setLevelInfoOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const phoneSteps = useLayoutMode().mode === "phone";
   const [splitPick, setSplitPick] = useState<{ sub: string; id: SplitId } | null>(null);   // the picture size the teacher picked, for one topic
   useEffect(() => {
     if (!aboutOpen) return;
@@ -174,7 +176,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
       return renderToStaticMarkup(<>{node}</>);
     };
     const questions = await Promise.all(skillQs.map(async (x) => ({
-      prompt: x.prompt, answer: x.answer?.text ?? "", space: "l" as const,
+      prompt: x.prompt, answer: x.answer?.text ?? "", space: x.writeRoom ? ("s" as const) : ("l" as const), noBox: x.matrixByQuestion && !x.writeRoom,
       figure: await html(sp?.figure ? sp.figure(x) : skillPrintFigure(x, renderCanvas)),
       working: await html(sp?.working ? sp.working(x, solve(x)) : skillPrintWorking(solve(x))),
     })));
@@ -245,9 +247,11 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   };
 
   // the picture as the old page drew it: the tool's own canvas, or the network; with the matrix, the key and the tool's footer beneath
-  const questionNet = () => (problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem));   // a table-only question draws just the vertices
+  const questionNet = () => problem.questionNetwork ?? (problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem));
+  // the table a question gives (part-filled) stands until the working starts
+  const tableStep = (st: SolveStep | undefined): SolveStep | undefined => st ?? (problem.givenMatrix ? { edgeStates: {}, caption: "", matrix: problem.givenMatrix } : undefined);   // a table-only question draws just the vertices
   const matrixMode = problem.matrixMode ?? (config.hideMatrix ? "off" : config.questionMatrix ? "question" : "working");
-  const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView drawingNetwork={st?.network ?? netOf(problem)} network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null);
+  const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView drawingNetwork={problem.drawnNetwork ? problem.drawnNetwork : problem.matrixByQuestion ? netOf(problem) : st?.network ?? netOf(problem)} network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st ?? (problem.questionStates && { caption: "", edgeStates: problem.questionStates })} background="#ffffff" /> : null);
   // a network and its matrix are two pictures at a step: the phone swipes between them as pages, the laptop keeps the network large and puts the matrix over the steps (PicturePair)
   const partsOf = (st: SolveStep | undefined): PicturePart[] | null => {
     // a game with its graph drawn: the pay-off table and the graph are two pictures, the graph the one a step is about
@@ -261,22 +265,24 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     const canvas = canvasOf(st);
     if (!canvas || !problem.network || !(matrixMode === "question" || (matrixMode === "working" && !!st))) return null;
     const aboutTable = st?.focus ? st.focus === "matrix" : !!st?.matrixCells?.length;   // a step that marks cells of the table is about the table, unless it says which picture it is about
-    return [{ key: "network", title: "Network", current: !aboutTable, node: canvas }, { key: "matrix", title: "Table", current: aboutTable, natural: true, node: <MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /> }];
+    return [{ key: "network", title: "Network", current: !aboutTable, node: canvas }, { key: "matrix", title: "Table", current: aboutTable, natural: true, node: <MatrixView network={netOf(problem)} step={tableStep(st)} bare missing={config.matrixMissing} /> }];
   };
   const shown = (st: SolveStep | undefined): ReactNode => {
     const canvas = canvasOf(st);
-    const legend = problem.legend ?? config.legend;
+    // a phone gives the whole picture box to the network: a list marked for it is shown in the working step, and the key is left off
+    const list = st?.list && !(phoneSteps && st.list.phoneInStep) ? st.list : undefined;
+    const legend = config.legendInWorking && (!st || phoneSteps) ? undefined : problem.legend ?? config.legend;
     const footer = typeof config.canvasFooter === "function" ? config.canvasFooter(problem) : config.canvasFooter;
-    const matrix = (matrixMode === "question" || (matrixMode === "working" && !!st)) && !!problem.network;
-    if (!canvas || (!legend && !footer && !matrix && !st?.list?.items.length && !st?.route?.length && !problem.caption)) return canvas;
+    const matrix = (matrixMode === "question" || (matrixMode === "working" && !!st)) && !!problem.network && !(problem.matrixByQuestion && !st);
+    if (!canvas || (!legend && !footer && !matrix && !list?.items.length && !st?.route?.length && !problem.caption)) return canvas;
     return (
       <div className="flex h-full w-full flex-col gap-2">
         {/* a table-only question: the vertices are to be drawn on, so they keep a readable box (beside the table on the laptop) instead of the strip the table leaves */}
         <div className={problem.vertexOnlyQuestion && !st && matrix ? "flex shrink-0 flex-col gap-2 lg:min-h-0 lg:shrink lg:grow lg:flex-row lg:items-center" : "contents"}>
           <div className={problem.vertexOnlyQuestion && !st && matrix ? "relative h-[220px] shrink-0 lg:h-full lg:min-w-0 lg:flex-1 lg:shrink" : "relative min-h-0 flex-1"}>{canvas}</div>
-          {matrix && <div className="mx-auto max-w-full shrink-0 overflow-x-auto"><MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /></div>}
+          {matrix && <div className="mx-auto max-w-full shrink-0 overflow-x-auto"><MatrixView network={netOf(problem)} step={tableStep(st)} bare missing={config.matrixMissing} /></div>}
         </div>
-        {st?.list && st.list.items.length > 0 && <ListCard list={st.list} />}
+        {list && list.items.length > 0 && <ListCard list={list} />}
         {st?.route && st.route.length > 0 && <RouteCard route={st.route} />}
         {problem.caption && !st && <div className="shrink-0 text-center text-sm text-slate-600">{problem.caption}</div>}
         {legend && <div className="shrink-0"><Legend items={legend} /></div>}
@@ -295,13 +301,20 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     );
   }
 
-  const steps = solve(problem);
+  // a phone takes a step in two, turning between the pictures; a laptop has both on screen, so each is one step and the large picture stays put
+  const allSteps = solve(problem);
+  const steps = phoneSteps ? allSteps : allSteps.filter((s) => !s.lookUp).map((s) => (s.wide ? { ...s, ...s.wide, phase: s.phase?.split(" · ")[0] ?? s.phase } : s));
   const folded = condense ? condense(steps, problem, sub) : steps;
   const wSteps = every ? steps : folded;
   const answerText = problem.answer?.text ?? "";
   // part of the answer is often the finished picture (the flow after augmenting, the graph with its best point, the tree): the last step's picture goes under the answer
   const lastStep = steps[steps.length - 1];
-  const answerPicture: ReactNode = lastStep && !problem.mech?.scene && (problem.gx || problem.network || problem.flow || problem.cpa || problem.game || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0))
+  // an answer worked on a table from bare dots is two pictures: the marked-up table and the finished tree, a page each
+  const answerPair: PicturePart[] | null = lastStep && problem.vertexOnlyQuestion && problem.matrixByQuestion ? [
+    { key: "matrix", title: "Table", natural: true, node: <MatrixView network={netOf(problem)} step={lastStep} bare missing={config.matrixMissing} /> },
+    { key: "network", title: "Network", node: <div className="relative h-full w-full">{canvasOf(lastStep)}</div> },
+  ] : null;
+  const answerPicture: ReactNode = answerPair ? <div className="h-full px-3 pb-2 pt-3"><SwipePair fill parts={answerPair} /></div> : lastStep && !problem.mech?.scene && (problem.gx || problem.network || problem.flow || problem.cpa || problem.game || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0))
     ? (problem.gx ? <GxGraphOnly p={problem} step={lastStep} /> : shown(lastStep)) : null;
   const qs = config.questionStage;
   const stageFig = !!qs?.figure && (!qs.hasFigure || qs.hasFigure(problem)) && (!qs.figureInStudio || qs.figureInStudio(problem));   // the tool's own question picture (a table, a given graph)
@@ -312,7 +325,20 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const studioFig = studioFigRaw ? <WithExpand className="h-full">{studioFigRaw}</WithExpand> : null;   // a mechanics diagram: its own full screen button
   const studioExtra = qs?.studio?.extra?.(problem) ?? null;
   const showFigure = qs?.studio ? !!studioFig : stageFig || !qs?.figure || !!qs.blankCanvas?.(problem);   // else its canvas as it stands before any working (a graph's blank axes)
-  const figureNode: ReactNode = qs?.studio ? studioFig : stageFig && qs?.figure ? <WithExpand className={problem.lp || problem.sx || problem.game ? "max-lg:pt-9 lg:h-full" : "lg:h-full"}><div className={`${problem.game ? "" : "max-h-[50vh]"} overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center`} style={{ zoom: 0.8 }}>{qs.figure(problem)}</div></WithExpand> : canvasFigure;
+  // a network and the table that goes with its question: the laptop keeps the table under the words, the phone puts the two side by side in the picture's place
+  const byQuestion = !!problem.matrixByQuestion && matrixMode === "question";
+  const questionTable = byQuestion ? <MatrixView network={netOf(problem)} step={tableStep(undefined)} bare missing={config.matrixMissing} /> : null;
+  const networkPart: PicturePart = { key: "network", title: "Network", node: <div className="relative h-full w-full"><Figure problem={problem} shown={shown} step={undefined} height="100%" /></div> };
+  const tablePart: PicturePart = { key: "matrix", title: "Table", natural: true, node: questionTable };
+  const figureNode: ReactNode = byQuestion ? (
+    <>
+      <div className="lg:hidden">{/* a new question starts again at its first picture */}<SwipePair key={JSON.stringify(netOf(problem).edges)} parts={problem.vertexOnlyQuestion ? [tablePart, networkPart] : [networkPart, tablePart]} /></div>
+      {/* a question answered from the table alone: the table is what the room reads, so it has the whole picture area and the dots are a page along, as on a phone */}
+      <div className="hidden lg:block lg:h-full">{problem.vertexOnlyQuestion
+        ? <SwipePair fill key={JSON.stringify(netOf(problem).nodes)} parts={[tablePart, networkPart]} />
+        : canvasFigure}</div>
+    </>
+  ) : qs?.studio ? studioFig : stageFig && qs?.figure ? <WithExpand className={problem.lp || problem.sx || problem.game ? "max-lg:pt-9 lg:h-full" : "lg:h-full"}><div className={`${problem.game ? "" : "max-h-[50vh]"} overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center`} style={{ zoom: 0.8 }}>{qs.figure(problem)}</div></WithExpand> : canvasFigure;
 
   // ── header pieces (shared by the laptop and phone arrangements)
   // "Topics" goes back to the hub page the student came from (the chapter, on its Practise tab), never to a menu of this tool's topics
@@ -422,8 +448,10 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
           {/* enlarged ("the question large") is this same card stretched over the screen, so the two always look alike */}
           <section {...(projected ? { role: "dialog", "aria-label": "The question, large" } : {})} className={`rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 ${projected ? "fixed inset-x-3 bottom-[4.5rem] top-3 z-[60] flex flex-col overflow-auto lg:overflow-hidden" : "relative lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"}`}>
             <div className="lg:flex lg:min-h-0 lg:flex-1 lg:items-stretch lg:gap-6">
-              <div className="relative min-w-0 lg:order-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+              <div className="relative min-w-0 lg:order-2 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:overflow-y-auto">
                 <QuestionText centre={!showFigure} prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-xl xl:text-2xl"} compact={showFigure} flat />
+                {/* the table takes the room the words leave and shrinks into it, so this column never scrolls */}
+                {byQuestion && !problem.vertexOnlyQuestion && <div className="mt-3 hidden lg:block lg:min-h-0 lg:flex-1"><Scaled node={questionTable} natural max={1} /></div>}
                 {studioExtra && <div className="mt-4">{studioExtra}</div>}
               </div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
@@ -464,7 +492,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
         optionsAt={(i) => groups.filter((o, k) => groups.findIndex((g) => g.key === o.key) === k && offeredAt(o, i + 1, sub)).map((o) => levelOption(o, i + 1)).filter((o) => o.choices.length > 1)
           .map((o) => { const on = optionValue(o, undefined, i + 1, sub).split(","); return { title: o.label, info: o.info, items: o.choices.map((c) => ({ label: c.label, on: on.includes(c.value) })) }; })} />}
 
-      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} parts={partsOf} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)} onTop={workingOnTop && projected}
+      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} parts={partsOf} title="Working" prompt={problem.prompt} steps={wSteps} model={answerText ? answerText.split("\n") : null} onClose={() => setWorking(false)} onTop={workingOnTop && projected}
         onShowQuestion={workingOnTop && projected ? () => setWorking(false) : () => setProjected(true)}
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}
 
@@ -480,5 +508,5 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
 export const toHub = (backHref: string) => { if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) window.history.back(); else window.location.href = backHref; };
 
 export default function StudioSkill(props: Parameters<typeof StudioSkillPage>[0]) {
-  return <InStudio.Provider value><StudioSkillPage {...props} /></InStudio.Provider>;
+  return <InStudio.Provider value><NoRotate.Provider value={!!props.config.noRotate}><StudioSkillPage {...props} /></NoRotate.Provider></InStudio.Provider>;
 }

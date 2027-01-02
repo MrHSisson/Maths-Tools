@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
+import { ListCard } from "../decision/DecisionShell";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import { Prose } from "../decision/LpWorking";
 import StepContent, { PAGE, captionHead, tableauAt, withoutTableaus, type StepSize } from "./StepContent";
@@ -60,18 +61,19 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, parts
             const now = i === idx && !answer;
             const open = allOpen || now || opened[i];
             return (
-              <li key={i} ref={i === idx && !answer ? newest : undefined} className={`${allOpen ? `relative scroll-mt-12 border-l-2 pb-6 pl-5 ${now ? "border-indigo-400" : "border-slate-200"}` : "scroll-mt-2"} ${allOpen ? "" : `rounded-lg ${now ? "bg-indigo-50/70 ring-1 ring-indigo-200" : "bg-white ring-1 ring-slate-100"}`}`}>
+              <li key={i} ref={i === idx && !answer ? newest : undefined} className={`${allOpen ? `relative scroll-mt-12 border-l-2 pb-6 pl-5 ${now ? "border-transparent" : "border-slate-200"}` : "scroll-mt-2"} ${allOpen ? "" : `rounded-lg ${now ? "bg-indigo-50/70 ring-1 ring-indigo-200" : "bg-white ring-1 ring-slate-100"}`}`}>
                 {allOpen && <span aria-hidden className={`absolute -left-[11px] top-0 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ring-4 ring-white ${now ? "bg-indigo-600 text-white" : "bg-slate-200 text-slate-500"}`}>{i + 1}</span>}
                 <button disabled={now || allOpen} onClick={() => setOpened((o) => ({ ...o, [i]: !o[i] }))} className={`flex w-full items-start gap-2 text-left ${allOpen ? "cursor-default px-0.5 pb-1.5" : "px-2.5 py-1.5"}`}>
                   {!allOpen && <span className={`mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${now ? "bg-indigo-600 text-white" : "bg-slate-200 text-slate-500"}`}>{now ? i + 1 : <Check size={10} />}</span>}
                   <span style={allOpen ? { fontSize: PAGE.caption } : undefined} className={`min-w-0 flex-1 ${roomy ? "text-[16px]" : allOpen ? "" : "text-[13px]"} leading-snug ${now && !allOpen ? "font-medium text-slate-900" : allOpen ? "text-slate-600" : `text-slate-500 ${open ? "" : "truncate"}`}`}><Prose text={captionHead(st)} /></span>
                 </button>
-                {open && <div className={allOpen ? "" : st.sxView ? "px-2.5 pb-2" : "px-2.5 pb-2 pl-8"}><StepContent st={tab ? withoutTableaus(st) : st} size={size} fresh={now} /></div>}
+                {open && <div className={allOpen ? "" : st.sxView ? "px-2.5 pb-2" : "px-2.5 pb-2 pl-8"}><StepContent st={tab ? withoutTableaus(st) : st} size={size} fresh={now} />{now && st.list?.phoneInStep && st.list.items.length > 0 && <div className="mt-1.5"><ListCard list={st.list} compact /></div>}</div>}
               </li>
             );
           })}
           {answer && (
-            <li className={allOpen ? "border-l-2 border-indigo-400 pl-5 text-[17px] font-medium text-slate-900" : "rounded-lg bg-indigo-50/70 px-3 py-2 text-[15px] ring-1 ring-indigo-200"}>
+            <li data-closing-answer="" className={allOpen ? "relative pl-5 text-[17px] font-semibold text-slate-900" : "rounded-lg bg-green-50 px-3 py-2 text-[15px] font-semibold text-green-800 ring-1 ring-green-600/35"}>
+              {allOpen && <span aria-hidden className="absolute -left-[11px] top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-green-600 text-[10px] font-bold text-white ring-4 ring-white">A</span>}
               {answer.map((l, k) => <div key={k} style={{ whiteSpace: "pre-line" }}><InlineMath text={l} /></div>)}
             </li>
           )}

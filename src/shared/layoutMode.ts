@@ -115,6 +115,16 @@ const read = (): { mode: LayoutMode; portrait: boolean; short: boolean; narrowWi
   };
 };
 
+// A picture shown full screen holds the design it was opened in: turning a phone sideways makes it wider than the phone cut-off, and switching
+// to the laptop design underneath would close the picture. The mode follows the screen again as soon as the last one closes.
+let held: LayoutMode | null = null;
+let holds = 0;
+const HOLD_EVT = "mt-layout-hold";
+export function holdLayoutMode(): () => void {
+  if (holds++ === 0) held = read().mode;
+  return () => { if (--holds === 0) { held = null; window.dispatchEvent(new Event(HOLD_EVT)); } };
+}
+
 /** The live layout mode (follows resizing and rotating) and whether the window is portrait.
  *  `short` is the real window height (≤ 820px) and is never overridden. `narrow` is the stacked single-column layout
  *  (≤ 767px wide, or "View as" phone) used by the Computer Science shell. */
@@ -124,10 +134,11 @@ export function useLayoutMode(): { mode: LayoutMode; portrait: boolean; short: b
     const on = () => setState((prev) => { const next = read(); return prev.mode === next.mode && prev.portrait === next.portrait && prev.short === next.short && prev.narrowWidth === next.narrowWidth ? prev : next; });
     window.addEventListener("resize", on);
     window.addEventListener("orientationchange", on);
-    return () => { window.removeEventListener("resize", on); window.removeEventListener("orientationchange", on); };
+    window.addEventListener(HOLD_EVT, on);
+    return () => { window.removeEventListener("resize", on); window.removeEventListener("orientationchange", on); window.removeEventListener(HOLD_EVT, on); };
   }, []);
   const override = useViewOverride();
-  const mode = override ?? state.mode;
+  const mode = override ?? held ?? state.mode;
   const narrow = override ? override === "phone" : state.narrowWidth;
   return { mode, portrait: state.portrait, short: state.short, narrow, phone: mode === "phone", laptop: mode === "laptop" };
 }

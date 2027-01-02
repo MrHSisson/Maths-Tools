@@ -149,6 +149,9 @@ Ink gestures that start on controls pass through without dots, even beside recen
 ### Staged reveal
 **For:** letting the class attempt part of the task before the answer, such as plotting a number before the answer line appears. **How it works:** an extra button in the question box (for example "Show Plot") reveals the in-between picture; Show Answer still shows everything. **Where:** Rounding.
 
+### Studio tag
+**For:** seeing which tools have been updated and checked. **How it works:** once every sub-tool of a tool passes its audit, it opens in the Studio design for everyone, with no switch back to Classic, and shows a "Studio" tag on the hub pages and in the landing search. **Where:** `src/shared/studioLive.ts`.
+
 ## On the worksheet — how a sheet is built
 
 ### Calibrated worksheet (Smart Progressor)

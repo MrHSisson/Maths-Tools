@@ -121,6 +121,7 @@ export const routeInspectionProps: DecisionShellProps = {
       generate, solve,
       config: {
         pageTitle: "Route Inspection",
+        noRotate: true,
         purpose: "Find the shortest route that uses every edge of a network at least once (the Chinese postman problem).",
         instruction: "Question",
         levels: 3,

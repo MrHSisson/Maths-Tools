@@ -471,10 +471,10 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     };
   })();
 
-  const questionNet = problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem); // a table-only question draws just the vertices
+  const questionNet = problem.questionNetwork ?? (problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem)); // a table-only question draws just the vertices
   // a problem with no network draws only through its tool's own `renderCanvas`
   const shownCanvas = (st: SolveStep | undefined) =>
-    renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView drawingNetwork={st?.network ?? netOf(problem)} network={st?.network ?? (!st ? questionNet : netOf(problem))} step={st} background="#ffffff" /> : null;
+    renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView drawingNetwork={problem.drawnNetwork ?? st?.network ?? netOf(problem)} network={st?.network ?? (!st ? questionNet : netOf(problem))} step={st ?? (problem.questionStates && { caption: "", edgeStates: problem.questionStates })} background="#ffffff" /> : null;
   // `problem.caption` sits under the picture as the question is first shown (the working carries its own running figures)
   const shown = (st: SolveStep | undefined) => problem.caption && !st ? (
     <div className="absolute inset-0 flex flex-col">
@@ -695,7 +695,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   useEffect(() => { setStageOpen(false); }, [stepIdx, problem]);
   const cardPrompt = (size: string) => questionStage.paragraphsInCard
     ? <QuestionText prompt={problem.prompt} size={size} compact />
-    : <div className={`${size} font-semibold text-gray-900 leading-snug`}><InlineMath text={problem.prompt} /></div>;
+    : <div className={`${size} font-semibold text-gray-900 leading-snug`}><span className={problem.promptLines ? "whitespace-pre-line" : undefined}><InlineMath text={problem.prompt} /></span></div>;
   const questionBlock = (big: boolean) => {
     const folded = !atQuestion && (stageOn || !qOpen);
     return (
@@ -713,7 +713,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           <button type="button" onClick={() => (stageOn ? setStageOpen(true) : setQOpen(!qOpen))} title={stageOn ? "Show the question large" : qOpen ? "Fold the question" : "Show the whole question"} className={`w-full text-left flex items-start gap-2 ${stageOn ? "pr-9" : ""}`}>
             <div className="flex-1 min-w-0">
               <div className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-0.5">{config.instruction ?? "Question"}</div>
-              <div className={`${big ? (short ? "text-lg" : "text-xl") : "text-base"} font-semibold text-gray-900 leading-snug ${qOpen && !stageOn ? "" : "truncate"}`}><InlineMath text={problem.prompt} /></div>
+              <div className={`${big ? (short ? "text-lg" : "text-xl") : "text-base"} font-semibold text-gray-900 leading-snug ${qOpen && !stageOn ? "" : "truncate"}`}><span className={problem.promptLines ? "whitespace-pre-line" : undefined}><InlineMath text={problem.prompt} /></span></div>
             </div>
             {!stageOn && <ChevronDown size={18} className="mt-1 flex-shrink-0 text-slate-400" style={{ transition: "transform 0.2s", transform: qOpen ? "rotate(180deg)" : "rotate(0)" }} />}
           </button>
@@ -853,9 +853,9 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     // The table and the graph share the stage (a switch, automatic when a step builds the table).
     <div className={`flex flex-col gap-2.5 p-3 ${atQuestion ? "" : "h-full"}`}>
       {atQuestion
-        ? <div className="text-center font-semibold text-gray-900 leading-snug shrink-0 text-xl py-1"><InlineMath text={problem.prompt} /></div>
+        ? <div className="text-center font-semibold text-gray-900 leading-snug shrink-0 text-xl py-1"><span className={problem.promptLines ? "whitespace-pre-line" : undefined}><InlineMath text={problem.prompt} /></span></div>
         : <button type="button" onClick={() => setPromptOpen((o) => !o)} aria-expanded={promptOpen}
-            className={`text-center font-semibold text-gray-900 leading-snug shrink-0 text-sm ${promptOpen ? "" : "line-clamp-2"}`}><InlineMath text={problem.prompt} /></button>}
+            className={`text-center font-semibold text-gray-900 leading-snug shrink-0 text-sm ${promptOpen ? "" : "line-clamp-2"}`}><span className={problem.promptLines ? "whitespace-pre-line" : undefined}><InlineMath text={problem.prompt} /></span></button>}
       {showMatrix && (
         <div className="flex rounded-lg border border-gray-300 overflow-hidden self-center text-sm font-bold shrink-0">
           {(["graph", "table"] as const).map((t) => (

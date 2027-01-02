@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { useDevMode } from "../devMode";
+import { isStudioOnly } from "./studioLive";
 
 /**
  * "Design": the new look (the ToolShell restyle, the quiet page chrome) or the Classic one it replaces.
@@ -28,10 +29,11 @@ const useStoredDesign = (): Design => useSyncExternalStore(subscribe, getDesign,
 /** A live screen inside the audit page (/audit, Developing-tools mode): it always shows the New (Studio) design, which is what is audited. */
 export const inAuditFrame = (): boolean => typeof window !== "undefined" && !!window.frameElement?.hasAttribute("data-audit");
 
-/** The design in force. Everyone gets Classic (2026-12-31: the New design waits until each tool is audited); Developing-tools mode can switch
+/** The design in force. An audited tool (`studioLive.ts`) is always New. Everything else gets Classic until it is audited; Developing-tools mode can switch
  *  to New, on any screen, and the choice is kept on that device. */
 export const useDesign = (): Design => {
   const stored = useStoredDesign();
   const dev = useDevMode();
-  return inAuditFrame() ? "new" : dev ? stored : "classic";
+  const audited = typeof window !== "undefined" && isStudioOnly(window.location.pathname);
+  return inAuditFrame() || audited ? "new" : dev ? stored : "classic";
 };
