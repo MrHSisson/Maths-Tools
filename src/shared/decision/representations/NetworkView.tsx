@@ -12,6 +12,10 @@ import type { EdgeState, Network, NodeRole, SolveStep } from "../types";
 
 const NODE_R = 22;
 
+/** On paper every network is drawn at this many millimetres to a drawing unit, so a small network prints small and its dots, letters and
+ *  weights match every other sheet. The widest drawings (about 1030 units) come to 170mm. */
+const PRINT_MM_PER_UNIT = 0.165;
+
 // Edge appearance keyed by its state this beat.
 export const EDGE_STYLE: Record<EdgeState, { stroke: string; width: number; dash?: string; opacity: number }> = {
   idle: { stroke: "#94a3b8", width: 2.5, opacity: 1 },
@@ -47,6 +51,8 @@ interface NetworkViewProps {
   qIndex?: number;
   /** Background fill of the canvas. */
   background?: string;
+  /** Printing: size the picture from its drawing (see PRINT_MM_PER_UNIT) instead of filling whatever holds it. */
+  printScale?: boolean;
   /** Frame the picture in this box instead of fitting the vertices (the sandbox keeps the frame fixed while a vertex is dragged). */
   box?: Box;
   /** Called when a vertex is pressed (sandbox only — a question's picture has no handler, so nothing in it can be moved). */
@@ -70,7 +76,7 @@ function networkBox(network: Network): Box {
   return { x: Math.min(...xs) - pad, y: Math.min(...ys) - pad - 14, w: Math.max(...xs) - Math.min(...xs) + pad * 2, h: Math.max(...ys) - Math.min(...ys) + pad * 2 + 14 };
 }
 
-export default function NetworkView({ network, drawingNetwork, step, directed: oneWay = false, showWeights = true, qIndex, background = "#f8fafc", box, onNodeDown, onWeightClick }: NetworkViewProps) {
+export default function NetworkView({ network, drawingNetwork, step, directed: oneWay = false, showWeights = true, qIndex, background = "#f8fafc", printScale, box, onNodeDown, onWeightClick }: NetworkViewProps) {
   const directed = oneWay || !!network.directed;
   const nodeById = useMemo(() => {
     const m: Record<string, { id: string; x: number; y: number }> = {};
@@ -85,7 +91,9 @@ export default function NetworkView({ network, drawingNetwork, step, directed: o
   const stateOf = (edgeId: string): EdgeState => step?.edgeStates[edgeId] ?? "idle";
 
   return (
-    <div style={{ position: "relative", width: "100%", height: "100%", overflow: onNodeDown ? "visible" : "hidden", background }}>
+    <div style={{ position: "relative", overflow: onNodeDown ? "visible" : "hidden", background, ...(printScale
+      ? { width: `${(frame.w * PRINT_MM_PER_UNIT).toFixed(1)}mm`, height: `${(frame.h * PRINT_MM_PER_UNIT).toFixed(1)}mm`, maxWidth: "100%", margin: "0 auto" }
+      : { width: "100%", height: "100%" }) }}>
       <svg
         viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`}
         style={{ display: "block", width: "100%", height: "100%", overflow: onNodeDown ? "visible" : undefined }}
