@@ -23,7 +23,7 @@ import { fetchPublishedDeck } from "./published";
 import { useDevMode } from "../devMode";
 import { LAYOUTS, PLANNED } from "./layouts";
 import { FILL_LABELS, SlideCanvas, slideSteps } from "./SlideCanvas";
-import { loadDeck, syncFromCloud } from "./store";
+import { loadDeck, syncFromCloud, savedOnDevice } from "./store";
 import { CANVAS_H, CANVAS_W, FAMILY_STYLE, type DeckDef, type FillMode } from "./types";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -324,6 +324,9 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
         <Link to={backTo ?? "/deck-gallery"} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-slate-800"><ArrowLeft size={15} />{deck.title}</Link>
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500"><span className="h-2 w-2 rounded-full" style={{ background: family.colour }} />{family.label}</span>
         {badge && <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-semibold text-slate-600">{badge}</span>}
+        {onEdit && (savedOnDevice(deck.id)
+          ? <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500"><span className="h-2 w-2 rounded-full bg-green-600" />Saved on this device</span>
+          : <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700" title="This browser could not store the deck. Clear saved copies on the Decks page to make room."><span className="h-2 w-2 rounded-full bg-amber-500" />Not saved on this device</span>)}
         <div className="ml-auto flex max-w-full flex-wrap items-center gap-2">
           {boards.length > 0 && fillGroup}
           {deck.slides[index].els.some((e) => e.kind === "numberGrid") && <button className={iconBtn} onClick={() => printPrintable(hundredSquareSheet())} title="Print 1 to 100 grids, two to an A4 page"><Printer size={16} />Print grids</button>}

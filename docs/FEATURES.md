@@ -35,7 +35,7 @@ Deck grids and book activities reveal an individual answer with a 500 ms hold wi
 
 ### Decks on this device and the shared copy
 
-**For:** a Decks page that always opens quickly and never silently loses a deck. **How it works:** the Decks page lists every deck from a small shared summary (title, where it is filed, its first slide, how many slides); a deck is downloaded only when you open it, and the device keeps just the few decks you opened or saved most recently, never dropping one with changes that have not been sent. **Check for changes** refreshes the decks this device holds. If the device's storage is full it frees space from old saved versions first, and if a deck still cannot be kept it says **Storage full** and names the deck, instead of "Updated".
+**For:** a Decks page that always opens quickly and never silently loses a deck. **How it works:** the Decks page lists every deck from a small shared summary (title, where it is filed, its first slide, how many slides); a deck is downloaded only when you open it, and the device keeps just the few decks you opened or saved most recently, never dropping one with changes that have not been sent. **Check for changes** refreshes the decks this device holds. If the device's storage is full it frees space from old saved versions first, and if a deck still cannot be kept it says **Storage full** and names the deck, instead of "Updated". An open working copy says **Saved on this device** or **Not saved on this device**; a deck the browser cannot store still opens. Under the list, **Clear saved copies** frees the space the browser holds, keeping and naming any deck with changes that have not reached the shared copy.
 
 ### Content that needs a newer version of the site
 

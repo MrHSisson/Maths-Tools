@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { useDevMode } from '../devMode';
 import { usePhoneDevice } from '../shared/layoutMode';
-import { newDeckId, saveDeck, syncAllDecks } from '../decks/store';
+import { clearSavedDecks, deviceStorage, newDeckId, saveDeck, syncAllDecks } from '../decks/store';
 import { titleSlide } from '../decks/layouts';
 import { DeckLibrary } from './DeckLibrary';
 import FolderView from './FolderView';
@@ -33,6 +33,7 @@ export default function DecksTab() {
         if (next !== 'library') setView(next);
       }} />
       {library ? <DeckLibrary phone={phone} /> : <FolderView key={view} tree={view} canEdit mobile={phone} />}
+      <DeviceStorage />
     </>
   );
 }
@@ -78,6 +79,29 @@ function Toolbar() {
       <Link to="/worksheets" className={button}>Worksheets</Link>
       <Link to="/decks/library" className={button}>Slide library</Link>
       <button onClick={create} className="inline-flex items-center gap-1 rounded-xl bg-blue-900 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-800"><Plus size={16} />New deck</button>
+    </div>
+  );
+}
+
+/** What this browser has stored of the decks, and a way to clear it. Only copies that match the shared one go, so no unsent work is lost. */
+function DeviceStorage() {
+  const [held, setHeld] = useState(deviceStorage);
+  const [note, setNote] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const clear = async () => {
+    if (!window.confirm('Clear the decks saved in this browser? The shared copies stay, and each deck is saved again when you next open it. Earlier versions kept in this browser are removed.')) return;
+    setBusy(true);
+    const r = await clearSavedDecks();
+    setBusy(false);
+    setHeld(deviceStorage());
+    setNote(r === null ? 'Nothing cleared: could not reach the shared copy'
+      : `Cleared ${r.cleared} ${r.cleared === 1 ? 'deck' : 'decks'}${r.kept.length ? `. Kept, as not yet in the shared copy: ${r.kept.join(', ')}` : ''}`);
+  };
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-slate-500">
+      <span>Saved in this browser: {held.decks} {held.decks === 1 ? 'deck' : 'decks'}, {held.mb.toFixed(1)} MB of about 5 MB</span>
+      <button onClick={() => void clear()} disabled={busy || held.decks === 0} className="rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-700 shadow-card hover:bg-slate-50 disabled:opacity-60">{busy ? 'Clearing…' : 'Clear saved copies'}</button>
+      {note && <span role="status">{note}</span>}
     </div>
   );
 }
