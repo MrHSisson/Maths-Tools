@@ -11,13 +11,11 @@ A playbook records how we approach a recurring part of the project. Each active 
 
 Harry decides when a playbook changes stage. Add a playbook, task or routine only when Harry asks or approves a suggestion.
 
-Each Active playbook carries a **Next** line under Updated: the one thing to do when a session starts. Change it at the end of a session that moves the playbook. Ongoing playbooks keep their "add this when next touched" items as Actions on the card.
-
 ## Editing a card
 
 Keep the teacher-facing guidance short enough to scan on a phone. Give each shared rule one home. Link to it from other cards. Separate confirmed decisions from proposals. Further Maths proposals belong in `specs/ideas/`.
 
-Use a title, the Stage and Updated lines (and Next, if Active), then these headings in order.
+Use a title, the Stage and Updated lines, then these headings in order.
 
 - **Intention** gives the teacher a one-sentence reason to open the card.
 - **Decisions and rules** lists the agreed principles and constraints in plain language.

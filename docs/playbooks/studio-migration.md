@@ -1,7 +1,6 @@
 # Tool audit
 - **Stage:** active
 - **Updated:** 2027-01-02
-- **Next:** Finish Network fundamentals on /audit, then carry on through Decision Maths.
 
 ## Intention
 Check every Decision Maths and Further Mechanics tool on laptop and phone, moving it to Studio as it is passed.

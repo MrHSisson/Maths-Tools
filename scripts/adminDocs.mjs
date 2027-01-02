@@ -76,7 +76,7 @@ function readPlaybooks() {
     const firstSection = lines.findIndex(l => l.startsWith("## "));
     return {
       id: f.replace(/\.md$/, ""), title: lines[0].replace(/^# /, "").trim(),
-      stage: head("Stage").toLowerCase(), next: head("Next"), status: head("Status"), measure: head("Measure"), updated: head("Updated"),
+      stage: head("Stage").toLowerCase(), status: head("Status"), measure: head("Measure"), updated: head("Updated"),
       // Preserve step boundaries for the numbered workflow on each card.
       sections: sections(lines.slice(firstSection).map(line => line.replace(/^\d+\. /, "- ")), ["## "]),
     };

@@ -208,7 +208,7 @@ function MapNode({ node, index, select, expandedIds, toggle, area = false, showS
   </li>;
 }
 
-interface PlaybookDoc { id: string; title: string; stage?: string; next?: string; updated: string; sections: Section[] }
+interface PlaybookDoc { id: string; title: string; stage?: string; updated: string; sections: Section[] }
 const playbookDocs = [...docs.playbooks as unknown as PlaybookDoc[]].sort((a, b) => a.title.localeCompare(b.title));
 
 const playbookStages = [
@@ -259,7 +259,6 @@ function Playbooks({ index, select, expandedIds, toggle }: { expandedIds: Readon
           <span className="min-w-0 flex-1 py-1.5">
             <span className={`block break-words text-sm ${part ? "font-medium" : "font-semibold"}`}>{book.title}</span>
             {summary && <span className="mt-0.5 line-clamp-2 block text-xs font-normal text-slate-600">{summary}</span>}
-            {book.stage === "active" && book.next && <span className="mt-1 block text-xs font-semibold text-slate-900">Next: {book.next}</span>}
           </span>
           <span className="mt-2 flex shrink-0 flex-col items-end gap-1">
             {open > 0 && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{open} open</span>}
@@ -291,10 +290,7 @@ function Playbooks({ index, select, expandedIds, toggle }: { expandedIds: Readon
 /** A playbook's own words (intention, decisions and rules, routines), read from docs/playbooks. "For agents" is folded away. */
 function PlaybookIntro({ book }: { book: PlaybookDoc }) {
   const section = book.sections.find(item => /^intention/i.test(item.title));
-  return <>
-    {section && <p className="mt-2 text-base leading-relaxed text-slate-900">{section.blocks.map(block => block.t === "p" ? block.s.replace(/[`*]/g, "") : "").join(" ")}</p>}
-    {book.stage === "active" && book.next && <p className="mt-2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900">Next: {book.next}</p>}
-  </>;
+  return section ? <p className="mt-2 text-base leading-relaxed text-slate-900">{section.blocks.map(block => block.t === "p" ? block.s.replace(/[`*]/g, "") : "").join(" ")}</p> : null;
 }
 
 function PlaybookBody({ book }: { book: PlaybookDoc }) {
