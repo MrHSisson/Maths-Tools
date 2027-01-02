@@ -12,6 +12,8 @@ const CLOUD_GAP = 212;
 const CSS = `
 .op-sheet{position:relative;width:${SHEET_W}px;height:${SHEET_H}px;overflow:hidden;background:#fff;color:#1f2328;font-family:Nunito,sans-serif;text-align:left}
 .op-sheet svg.op-art{position:absolute;inset:0}
+.op-sheet[data-ready="false"]>svg,.op-sheet[data-ready="false"]>section{visibility:hidden}
+.op-sheet .op-wait{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;text-indent:0;color:#64748b}
 .op-sheet section{position:absolute;padding:10px 14px}
 .op-sheet h2{display:table;font-size:21px;font-weight:700;line-height:1.05;margin:0 0 6px;border-bottom:3px solid #d5d9e0;padding-bottom:1px;border-radius:2px}
 .op-sheet h3{font-size:1em;font-weight:700;margin:.55em 0 .1em}
@@ -183,6 +185,8 @@ export default function OnePageSheet({ topic }: { topic: Topic }) {
   return (
     <div ref={ref} className="op-sheet" data-ready={art ? "true" : "false"}>
       <style>{CSS}</style>
+      {/* the areas are measured where they land before they are placed, so they stay hidden until the layout is done */}
+      {!art && <p className="op-wait">Laying out the page…</p>}
       {ready && <>
         <svg className="op-art" width={SHEET_W} height={SHEET_H} aria-hidden>
           <path d={art?.lines ?? ""} fill="none" stroke="#6b7280" strokeWidth={1.2} strokeLinecap="round" />
