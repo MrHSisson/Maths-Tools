@@ -1,9 +1,10 @@
-// A topic at a glance: nine areas round the topic's name, as on the printed sheet. An area with a worked
-// page opens it; the one-page button shows the sheet to print or save.
+// A topic at a glance: nine areas round the topic's name, as on the printed sheet. Each opens its worked
+// page; the one-page button shows the sheet to print or save.
 import { Suspense, lazy, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLayoutMode } from "../../layoutMode";
 import type { Topic } from "./types";
+import { WORKED } from "./worked";
 import OnePageSheet, { SHEET_H, SHEET_W, cloud } from "./OnePageSheet";
 
 const card = "rounded-2xl border border-slate-300 bg-white shadow-card";
@@ -15,10 +16,7 @@ const PLACE = [
   "col-span-3", "col-span-3", "col-span-3", "col-span-3",
 ];
 
-const RouteInspectionPage = lazy(() => import("./RouteInspectionPage"));
-
-/** area id → its worked page */
-const PAGES: Record<string, typeof RouteInspectionPage> = { "route-inspection": RouteInspectionPage };
+const WorkedPage = lazy(() => import("./WorkedPage"));
 
 // printing shows the sheet alone, filling one A4 landscape page
 const PRINT_CSS = `
@@ -65,11 +63,11 @@ export default function TopicOverview({ topic }: { topic: Topic }) {
   const { phone } = useLayoutMode();
   const [open, setOpen] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
-  const Page = open ? PAGES[open] : undefined;
+  const area = topic.areas.find(a => a.id === open);
 
-  if (Page) return (
+  if (area) return (
     <Suspense fallback={<p className="mt-5 text-slate-500">Loading…</p>}>
-      <Page phone={phone} onBack={() => setOpen(null)} />
+      <WorkedPage title={area.title} topic={topic.title} cases={WORKED[area.id]} phone={phone} onBack={() => setOpen(null)} />
     </Suspense>
   );
 
@@ -80,21 +78,14 @@ export default function TopicOverview({ topic }: { topic: Topic }) {
         <button onClick={() => setSheet(true)} className={pill}>One-page PDF</button>
       </div>
       <div className={`mt-3 ${phone ? "flex flex-col gap-2" : "grid grid-cols-12 gap-3.5"}`}>
-        {topic.areas.map((a, i) => {
-          const built = !!PAGES[a.id];
-          const body = (
-            <>
-              <span className={`block font-semibold leading-tight text-slate-900 ${phone ? "text-[17px]" : "text-xl"}`}>{a.title}</span>
-              <span className="mt-1 block text-sm leading-snug text-slate-500">{a.subtitle}</span>
-              {!phone && <ul className="mt-3 border-t border-slate-200 pt-2 text-[15px] leading-relaxed text-slate-800">{a.points.map(p => <li key={p}>{p}</li>)}</ul>}
-              <span className={`block text-xs font-semibold ${phone ? "mt-1.5" : "mt-auto pt-2"} ${built ? "text-indigo-700" : "text-slate-400"}`}>{built ? "Worked example →" : "Worked page not written yet"}</span>
-            </>
-          );
-          const shape = `${card} flex flex-col text-left ${phone ? "px-4 py-3" : `p-5 ${PLACE[i]}`}`;
-          return built
-            ? <button key={a.id} onClick={() => setOpen(a.id)} className={`${shape} border-slate-500 hover:shadow-lift`}>{body}</button>
-            : <div key={a.id} className={shape}>{body}</div>;
-        })}
+        {topic.areas.map((a, i) => (
+          <button key={a.id} onClick={() => { setOpen(a.id); window.scrollTo(0, 0); }}
+            className={`${card} flex flex-col text-left hover:border-slate-500 hover:shadow-lift ${phone ? "px-4 py-3" : `p-5 ${PLACE[i]}`}`}>
+            <span className={`block font-semibold leading-tight text-slate-900 ${phone ? "text-[17px]" : "text-xl"}`}>{a.title}</span>
+            <span className="mt-1 block text-sm leading-snug text-slate-500">{a.subtitle}</span>
+            {!phone && <ul className="mt-3 border-t border-slate-200 pt-2 text-[15px] leading-relaxed text-slate-800">{a.points.map(p => <li key={p}>{p}</li>)}</ul>}
+          </button>
+        ))}
         {!phone && <div className="col-span-4 col-start-5 row-start-2 grid place-items-center">
           <svg viewBox="0 0 320 170" className="w-full max-w-[340px]" role="img" aria-label={topic.title}>
             <path d={cloud(160, 85, 135, 62)} fill="#fff" stroke="#0f172a" strokeWidth={2.5} strokeLinejoin="round" />
