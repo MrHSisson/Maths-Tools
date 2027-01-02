@@ -41,6 +41,6 @@ Studio and printing are columns you can filter by inside Tool audit, not lenses 
 2. Add the Revision and Problems lenses.
 3. Retire the hand-kept Studio table and device ticks once the lenses show the same thing. Keep the old ticks until Harry has compared them.
 
-## Open
+## Decided
 
-- Active playbooks would then be the subject you are working on (Decision Maths), with its Next line. Tool audit and Topic pages would become the how-to inside their lenses, not top-level cards.
+- Tool audit and Topic pages sit inside A-Level Further Maths, which is the Active playbook (done, 2 January 2027). The lenses themselves are not built.

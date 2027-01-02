@@ -1,6 +1,7 @@
 # A-Level Further Maths
-- **Stage:** ongoing
-- **Updated:** 2026-12-20
+- **Stage:** active
+- **Updated:** 2027-01-02
+- **Next:** Decision Maths on /audit: finish Network fundamentals, then check the Networks topic page.
 
 ## Intention
 Keep practice, exam questions and revision materials faithful to the AQA specification and traceable to the original sources.

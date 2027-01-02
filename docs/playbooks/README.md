@@ -4,8 +4,8 @@ A playbook records how we approach a recurring part of the project. Each active 
 
 ## Current playbooks
 
-- **Active** · what sessions are for now, three at most: Tool audit (`studio-migration`), Topic pages.
-- **Ongoing** · built and in use, topped up when next touched: Knowledge Base (eight shared procedures), A-Level Further Maths (Decision Maths and Further Mechanics), A-Level Maths, Depth, Lesson decks, Representations, Saved questions and printing, Smart Progressor, Workbench, Worked solutions and techniques.
+- **Active** · what sessions are for now, three at most: A-Level Further Maths, which holds Decision Maths, Further Mechanics, Tool audit (`studio-migration`) and Topic pages.
+- **Ongoing** · built and in use, topped up when next touched: Knowledge Base (eight shared procedures), A-Level Maths, Depth, Lesson decks, Representations, Saved questions and printing, Smart Progressor, Workbench, Worked solutions and techniques.
 - **Established** · finished: Building a tool, Question options, Viewports.
 - **Conceptual** · approved topics not yet started. Empty stages are hidden.
 

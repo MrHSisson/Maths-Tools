@@ -625,7 +625,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<TaskFilter>("all");
   const [scope, setScope] = useState<"tasks" | "playbooks">("tasks");
-  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set(["stage:active"]));
+  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set(["stage:active", "playbook:a-level-further-maths"]));
   const needle = query.trim().toLowerCase();
   const matches = (node: PlanNode): boolean => {
     const parent = node.parent ? index.byId.get(node.parent)?.title : undefined;
@@ -738,7 +738,7 @@ function Checklist({ children, plan, save, index, context, showList = false }: {
   children: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex;
   context?: ReadonlyMap<string, PlanNode>; showList?: boolean;
 }) {
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set(["stage:active"]));
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set(["stage:active", "playbook:a-level-further-maths"]));
   const [menu, setMenu] = useState<string>();
   const [menuPos, setMenuPos] = useState<{ top?: number; bottom?: number; right: number }>({ right: 8 });
   const [mode, setMode] = useState<TaskMode>();
@@ -1202,7 +1202,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   const scroller = useRef<HTMLDivElement>(null);
   const positions = useRef(new Map<string, number>());
   const viewKey = `${pageKey}:${tree}:${selectedId ?? "overview"}`;
-  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set(["stage:active"]));
+  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set(["stage:active", "playbook:a-level-further-maths"]));
   const [fsView, setFsView] = useState<FsView>("site");
   const wasFullscreen = useRef(false);
 

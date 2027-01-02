@@ -88,7 +88,7 @@ export const furtherHubs = ["decision-overview", "further-mechanics"];
 export const matrixHubs: Record<string, string[]> = { ...Object.fromEntries(regularHubs.map(id => [id, [id]])), "further-discrete": ["decision-overview"], "further-mechanics": ["further-mechanics"] };
 /** A playbook that is a part of another: the Playbooks list shows it under its parent. */
 export const knowledgeParts = ["principles", "sources", "extraction", "abstraction", "verification", "handoff", "reading", "maintenance"].map(id => "knowledge-" + id);
-export const playbookParents: Record<string, string> = { ...Object.fromEntries(regularHubs.map(id => [id, "a-level-maths"])), ...Object.fromEntries(knowledgeParts.map(id => [id, "knowledge-base"])), "further-discrete": "a-level-further-maths", "further-mechanics": "a-level-further-maths" };
+export const playbookParents: Record<string, string> = { ...Object.fromEntries(regularHubs.map(id => [id, "a-level-maths"])), ...Object.fromEntries(knowledgeParts.map(id => [id, "knowledge-base"])), "further-discrete": "a-level-further-maths", "further-mechanics": "a-level-further-maths", "studio-migration": "a-level-further-maths", "topic-pages": "a-level-further-maths" };
 /** Playbooks folded into another; their cards and everything on them move to it (once). */
 const retiredPlaybooks: Record<string, string> = { "exam-style-questions": "a-level-further-maths", "student-revision": "a-level-further-maths" };
 

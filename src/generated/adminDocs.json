@@ -1180,11 +1180,11 @@
   {
    "id": "a-level-further-maths",
    "title": "A-Level Further Maths",
-   "stage": "ongoing",
-   "next": "",
+   "stage": "active",
+   "next": "Decision Maths on /audit: finish Network fundamentals, then check the Networks topic page.",
    "status": "",
    "measure": "",
-   "updated": "2026-12-20",
+   "updated": "2027-01-02",
    "sections": [
     {
      "title": "Intention",
