@@ -375,6 +375,8 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
           const [code, ...name] = row.chapter.split(" · ");
           const flags = row.cells.map(cell => !!index.byId.get(cell.id)?.done);
           flags.splice(READ_COLUMNS, 0, ...topicLayers(code).map(cell => cell.on));
+          const part = row.cells.map(cell => !!index.byId.get(cell.id)?.partial);
+          part.splice(READ_COLUMNS, 0, ...topicLayers(code).map(() => false));
           return <tr key={row.id} className="border-t border-slate-200 hover:bg-slate-50">
             <th scope="row" className="py-0 pr-1 text-left font-normal">
               <button type="button" title={row.chapter} className="flex min-h-11 w-full flex-col items-start justify-center py-1 text-left [@container(min-width:400px)]:flex-row [@container(min-width:400px)]:items-center [@container(min-width:400px)]:justify-start [@container(min-width:400px)]:gap-1.5" onClick={() => select(row.id)}>
@@ -384,14 +386,14 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
             </th>
             {columns.map((column, i) => <td key={column.key} className={`p-0 text-center ${edge(i)}`}>
               <button type="button" tabIndex={-1} className="grid h-11 w-full place-items-center" onClick={() => select(row.id)}>
-                <Dot on={flags[i]} label={column.title} />
+                <Dot on={flags[i]} partial={part[i]} label={column.title} />
               </button>
             </td>)}
           </tr>;
         })}
       </tbody>)}
     </table>
-    <p className="pt-2 text-xs text-slate-500">Green means recorded. Extraction shows a first pass. Ideas are optional. Tap a chapter for records or to edit Read and Built.</p>
+    <p className="pt-2 text-xs text-slate-500">Green means recorded, amber partly. Extraction shows a first pass. Ideas are optional. Tap a chapter for records or to edit Read and Built.</p>
   </Collapsible>;
 }
 
@@ -438,10 +440,10 @@ function CardDots({ id, dots, plan, index, save }: { id: string; dots: ReturnTyp
     <ul className={`grid gap-1 ${label === "Read" ? "grid-cols-2 border-b border-slate-200" : label === "Devices" ? "grid-cols-2" : "grid-cols-4"}`} aria-label={label}>{items.map(cell => {
       const node = index.byId.get(cell.id);
       return node && <li key={cell.id}>
-        <button type="button" role="checkbox" aria-checked={node.done} title={node.overview || cell.title}
+        <button type="button" role="checkbox" aria-checked={node.done ? true : node.partial ? "mixed" : false} title={node.overview || cell.title}
           className="flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-lg hover:bg-slate-50"
-          onClick={() => void save(updateNode(plan, node.id, { done: !node.done }))}>
-          <Dot on={node.done} label={cell.title} />
+          onClick={() => void save(updateNode(plan, node.id, node.done ? { done: false, partial: false } : node.partial ? { done: true, partial: false } : { partial: true }))}>
+          <Dot on={node.done} partial={node.partial} label={cell.title} />
           <span className={`text-[11px] font-medium leading-tight ${node.done ? "text-slate-900" : "text-slate-500"}`}>{cell.short}</span>
         </button>
       </li>;
@@ -453,7 +455,7 @@ function CardDots({ id, dots, plan, index, save }: { id: string; dots: ReturnTyp
       <FurtherMathsProgress id={id} />
       {group("Built", cells.slice(READ_COLUMNS))}
     </> : group(dots.title, cells)}
-    <p className="pt-1 text-xs text-slate-500">{dots.note}</p>
+    <p className="pt-1 text-xs text-slate-500">{dots.note} Tap again to go from amber (partly) to green, then to clear.</p>
   </Collapsible>;
 }
 

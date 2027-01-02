@@ -629,6 +629,16 @@
    ]
   },
   {
+   "title": "Partly done (amber dot)",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "A progress dot on a chapter or tool card has three states: empty, **amber** (started, not complete) and green. Tap to move round them. Amber does not count as done."
+    }
+   ]
+  },
+  {
    "title": "Audit page (prototype)",
    "level": 3,
    "blocks": [

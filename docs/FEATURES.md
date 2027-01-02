@@ -63,6 +63,9 @@ For seeing what a visitor sees without logging out. Logged in, the landing page 
 ### Bigger screen preview
 For checking the site's phone, laptop and tablet layouts from a phone (logged in: the landing menu, or `/preview`). The **Phone** / **Laptop** button switches the same page between the two. The page is shown at the chosen screen size and shrunk to fit, and Flag saves a note as a Fix on that tool's card in the Project dashboard.
 
+### Partly done (amber dot)
+A progress dot on a chapter or tool card has three states: empty, **amber** (started, not complete) and green. Tap to move round them. Amber does not count as done.
+
 ### Audit page (prototype)
 For checking Decision and Mechanics tools and topic pages (Developing-tools mode, `/audit`, or **Audit tools** on the Project dashboard). It shows one sub-tool at a time, running live on a laptop and a phone screen. Accuracy, variation and coverage are checked beforehand and listed; you make three calls (looks right on laptop and phone, diagrams clear, prints well), add a note or flag a question, then go to the next. Each sub-tool is to check, to fix or done. A topic overview (At a Glance) is listed under **Topic page**: each area and the one-page sheet, with **Maths and wording right** as one of the three calls. Marks are shared by all your devices; on a phone you pick the tool, then the sub-tool, from menus, and the tool then fills the screen with your calls behind **Check**.
 

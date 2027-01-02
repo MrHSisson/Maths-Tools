@@ -44,3 +44,4 @@ Studio and printing are columns you can filter by inside Tool audit, not lenses 
 ## Decided
 
 - Tool audit and Topic pages sit inside A-Level Further Maths, which is the Active playbook (done, 2 January 2027). The lenses themselves are not built.
+- Indicators have three states: empty, amber (partial) and green. Missing exam chains and skills show as amber, not as to-dos.

@@ -3,7 +3,8 @@ import { X } from "lucide-react";
 import type { Availability } from "./facts";
 
 /** A filled dot = has it; a hollow one = does not. Shape as well as colour, so it reads without colour. */
-export function Dot({ on, label }: { on: boolean; label: string }) {
+export function Dot({ on, partial, label }: { on: boolean; partial?: boolean; label: string }) {
+  if (!on && partial) return <span role="img" aria-label={`Partly has ${label}`} className="inline-block h-3 w-3 rounded-full bg-amber-400" />;
   return on
     ? <span role="img" aria-label={`Has ${label}`} className="inline-block h-3 w-3 rounded-full bg-emerald-500" />
     : <span role="img" aria-label={`No ${label}`} className="inline-block h-3 w-3 rounded-full border-2 border-slate-300" />;

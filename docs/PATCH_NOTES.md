@@ -66,6 +66,13 @@ Further Mechanics › Momentum and Collisions › At a Glance is now a topic ove
 Agent: Claude Code
 Notes: Branch claude/vigilant-ride-hl5bzz. The worked page is now shared; each topic supplies its content (MB.ts), worked steps and picture. Adds a sphere body and buildCollision to the mechanics diagrams.
 
+## 2027-01-02 — Amber for partly done
+
+Progress dots in the Project dashboard can now be amber for something that is started but not complete.
+
+Agent: Claude Code
+Notes: Branch claude/vigilant-ride-hl5bzz.
+
 ## 2027-01-01 — Statistics decisions recorded
 
 Harry's answers are now in the sampling and data presentation records and the A-level runbook: exam year 2027; GCSE ends where the national curriculum ends, with recap at AS fine; divide by n for a population and n − 1 for a sample; "more than" and "at least" 1.5 × IQR mean the same; r is introduced at AS, where students only interpret its value. Quartiles are medians of the halves for a list, and read at n/4, n/2, 3n/4 for grouped data.

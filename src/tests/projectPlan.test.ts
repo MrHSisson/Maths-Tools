@@ -377,3 +377,9 @@ describe("GCSE target tools (provisional cards)", () => {
     expect(seeded.nodes.filter(node => node.parent === "playbook:gcse-target-tools")).toHaveLength(0);
   });
 });
+
+it("keeps a partly done dot, and refuses anything but true or false for it", () => {
+  const node = { ...makeNode("a", null, "A", "task"), partial: true };
+  expect(isProjectPlan({ revision: 0, nodes: [node] })).toBe(true);
+  expect(isProjectPlan({ revision: 0, nodes: [{ ...node, partial: "yes" }] })).toBe(false);
+});

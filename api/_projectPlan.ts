@@ -20,6 +20,8 @@ export interface PlanNode {
   title: string;
   overview: string;
   done: boolean;
+  /** a progress dot that is started but not complete (amber); never true together with done */
+  partial?: boolean;
   pinned: boolean;
   needs: string[];
   /** Extra display locations only. Ownership, totals and deletion follow parent. */
@@ -114,6 +116,7 @@ function isNode(value: unknown): value is PlanNode {
     && (node.list === undefined || (node.kind === "task" && taskLists.includes(node.list)))
     && (node.waitingOn === undefined || (node.kind === "task" && node.waitingOn === "harry"))
     && isText(node.overview, 500) && typeof node.done === "boolean" && typeof node.pinned === "boolean"
+    && (node.partial === undefined || typeof node.partial === "boolean")
     && (node.sharedIn === undefined || (Array.isArray(node.sharedIn)
       && node.sharedIn.every(id => isText(id, 100, true) && id !== node.id && id !== node.parent)
       && new Set(node.sharedIn).size === node.sharedIn.length))
