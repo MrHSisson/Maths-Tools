@@ -6,7 +6,7 @@ Kruskal, Prim and Prim on a table now have two levels. Level 1 teaches the algor
 
 On the Studio design the table now sits under the question, switching between table and network steps happens only on a phone, the colour key appears only in the working, and questions and worked answers can be printed. Printed networks are all drawn at one scale, so a small network prints small instead of being stretched to fill the space.
 
-Prim on a table is now worked from bare dots: only the chosen edges are drawn. The table is marked as on an exam paper (numbered columns, lines through used rows, ringed entries), and on a laptop it takes the large picture area of the question.
+Prim on a table is now worked from bare dots: only the chosen edges are drawn. The table is marked as on an exam paper (numbered columns, lines through used rows, ringed entries), and on a laptop it has the whole picture area of the question, with the dots on a second page as on a phone.
 
 Agent: Claude Code
 Notes: Generator in src/tools/Decision/MinimumSpanningTree.tsx; new DecisionProblem field maximum (the validator checks it). The level-by-level and exam-setting options and the two-minimum-trees exchange were removed.

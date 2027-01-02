@@ -43,17 +43,17 @@ export function SmallPicture({ part, onSwap, className }: { part: PicturePart; o
 }
 
 /** a phone's two pictures of one thing, side by side: swipe between them, or tap a name */
-export function SwipePair({ parts }: { parts: PicturePart[] }) {
+export function SwipePair({ parts, fill = false }: { parts: PicturePart[]; /** fill the box it is given (the laptop question), rather than a phone's square */ fill?: boolean }) {
   const strip = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(0);
   const go = (i: number) => strip.current?.scrollTo({ left: i * strip.current.clientWidth, behavior: "smooth" });
   return (
-    <div>
+    <div className={fill ? "flex h-full flex-col" : undefined}>
       <div className="mb-2 flex justify-center gap-1">
         {parts.map((p, i) => <button key={p.key} onClick={() => go(i)} aria-pressed={at === i} className={`rounded-full px-4 py-1 text-sm font-semibold ${at === i ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-600"}`}>{p.title}</button>)}
       </div>
-      <div ref={strip} onScroll={(e) => { const el = e.currentTarget; setAt(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); }} className="flex h-[min(88vw,420px)] snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
-        {parts.map((p) => <div key={p.key} className="h-full w-full shrink-0 snap-center">{p.natural ? <Scaled node={p.node} natural max={1.15} /> : p.node}</div>)}
+      <div ref={strip} onScroll={(e) => { const el = e.currentTarget; setAt(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); }} className={`flex ${fill ? "min-h-0 flex-1" : "h-[min(88vw,420px)]"} snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]`}>
+        {parts.map((p) => <div key={p.key} className="h-full w-full shrink-0 snap-center">{p.natural ? <Scaled node={p.node} natural max={fill ? 2.4 : 1.15} /> : p.node}</div>)}
       </div>
     </div>
   );
