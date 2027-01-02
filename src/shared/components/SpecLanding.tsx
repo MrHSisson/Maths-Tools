@@ -58,6 +58,8 @@ interface SpecTool { name: string; path: string; live: boolean; revision?: boole
 
 export interface SpecChapter {
   glance?: React.ReactNode;
+  /** the Terms & Takeaways tab: where a chapter has one, it takes the Flashcards tab's place */
+  terms?: React.ReactNode;
   id: string;
   name: string;
   /** one short line on what the chapter is about, shown on its card */
@@ -243,10 +245,11 @@ const SECTIONS: { key: SectionKey; label: string; short: string; hint: string }[
   { key: "exam", label: "Exam Questions", short: "Exam", hint: "Exam-style questions" },
 ];
 
-function SectionTabs({ current, has, onPick }: { current: SectionKey; has: Record<SectionKey, boolean>; onPick: (k: SectionKey) => void }) {
+function SectionTabs({ current, has, onPick, terms }: { current: SectionKey; has: Record<SectionKey, boolean>; onPick: (k: SectionKey) => void; terms: boolean }) {
   return (
     <div role="tablist" aria-label="Sections of this chapter" className="mt-5 flex border-b border-slate-300 sm:gap-1">   {/* never scrolls: the four tabs share the width evenly on every screen (the last label is shortened on a phone) */}
-      {SECTIONS.map(s => {
+      {SECTIONS.map(x => {
+        const s = terms && x.key === "flashcards" ? { ...x, label: "Terms & Takeaways", short: "Terms", hint: "Words and what they tell you" } : x;
         const on = has[s.key], sel = s.key === current && on;
         return (
           <button key={s.key} role="tab" aria-selected={sel} aria-disabled={!on} disabled={!on} onClick={() => onPick(s.key)}
@@ -378,16 +381,18 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           const examNew = planning && !!chapter.examPlan;
           const hasLegacy = planning && chapter.statements.some(x => x.legacy.length > 0 || x.note);
           const hasBanks = planning && SHOW_OLDER_PAPERS && chapter.resources.length > 0;
-          const has: Record<SectionKey, boolean> = { glance: !!chapter.glance, practise: practiseCards.length > 0 || uncovered.length > 0, flashcards: revisionCards.length > 0, exam: examShown || examNew || hasLegacy || hasBanks };
-          const current: SectionKey = showGlance ? "glance" : section && has[section] ? section : (["practise", "flashcards", "exam"] as const).find(k => has[k]) ?? "practise";
+          const has: Record<SectionKey, boolean> = { glance: !!chapter.glance, practise: practiseCards.length > 0 || uncovered.length > 0, flashcards: revisionCards.length > 0 || !!chapter.terms, exam: examShown || examNew || hasLegacy || hasBanks };
+          const linked = section === null && new URLSearchParams(window.location.search).get("section") === "terms" && chapter.terms ? "flashcards" : section;
+          const current: SectionKey = showGlance ? "glance" : linked && has[linked] ? linked : (["practise", "flashcards", "exam"] as const).find(k => has[k]) ?? "practise";
           return (
             <div>
               <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{titleCase(chapter.name)}</h1>
 
-              <SectionTabs current={current} has={has} onPick={setSection} />
+              <SectionTabs current={current} has={has} onPick={setSection} terms={!!chapter.terms} />
 
               {current === "glance" && chapter.glance}
               <div className="mt-5 flex flex-col gap-4 pb-6">
+                {current === "flashcards" && chapter.terms}
                 {(current === "practise" ? practiseCards : current === "flashcards" ? revisionCards : []).map(t => (
                   <section key={t.name} className={`${card} overflow-hidden`}>
                     <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-4 border-indigo-600 bg-indigo-50/60 px-4 pb-3 pt-3 sm:px-5">

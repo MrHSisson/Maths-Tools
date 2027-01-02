@@ -4,7 +4,7 @@ import { useLayoutMode, usePhoneDevice } from "../shared/layoutMode";
 import type { AuditEntry as Entry } from "../../api/_audit";
 import { useAuditStore } from "./useAuditStore";
 import { ALL_TOOLS } from "../registry";
-import { PARTS, rowSrc, subToolsOf, toolRows, type Row } from "./menu";
+import { PARTS, rowSrc, subToolsOf, TOPIC_ROWS, toolRows, type Row } from "./menu";
 import { KNOWLEDGE } from "./knowledge";
 import { FINDINGS } from "./findings";
 
@@ -13,6 +13,17 @@ import { FINDINGS } from "./findings";
 
 // The teacher's three calls. Accuracy, variation and coverage are checked beforehand (findings.ts).
 const CHECKS = ["Looks right on laptop and phone", "Diagrams are clear", "Prints well"];
+// A topic page is also written content, so its words and maths are one of the calls. Its worked pages are not printed; its sheet has no diagrams.
+const checksFor = (key: string) => (!key.startsWith("topic-") ? CHECKS : /\/(terms|takeaways)$/.test(key) ? [CHECKS[0], "Maths and wording right"]
+  : [CHECKS[0], key.endsWith("/sheet") ? CHECKS[2] : CHECKS[1], "Maths and wording right"]);
+const TOPIC_TOOLS = [...new Set(TOPIC_ROWS.map((r) => r.tool))];
+const topicRows = Object.fromEntries(TOPIC_TOOLS.map((t) => [t, TOPIC_ROWS.filter((r) => r.tool === t)]));
+const toolName = (id: string) => (TOPIC_TOOLS.includes(id) ? "Topic" : ALL_TOOLS.find((t) => t.id === id)!.name);
+const toolsOf = (partId: string) => [...TOPIC_TOOLS.filter((t) => t === `topic-${partId.toLowerCase()}`), ...PARTS.find((p) => p.id === partId)!.tools];
+const partOf = (toolId: string) => PARTS.find((p) => toolsOf(p.id).includes(toolId))?.id;
+type Group = "topic" | "practice" | "exam";
+const GROUPS: [string, Group][] = [["Topic page", "topic"], ["Practice", "practice"], ["Exam", "exam"]];
+const groupOf = (r: Row): Group => (r.topic ? "topic" : r.exam ? "exam" : "practice");
 const SCREENS = [{ id: "laptop", label: "Laptop", w: 1366, h: 768 }, { id: "phone", label: "Phone", w: 390, h: 800 }] as const;
 
 const EMPTY: Entry = { marks: {}, note: "", flags: [] };
@@ -63,7 +74,7 @@ function Screen({ spec, src, big, onBig, frame, hidden, alone }: { spec: (typeof
 const fromAddress = () => {
   const q = new URLSearchParams(window.location.search);
   const at = q.get("at") ?? "";   // the exact question being looked at when the preview viewer was left
-  return { id: q.get("tool") ?? "cpa-times", sub: q.has("tool") ? q.get("sub") ?? "" : "forward", seed: Number(q.get("seed")) || newSeed(), at: at.startsWith("/studio-") || at.startsWith("/dimensional-analysis-exam?") ? at : undefined };
+  return { id: q.get("tool") ?? "cpa-times", sub: q.has("tool") ? q.get("sub") ?? "" : "forward", seed: Number(q.get("seed")) || newSeed(), at: at.startsWith("/studio-") || at.startsWith("/dimensional-analysis-exam?") || at.includes("section=") ? at : undefined };
 };
 
 /** /audit without a login: the password box, so the page can be opened straight from a phone. */
@@ -88,9 +99,9 @@ export default function AuditPage() {
   // A phone goes through menus: specification parts, then that part's sub-tools, then the live tool. An address that names a tool opens it.
   const [screen, setScreen] = useState<"parts" | "subs" | "tool">(() => new URLSearchParams(window.location.search).has("tool") ? "tool" : "parts");
   const [panel, setPanel] = useState<"calls" | "expects" | null>(null);
-  const [rowsByTool, setRowsByTool] = useState<Record<string, Row[]>>({});
+  const [rowsByTool, setRowsByTool] = useState<Record<string, Row[]>>(topicRows);
   const [pick, setPick] = useState<{ id: string; sub: string; seed: number; at?: string }>(fromAddress);
-  const [part, setPart] = useState(() => PARTS.find((p) => p.tools.includes(pick.id))?.id ?? "DE");
+  const [part, setPart] = useState(() => partOf(pick.id) ?? "DE");
   const [open, setOpen] = useState(part);
   const [big, setBig] = useState<string | null>(null);
   const [layout, setLayout] = useState<Layout>(loadLayout);
@@ -107,11 +118,10 @@ export default function AuditPage() {
     void Promise.all(PARTS.flatMap((p) => p.tools).map(async (id) => {
       const m = await ALL_TOOLS.find((t) => t.id === id)!.load();
       return [id, toolRows(id, subToolsOf(m))] as const;
-    })).then((all) => { if (live) setRowsByTool(Object.fromEntries(all)); });
+    })).then((all) => { if (live) setRowsByTool({ ...topicRows, ...Object.fromEntries(all) }); });
     return () => { live = false; };
   }, []);
 
-  const tool = ALL_TOOLS.find((t) => t.id === pick.id)!;
   const id = `${pick.id}/${pick.sub}`;
   const entry = store[id] ?? EMPTY;
   const update = (patch: Partial<Entry>) => save(id, { ...entry, ...patch });
@@ -125,43 +135,45 @@ export default function AuditPage() {
     if (rows?.length && !rows.some((r) => r.sub === pick.sub)) setPick((p) => ({ ...p, sub: rows[0].sub, at: undefined }));
   }, [rowsByTool, pick.id, pick.sub]);
   const src = pick.at ?? (current ? rowSrc(current, pick.seed) : "about:blank");
-  const label = current?.label ?? tool.name;
+  const label = current?.label ?? toolName(pick.id);
   const kb = KNOWLEDGE[id];
-  const here = (screen: string) => { const l = frames.current[screen]?.contentWindow?.location; return l ? `${l.pathname}${l.search}` : ""; };
+  const here = (screen: string) => { const l = frames.current[screen]?.contentWindow?.location; return l ? `${l.pathname}${l.search}${l.hash}` : ""; };
   const flag = (screen: string) => { const at = here(screen); if (at && !entry.flags.includes(at)) update({ flags: [...entry.flags, at] }); };
   const goTo = (screen: string, path: string) => { const w = frames.current[screen]?.contentWindow; if (w && path) w.location.href = path; };
 
   const state = (key: string): "done" | "to fix" | "to check" => {
     const m = store[key]?.marks ?? {};
-    return CHECKS.some((c) => m[c] === "fix") ? "to fix" : CHECKS.every((c) => m[c] === "pass") ? "done" : "to check";
+    return checksFor(key).some((c) => m[c] === "fix") ? "to fix" : checksFor(key).every((c) => m[c] === "pass") ? "done" : "to check";
   };
   const dot = (key: string) => ({ "to fix": "bg-amber-500", done: "bg-blue-700", "to check": "border border-slate-400" })[state(key)];
   const keyOf = (r: Row) => `${r.tool}/${r.sub}`;
-  /** a specification part's sub-tools, Practice or Exam */
-  const sectionRows = (partId: string, exam: boolean) => PARTS.find((p) => p.id === partId)!.tools.flatMap((t) => rowsByTool[t] ?? []).filter((r) => r.exam === exam);
-  const partRows = (partId: string) => [...sectionRows(partId, false), ...sectionRows(partId, true)];
+  /** a specification part's rows in one group: its topic page, Practice or Exam */
+  const sectionRows = (partId: string, group: Group) => toolsOf(partId).flatMap((t) => rowsByTool[t] ?? []).filter((r) => groupOf(r) === group);
+  const partRows = (partId: string) => GROUPS.flatMap(([, group]) => sectionRows(partId, group));
   const count = (rows: Row[]) => `${rows.filter((r) => state(keyOf(r)) === "done").length}/${rows.length}`;
-  // The next sub-tool of this part and section still to check, after the one on screen.
-  const rows = sectionRows(part, !!current?.exam), at = rows.findIndex((r) => keyOf(r) === id);
+  // The next item of this part and section still to check, after the one on screen.
+  const group = current ? groupOf(current) : "practice";
+  const rows = sectionRows(part, group), at = rows.findIndex((r) => keyOf(r) === id);
   const next = [...rows.slice(at + 1), ...rows.slice(0, at)].find((r) => state(keyOf(r)) === "to check");
   const choose = (r: Row) => { setPick({ id: r.tool, sub: r.sub, seed: newSeed() }); setPanel(null); };
   const goNext = () => { if (next) choose(next); };
-  const progress = `${part} · ${current?.exam ? "Exam" : "Practice"} · ${count(rows)} done`;
+  const progress = `${part} · ${GROUPS.find(([, g]) => g === group)![0]} · ${count(rows)} done`;
 
-  /** the Practice and Exam lists of one part, each tool's sub-tools under its name */
-  const sections = (partId: string, row: (r: Row) => ReactNode) => ([["Practice", false], ["Exam", true]] as const).map(([title, exam]) => {
-    const list = sectionRows(partId, exam);
+  /** the lists of one part (its topic page if it has one, Practice, Exam), each tool's sub-tools under its name */
+  const sections = (partId: string, row: (r: Row) => ReactNode) => GROUPS.map(([title, group]) => {
+    const list = sectionRows(partId, group);
+    if (group === "topic" && !list.length) return null;
     return (
       <section key={title} className="flex flex-col gap-1">
         <h2 className={`mt-2 flex justify-between border-b border-slate-200 px-2 pb-1 font-semibold ${phone ? "text-lg" : "text-sm"}`}>
           <span>{title}</span>{list.length > 0 && <span className="font-normal text-slate-500">{count(list)}</span>}
         </h2>
         {!list.length && <p className="px-2 py-1 text-sm text-slate-500">Nothing built yet</p>}
-        {PARTS.find((p) => p.id === partId)!.tools.map((t) => {
+        {toolsOf(partId).map((t) => {
           const mine = list.filter((r) => r.tool === t);
           return mine.length === 0 ? null : (
             <div key={t} className={`flex flex-col ${phone ? "gap-2" : ""}`}>
-              <h3 className="px-2 pt-2 text-xs font-semibold text-slate-500">{ALL_TOOLS.find((x) => x.id === t)!.name}</h3>
+              <h3 className="px-2 pt-2 text-xs font-semibold text-slate-500">{toolName(t)}</h3>
               {mine.map(row)}
             </div>
           );
@@ -201,8 +213,8 @@ export default function AuditPage() {
   const verdict = (
     <>
       {mine}
-      <p className="text-sm font-semibold">Your three calls <span className="font-normal text-slate-500">· {state(id)}</span></p>
-      {CHECKS.map((c) => (
+      <p className="text-sm font-semibold">Your calls <span className="font-normal text-slate-500">· {state(id)}</span></p>
+      {checksFor(id).map((c) => (
         <div key={c} className="flex items-center justify-between gap-2 py-1.5">
           <span className="text-sm">{c}</span>
           <span className="flex shrink-0 gap-1">
@@ -327,7 +339,7 @@ export default function AuditPage() {
       <main className="min-w-0 flex-1 overflow-auto p-4">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-xs text-slate-500">{progress} · {tool.name}</p>
+            <p className="text-xs text-slate-500">{progress} · {toolName(pick.id)}</p>
             <h2 className="text-2xl font-semibold">{label}</h2>
           </div>
           <div className="flex gap-2" role="group" aria-label="Screens shown">

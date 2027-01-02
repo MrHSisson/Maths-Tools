@@ -629,12 +629,22 @@
    ]
   },
   {
+   "title": "Partly done (amber dot)",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "A progress dot on a chapter or tool card has three states: empty, **amber** (started, not complete) and green. Tap to move round them. Amber does not count as done."
+    }
+   ]
+  },
+  {
    "title": "Audit page (prototype)",
    "level": 3,
    "blocks": [
     {
      "t": "p",
-     "s": "For checking Decision and Mechanics tools (Developing-tools mode, `/audit`, or **Audit tools** on the Project dashboard). It shows one sub-tool at a time, running live on a laptop and a phone screen. Accuracy, variation and coverage are checked beforehand and listed; you make three calls (looks right on laptop and phone, diagrams clear, prints well), add a note or flag a question, then go to the next. Each sub-tool is to check, to fix or done. Marks are shared by all your devices; on a phone you pick the tool, then the sub-tool, from menus, and the tool then fills the screen with your calls behind **Check**."
+     "s": "For checking Decision and Mechanics tools and topic pages (Developing-tools mode, `/audit`, or **Audit tools** on the Project dashboard). It shows one sub-tool at a time, running live on a laptop and a phone screen. Accuracy, variation and coverage are checked beforehand and listed; you make three calls (looks right on laptop and phone, diagrams clear, prints well), add a note or flag a question, then go to the next. Each sub-tool is to check, to fix or done. A topic overview (At a Glance) is listed under **Topic page**: each area and the one-page sheet, with **Maths and wording right** as one of the three calls. Marks are shared by all your devices; on a phone you pick the tool, then the sub-tool, from menus, and the tool then fills the screen with your calls behind **Check**."
     }
    ]
   },
@@ -1100,6 +1110,26 @@
    ]
   },
   {
+   "title": "Terms & Takeaways (draft, Networks)",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "The third tab of a topic: **Terms** is a searchable glossary; **Takeaways** are flip cards (what a wording tells you, formulas, common mistakes) with self-rating, and a list of every card. Developing-tools mode until audited."
+    }
+   ]
+  },
+  {
+   "title": "Topic overview (draft, Networks and Momentum)",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** getting back into a whole topic. At a Glance for Networks (Decision Maths) and Momentum and Collisions (Further Mechanics) shows nine areas round the topic's name. Each area opens a worked page with a picture that follows the steps: networks drawn as in the tools, collisions as mechanics diagrams. **One-page PDF** prints the topic on one A4 landscape sheet. Developing-tools mode only until checked."
+    }
+   ]
+  },
+  {
    "title": "MC reader",
    "level": 3,
    "blocks": [
@@ -1114,66 +1144,14 @@
    ]
   }
  ],
- "tasks": [
-  {
-   "status": "Recurring",
-   "title": "Tool review cycle",
-   "blocks": [
-    {
-     "t": "p",
-     "s": "Each tool is reviewed when we reach it; the record is that tool's dashboard note."
-    }
-   ]
-  },
-  {
-   "status": "Recurring",
-   "title": "Three screen sizes",
-   "blocks": [
-    {
-     "t": "p",
-     "s": "Anything visual is checked at phone, tablet and laptop (see `CLAUDE.md`)."
-    }
-   ]
-  },
-  {
-   "status": "Done (recent)",
-   "title": "Networks at a glance",
-   "blocks": [
-    {
-     "t": "p",
-     "s": "The Decision hub has a Developing tools draft comparing three objectives on the same network, with an A4 print layout."
-    }
-   ]
-  },
-  {
-   "status": "Done (recent)",
-   "title": "Decks: see new deck content before its code is merged",
-   "blocks": [
-    {
-     "t": "p",
-     "s": "Done 2026-11-21 on branch `claude/great-heisenberg-5a3nko` (pull request 146), takes effect when merged and deployed. The deck server now keeps a question that needs newer code (a new question format or rectilinear shape or version), the site shows \"This needs a newer version of the site\" for it, and a branch preview (same storage) draws it properly; a deck with such content cannot be published. A separate preview database and bypass secret were judged not needed; `.claude/settings.json` allows the routine deck commands (whether a push still prompts is to be confirmed after the merge). Links: `scripts/deck.mjs`, `api/_decks.ts`, `docs/reference/decks.md`"
-    }
-   ]
-  },
-  {
-   "status": "Done (recent)",
-   "title": "Critical Path: a backward pass of its own",
-   "blocks": [
-    {
-     "t": "p",
-     "s": "Done 2026-11-10. A **Backward pass** sub-tool (AS, skills practice, three levels like Forward pass): every earliest start is given with the minimum time at End, and the student fills in the latest finishes, working back from End. Paired with DE2 on the Decision Maths hub; Full analysis moved to DE3. Links: `src/shared/decision/CpaTool.tsx`, `src/shared/decision/cpa.ts` (`cpaBackward`), `src/shared/decision/cpaSolve.ts`, `src/tools/Decision/decisionSpec.ts`."
-    }
-   ]
-  }
- ],
  "playbooks": [
   {
    "id": "a-level-further-maths",
    "title": "A-Level Further Maths",
-   "stage": "developing",
+   "stage": "active",
    "status": "",
    "measure": "",
-   "updated": "2026-12-20",
+   "updated": "2027-01-02",
    "sections": [
     {
      "title": "Intention",
@@ -1243,7 +1221,7 @@
   {
    "id": "a-level-maths",
    "title": "A-Level Maths",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-21",
@@ -1315,7 +1293,7 @@
   {
    "id": "a-level-mechanics",
    "title": "A-Level Mechanics",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-21",
@@ -1385,7 +1363,7 @@
   {
    "id": "a-level-pure",
    "title": "A-Level Pure Mathematics",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-21",
@@ -1455,7 +1433,7 @@
   {
    "id": "a-level-statistics",
    "title": "A-Level Statistics",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-21",
@@ -1524,8 +1502,8 @@
   },
   {
    "id": "auditing",
-   "title": "Auditing tools",
-   "stage": "developing",
+   "title": "Tool audit",
+   "stage": "active",
    "status": "",
    "measure": "",
    "updated": "2027-01-02",
@@ -1536,7 +1514,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Audit each sub-tool the same way in any conversation, and before a new tool is published."
+       "s": "Audit each sub-tool the same way in any conversation, and before a new tool is published. The current run is Decision Maths and Further Mechanics, moving each tool to Studio as it is passed."
       }
      ]
     },
@@ -1544,6 +1522,19 @@
      "title": "Decisions and rules",
      "level": 2,
      "blocks": [
+      {
+       "t": "p",
+       "s": "### The audit page"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "The audit and the Studio migration are one job: a tool is moved, checked and fixed in one pass on `/audit`.",
+        "Each sub-tool gets three calls: looks right on laptop and phone, diagrams are clear, prints well. Maths accuracy, question variation and coverage are checked beforehand where noted.",
+        "Keep the generator, working and question options intact during the move, and the original available until Harry approves the switch. A mark does not publish anything by itself.",
+        "Topic overviews and key terms are audited on the same page, under the Topic pages playbook."
+       ]
+      },
       {
        "t": "p",
        "s": "### Scope of a tool"
@@ -1609,6 +1600,9 @@
        "t": "ul",
        "items": [
         "`docs/design/TECHNIQUES_GUIDE.md`",
+        "`docs/architecture/DECISION_SHELL_PLAN.md`",
+        "`docs/GLOSSARY.md`",
+        "`src/audit/`",
         "`docs/reference/questions-and-working.md`",
         "`docs/playbooks/viewports.md`",
         "`specs/knowledge/`",
@@ -1624,6 +1618,7 @@
       {
        "t": "ul",
        "items": [
+        "Keep the Studio map in each hub and `onStudio` in `src/projectPlan/catalogue.ts` aligned. Separate migration work from later design changes. Marks are read from `/api/audit`.",
         "The audit page is `/audit?tool=<tool>&sub=<sub-tool>`. Testing needs `localStorage mt-design='new'` and a stubbed `**/api/dev-session` returning `{active:true}`.",
         "Studio pages are `/studio-<tool>`. The shared page is `src/shared/studio/StudioSkill.tsx`; the classic shells share the question and working types.",
         "Two-step phone working is `lookUp` and `wide` on a `SolveStep`; two-page pictures are `SwipePair`; a tree marked on the question is `questionStates`.",
@@ -1711,7 +1706,7 @@
   {
    "id": "decks",
    "title": "Lesson decks",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-19",
@@ -1786,7 +1781,7 @@
   {
    "id": "depth",
    "title": "Depth",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-18",
@@ -1859,10 +1854,10 @@
   {
    "id": "further-discrete",
    "title": "Decision Maths",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-18",
+   "updated": "2027-01-02",
    "sections": [
     {
      "title": "Intention",
@@ -1883,7 +1878,8 @@
        "items": [
         "Give each tool a clear skill and keep its options together.",
         "Keep old links working when a skill moves.",
-        "Check generated answers with an independent solver."
+        "Check generated answers with an independent solver.",
+        "At a Glance is being trialled as a topic overview (Networks, and Momentum and Collisions in Further Mechanics): one content file per topic (`src/shared/revision/topic/`) feeds the web page and the one-page printable sheet. It stays in Developing-tools mode until audited."
        ]
       }
      ]
@@ -1934,7 +1930,7 @@
   {
    "id": "further-mechanics",
    "title": "Further Mechanics",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-18",
@@ -2090,7 +2086,7 @@
   {
    "id": "knowledge-abstraction",
    "title": "Pure abstraction",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-20",
@@ -2161,7 +2157,7 @@
   {
    "id": "knowledge-base",
    "title": "Knowledge Base",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-26",
@@ -2233,7 +2229,7 @@
   {
    "id": "knowledge-extraction",
    "title": "Source extraction",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-20",
@@ -2303,7 +2299,7 @@
   {
    "id": "knowledge-handoff",
    "title": "Agent handoff",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-26",
@@ -2371,7 +2367,7 @@
   {
    "id": "knowledge-maintenance",
    "title": "Corrections and maintenance",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-20",
@@ -2441,7 +2437,7 @@
   {
    "id": "knowledge-principles",
    "title": "Principles and architecture",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-20",
@@ -2511,7 +2507,7 @@
   {
    "id": "knowledge-reading",
    "title": "Human-readable view",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-21",
@@ -2581,7 +2577,7 @@
   {
    "id": "knowledge-sources",
    "title": "Source management",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-20",
@@ -2651,7 +2647,7 @@
   {
    "id": "knowledge-verification",
    "title": "Independent verification",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-20",
@@ -2721,7 +2717,7 @@
   {
    "id": "pictures",
    "title": "Representations",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-18",
@@ -2865,7 +2861,7 @@
   {
    "id": "saved-questions-and-printing",
    "title": "Saved questions and printing",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-19",
@@ -2937,7 +2933,7 @@
   {
    "id": "smart-progressor",
    "title": "Smart Progressor",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-18",
@@ -3007,12 +3003,12 @@
    ]
   },
   {
-   "id": "studio-migration",
-   "title": "Studio migration",
-   "stage": "developing",
+   "id": "topic-pages",
+   "title": "Topic pages",
+   "stage": "active",
    "status": "",
    "measure": "",
-   "updated": "2026-12-18",
+   "updated": "2027-01-02",
    "sections": [
     {
      "title": "Intention",
@@ -3020,7 +3016,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Move Decision Maths and Further Mechanics tools to Studio while preserving what teachers can already do."
+       "s": "Give a student a whole topic in one place: the overview, worked pages, key words and flashcards, all checked before anyone sees them."
       }
      ]
     },
@@ -3031,9 +3027,14 @@
       {
        "t": "ul",
        "items": [
-        "Keep the generator, working and question options intact during the move.",
-        "Keep the original available until Harry approves the switch. Use Developing tools for the Studio preview.",
-        "Move in small batches. Record any gaps before switching."
+        "A topic has nine areas round its name. Each area opens a worked page, and the topic prints on one A4 sheet.",
+        "Nothing leaves Developing-tools mode until every item for the topic is marked done on the audit page and Harry says to publish. A mark does not publish anything by itself.",
+        "Each item is checked on laptop and phone. Its calls include whether the maths and wording are right.",
+        "Numbers are recomputed by a test. A draft checked only by its author is not presented as finished.",
+        "Pictures use the site's own drawings (networks and tables as in the tools, mechanics diagrams for mechanics).",
+        "Key words and flashcards sit together in the third tab, with a switch between them. There is no fifth tab.",
+        "The two are related but not the same list. Each has its own entries; something may be in one, the other or both. Both come from the knowledge records, and shared wording matches.",
+        "The third tab is called **Terms & Takeaways** (**Terms** on a phone). The switch inside holds the glossary (Terms) and the flip cards (Takeaways). Networks has the first draft, in Developing-tools mode."
        ]
       }
      ]
@@ -3045,9 +3046,12 @@
       {
        "t": "ul",
        "items": [
-        "Connect the existing tool to Studio and add its preview to the hub.",
-        "Compare working, options, printing, saved questions and interactive features with the original.",
-        "Check phone, tablet and laptop. Update the migration table and patch notes."
+        "Add the audit list for the topic (done for any topic with an overview).",
+        "Build the topic page and its key words from the knowledge record.",
+        "Check it separately from the build: numbers, coverage against the record, wording against the sources. Ask Harry before a check that costs extra usage.",
+        "Harry audits it on laptop and phone.",
+        "Fix what the notes say. Publish only when Harry asks.",
+        "Order: Networks first, to settle the shape; then Momentum; then the other Mechanics topics, then Decision. Build no more than three topics ahead of the audit."
        ]
       }
      ]
@@ -3059,9 +3063,10 @@
       {
        "t": "ul",
        "items": [
-        "`docs/architecture/DECISION_SHELL_PLAN.md`",
-        "`docs/GLOSSARY.md`",
-        "`docs/playbooks/viewports.md`"
+        "`src/shared/revision/topic/`",
+        "`src/audit/`",
+        "`specs/knowledge/reruns/`",
+        "`specs/flashcards/further-mechanics-mc.md`"
        ]
       }
      ]
@@ -3072,7 +3077,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Keep the Studio map in each hub and onStudio in src/projectPlan/catalogue.ts aligned. Separate migration work from later design changes. Review pictures and working layouts in both views with the screen preview (`/preview`); the options are named in `docs/reference/layouts.md`."
+       "s": "A topic is a content file (`DB.ts`, `MB.ts`), a worked-steps file, a picture component and a one-line worked page. Add it to `TOPICS` in `src/audit/menu.ts` so it can be audited. The open area is the `area` part of the address (`sheet` for the printed sheet). Terms and cards are in `DB.terms.ts`, shown by `TermsTab.tsx`; a topic with them sets `terms` in `TOPICS`. Older single-page drafts in `src/shared/revision/glances/` hold word and clue lists to start the key words from. Audit marks are kept by `/api/audit` under `topic-<part>/<area>`."
       }
      ]
     }
@@ -3163,7 +3168,7 @@
   {
    "id": "workbench",
    "title": "Workbench",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-19",
@@ -3241,7 +3246,7 @@
   {
    "id": "worked-solutions-and-techniques",
    "title": "Worked solutions and techniques",
-   "stage": "developing",
+   "stage": "ongoing",
    "status": "",
    "measure": "",
    "updated": "2026-12-18",

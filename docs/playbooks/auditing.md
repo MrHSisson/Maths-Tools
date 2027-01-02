@@ -1,11 +1,17 @@
-# Auditing tools
-- **Stage:** developing
+# Tool audit
+- **Stage:** active
 - **Updated:** 2027-01-02
 
 ## Intention
-Audit each sub-tool the same way in any conversation, and before a new tool is published.
+Audit each sub-tool the same way in any conversation, and before a new tool is published. The current run is Decision Maths and Further Mechanics, moving each tool to Studio as it is passed.
 
 ## Decisions and rules
+
+### The audit page
+- The audit and the Studio migration are one job: a tool is moved, checked and fixed in one pass on `/audit`.
+- Each sub-tool gets three calls: looks right on laptop and phone, diagrams are clear, prints well. Maths accuracy, question variation and coverage are checked beforehand where noted.
+- Keep the generator, working and question options intact during the move, and the original available until Harry approves the switch. A mark does not publish anything by itself.
+- Topic overviews and key terms are audited on the same page, under the Topic pages playbook.
 
 ### Scope of a tool
 - Start with the intention: what a student should be able to do. Agree it before building.
@@ -41,12 +47,16 @@ Audit each sub-tool the same way in any conversation, and before a new tool is p
 
 ## References
 - `docs/design/TECHNIQUES_GUIDE.md`
+- `docs/architecture/DECISION_SHELL_PLAN.md`
+- `docs/GLOSSARY.md`
+- `src/audit/`
 - `docs/reference/questions-and-working.md`
 - `docs/playbooks/viewports.md`
 - `specs/knowledge/`
 - `src/audit/findings.ts`
 
 ## For agents
+- Keep the Studio map in each hub and `onStudio` in `src/projectPlan/catalogue.ts` aligned. Separate migration work from later design changes. Marks are read from `/api/audit`.
 - The audit page is `/audit?tool=<tool>&sub=<sub-tool>`. Testing needs `localStorage mt-design='new'` and a stubbed `**/api/dev-session` returning `{active:true}`.
 - Studio pages are `/studio-<tool>`. The shared page is `src/shared/studio/StudioSkill.tsx`; the classic shells share the question and working types.
 - Two-step phone working is `lookUp` and `wide` on a `SolveStep`; two-page pictures are `SwipePair`; a tree marked on the question is `questionStates`.

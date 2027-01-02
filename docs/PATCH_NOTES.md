@@ -31,6 +31,62 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2027-01-02 — Topic pages on the audit page
+
+`/audit` now lists the Networks and Momentum topic pages: each area and the one-page sheet, on laptop and phone, with notes and flags. A new Topic pages playbook records the workflow and roadmap.
+
+Agent: Claude Code
+Notes: Branch claude/vigilant-ride-hl5bzz. The open area of an overview is now in the address (`area=`).
+
+## 2027-01-02 — Half-way rounding in mechanics; to-dos tidied
+
+A mechanics value exactly half way now rounds up (66 150 J prints as 66.2 kJ, not 66.1 kJ). Dashboard to-dos covered by auditing were removed, side ideas moved to a Later card, and `docs/TASKS.md` is gone.
+
+Agent: Claude Code
+Notes: Branch claude/vigilant-ride-hl5bzz. The print-sample to-do returns on the live site until this is merged.
+
+## 2027-01-02 — Playbooks show what is active
+
+The Project dashboard groups playbooks as Active, Ongoing, Established and Conceptual, with Tool audit (formerly Studio migration) and Topic pages inside A-Level Further Maths.
+
+Agent: Claude Code
+Notes: Branch claude/vigilant-ride-hl5bzz.
+
+## 2027-01-02 — One audit playbook
+
+The Auditing tools and Studio migration playbooks are now one, Tool audit; anything on the old card moves across.
+
+Agent: Claude Code
+Notes: Branch claude/vigilant-ride-hl5bzz.
+
+## 2027-01-02 — Networks topic overview (draft, Developing-tools mode)
+
+Decision Maths › Networks › At a Glance is now a topic overview: nine areas round the topic's name, each opening a worked page where the network or its distance table follows the steps, and a one-page A4 sheet to print or save. The worked pages draw networks the way the tools do. Nothing is audited, and nothing shows outside Developing-tools mode.
+
+Agent: Claude Code
+Notes: Branch claude/vigilant-ride-hl5bzz. Files in src/shared/revision/topic/; the old single-column DB glance is kept in glances/DB.ts but no longer shown. Adds @fontsource/nunito for the sheet. Build Log block "Networks topic overview (Claude Code)".
+
+## 2027-01-02 — Networks Terms & Takeaways
+
+In Developing-tools mode, Decision Maths › Networks has a Terms & Takeaways tab: a searchable glossary and flip cards, with every card listed underneath. Both are on the audit page.
+
+Agent: Claude Code
+Notes: Branch claude/vigilant-ride-hl5bzz. Draft wording from the DB knowledge record; not audited.
+
+## 2027-01-02 — Momentum topic overview (draft, Developing-tools mode)
+
+Further Mechanics › Momentum and Collisions › At a Glance is now a topic overview like Networks: nine areas, each opening a worked page with collision, wall, graph and energy pictures, and a one-page A4 sheet. Nothing is audited, and nothing shows outside Developing-tools mode.
+
+Agent: Claude Code
+Notes: Branch claude/vigilant-ride-hl5bzz. The worked page is now shared; each topic supplies its content (MB.ts), worked steps and picture. Adds a sphere body and buildCollision to the mechanics diagrams.
+
+## 2027-01-02 — Amber for partly done
+
+Progress dots in the Project dashboard can now be amber for something that is started but not complete.
+
+Agent: Claude Code
+Notes: Branch claude/vigilant-ride-hl5bzz.
+
 ## 2027-01-01 — Statistics decisions recorded
 
 Harry's answers are now in the sampling and data presentation records and the A-level runbook: exam year 2027; GCSE ends where the national curriculum ends, with recap at AS fine; divide by n for a population and n − 1 for a sample; "more than" and "at least" 1.5 × IQR mean the same; r is introduced at AS, where students only interpret its value. Quartiles are medians of the halves for a list, and read at n/4, n/2, 3n/4 for grouped data.

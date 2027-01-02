@@ -212,7 +212,8 @@ interface PlaybookDoc { id: string; title: string; stage?: string; updated: stri
 const playbookDocs = [...docs.playbooks as unknown as PlaybookDoc[]].sort((a, b) => a.title.localeCompare(b.title));
 
 const playbookStages = [
-  { key: "developing", label: "Developing", note: "being built, rules may still move" },
+  { key: "active", label: "Active", note: "what sessions are for now" },
+  { key: "ongoing", label: "Ongoing", note: "in use, topped up when touched" },
   { key: "established", label: "Established", note: "settled and in use" },
   { key: "conceptual", label: "Conceptual", note: "an idea, not started" },
 ];
@@ -250,7 +251,7 @@ function Playbooks({ index, select, expandedIds, toggle }: { expandedIds: Readon
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Playbooks</h3>
     <p className="text-xs text-slate-600">Open a playbook for agreed rules, the workflow and its actions.</p>
     {playbookStages.map(stage => {
-      const books = playbookDocs.filter(book => !playbookParents[book.id] && (playbookStages.some(item => item.key === book.stage) ? book.stage : "developing") === stage.key);
+      const books = playbookDocs.filter(book => !playbookParents[book.id] && (playbookStages.some(item => item.key === book.stage) ? book.stage : "ongoing") === stage.key);
       const row = (book: PlaybookDoc, part = false) => {
         const summary = playbookSummary(book);
         const open = playbookOpenCount(index, book);
@@ -374,6 +375,8 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
           const [code, ...name] = row.chapter.split(" · ");
           const flags = row.cells.map(cell => !!index.byId.get(cell.id)?.done);
           flags.splice(READ_COLUMNS, 0, ...topicLayers(code).map(cell => cell.on));
+          const part = row.cells.map(cell => !!index.byId.get(cell.id)?.partial);
+          part.splice(READ_COLUMNS, 0, ...topicLayers(code).map(() => false));
           return <tr key={row.id} className="border-t border-slate-200 hover:bg-slate-50">
             <th scope="row" className="py-0 pr-1 text-left font-normal">
               <button type="button" title={row.chapter} className="flex min-h-11 w-full flex-col items-start justify-center py-1 text-left [@container(min-width:400px)]:flex-row [@container(min-width:400px)]:items-center [@container(min-width:400px)]:justify-start [@container(min-width:400px)]:gap-1.5" onClick={() => select(row.id)}>
@@ -383,14 +386,14 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
             </th>
             {columns.map((column, i) => <td key={column.key} className={`p-0 text-center ${edge(i)}`}>
               <button type="button" tabIndex={-1} className="grid h-11 w-full place-items-center" onClick={() => select(row.id)}>
-                <Dot on={flags[i]} label={column.title} />
+                <Dot on={flags[i]} partial={part[i]} label={column.title} />
               </button>
             </td>)}
           </tr>;
         })}
       </tbody>)}
     </table>
-    <p className="pt-2 text-xs text-slate-500">Green means recorded. Extraction shows a first pass. Ideas are optional. Tap a chapter for records or to edit Read and Built.</p>
+    <p className="pt-2 text-xs text-slate-500">Green means recorded, amber partly. Extraction shows a first pass. Ideas are optional. Tap a chapter for records or to edit Read and Built.</p>
   </Collapsible>;
 }
 
@@ -437,10 +440,10 @@ function CardDots({ id, dots, plan, index, save }: { id: string; dots: ReturnTyp
     <ul className={`grid gap-1 ${label === "Read" ? "grid-cols-2 border-b border-slate-200" : label === "Devices" ? "grid-cols-2" : "grid-cols-4"}`} aria-label={label}>{items.map(cell => {
       const node = index.byId.get(cell.id);
       return node && <li key={cell.id}>
-        <button type="button" role="checkbox" aria-checked={node.done} title={node.overview || cell.title}
+        <button type="button" role="checkbox" aria-checked={node.done ? true : node.partial ? "mixed" : false} title={node.overview || cell.title}
           className="flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-lg hover:bg-slate-50"
-          onClick={() => void save(updateNode(plan, node.id, { done: !node.done }))}>
-          <Dot on={node.done} label={cell.title} />
+          onClick={() => void save(updateNode(plan, node.id, node.done ? { done: false, partial: false } : node.partial ? { done: true, partial: false } : { partial: true }))}>
+          <Dot on={node.done} partial={node.partial} label={cell.title} />
           <span className={`text-[11px] font-medium leading-tight ${node.done ? "text-slate-900" : "text-slate-500"}`}>{cell.short}</span>
         </button>
       </li>;
@@ -452,7 +455,7 @@ function CardDots({ id, dots, plan, index, save }: { id: string; dots: ReturnTyp
       <FurtherMathsProgress id={id} />
       {group("Built", cells.slice(READ_COLUMNS))}
     </> : group(dots.title, cells)}
-    <p className="pt-1 text-xs text-slate-500">{dots.note}</p>
+    <p className="pt-1 text-xs text-slate-500">{dots.note} Tap again to go from amber (partly) to green, then to clear.</p>
   </Collapsible>;
 }
 
@@ -620,7 +623,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<TaskFilter>("all");
   const [scope, setScope] = useState<"tasks" | "playbooks">("tasks");
-  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
+  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set(["stage:active", "playbook:a-level-further-maths"]));
   const needle = query.trim().toLowerCase();
   const matches = (node: PlanNode): boolean => {
     const parent = node.parent ? index.byId.get(node.parent)?.title : undefined;
@@ -733,7 +736,7 @@ function Checklist({ children, plan, save, index, context, showList = false }: {
   children: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex;
   context?: ReadonlyMap<string, PlanNode>; showList?: boolean;
 }) {
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set(["stage:active", "playbook:a-level-further-maths"]));
   const [menu, setMenu] = useState<string>();
   const [menuPos, setMenuPos] = useState<{ top?: number; bottom?: number; right: number }>({ right: 8 });
   const [mode, setMode] = useState<TaskMode>();
@@ -1075,7 +1078,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
       {cardDotRows(node.id).map(dots => <CardDots key={dots.title} id={node.id} dots={dots} plan={plan} index={index} save={save} />)}
       {(playbook?.id === "a-level-further-maths" || playbook?.id === "knowledge-base") && <ChapterMatrix hubs={furtherHubs} index={index} select={select} />}
       {(playbook?.id === "a-level-maths" || playbook?.id === "knowledge-base") && <ChapterMatrix hubs={regularHubs} index={index} select={select} />}
-      {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
+      {playbook?.id === "auditing" && <StudioMatrix index={index} select={select} />}
       {playbook && playbook.id !== "knowledge-base" && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && matrixHubs[playbook.id] && <ChapterMatrix hubs={matrixHubs[playbook.id]} index={index} select={select} />}
       <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>
@@ -1197,7 +1200,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   const scroller = useRef<HTMLDivElement>(null);
   const positions = useRef(new Map<string, number>());
   const viewKey = `${pageKey}:${tree}:${selectedId ?? "overview"}`;
-  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
+  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set(["stage:active", "playbook:a-level-further-maths"]));
   const [fsView, setFsView] = useState<FsView>("site");
   const wasFullscreen = useRef(false);
 

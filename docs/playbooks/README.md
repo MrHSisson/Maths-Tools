@@ -4,9 +4,10 @@ A playbook records how we approach a recurring part of the project. Each active 
 
 ## Current playbooks
 
-- **Developing** · Knowledge Base (eight shared procedures), A-Level Further Maths (Decision Maths and Further Mechanics), Depth, Lesson decks, Representations, Auditing tools, Saved questions and printing, Smart Progressor, Studio migration, Workbench, Worked solutions and techniques.
-- **Established** · Building a tool, Question options, Viewports.
-- **Conceptual** · Reserved for approved topics that have yet to start. Empty stages are hidden.
+- **Active** · what sessions are for now, three at most: A-Level Further Maths, which holds Decision Maths, Further Mechanics, Tool audit (`auditing`) and Topic pages.
+- **Ongoing** · built and in use, topped up when next touched: Knowledge Base (eight shared procedures), A-Level Maths, Depth, Lesson decks, Representations, Saved questions and printing, Smart Progressor, Workbench, Worked solutions and techniques.
+- **Established** · finished: Building a tool, Question options, Viewports.
+- **Conceptual** · approved topics not yet started. Empty stages are hidden.
 
 Harry decides when a playbook changes stage. Add a playbook, task or routine only when Harry asks or approves a suggestion.
 

@@ -63,8 +63,11 @@ For seeing what a visitor sees without logging out. Logged in, the landing page 
 ### Bigger screen preview
 For checking the site's phone, laptop and tablet layouts from a phone (logged in: the landing menu, or `/preview`). The **Phone** / **Laptop** button switches the same page between the two. The page is shown at the chosen screen size and shrunk to fit, and Flag saves a note as a Fix on that tool's card in the Project dashboard.
 
+### Partly done (amber dot)
+A progress dot on a chapter or tool card has three states: empty, **amber** (started, not complete) and green. Tap to move round them. Amber does not count as done.
+
 ### Audit page (prototype)
-For checking Decision and Mechanics tools (Developing-tools mode, `/audit`, or **Audit tools** on the Project dashboard). It shows one sub-tool at a time, running live on a laptop and a phone screen. Accuracy, variation and coverage are checked beforehand and listed; you make three calls (looks right on laptop and phone, diagrams clear, prints well), add a note or flag a question, then go to the next. Each sub-tool is to check, to fix or done. Marks are shared by all your devices; on a phone you pick the tool, then the sub-tool, from menus, and the tool then fills the screen with your calls behind **Check**.
+For checking Decision and Mechanics tools and topic pages (Developing-tools mode, `/audit`, or **Audit tools** on the Project dashboard). It shows one sub-tool at a time, running live on a laptop and a phone screen. Accuracy, variation and coverage are checked beforehand and listed; you make three calls (looks right on laptop and phone, diagrams clear, prints well), add a note or flag a question, then go to the next. Each sub-tool is to check, to fix or done. A topic overview (At a Glance) is listed under **Topic page**: each area and the one-page sheet, with **Maths and wording right** as one of the three calls. Marks are shared by all your devices; on a phone you pick the tool, then the sub-tool, from menus, and the tool then fills the screen with your calls behind **Check**.
 
 ## Controls — what a teacher can change
 
@@ -214,7 +217,7 @@ Ink gestures that start on controls pass through without dots, even beside recen
 **For:** one tool at a glance in a side panel: what it is and has (read from the code), what it does and its recent changes (read from its own words and the patch notes), and a Review status you set. Each section can be folded. 
 
 ### Developments
-**For:** the plan in one place, with a drop-down between three views. **Tasks** (`docs/TASKS.md`): smaller to-dos, grouped as in progress, open, recurring and done. **Pathways** (`docs/playbooks/`): the larger developments, one card each with intention, progress and next steps, grouped as in progress (building, then rolling out), ideas, done and paused; a rolling-out pathway shows how many live tools have it. **Feature tracker**: by feature, which tools have it.
+**For:** the plan in one place, with a drop-down between three views. **Tasks**: the to-dos on the dashboard cards. **Pathways** (`docs/playbooks/`): the larger developments, one card each with intention, progress and next steps, grouped as in progress (building, then rolling out), ideas, done and paused; a rolling-out pathway shows how many live tools have it. **Feature tracker**: by feature, which tools have it.
 
 
 
@@ -227,6 +230,12 @@ Deck authoring includes **Lesson thread**: every slide in order with one optiona
 
 ### Reveal answer on a phone
 **For:** checking an answer without the full working. Worked Example on a phone has Show the working and Reveal answer as separate buttons.
+
+### Terms & Takeaways (draft, Networks)
+The third tab of a topic: **Terms** is a searchable glossary; **Takeaways** are flip cards (what a wording tells you, formulas, common mistakes) with self-rating, and a list of every card. Developing-tools mode until audited.
+
+### Topic overview (draft, Networks and Momentum)
+**For:** getting back into a whole topic. At a Glance for Networks (Decision Maths) and Momentum and Collisions (Further Mechanics) shows nine areas round the topic's name. Each area opens a worked page with a picture that follows the steps: networks drawn as in the tools, collisions as mechanics diagrams. **One-page PDF** prints the topic on one A4 landscape sheet. Developing-tools mode only until checked.
 
 ### MC reader
 Open the Knowledge Base tab in the Project dashboard. Expand an option and choose an available chapter. Back returns to the topic list or the card you opened it from. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index.

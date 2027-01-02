@@ -16,7 +16,8 @@ export const fromSI = (value: number, unit: Unit): number => value / TO_SI[unit]
 // ── rounding and writing numbers ───────────────────────────────────────────────────────────────────────────────────
 
 /** Round to n significant figures (a number). */
-export const sig = (x: number, n = 3): number => (x === 0 ? 0 : Number(x.toPrecision(n)));
+// A value exactly half way rounds up, as by hand: the tiny nudge stops 66150 held as 66149.999… from rounding down.
+export const sig = (x: number, n = 3): number => (x === 0 ? 0 : Number((x * (1 + 1e-12)).toPrecision(n)));
 
 const grouped = (s: string): string => {
   const [whole, frac] = s.split(".");

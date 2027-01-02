@@ -1,5 +1,5 @@
 # Worked solutions and techniques
-- **Stage:** developing
+- **Stage:** ongoing
 - **Updated:** 2026-12-18
 
 ## Intention
