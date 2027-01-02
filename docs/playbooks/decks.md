@@ -1,5 +1,5 @@
 # Lesson decks
-- **Stage:** developing
+- **Stage:** ongoing
 - **Updated:** 2026-12-19
 
 ## Intention

@@ -1,5 +1,5 @@
 # Decision Maths
-- **Stage:** developing
+- **Stage:** ongoing
 - **Updated:** 2027-01-02
 
 ## Intention

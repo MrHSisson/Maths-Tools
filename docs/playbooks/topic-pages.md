@@ -1,7 +1,8 @@
 # Topic pages
 
-Stage: Developing
-Updated: 2027-01-02
+- **Stage:** active
+- **Updated:** 2027-01-02
+- **Next:** Audit Networks on /audit: its nine areas, sheet, Terms and Takeaways.
 
 ## Intention
 

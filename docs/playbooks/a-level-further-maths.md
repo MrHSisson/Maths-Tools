@@ -1,5 +1,5 @@
 # A-Level Further Maths
-- **Stage:** developing
+- **Stage:** ongoing
 - **Updated:** 2026-12-20
 
 ## Intention

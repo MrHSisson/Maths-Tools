@@ -1,5 +1,5 @@
 # A-Level Statistics
-- **Stage:** developing
+- **Stage:** ongoing
 - **Updated:** 2026-12-21
 
 ## Intention

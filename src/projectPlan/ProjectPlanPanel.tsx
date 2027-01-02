@@ -208,11 +208,12 @@ function MapNode({ node, index, select, expandedIds, toggle, area = false, showS
   </li>;
 }
 
-interface PlaybookDoc { id: string; title: string; stage?: string; updated: string; sections: Section[] }
+interface PlaybookDoc { id: string; title: string; stage?: string; next?: string; updated: string; sections: Section[] }
 const playbookDocs = [...docs.playbooks as unknown as PlaybookDoc[]].sort((a, b) => a.title.localeCompare(b.title));
 
 const playbookStages = [
-  { key: "developing", label: "Developing", note: "being built, rules may still move" },
+  { key: "active", label: "Active", note: "what sessions are for now" },
+  { key: "ongoing", label: "Ongoing", note: "in use, topped up when touched" },
   { key: "established", label: "Established", note: "settled and in use" },
   { key: "conceptual", label: "Conceptual", note: "an idea, not started" },
 ];
@@ -250,7 +251,7 @@ function Playbooks({ index, select, expandedIds, toggle }: { expandedIds: Readon
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Playbooks</h3>
     <p className="text-xs text-slate-600">Open a playbook for agreed rules, the workflow and its actions.</p>
     {playbookStages.map(stage => {
-      const books = playbookDocs.filter(book => !playbookParents[book.id] && (playbookStages.some(item => item.key === book.stage) ? book.stage : "developing") === stage.key);
+      const books = playbookDocs.filter(book => !playbookParents[book.id] && (playbookStages.some(item => item.key === book.stage) ? book.stage : "ongoing") === stage.key);
       const row = (book: PlaybookDoc, part = false) => {
         const summary = playbookSummary(book);
         const open = playbookOpenCount(index, book);
@@ -258,6 +259,7 @@ function Playbooks({ index, select, expandedIds, toggle }: { expandedIds: Readon
           <span className="min-w-0 flex-1 py-1.5">
             <span className={`block break-words text-sm ${part ? "font-medium" : "font-semibold"}`}>{book.title}</span>
             {summary && <span className="mt-0.5 line-clamp-2 block text-xs font-normal text-slate-600">{summary}</span>}
+            {book.stage === "active" && book.next && <span className="mt-1 block text-xs font-semibold text-slate-900">Next: {book.next}</span>}
           </span>
           <span className="mt-2 flex shrink-0 flex-col items-end gap-1">
             {open > 0 && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{open} open</span>}
@@ -289,7 +291,10 @@ function Playbooks({ index, select, expandedIds, toggle }: { expandedIds: Readon
 /** A playbook's own words (intention, decisions and rules, routines), read from docs/playbooks. "For agents" is folded away. */
 function PlaybookIntro({ book }: { book: PlaybookDoc }) {
   const section = book.sections.find(item => /^intention/i.test(item.title));
-  return section ? <p className="mt-2 text-base leading-relaxed text-slate-900">{section.blocks.map(block => block.t === "p" ? block.s.replace(/[`*]/g, "") : "").join(" ")}</p> : null;
+  return <>
+    {section && <p className="mt-2 text-base leading-relaxed text-slate-900">{section.blocks.map(block => block.t === "p" ? block.s.replace(/[`*]/g, "") : "").join(" ")}</p>}
+    {book.stage === "active" && book.next && <p className="mt-2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900">Next: {book.next}</p>}
+  </>;
 }
 
 function PlaybookBody({ book }: { book: PlaybookDoc }) {
@@ -620,7 +625,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<TaskFilter>("all");
   const [scope, setScope] = useState<"tasks" | "playbooks">("tasks");
-  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
+  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set(["stage:active"]));
   const needle = query.trim().toLowerCase();
   const matches = (node: PlanNode): boolean => {
     const parent = node.parent ? index.byId.get(node.parent)?.title : undefined;
@@ -733,7 +738,7 @@ function Checklist({ children, plan, save, index, context, showList = false }: {
   children: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex;
   context?: ReadonlyMap<string, PlanNode>; showList?: boolean;
 }) {
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set(["stage:active"]));
   const [menu, setMenu] = useState<string>();
   const [menuPos, setMenuPos] = useState<{ top?: number; bottom?: number; right: number }>({ right: 8 });
   const [mode, setMode] = useState<TaskMode>();
@@ -1197,7 +1202,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   const scroller = useRef<HTMLDivElement>(null);
   const positions = useRef(new Map<string, number>());
   const viewKey = `${pageKey}:${tree}:${selectedId ?? "overview"}`;
-  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
+  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set(["stage:active"]));
   const [fsView, setFsView] = useState<FsView>("site");
   const wasFullscreen = useRef(false);
 
