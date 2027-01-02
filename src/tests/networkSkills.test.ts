@@ -33,8 +33,6 @@ it("DB2 optimises restricted trees against independent Prim with a discounted co
     expect(p.answer.edges).toHaveLength(net.nodes.length-1);
     if(req)expect(p.answer.edges).toContain(req);
     if(ban)expect(p.answer.edges).not.toContain(ban);
-    const tree=__problem.generate(level,{subTool:"trees",options:{}});
-    expect(__problem.solve(tree).length).toBeGreaterThan(1);
   }
 });
 

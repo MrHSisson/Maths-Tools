@@ -88,6 +88,8 @@ Prim on a table has many more edges (about five a vertex at Level 2): only the t
 
 On a phone each edge of Prim on a table is two steps (the table, then the network), and the Reveal answer card has Table and Network pages.
 
+Spanning trees is removed: Network terminology already asks whether a set of arcs is a spanning tree.
+
 Agent: Claude Code
 Notes: Generator in src/tools/Decision/MinimumSpanningTree.tsx; new DecisionProblem field maximum (the validator checks it). The level-by-level and exam-setting options and the two-minimum-trees exchange were removed.
 

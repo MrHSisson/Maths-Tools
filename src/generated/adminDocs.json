@@ -5023,12 +5023,6 @@
      "levels": []
     },
     {
-     "key": "trees",
-     "name": "Spanning trees",
-     "purpose": "Recognise, construct and compare spanning trees",
-     "levels": []
-    },
-    {
      "key": "constraints",
      "name": "Constrained trees",
      "purpose": "Handle forbidden and compulsory links",

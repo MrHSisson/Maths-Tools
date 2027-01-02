@@ -1,4 +1,4 @@
-import { treeSkill } from "../../shared/decision/mstSkills";
+import { constrainedTree } from "../../shared/decision/mstSkills";
 import { useDevMode } from "../../devMode";
 import NetworkView from "../../shared/decision/representations/NetworkView";
 import { skillPrintWorking } from "../../shared/decision/skillPrintFigure";
@@ -35,7 +35,6 @@ const SUB_TOOLS = [
   { key: "kruskal", label: "Kruskal's algorithm", blurb: "Add the cheapest edges that make no cycle", levels: 2 },
   { key: "primNetwork", label: "Prim's algorithm", blurb: "Grow the tree from one vertex on the network", levels: 2 },
   { key: "primMatrix", label: "Prim's on a table", blurb: "Grow the tree from a distance table", levels: 2 },
-  { key: "trees", label: "Spanning trees", blurb: "Recognise, construct and compare spanning trees" },
   { key: "constraints", label: "Constrained trees", blurb: "Handle forbidden and compulsory links" },
 ];
 
@@ -60,9 +59,9 @@ const FLIP = { 1: 22, 2: 63 };
 
 function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const sub = ctx?.subTool ?? "kruskal";
-  if (sub === "trees" || sub === "constraints") {
+  if (sub === "constraints") {
     const lv3 = Math.min(3, Math.max(1, level)) as 1 | 2 | 3;
-    return treeSkill(generateMstNetwork(lv3, "kruskal").network, lv3, sub === "constraints");
+    return constrainedTree(generateMstNetwork(lv3, "kruskal").network, lv3);
   }
   // Level 1 teaches the algorithm on a small network; Level 2 is practice on a larger one in context
   const lv = level <= 1 ? 1 : 2;
@@ -145,7 +144,6 @@ export const minimumSpanningTreeProps: DecisionShellProps = {
         levelInfo: true,
         levelLabels: {
           default: ["Learn the algorithm", "Practise in context"],
-          trees: ["Recognise a tree","Construct a tree with a given link","Compare two trees"],
           constraints: ["Forbidden link","Compulsory link","Both restrictions"],
         },
         subTools: SUB_TOOLS,
@@ -165,10 +163,10 @@ export const minimumSpanningTreeProps: DecisionShellProps = {
 };
 
 export default function App() {
-  // Spanning trees and Constrained trees are new since December and not audited yet: Developing-tools mode only
+  // Constrained trees is not audited yet: Developing-tools mode only
   const dev = useDevMode();
   const props = minimumSpanningTreeProps;
-  return <DecisionShell {...props} config={dev ? props.config : { ...props.config, subTools: SUB_TOOLS.filter((t) => t.key !== "trees" && t.key !== "constraints") }} />;
+  return <DecisionShell {...props} config={dev ? props.config : { ...props.config, subTools: SUB_TOOLS.filter((t) => t.key !== "constraints") }} />;
 }
 
 // CI contract surface — discovered by src/tests/decision.test.ts.
