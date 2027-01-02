@@ -1,0 +1,81 @@
+// Networks (Decision DB): the Terms (glossary) and the Takeaways (cards). Two related lists, not copies of each other. Sources: specs/knowledge/reruns/DB
+// (vocabulary, facts and examiner reports). Draft: not yet audited. A card id is the key of the student's memory of it: never rename or reuse one.
+import type { CardKind, CardSet } from "../../flashcards/types";
+
+export interface Term { term: string; meaning: string; also?: string }
+
+export const TERMS: Term[] = [
+  { term: "Network", meaning: "A graph with a number (a weight) on each arc.", also: "weighted graph" },
+  { term: "Node", meaning: "A point of a graph or network.", also: "vertex" },
+  { term: "Arc", meaning: "A link joining two nodes.", also: "edge" },
+  { term: "Weight", meaning: "The number on an arc, such as a distance, time or cost." },
+  { term: "Distance matrix", meaning: "The network written as a table. A dash means there is no arc.", also: "table of weights" },
+  { term: "Degree", meaning: "The number of arc ends at a node." },
+  { term: "Odd node", meaning: "A node of odd degree. A graph always has an even number of them." },
+  { term: "Connected", meaning: "Every node can be reached from every other node." },
+  { term: "Complete network", meaning: "Every pair of nodes is joined by an arc." },
+  { term: "Walk", meaning: "Any route along arcs from node to node. Nodes and arcs may repeat." },
+  { term: "Trail", meaning: "A walk that does not repeat an arc." },
+  { term: "Path", meaning: "A walk that does not repeat a node." },
+  { term: "Cycle", meaning: "A route back to its start that repeats no other node." },
+  { term: "Tree", meaning: "A connected graph with no cycles." },
+  { term: "Spanning tree", meaning: "A tree that includes every node. On $n$ nodes it has $n-1$ arcs.", also: "connector" },
+  { term: "Minimum spanning tree", meaning: "The spanning tree with the least total weight.", also: "minimum connector" },
+  { term: "Maximum spanning tree", meaning: "The spanning tree with the greatest total weight." },
+  { term: "Greedy algorithm", meaning: "Takes the best choice at each step without looking ahead." },
+  { term: "Eulerian", meaning: "A connected graph with no odd nodes. A closed trail can use every arc exactly once.", also: "traversable" },
+  { term: "Semi-Eulerian", meaning: "A connected graph with exactly two odd nodes. A trail can use every arc exactly once, from one odd node to the other." },
+  { term: "Route inspection", meaning: "Find the shortest route that uses every arc at least once and returns to the start.", also: "Chinese postman problem" },
+  { term: "Hamiltonian cycle", meaning: "A route that visits every node exactly once and returns to its start." },
+  { term: "Hamiltonian path", meaning: "A route that visits every node exactly once and does not return to its start." },
+  { term: "Hamiltonian graph", meaning: "A graph that has a Hamiltonian cycle." },
+  { term: "Travelling salesperson problem", meaning: "Find the shortest route that visits every node and returns to the start." },
+  { term: "Classical problem", meaning: "The travelling salesperson problem with each node visited exactly once." },
+  { term: "Practical problem", meaning: "The travelling salesperson problem where nodes may be visited more than once." },
+  { term: "Tour", meaning: "A closed route visiting every node. Some books require each node exactly once; others allow revisits." },
+  { term: "Upper bound", meaning: "A length the best tour cannot be longer than." },
+  { term: "Lower bound", meaning: "A length the best tour cannot be shorter than." },
+  { term: "Nearest neighbour", meaning: "Build a tour by always going to the nearest node not yet visited, then return to the start." },
+  { term: "Heuristic", meaning: "A method that finds a good answer, but not surely the best one." },
+];
+
+const card = (id: string, statement: string, kind: CardKind, front: string, back: string) => ({ id: `db-${id}`, statement, course: "AS" as const, kind, front, back });
+
+export const TAKEAWAYS: CardSet = {
+  id: "db-takeaways",
+  title: "Networks",
+  statements: [
+    { code: "DB1", name: "Language of networks" }, { code: "DB2", name: "Spanning trees" }, { code: "DB3", name: "Route inspection" },
+    { code: "DB4", name: "Travelling salesperson" }, { code: "DB5", name: "Using the model" },
+  ],
+  cards: [
+    card("direct", "DB1", "mistake", "You need the shortest distance between two nodes joined by an arc. What must you not assume?", "That the direct arc is shortest. A route through other nodes may be shorter."),
+    card("dash", "DB1", "implication", "A distance table has a dash between two places. What does that tell you?", "There is no direct arc between them. It is not a distance of zero."),
+    card("link", "DB2", "implication", "“Connect every building with the least total cable.” What is being asked?", "A minimum spanning tree: use Kruskal or Prim."),
+    card("keep", "DB2", "implication", "“Keep the paths with the greatest total length and remove the rest.” What is being asked?", "A maximum spanning tree: take the largest arcs first."),
+    card("must", "DB2", "implication", "“This link must be used.” What do you do?", "Put it in the tree first, then carry on as normal."),
+    card("closed", "DB2", "implication", "An arc in your spanning tree can no longer be used. What do you do?", "Remove it, then rejoin the two parts with the smallest arc between them."),
+    card("arcs", "DB2", "formula", "How many arcs are in a spanning tree of a network with $n$ nodes?", "$n-1$"),
+    card("order", "DB2", "mistake", "A question asks you to use Kruskal or Prim. What must your answer show besides the total?", "The arcs in the order you chose them. The total alone does not show the method."),
+    card("max-min", "DB2", "mistake", "What is the most common error in a maximum spanning tree question?", "Finding the minimum instead. Check which total the question wants."),
+    card("every-road", "DB3", "implication", "“Every road must be gritted, starting and finishing at the depot.” What is being asked?", "Route inspection: every arc at least once, ending where you began."),
+    card("is-eulerian", "DB3", "implication", "The network is Eulerian. What does that imply about the shortest closed inspection route?", "No arc needs repeating, so its length is the total of all the arcs."),
+    card("is-semi", "DB3", "implication", "The network is semi-Eulerian. What does that imply?", "Every arc can be used once if the route starts at one odd node and finishes at the other."),
+    card("free-ends", "DB3", "implication", "“The route may start and finish at different points.” Four nodes are odd. What do you do?", "Repeat the shortest path between one pair of odd nodes. Start and finish at the other two."),
+    card("length", "DB3", "formula", "How do you find the length of the shortest closed inspection route?", "Total of all the arcs $+$ the cheapest pairing of the odd nodes, using shortest paths."),
+    card("pairings", "DB3", "formula", "How many ways are there to pair 4 odd nodes? And 6?", "$3$ ways for 4 nodes; $15$ for 6."),
+    card("visits", "DB3", "formula", "How many times does a closed inspection route pass through a node?", "(degree of the node, counting repeated arcs) $\\div\\,2$"),
+    card("whole-pairing", "DB3", "mistake", "What goes wrong if you pick the shortest single pair of odd nodes first?", "The other pair may be long. Compare the total of each whole pairing."),
+    card("every-place", "DB4", "implication", "“Visit every shop and return to the start.” What is being asked?", "The travelling salesperson problem: find bounds for the shortest tour."),
+    card("nn-gives", "DB4", "implication", "You have found a tour by nearest neighbour. What does its length tell you?", "It is an upper bound: the best tour is no longer than this."),
+    card("best-bounds", "DB4", "implication", "You have several upper bounds and several lower bounds. Which do you keep?", "The smallest upper bound and the largest lower bound."),
+    card("equal", "DB4", "implication", "The lower bound equals the length of a tour you have found. What does that imply?", "That tour is optimal. Say so, and say it is because the bounds are equal."),
+    card("below", "DB4", "implication", "Someone claims a tour shorter than your lower bound. What do you conclude?", "It is impossible."),
+    card("between", "DB4", "implication", "A claimed tour length lies between the bounds. What do you conclude?", "It may or may not exist. The bounds do not decide."),
+    card("delete", "DB4", "formula", "How do you find a lower bound by deleting a node?", "Minimum spanning tree of the rest $+$ the two smallest arcs from the deleted node."),
+    card("two-arcs", "DB4", "mistake", "What is a common error when adding the two arcs back in a lower bound?", "Using the two smallest arcs in the whole network. Both must come from the deleted node."),
+    card("cycles", "DB4", "formula", "How many Hamiltonian cycles does a complete network on $n$ nodes have?", "$\\dfrac{(n-1)!}{2}$ when direction makes no difference."),
+    card("prim-nn", "DB4", "mistake", "How does nearest neighbour differ from Prim?", "Nearest neighbour looks only from the node you are at. Prim looks from every node already in the tree."),
+    card("reality", "DB5", "implication", "“Why might the real time be different from your answer?” What is wanted?", "A named assumption of the model in this context, such as a constant speed or no time spent stopping."),
+  ],
+};

@@ -225,6 +225,9 @@ Deck authoring includes **Lesson thread**: every slide in order with one optiona
 ### Reveal answer on a phone
 **For:** checking an answer without the full working. Worked Example on a phone has Show the working and Reveal answer as separate buttons.
 
+### Terms & Takeaways (draft, Networks)
+The third tab of a topic: **Terms** is a searchable glossary; **Takeaways** are flip cards (what a wording tells you, formulas, common mistakes) with self-rating, and a list of every card. Developing-tools mode until audited.
+
 ### Topic overview (draft, Networks and Momentum)
 **For:** getting back into a whole topic. At a Glance for Networks (Decision Maths) and Momentum and Collisions (Further Mechanics) shows nine areas round the topic's name. Each area opens a worked page with a picture that follows the steps: networks drawn as in the tools, collisions as mechanics diagrams. **One-page PDF** prints the topic on one A4 landscape sheet. Developing-tools mode only until checked.
 

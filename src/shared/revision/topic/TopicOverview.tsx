@@ -61,7 +61,7 @@ function SheetViewer({ topic, onClose }: { topic: Topic; onClose: () => void }) 
 const areaInAddress = () => new URLSearchParams(window.location.search).get("area");
 function keepArea(area: string | null) {
   const url = new URL(window.location.href);
-  if (area) { url.searchParams.set("section", "glance"); url.searchParams.set("area", area); } else url.searchParams.delete("area");
+  if (area) { url.searchParams.set("section", "glance"); url.searchParams.set("area", area); url.searchParams.delete("view"); } else url.searchParams.delete("area");
   window.history.replaceState(window.history.state, "", url);
 }
 

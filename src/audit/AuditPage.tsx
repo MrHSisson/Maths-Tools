@@ -14,10 +14,11 @@ import { FINDINGS } from "./findings";
 // The teacher's three calls. Accuracy, variation and coverage are checked beforehand (findings.ts).
 const CHECKS = ["Looks right on laptop and phone", "Diagrams are clear", "Prints well"];
 // A topic page is also written content, so its words and maths are one of the calls. Its worked pages are not printed; its sheet has no diagrams.
-const checksFor = (key: string) => (!key.startsWith("topic-") ? CHECKS : [CHECKS[0], key.endsWith("/sheet") ? CHECKS[2] : CHECKS[1], "Maths and wording right"]);
+const checksFor = (key: string) => (!key.startsWith("topic-") ? CHECKS : /\/(terms|takeaways)$/.test(key) ? [CHECKS[0], "Maths and wording right"]
+  : [CHECKS[0], key.endsWith("/sheet") ? CHECKS[2] : CHECKS[1], "Maths and wording right"]);
 const TOPIC_TOOLS = [...new Set(TOPIC_ROWS.map((r) => r.tool))];
 const topicRows = Object.fromEntries(TOPIC_TOOLS.map((t) => [t, TOPIC_ROWS.filter((r) => r.tool === t)]));
-const toolName = (id: string) => (TOPIC_TOOLS.includes(id) ? "At a Glance" : ALL_TOOLS.find((t) => t.id === id)!.name);
+const toolName = (id: string) => (TOPIC_TOOLS.includes(id) ? "Topic" : ALL_TOOLS.find((t) => t.id === id)!.name);
 const toolsOf = (partId: string) => [...TOPIC_TOOLS.filter((t) => t === `topic-${partId.toLowerCase()}`), ...PARTS.find((p) => p.id === partId)!.tools];
 const partOf = (toolId: string) => PARTS.find((p) => toolsOf(p.id).includes(toolId))?.id;
 type Group = "topic" | "practice" | "exam";
@@ -73,7 +74,7 @@ function Screen({ spec, src, big, onBig, frame, hidden, alone }: { spec: (typeof
 const fromAddress = () => {
   const q = new URLSearchParams(window.location.search);
   const at = q.get("at") ?? "";   // the exact question being looked at when the preview viewer was left
-  return { id: q.get("tool") ?? "cpa-times", sub: q.has("tool") ? q.get("sub") ?? "" : "forward", seed: Number(q.get("seed")) || newSeed(), at: at.startsWith("/studio-") || at.startsWith("/dimensional-analysis-exam?") || at.includes("section=glance") ? at : undefined };
+  return { id: q.get("tool") ?? "cpa-times", sub: q.has("tool") ? q.get("sub") ?? "" : "forward", seed: Number(q.get("seed")) || newSeed(), at: at.startsWith("/studio-") || at.startsWith("/dimensional-analysis-exam?") || at.includes("section=") ? at : undefined };
 };
 
 /** /audit without a login: the password box, so the page can be opened straight from a phone. */
@@ -212,7 +213,7 @@ export default function AuditPage() {
   const verdict = (
     <>
       {mine}
-      <p className="text-sm font-semibold">Your three calls <span className="font-normal text-slate-500">· {state(id)}</span></p>
+      <p className="text-sm font-semibold">Your calls <span className="font-normal text-slate-500">· {state(id)}</span></p>
       {checksFor(id).map((c) => (
         <div key={c} className="flex items-center justify-between gap-2 py-1.5">
           <span className="text-sm">{c}</span>

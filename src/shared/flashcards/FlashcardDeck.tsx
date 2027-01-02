@@ -159,7 +159,7 @@ export default function FlashcardDeck({ set }: { set: CardSet }) {
           <div className="flex items-start justify-between gap-3">
             <div>
               <span className={`inline-block rounded-full border px-3 py-0.5 text-sm font-semibold uppercase tracking-wide ${g ? g.tone : "border-slate-300 bg-slate-100 text-slate-700"}`}>{g ? g.plural : "Mixed"}</span>
-              <p className="mt-2 text-sm text-slate-600">{g ? g.blurb : "A bit of everything: formulas, definitions, implications and common mistakes."}</p>
+              <p className="mt-2 text-sm text-slate-600">{g ? g.blurb : `A bit of everything: ${GROUPS.filter((k) => set.cards.some((c) => c.kind === k)).map((k) => GROUP[k].plural.toLowerCase()).join(", ")}.`}</p>
             </div>
             <span className="shrink-0 text-right text-xs font-semibold text-slate-500"><span className="block text-2xl text-slate-900">{nCards}</span>cards{list.length > nCards && <span className="block font-normal">+ {list.length - nCards} back to front</span>}</span>
           </div>
@@ -217,7 +217,7 @@ export default function FlashcardDeck({ set }: { set: CardSet }) {
         </section>
 
         <h2 className={`${heading} px-1`}>What do you want to revise?</h2>
-        <div className="grid gap-3 sm:grid-cols-2">{GROUPS.map((d) => tile(d))}{tile("mixed")}</div>
+        <div className="grid gap-3 sm:grid-cols-2">{GROUPS.filter((d) => set.cards.some((c) => c.kind === d)).map((d) => tile(d))}{tile("mixed")}</div>
 
         <div className="space-y-1 px-1 text-sm text-slate-500">
           <p>Every card is in one of three piles. <span className="font-semibold text-slate-700">Not yet</span> sends it back to the first; <span className="font-semibold text-slate-700">Got it</span> moves it up one, and a secure card is only shown again after a week. Your piles are kept on this device only.</p>

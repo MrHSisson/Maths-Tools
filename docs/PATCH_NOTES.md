@@ -45,6 +45,13 @@ Decision Maths › Networks › At a Glance is now a topic overview: nine areas 
 Agent: Claude Code
 Notes: Branch claude/vigilant-ride-hl5bzz. Files in src/shared/revision/topic/; the old single-column DB glance is kept in glances/DB.ts but no longer shown. Adds @fontsource/nunito for the sheet. Build Log block "Networks topic overview (Claude Code)".
 
+## 2027-01-02 — Networks Terms & Takeaways
+
+In Developing-tools mode, Decision Maths › Networks has a Terms & Takeaways tab: a searchable glossary and flip cards, with every card listed underneath. Both are on the audit page.
+
+Agent: Claude Code
+Notes: Branch claude/vigilant-ride-hl5bzz. Draft wording from the DB knowledge record; not audited.
+
 ## 2027-01-02 — Momentum topic overview (draft, Developing-tools mode)
 
 Further Mechanics › Momentum and Collisions › At a Glance is now a topic overview like Networks: nine areas, each opening a worked page with collision, wall, graph and energy pictures, and a one-page A4 sheet. Nothing is audited, and nothing shows outside Developing-tools mode.

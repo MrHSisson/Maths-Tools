@@ -54,10 +54,12 @@ export function toolRows(tool: string, subs: SubTool[]): Row[] {
 }
 
 /** The topic overviews (At a Glance): each area's worked page and the printable sheet are audited like sub-tools, under "topic-<part>". */
-const TOPICS = [{ part: "DB", topic: networks, path: "/decision-overview" }, { part: "MB", topic: momentum, path: "/further-mechanics" }];
-export const TOPIC_ROWS: Row[] = TOPICS.flatMap(({ part, topic, path }) =>
-  [...topic.areas.map((a) => [a.id, a.title]), ["sheet", "One-page sheet"]].map(([sub, label]) =>
-    ({ tool: `topic-${part.toLowerCase()}`, sub, label, exam: false, path, extra: { section: "glance", area: sub }, topic: { hash: part } })));
+const TOPICS = [{ part: "DB", topic: networks, path: "/decision-overview", terms: true }, { part: "MB", topic: momentum, path: "/further-mechanics", terms: false }];
+const TERM_PAGES: [string, string, Record<string, string>][] = [["terms", "Terms", { section: "terms" }], ["takeaways", "Takeaways", { section: "terms", view: "takeaways" }]];
+export const TOPIC_ROWS: Row[] = TOPICS.flatMap(({ part, topic, path, terms }) => {
+  const glance: typeof TERM_PAGES = [...topic.areas.map((a) => [a.id, a.title]), ["sheet", "One-page sheet"]].map(([sub, label]) => [sub, label, { section: "glance", area: sub }]);
+  return [...glance, ...(terms ? TERM_PAGES : [])].map(([sub, label, extra]) => ({ tool: `topic-${part.toLowerCase()}`, sub, label, exam: false, path, extra, topic: { hash: part } }));
+});
 
 /** The address of a sub-tool's live page, on a given question (a topic page has no question to choose). */
 export const rowSrc = (r: Row, seed: number) => (r.topic

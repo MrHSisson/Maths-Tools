@@ -1,3 +1,4 @@
+import { TAKEAWAYS, TERMS } from "../shared/revision/topic/DB.terms";
 import { describe, it, expect } from "vitest";
 import katex from "katex";
 import topic from "../shared/revision/topic/DB";
@@ -98,5 +99,19 @@ describe("Networks topic overview", () => {
     expect(d("A", "D")).toBe(9);
     expect([lower("A"), lower("D")]).toEqual([18, 21]);
     expect(Math.max(...NODES.map(lower))).toBe(21);
+  });
+});
+
+describe("networks terms and takeaways", () => {
+  it("has no repeated term or card, and every card belongs to a listed statement", () => {
+    const names = TERMS.map((t) => t.term.toLowerCase()), ids = TAKEAWAYS.cards.map((c) => c.id);
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+    expect(ids.filter((n, i) => ids.indexOf(n) !== i)).toEqual([]);
+    expect(TAKEAWAYS.cards.filter((c) => !TAKEAWAYS.statements.some((s) => s.code === c.statement))).toEqual([]);
+  });
+
+  it("renders every piece of maths", () => {
+    const texts = [...TERMS.map((t) => t.meaning), ...TAKEAWAYS.cards.flatMap((c) => [c.front, c.back])];
+    for (const text of texts) for (const m of text.matchAll(/\$([^$]+)\$/g)) expect(() => katex.renderToString(m[1], { throwOnError: true })).not.toThrow();
   });
 });

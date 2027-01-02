@@ -16,7 +16,7 @@ Give a student a whole topic in one place: the overview, worked pages, key words
 - Pictures use the site's own drawings (networks and tables as in the tools, mechanics diagrams for mechanics).
 - Key words and flashcards sit together in the third tab, with a switch between them. There is no fifth tab.
 - The two are related but not the same list. Each has its own entries; something may be in one, the other or both. Both come from the knowledge records, and shared wording matches.
-- The third tab is called **Terms & Takeaways** (not built yet). The switch inside holds the glossary and the flashcards.
+- The third tab is called **Terms & Takeaways** (**Terms** on a phone). The switch inside holds the glossary (Terms) and the flip cards (Takeaways). Networks has the first draft, in Developing-tools mode.
 
 ## Workflow
 
@@ -36,4 +36,4 @@ Give a student a whole topic in one place: the overview, worked pages, key words
 
 ## For agents
 
-A topic is a content file (`DB.ts`, `MB.ts`), a worked-steps file, a picture component and a one-line worked page. Add it to `TOPICS` in `src/audit/menu.ts` so it can be audited. The open area is the `area` part of the address (`sheet` for the printed sheet). Older single-page drafts in `src/shared/revision/glances/` hold word and clue lists to start the key words from. Audit marks are kept by `/api/audit` under `topic-<part>/<area>`.
+A topic is a content file (`DB.ts`, `MB.ts`), a worked-steps file, a picture component and a one-line worked page. Add it to `TOPICS` in `src/audit/menu.ts` so it can be audited. The open area is the `area` part of the address (`sheet` for the printed sheet). Terms and cards are in `DB.terms.ts`, shown by `TermsTab.tsx`; a topic with them sets `terms` in `TOPICS`. Older single-page drafts in `src/shared/revision/glances/` hold word and clue lists to start the key words from. Audit marks are kept by `/api/audit` under `topic-<part>/<area>`.
