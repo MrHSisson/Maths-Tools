@@ -1,4 +1,6 @@
 import GlancePage from "../../shared/revision/GlancePage";
+import TopicOverview from "../../shared/revision/topic/TopicOverview";
+import networks from "../../shared/revision/topic/DB";
 import { glances } from "../../shared/revision/glances";
 import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/components/SpecLanding";
 import { useMemo } from "react";
@@ -59,7 +61,8 @@ const SUMMARIES: Record<string, string> = {
 const buildChapters = (studio: boolean, dev: boolean): SpecChapter[] => DECISION_CHAPTERS.map(({ toolIds, ...c }) => ({
   ...c,
   summary: SUMMARIES[c.id],
-  glance: dev && glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,   // all drafts: Developing-tools mode
+  // all drafts: Developing-tools mode. Networks is trialling the topic overview; the rest use the single-column page
+  glance: !dev ? undefined : c.id === "DB" ? <TopicOverview topic={networks} /> : glances[c.id] ? <GlancePage glance={glances[c.id]} /> : undefined,
   examPlan: EXAM_PLANS[c.id],
   statements: c.statements.map(s => ({ ...s, links: [...oneEach((DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio))), ...reasonLinks(studio, s.ref)] })),
   groups: (DECISION_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map(g => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.filter(r => !(studio && r.tool === "network-flows" && r.sub === "reason")).flatMap(linkOf(studio)) })).filter(g => g.links.length > 0),

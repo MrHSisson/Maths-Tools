@@ -1090,6 +1090,16 @@
    ]
   },
   {
+   "title": "Topic overview (draft, Networks)",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** getting back into a whole topic. On the Decision Maths hub, Networks › At a Glance shows nine areas round the topic's name; Route inspection opens a worked page where the network changes with each step. **One-page PDF** prints the topic on one A4 landscape sheet. Developing-tools mode only until checked."
+    }
+   ]
+  },
+  {
    "title": "MC reader",
    "level": 3,
    "blocks": [
@@ -1739,7 +1749,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-18",
+   "updated": "2027-01-02",
    "sections": [
     {
      "title": "Intention",
@@ -1760,7 +1770,8 @@
        "items": [
         "Give each tool a clear skill and keep its options together.",
         "Keep old links working when a skill moves.",
-        "Check generated answers with an independent solver."
+        "Check generated answers with an independent solver.",
+        "At a Glance is being trialled on Networks as a topic overview: one content file per topic (`src/shared/revision/topic/`) feeds the web page and the one-page printable sheet. It stays in Developing-tools mode until audited."
        ]
       }
      ]
