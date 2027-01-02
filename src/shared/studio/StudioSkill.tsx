@@ -314,7 +314,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     { key: "matrix", title: "Table", natural: true, node: <MatrixView network={netOf(problem)} step={lastStep} bare missing={config.matrixMissing} /> },
     { key: "network", title: "Network", node: <div className="relative h-full w-full">{canvasOf(lastStep)}</div> },
   ] : null;
-  const answerPicture: ReactNode = answerPair ? <div className="h-full px-3 pb-2"><SwipePair fill parts={answerPair} /></div> : lastStep && !problem.mech?.scene && (problem.gx || problem.network || problem.flow || problem.cpa || problem.game || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0))
+  const answerPicture: ReactNode = answerPair ? <div className="h-full px-3 pb-2 pt-3"><SwipePair fill parts={answerPair} /></div> : lastStep && !problem.mech?.scene && (problem.gx || problem.network || problem.flow || problem.cpa || problem.game || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0))
     ? (problem.gx ? <GxGraphOnly p={problem} step={lastStep} /> : shown(lastStep)) : null;
   const qs = config.questionStage;
   const stageFig = !!qs?.figure && (!qs.hasFigure || qs.hasFigure(problem)) && (!qs.figureInStudio || qs.figureInStudio(problem));   // the tool's own question picture (a table, a given graph)
