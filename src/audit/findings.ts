@@ -103,7 +103,7 @@ export const FINDINGS: Record<string, Finding[]> = {
     { check: "Coverage", state: "note", text: "Level 1 teaches the algorithm on 5–6 nodes; Level 2 is practice on 8–9 nodes, with the full working. The table stands with the question." },
   ],
   "minimum-spanning-tree/changes": [
-    { check: "Coverage", state: "note", text: "New: a link forced in, free, banned or newly offered, a place removed, and building from an existing link. Not yet reviewed by you." },
+    { check: "Coverage", state: "pass", text: "A link forced in, free, banned or newly offered, a place removed, and building from an existing link. Reviewed and passed by you." },
   ],
   "route-inspection/classify": [
     { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every degree and network type in 1,800 questions across every level and option (options changed one at a time)." },

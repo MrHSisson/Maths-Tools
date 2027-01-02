@@ -1,5 +1,4 @@
 import { changedTree, CHANGES_AT, type ChangeType } from "../../shared/decision/mstChanges";
-import { useDevMode } from "../../devMode";
 import NetworkView from "../../shared/decision/representations/NetworkView";
 import { skillPrintWorking } from "../../shared/decision/skillPrintFigure";
 import {
@@ -171,10 +170,7 @@ export const minimumSpanningTreeProps: DecisionShellProps = {
 };
 
 export default function App() {
-  // Changing the tree is not audited yet: Developing-tools mode only
-  const dev = useDevMode();
-  const props = minimumSpanningTreeProps;
-  return <DecisionShell {...props} config={dev ? props.config : { ...props.config, subTools: SUB_TOOLS.filter((t) => t.key !== "changes") }} />;
+  return <DecisionShell {...minimumSpanningTreeProps} />;
 }
 
 // CI contract surface — discovered by src/tests/decision.test.ts.
