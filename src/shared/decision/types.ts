@@ -39,6 +39,8 @@ export interface GEdge {
 export interface Network {
   nodes: GNode[];
   edges: GEdge[];
+  /** every arc is one-way: drawn with arrows, and its table is read From (row) To (column) */
+  directed?: boolean;
 }
 
 // ── A hand-authored SHAPE with declared degrees of freedom ──────────────────
@@ -107,7 +109,10 @@ interface GxViewState {
 export interface DecisionProblem {
   teachingSteps?: SolveStep[];
   givenMatrix?: DistanceTable;
-  exchange?: string[]; // equal-cost alternatives on the same cycle
+  /** edges marked on the question’s own picture (a tree that is already found) */
+  questionStates?: Record<string, EdgeState>;
+  maximum?: boolean; // a spanning-tree question asking for the greatest total
+  drawnNetwork?: Network; // the network the picture is laid out from, when the table holds more edges than are ever drawn (Prim on a table)
   compareDeletion?: string;
   improvement?: { tour: string[]; total: number };
   /** The network the question is about. Absent for a tool whose picture is not a network (Critical Path, and Mechanics chapters): those carry their own data field and draw it through `renderCanvas`. */
@@ -154,8 +159,16 @@ export interface DecisionProblem {
   legend?: LegendItem[];
   /** TSP: the complete network of least distances (every pair joined, each weight the table entry), drawn once the table is complete */
   complete?: Network;
+  /** The prompt is set out on separate lines (one per part) */
+  promptLines?: boolean;
   /** The question hands the network over as a table only: Question mode draws the vertices without their edges. */
   vertexOnlyQuestion?: boolean;
+  /** The question's table stands with the words, not in the picture, and the picture keeps one layout through the working */
+  matrixByQuestion?: boolean;
+  /** the student also writes something (a route), so the printed sheet keeps a little room under the figure */
+  writeRoom?: boolean;
+  /** The part of the network Question mode draws, when the student is to add the rest */
+  questionNetwork?: Network;
 }
 
 // ── An exam-style question ───────────────────────────────────────────────────
@@ -221,6 +234,8 @@ export interface MatrixCell {
 export interface DistanceTable {
   values: Record<string, Record<string, number | null>>; // row → col → value (null = blank)
   indirect?: string[]; // "r|c" keys whose value is a route via other vertices, not a direct edge
+  blank?: string[]; // "r|c" keys still to be filled in: left empty, where a missing arc shows a dash
+  tint?: string[]; // "r|c" keys the question draws the eye to: what is still to be done, in the table
 }
 
 // How a vertex is drawn this beat: the one the algorithm is at, or one already done.
@@ -235,6 +250,8 @@ export interface SolveStep {
   nodeStates?: Record<string, string>; // nodeId → label/annotation (Dijkstra values, CPA times)
   nodeRoles?: Record<string, NodeRole>; // nodeId → highlight
   matrixCells?: MatrixCell[];
+  lookUp?: boolean; // phone only: looks something up on one picture before the next beat records it on the other
+  wide?: { matrixCells?: MatrixCell[]; caption: string; focus: "network" | "matrix" }; // what a laptop, which shows both pictures at once, says and keeps large at this beat
   focus?: "network" | "matrix"; // which of a network and its table is the large picture at this beat (the Studio); unset: the table when the beat marks cells of it, else the network
   matrix?: DistanceTable; // override the table MatrixView shows this beat
   matrixTitle?: string; // e.g. "Table of least distances"
@@ -259,6 +276,7 @@ export interface SolveStep {
   edgeOrder?: Record<string, string>; // edgeId → the number it was chosen at, drawn as a badge on its weight
   matrixOrder?: Record<string, string>; // vertex → the number written over its column heading (Prim on a matrix)
   matrixCrossed?: string[]; // vertices whose ROW is crossed out (Prim on a matrix)
+  matrixCircled?: string[]; // "row|column" entries chosen so far, ringed as a student rings them
   list?: StepList; // a titled row of chips (Kruskal's sorted edges, Prim's candidates, the tour…)
 }
 
@@ -267,6 +285,8 @@ export interface StepListItem {
   tone?: "pending" | "current" | "good" | "bad" | "note";
 }
 export interface StepList {
+  /** on a phone, show the list inside the current working step instead of under the picture, which keeps the picture large */
+  phoneInStep?: boolean;
   title: string;
   items: StepListItem[];
   /** a long list scrolls inside a box this tall (px) instead of pushing the buttons down as it grows */
@@ -382,6 +402,8 @@ export interface DecisionShellProps {
     hideMatrix?: boolean; // never show the matrix (tools whose working isn't a table)
     /** Print hand-selected skill questions from the saved list with working boxes and a separate answers page. */
     skillSheet?: boolean;
+    /** full-screen pictures never ask for the phone to be turned (Studio pages) */
+    noRotate?: boolean;
     /** a trial (laptop only): before the steps start, the question is shown large and centred over the tool, then shrinks to the question card as the first step begins; `hasFigure` says whether the picture (a tableau, a table of data) is drawn under it */
     questionStage?: { /** Use the same paragraph breaks in the on-page question card. */ paragraphsInCard?: boolean; /** the Studio pages' own question layout: `figure` is the picture alone (it fills its cell when `fill`), `extra` is written under the question text (the givens); a tool that has this never has its canvas drawn as the question picture */ studio?: { figure?: (p: DecisionProblem, fill?: boolean) => ReactNode; extra?: (p: DecisionProblem) => ReactNode; }; hasFigure?: (p: DecisionProblem) => boolean; /** the Studio pages show the figure only when this says so (default: whenever `hasFigure` does); a figure that only repeats what the question already says is left out */ figureInStudio?: (p: DecisionProblem) => boolean; /** the Studio pages show the tool's own canvas as it stands before any working (the blank axes of a graph to be drawn) when there is no `figure` for this question and this says so */ blankCanvas?: (p: DecisionProblem) => boolean; /** the picture drawn under the question in the stage, as ordinary flowing content that fits its width (never a scrolling box); without it the tool's own picture is shown in a box */ figure?: (p: DecisionProblem) => ReactNode };
     /** what a printed skill question adds to its words: `figure` is drawn under the prompt (the tableau or table the question gives), `working` is the model working on the answers page (given the steps `solve` returns), `perPage` puts one question on each page with a large working area, `dots` fills that area with a dot grid to draw tables on, `noBox` leaves the box out (the figure is the working space) */
@@ -395,6 +417,7 @@ export interface DecisionShellProps {
     chooser?: ShellChooser; // collapsible topic chooser in place of the top-tier tabs and the tab row
     infoSections?: InfoSection[]; // teacher-facing guide shown by the menu's Info item
     legend?: LegendItem[]; // colour key shown under the matrix in Solution mode
+    legendInWorking?: boolean; // the Studio: keep the key off the unanswered question, where nothing is coloured
     /** a key shown under the canvas in every mode (for tools whose colours aren't edge states) */
     canvasFooter?: ReactNode | ((p: DecisionProblem) => ReactNode);
   };

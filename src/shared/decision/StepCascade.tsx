@@ -47,7 +47,6 @@ export default function StepCascade({ steps, idx, answer, all, big, onOpen, onCl
       }}
     >
       <div style={{ position: "relative" }}>
-        <div style={{ position: "absolute", left: 22, top: 16, bottom: 16, width: 2, background: "#e2e8f0" }} />
         {steps.slice(0, idx + 1).map((st, i) => {
           const now = i === idx && !answer;
           const m = meta?.[i];
@@ -66,6 +65,8 @@ export default function StepCascade({ steps, idx, answer, all, big, onOpen, onCl
                   background: now ? "#eff6ff" : "transparent", boxShadow: now ? "0 0 0 2px rgba(30,58,138,0.25)" : "none",
                 }}
               >
+                {/* the line on to the next step or the answer: the last one has none */}
+                {!now && <div aria-hidden style={{ position: "absolute", left: sub ? -10 : 22, top: 30, bottom: -14, width: 2, background: "#e2e8f0" }} />}
                 <div
                   style={{
                     flexShrink: 0, width: sub ? 20 : 26, height: sub ? 20 : 26, borderRadius: sub ? 10 : 13, fontSize: sub ? 11 : 13, fontWeight: 800, zIndex: 1, marginTop: sub ? 2 : 0,
@@ -109,7 +110,7 @@ export default function StepCascade({ steps, idx, answer, all, big, onOpen, onCl
           <FadeIn>
             <div data-newest="1" style={{ position: "relative", display: "flex", gap: 12, padding: "10px 10px", borderRadius: 12, background: "#f0fdf4", boxShadow: "0 0 0 2px rgba(22,163,74,0.35)" }}>
               <div style={{ flexShrink: 0, width: 26, height: 26, borderRadius: 13, fontSize: 13, fontWeight: 800, zIndex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#16a34a", color: "#ffffff", border: "2px solid #ffffff" }}>A</div>
-              <div style={{ flex: 1, minWidth: 0, fontSize: big ? 16 : 15, fontWeight: 700, color: "#166534", lineHeight: 1.4, paddingTop: 1, overflowWrap: "anywhere" }}><InlineMath text={answer} /></div>
+              <div style={{ flex: 1, minWidth: 0, fontSize: big ? 16 : 15, fontWeight: 700, color: "#166534", lineHeight: 1.4, paddingTop: 1, overflowWrap: "anywhere", whiteSpace: "pre-line" }}><InlineMath text={answer} /></div>
             </div>
           </FadeIn>
         )}

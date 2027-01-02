@@ -1078,7 +1078,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
       {cardDotRows(node.id).map(dots => <CardDots key={dots.title} id={node.id} dots={dots} plan={plan} index={index} save={save} />)}
       {(playbook?.id === "a-level-further-maths" || playbook?.id === "knowledge-base") && <ChapterMatrix hubs={furtherHubs} index={index} select={select} />}
       {(playbook?.id === "a-level-maths" || playbook?.id === "knowledge-base") && <ChapterMatrix hubs={regularHubs} index={index} select={select} />}
-      {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
+      {playbook?.id === "auditing" && <StudioMatrix index={index} select={select} />}
       {playbook && playbook.id !== "knowledge-base" && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && matrixHubs[playbook.id] && <ChapterMatrix hubs={matrixHubs[playbook.id]} index={index} select={select} />}
       <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>

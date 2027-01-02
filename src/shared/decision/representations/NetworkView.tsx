@@ -1,5 +1,5 @@
 import { networkDrawing } from "../networkDrawing";
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import type { EdgeState, Network, NodeRole, SolveStep } from "../types";
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -11,6 +11,10 @@ import type { EdgeState, Network, NodeRole, SolveStep } from "../types";
 // ═══════════════════════════════════════════════════════════════════════════
 
 const NODE_R = 22;
+
+/** On paper every network is drawn at this many millimetres to a drawing unit, so a small network prints small and its dots, letters and
+ *  weights match every other sheet. The widest drawings (about 1030 units) come to 170mm. */
+const PRINT_MM_PER_UNIT = 0.165;
 
 // Edge appearance keyed by its state this beat.
 export const EDGE_STYLE: Record<EdgeState, { stroke: string; width: number; dash?: string; opacity: number }> = {
@@ -47,6 +51,8 @@ interface NetworkViewProps {
   qIndex?: number;
   /** Background fill of the canvas. */
   background?: string;
+  /** Printing: size the picture from its drawing (see PRINT_MM_PER_UNIT) instead of filling whatever holds it. */
+  printScale?: boolean;
   /** Frame the picture in this box instead of fitting the vertices (the sandbox keeps the frame fixed while a vertex is dragged). */
   box?: Box;
   /** Called when a vertex is pressed (sandbox only — a question's picture has no handler, so nothing in it can be moved). */
@@ -70,20 +76,24 @@ function networkBox(network: Network): Box {
   return { x: Math.min(...xs) - pad, y: Math.min(...ys) - pad - 14, w: Math.max(...xs) - Math.min(...xs) + pad * 2, h: Math.max(...ys) - Math.min(...ys) + pad * 2 + 14 };
 }
 
-export default function NetworkView({ network, drawingNetwork, step, directed = false, showWeights = true, qIndex, background = "#f8fafc", box, onNodeDown, onWeightClick }: NetworkViewProps) {
+export default function NetworkView({ network, drawingNetwork, step, directed: oneWay = false, showWeights = true, qIndex, background = "#f8fafc", printScale, box, onNodeDown, onWeightClick }: NetworkViewProps) {
+  const directed = oneWay || !!network.directed;
   const nodeById = useMemo(() => {
     const m: Record<string, { id: string; x: number; y: number }> = {};
     for (const n of network.nodes) m[n.id] = n;
     return m;
   }, [network.nodes]);
-  // Directed arcs need the arrowheads and endpoint clearance of the line renderer.
   const layout = drawingNetwork ?? network;
-  const drawing = useMemo(() => directed ? undefined : networkDrawing(layout), [directed, layout]);
+  const drawing = useMemo(() => networkDrawing(layout, directed), [directed, layout]);
+  const arrow = `dm-arrow${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const inkOf = (st: EdgeState) => (st === "idle" ? "#334155" : EDGE_STYLE[st].stroke);
   const frame = box ?? drawing?.frame ?? networkBox(network);
   const stateOf = (edgeId: string): EdgeState => step?.edgeStates[edgeId] ?? "idle";
 
   return (
-    <div style={{ position: "relative", width: "100%", height: "100%", overflow: onNodeDown ? "visible" : "hidden", background }}>
+    <div style={{ position: "relative", overflow: onNodeDown ? "visible" : "hidden", background, ...(printScale
+      ? { width: `${(frame.w * PRINT_MM_PER_UNIT).toFixed(1)}mm`, height: `${(frame.h * PRINT_MM_PER_UNIT).toFixed(1)}mm`, maxWidth: "100%", margin: "0 auto" }
+      : { width: "100%", height: "100%" }) }}>
       <svg
         viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`}
         style={{ display: "block", width: "100%", height: "100%", overflow: onNodeDown ? "visible" : undefined }}
@@ -92,9 +102,11 @@ export default function NetworkView({ network, drawingNetwork, step, directed = 
       >
         {directed && (
           <defs>
-            <marker id="dm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
-            </marker>
+            {(Object.keys(EDGE_STYLE) as EdgeState[]).map((st) => (
+              <marker key={st} id={`${arrow}-${st}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill={inkOf(st)} />
+              </marker>
+            ))}
           </defs>
         )}
 
@@ -120,8 +132,8 @@ export default function NetworkView({ network, drawingNetwork, step, directed = 
           const my = road?.y ?? a.y + dy * lt;
           return (
             <g key={e.id} style={{ transition: "opacity 220ms" }} opacity={sty.opacity}>
-              {road ? <path d={road.d} fill="none" stroke={st === "idle" ? "#334155" : sty.stroke}
-                strokeWidth={st === "idle" ? 1.8 : sty.width} strokeLinecap="round" strokeDasharray={sty.dash} /> : <line
+              {road ? <path d={road.d} fill="none" stroke={inkOf(st)}
+                strokeWidth={st === "idle" ? 1.8 : sty.width} strokeLinecap="round" strokeDasharray={sty.dash} markerEnd={directed ? `url(#${arrow}-${st})` : undefined} /> : <line
                 x1={x1}
                 y1={y1}
                 x2={x2}
@@ -130,7 +142,7 @@ export default function NetworkView({ network, drawingNetwork, step, directed = 
                 strokeWidth={sty.width}
                 strokeLinecap="round"
                 strokeDasharray={sty.dash}
-                markerEnd={directed ? "url(#dm-arrow)" : undefined}
+                markerEnd={directed ? `url(#${arrow}-${st})` : undefined}
                 style={{ transition: "stroke 220ms, stroke-width 220ms" }}
               />}
               {road && step?.copies?.includes(e.id) && <path d={road.copy} fill="none" stroke="#7c3aed" strokeWidth={2.5} strokeDasharray="7 4" />}

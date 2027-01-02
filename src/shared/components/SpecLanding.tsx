@@ -1,3 +1,5 @@
+import { isStudioOnly } from "../studioLive";
+import { StudioTag } from "./StudioTag";
 import { useCallback, useEffect, useState } from "react";
 import { rememberHubView } from "../homeTarget";
 import { ExamPlanTab, type ExamPlan } from "./ExamPlanTab";
@@ -154,6 +156,7 @@ function ToolLink({ t, planning }: { t: SpecTool; planning: boolean }) {
   return (
     <a href={t.path} className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-800 hover:border-slate-400 hover:bg-slate-50">
       <span className="min-w-0 flex-1 truncate font-semibold">{t.name}</span>
+      {isStudioOnly(t.path) && <StudioTag />}
       {planning && <span className={`${tag} ${t.live ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"}`}>{t.live ? "Live" : "Dev"}</span>}
       <ChevronRight size={16} className="shrink-0 text-slate-300" />
     </a>
@@ -395,6 +398,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                     <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-4 border-indigo-600 bg-indigo-50/60 px-4 pb-3 pt-3 sm:px-5">
                       <h2 className="text-lg font-semibold text-slate-900">{titleCase(t.name)}</h2>
                       {t.revision ? <span className="text-sm text-slate-500">Revision</span> : <span className="text-sm text-slate-500">{t.skills.length} skill{t.skills.length === 1 ? "" : "s"}</span>}
+                      {isStudioOnly(t.path) && <StudioTag />}
                       {planning && !t.live && <span className={`${tag} bg-amber-50 text-amber-800`}>Dev</span>}
                       {t.path && t.skills.length === 0 && (   // a card with skill rows goes straight to the skills: no middle page
                         <a href={t.path} className={`ml-auto inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline ${phone ? "min-h-[44px]" : ""}`}>

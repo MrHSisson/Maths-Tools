@@ -2,6 +2,8 @@
 
 Knowledge Base work: the records are in `specs/knowledge/reruns/<code>/`. For Decision Maths topics and any new knowledge base work, read [the handover](specs/knowledge/decision/HANDOVER.md), then [the runbook](specs/knowledge/decision/RUNBOOK.md), before planning. **A-level (7357) textbook work:** [its runbook](specs/knowledge/aqa-7357/RUNBOOK.md) first; follow it in full.
 
+**Auditing a tool, or checking one before it is published:** read [the auditing playbook](docs/playbooks/auditing.md) first. While iterating, run only the tests for what changed; the whole suite runs when Harry asks to merge.
+
 ## What this file is
 
 CLAUDE.md is read automatically by Claude Code at the start of every session. It holds the rules and a short **Rules checklist**, and it points to the reference files in `docs/reference/` that document every interface, type, export and convention in full, so no shared source files need to be read before starting work. **It is deliberately kept small** (a test caps its size): long reference goes in `docs/reference/`, not here. **The session workflow (start and end of a session, the record, kickoffs) is in `AGENTS.md`: read it at the start and end of every session.**
@@ -61,7 +63,7 @@ A React/TypeScript/Vite app of interactive maths tools for teachers. Each tool h
 
 Spacing and sizes are chosen for these two designs; do not add a third special case without a reason. The decisions and the checking routine are in `docs/playbooks/viewports.md`.
 
-**Landing page menu.** The burger menu at the top right of the landing page holds the **Design** switch (New | Classic, `src/shared/designMode.ts`; Developing-tools mode only, everyone else gets Classic until tools are audited), **Two-sided layouts**, and the password-protected **Admin log in**. There is no "View as": layout always follows the screen (`useLayoutMode()`); check the other size with a real viewport. CSS keyed to the real window width (Tailwind `lg:` etc.) follows the actual window. New device-wide settings go in this menu. Never read `window.matchMedia("(max-width: 640px)")` directly in a tool or shell: use `useLayoutMode()`.
+**Landing page menu.** The burger menu at the top right of the landing page holds the **Design** switch (New | Classic, `src/shared/designMode.ts`; Developing-tools mode only; everyone else gets Classic, except audited tools listed in `src/shared/studioLive.ts`, which are Studio for everyone), **Two-sided layouts**, and the password-protected **Admin log in**. There is no "View as": layout always follows the screen (`useLayoutMode()`); check the other size with a real viewport. CSS keyed to the real window width (Tailwind `lg:` etc.) follows the actual window. New device-wide settings go in this menu. Never read `window.matchMedia("(max-width: 640px)")` directly in a tool or shell: use `useLayoutMode()`.
 
 **In-development work** — what's unfinished, whether behind Developing-tools mode (`enabled: false` tools, lessons, Grapher Lab) — is tracked on a card in the Project dashboard (a fix or a progression), or in a playbook in `docs/playbooks/` (decisions, rules and routines for a chunk of the site). Read the relevant one when picking up feature work; keep its status and progress current as work lands.
 

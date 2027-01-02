@@ -56,6 +56,7 @@ export const travellingSalespersonProps: DecisionShellProps = {
       solve: p => p.teachingSteps ?? solveTsp(p),
       config: {
         pageTitle: "Travelling Salesperson",
+        noRotate: true,
         purpose: "Find upper and lower bounds for the shortest tour that visits every vertex, using the nearest-neighbour method and the deleted-vertex method.",
         instruction: "Question",
         levels: 3,

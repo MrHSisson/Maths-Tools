@@ -68,8 +68,11 @@ function componentsOf(net: Network, tree: GEdge[]): string[][] {
   return Object.values(groups).map((g) => g.sort()).sort((x, y) => x[0].localeCompare(y[0]));
 }
 
-export function kruskalTrace(net: Network): KruskalRun {
-  const sorted = [...net.edges].sort(byWeight);
+/** `maximum` takes the heaviest edge first, for a maximum spanning tree */
+const order = (maximum: boolean) => (maximum ? (a: GEdge, b: GEdge) => byWeight(b, a) : byWeight);
+
+export function kruskalTrace(net: Network, maximum = false): KruskalRun {
+  const sorted = [...net.edges].sort(order(maximum));
   const entries: KruskalEntry[] = [];
   const tree: GEdge[] = [];
   let total = 0;
@@ -107,14 +110,15 @@ interface PrimRun {
   total: number;
 }
 
-export function primTrace(net: Network, start: string): PrimRun {
-  const inTree = [start];
+/** `joined` is a link that already exists: both its ends start in the tree, it is listed in `tree`, and it adds nothing to the total */
+export function primTrace(net: Network, start: string, maximum = false, joined?: GEdge): PrimRun {
+  const inTree = joined ? [joined.from, joined.to].sort() : [start];
   const have = new Set(inTree);
   const entries: PrimEntry[] = [];
-  const tree: GEdge[] = [];
+  const tree: GEdge[] = joined ? [joined] : [];
   let total = 0;
   while (have.size < net.nodes.length) {
-    const candidates = net.edges.filter((e) => have.has(e.from) !== have.has(e.to)).sort(byWeight);
+    const candidates = net.edges.filter((e) => have.has(e.from) !== have.has(e.to)).sort(order(maximum));
     if (candidates.length === 0) throw new Error("primTrace: the network is not connected");
     const edge = candidates[0];
     const added = have.has(edge.from) ? edge.to : edge.from;
@@ -187,14 +191,27 @@ export function generateMstNetwork(level: 1 | 2 | 3, kind: MstKind, huge = false
   throw new Error("mst generator: no suitable network found");
 }
 
-// A rejected edge closes a cycle. Lower it to the maximum weight along
-// that tree path: exchanging those two edges now gives another optimum.
-export function tieCycle(net: Network) {
-  const run = kruskalTrace(net);
-  const rejected = run.entries.find(entry => !entry.accepted)!;
-  const path = rejected.cycle!;
-  const hops = path.slice(1).map((v,i) => run.tree.find(e => e.id === [path[i], v].sort().join(""))!);
-  const heaviest = hops.reduce((a,b) => a.weight > b.weight ? a : b);
-  rejected.edge.weight = heaviest.weight;
-  return [heaviest.id, rejected.edge.id].sort();
+/**
+ * Prim on a table only ever draws the tree, so the table can be far fuller than a network that has to be drawn. Adds edges until there are `target`,
+ * each heavier than everything on the tree path it would close: the minimum tree, and the order Prim chooses it in, stay exactly as they were.
+ */
+export function fillTable(net: Network, target: number, top: number): Network {
+  const tree = kruskalTrace(net).tree;
+  const used = new Set(net.edges.map((e) => e.weight));
+  const have = new Set(net.edges.map((e) => e.id));
+  const ids = net.nodes.map((v) => v.id);
+  const missing = shuffle(ids.flatMap((a, i) => ids.slice(i + 1).map((b) => [a, b].sort() as [string, string]))).filter(([a, b]) => !have.has(a + b));
+  const edges = [...net.edges];
+  for (const [a, b] of missing) {
+    if (edges.length >= target) break;
+    const path = treePath(tree, a, b)!;
+    const heaviest = Math.max(...path.slice(1).map((v, i) => tree.find((e) => e.id === [path[i], v].sort().join(""))!.weight));
+    const free: number[] = [];
+    for (let w = heaviest + 1; w <= top; w++) if (!used.has(w)) free.push(w);
+    if (!free.length) continue;
+    const weight = free[ri(0, free.length - 1)];
+    used.add(weight);
+    edges.push({ id: a + b, from: a, to: b, weight });
+  }
+  return { nodes: net.nodes, edges };
 }

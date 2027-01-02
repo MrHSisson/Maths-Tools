@@ -1,3 +1,5 @@
+import { isStudioOnly } from "../shared/studioLive";
+import { StudioTag } from "../shared/components/StudioTag";
 import { course } from "../tools/ALevel/course";
 import { PAGE_BG } from '../shared/colors';
 import { DesignSwitch } from "../shared/components/DesignSwitch";
@@ -496,6 +498,7 @@ export default function LandingPage(): JSX.Element {
                     >
                       <button onClick={() => openTool(tool.id, tool.path)} className="w-full min-h-[64px] sm:min-h-[64px] flex items-center justify-center gap-2 text-center pl-3 pr-10 sm:pl-4 sm:pr-12 py-3 cursor-pointer rounded-xl">
                         <span className="font-semibold text-[14px] sm:text-[15px] leading-tight text-slate-800">{tool.name}</span>
+                        {isStudioOnly(tool.path) && <StudioTag />}
                         {isDevTool && (
                           <span className="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border tracking-wider uppercase bg-amber-50 text-amber-700 border-amber-200">Dev</span>
                         )}

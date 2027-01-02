@@ -383,3 +383,14 @@ it("keeps a partly done dot, and refuses anything but true or false for it", () 
   expect(isProjectPlan({ revision: 0, nodes: [node] })).toBe(true);
   expect(isProjectPlan({ revision: 0, nodes: [{ ...node, partial: "yes" }] })).toBe(false);
 });
+
+it("moves what was on the old Studio migration card to Tool audit", () => {
+  const plan = { revision: 0, nodes: [
+    makeNode("playbook:studio-migration", null, "Studio migration", "branch"),
+    makeNode("studio-migration:critical-path-async", "playbook:studio-migration", "Large networks", "task"),
+  ] };
+  const after = withCatalogue(plan);
+  expect(after.nodes.some(node => node.id === "playbook:studio-migration")).toBe(false);
+  expect(after.nodes.find(node => node.id === "studio-migration:critical-path-async")?.parent).toBe("playbook:auditing");
+  expect(after.nodes.find(node => node.id === "playbook:auditing")?.title).toBe("Tool audit");
+});

@@ -905,6 +905,16 @@
    ]
   },
   {
+   "title": "Studio tag",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** seeing which tools have been updated and checked. **How it works:** once every sub-tool of a tool passes its audit, it opens in the Studio design for everyone, with no switch back to Classic, and shows a \"Studio\" tag on the hub pages and in the landing search. **Where:** `src/shared/studioLive.ts`."
+    }
+   ]
+  },
+  {
    "title": "On the worksheet — how a sheet is built",
    "level": 2,
    "blocks": []
@@ -1485,6 +1495,136 @@
       {
        "t": "p",
        "s": "Use the same chapter record in the hub and Project dashboard. Keep changes to teaching resources separate from evidence."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "auditing",
+   "title": "Tool audit",
+   "stage": "active",
+   "status": "",
+   "measure": "",
+   "updated": "2027-01-02",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Audit each sub-tool the same way in any conversation, and before a new tool is published. The current run is Decision Maths and Further Mechanics, moving each tool to Studio as it is passed."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "### The audit page"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "The audit and the Studio migration are one job: a tool is moved, checked and fixed in one pass on `/audit`.",
+        "Each sub-tool gets three calls: looks right on laptop and phone, diagrams are clear, prints well. Maths accuracy, question variation and coverage are checked beforehand where noted.",
+        "Keep the generator, working and question options intact during the move, and the original available until Harry approves the switch. A mark does not publish anything by itself.",
+        "Topic overviews and key terms are audited on the same page, under the Topic pages playbook."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "### Scope of a tool"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Start with the intention: what a student should be able to do. Agree it before building.",
+        "A tool does not need three levels. Each level is a real step up in difficulty, not variety or \"the same in context\" by habit.",
+        "A question option goes only on the levels where it makes sense. Several choices are ticked boxes, never a \"both\" choice.",
+        "Every sub-tool must be worth practising. A yes/no recognition task that another tool already asks is removed.",
+        "Follow-up marks (what changes, why, what it means) matter as much as running the method.",
+        "Nothing beyond what the exam asks, unless agreed.",
+        "Build full-depth tools. Recaps belong in lesson decks. Exam chains come after the sub-tools.",
+        "Once Harry passes it, a sub-tool stops being Developing-tools only. Once every sub-tool passes, the tool is switched on in `src/registry.ts` and added to `src/shared/studioLive.ts` (Studio for everyone, with its tag)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "### How it looks"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Audit the Studio design. It is what will be pushed.",
+        "Level 1 teaches the process. Working is shown one whole step at a time, and later levels keep their working.",
+        "Only the closing answer is marked as the answer.",
+        "Where working moves between two pictures (a table and a network), a phone takes two steps and a laptop shows both in one.",
+        "An answer made of two pictures has a page for each (Table, Network), on the answer card and on phone and laptop.",
+        "On a laptop the question does not scroll. A table being worked from stays large, with the second picture a tap away.",
+        "Full screen must survive turning the phone; tools that fit upright do not ask for it to be turned.",
+        "Print keeps one scale, so a small network prints small. Answers pages show the finished picture.",
+        "Tables look like the exam paper's.",
+        "Wording says what the exam would say. Read fresh questions at every level."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Read the sub-tool's knowledge record, then generate questions at every level and read them.",
+        "Give a short brief: intention, what each level asks, what is wrong or missing. Wait for agreement.",
+        "Build the agreed changes, one feedback round at a time.",
+        "While iterating, run the type check and only the tests for the tool and the shared files it changed.",
+        "Check laptop, phone and print by script. Take a screenshot only to judge a layout.",
+        "Push, and give the link to the audit page for that sub-tool.",
+        "When asked to merge, run the whole suite once.",
+        "Update the tool's audit findings and the patch note."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/design/TECHNIQUES_GUIDE.md`",
+        "`docs/architecture/DECISION_SHELL_PLAN.md`",
+        "`docs/GLOSSARY.md`",
+        "`src/audit/`",
+        "`docs/reference/questions-and-working.md`",
+        "`docs/playbooks/viewports.md`",
+        "`specs/knowledge/`",
+        "`src/audit/findings.ts`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Keep the Studio map in each hub and `onStudio` in `src/projectPlan/catalogue.ts` aligned. Separate migration work from later design changes. Marks are read from `/api/audit`.",
+        "The audit page is `/audit?tool=<tool>&sub=<sub-tool>`. Testing needs `localStorage mt-design='new'` and a stubbed `**/api/dev-session` returning `{active:true}`.",
+        "Studio pages are `/studio-<tool>`. The shared page is `src/shared/studio/StudioSkill.tsx`; the classic shells share the question and working types.",
+        "Two-step phone working is `lookUp` and `wide` on a `SolveStep`; two-page pictures are `SwipePair`; a tree marked on the question is `questionStates`.",
+        "`npm test` takes about seven minutes; name test files (`npx vitest run <names>`) while iterating. This rule replaces the \"`npm test` before every push\" habit until a merge.",
+        "New conversations start here, then the planner handoff note. Add a rule here as soon as one is agreed, and keep each to a line."
+       ]
       }
      ]
     }
@@ -2857,82 +2997,6 @@
       {
        "t": "p",
        "s": "Keep the existing ordering mechanism during rollout. Check individual tools against their rubrics."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "studio-migration",
-   "title": "Tool audit",
-   "stage": "active",
-   "status": "",
-   "measure": "",
-   "updated": "2027-01-02",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Check every Decision Maths and Further Mechanics tool on laptop and phone, moving it to Studio as it is passed."
-      }
-     ]
-    },
-    {
-     "title": "Decisions and rules",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "The audit and the Studio migration are one job: a tool is moved, checked and fixed in one pass on the audit page (`/audit`).",
-        "Each sub-tool gets three calls: looks right on laptop and phone, diagrams are clear, prints well. Maths accuracy, question variation and coverage are checked beforehand where noted.",
-        "Keep the generator, working and question options intact during the move.",
-        "Keep the original available until Harry approves the switch. A mark does not publish anything by itself.",
-        "Topic overviews and key terms are audited on the same page, under the Topic pages playbook."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Workflow",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Open the next sub-tool on `/audit` and check it on laptop and phone.",
-        "Mark each call, write what needs fixing and flag the question.",
-        "Fix the notes in a session, comparing options, printing and saved questions with the original.",
-        "Update patch notes. Switch a tool over only when Harry asks."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "References",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "`src/audit/`",
-        "`docs/architecture/DECISION_SHELL_PLAN.md`",
-        "`docs/GLOSSARY.md`",
-        "`docs/playbooks/viewports.md`"
-       ]
-      }
-     ]
-    },
-    {
-     "title": "For agents",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Keep the Studio map in each hub and onStudio in src/projectPlan/catalogue.ts aligned. Separate migration work from later design changes. The file keeps the id `studio-migration` so its card keeps its actions. Marks are read from `/api/audit`."
       }
      ]
     }
@@ -5020,23 +5084,28 @@
     {
      "key": "terms",
      "name": "Network terminology",
-     "purpose": "Interpret nodes, arcs, degrees and weights",
+     "purpose": "Nodes, arcs, degrees, paths, trees and traversability",
      "levels": []
     },
     {
      "key": "matrix",
      "name": "Networks and matrices",
-     "purpose": "Convert between diagrams and tables of direct distances",
+     "purpose": "Move between a network diagram and its table of direct distances",
      "levels": []
     },
     {
      "key": "least",
      "name": "Least distances",
-     "purpose": "Find shortest connections and complete distance tables",
+     "purpose": "Find shortest routes and fill in a least-distance table",
      "levels": []
     }
    ],
-   "changes": []
+   "changes": [
+    {
+     "date": "2027-01-01",
+     "title": "Network Fundamentals: new terminology questions"
+    }
+   ]
   },
   "network-modelling": {
    "subTools": [
@@ -5082,19 +5151,17 @@
      "levels": []
     },
     {
-     "key": "trees",
-     "name": "Spanning trees",
-     "purpose": "Recognise, construct and compare spanning trees",
-     "levels": []
-    },
-    {
-     "key": "constraints",
-     "name": "Constrained trees",
-     "purpose": "Handle forbidden and compulsory links",
+     "key": "changes",
+     "name": "Changing the tree",
+     "purpose": "What a change does to a spanning tree, without starting again",
      "levels": []
     }
    ],
    "changes": [
+    {
+     "date": "2027-01-01",
+     "title": "Minimum Spanning Tree: two levels, with maximum trees"
+    },
     {
      "date": "2026-12-20",
      "title": "Classic versions behind the Design switch: Decision and Mechanics, generators, sandboxes, Visualiser, 404"
