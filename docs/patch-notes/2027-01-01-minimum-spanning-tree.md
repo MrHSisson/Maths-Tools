@@ -18,5 +18,7 @@ New Changing the tree (in place of Constrained trees): what a forced, free, bann
 
 Network Fundamentals is audited and switched on for the public (from the next merge).
 
+Audited tools (Network Fundamentals, Minimum Spanning Tree) now open in the Studio design for everyone, with no switch back to Classic, and carry a Studio tag (from the next merge).
+
 Agent: Claude Code
 Notes: Generator in src/tools/Decision/MinimumSpanningTree.tsx; new DecisionProblem field maximum (the validator checks it). The level-by-level and exam-setting options and the two-minimum-trees exchange were removed.
