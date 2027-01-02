@@ -16,7 +16,7 @@ Give a student a whole topic in one place: the overview, worked pages, key words
 - Pictures use the site's own drawings (networks and tables as in the tools, mechanics diagrams for mechanics).
 - Key words and flashcards sit together in the third tab, with a switch between them. There is no fifth tab.
 - The two are related but not the same list. Each has its own entries; something may be in one, the other or both. Both come from the knowledge records, and shared wording matches.
-- The third tab's name is not decided. It is not **Revise**, because the whole site is for revision.
+- The third tab is called **Terms & Takeaways** (not built yet). The switch inside holds the glossary and the flashcards.
 
 ## Workflow
 
