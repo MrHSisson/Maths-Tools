@@ -14,8 +14,9 @@ Give a student a whole topic in one place: the overview, worked pages, key words
 - Each item is checked on laptop and phone. Its calls include whether the maths and wording are right.
 - Numbers are recomputed by a test. A draft checked only by its author is not presented as finished.
 - Pictures use the site's own drawings (networks and tables as in the tools, mechanics diagrams for mechanics).
-- Proposed: key words and clues are one list per topic (word or phrase, meaning, what to do about it, source) from the knowledge records. It feeds the flashcards, pop-up definitions and the topic page, and is checked once.
-- Proposed: the Flashcards tab becomes **Revise**, holding Key words and Flashcards. There is no fifth tab.
+- Key words and flashcards sit together in the third tab, with a switch between them. There is no fifth tab.
+- The two are related but not the same list. Each has its own entries; something may be in one, the other or both. Both come from the knowledge records, and shared wording matches.
+- The third tab's name is not decided. It is not **Revise**, because the whole site is for revision.
 
 ## Workflow
 
