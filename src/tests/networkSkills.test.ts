@@ -20,20 +20,35 @@ for(const level of [1,2,3]) it("DB1 conversions and distances L"+level,()=>{
   }
 });
 
-it("DB2 optimises restricted trees against independent Prim with a discounted compulsory edge",async()=>{
+it("DB2 Changing the tree agrees with an independent Prim on the changed network",async()=>{
   const {__problem}=await import("../tools/Decision/MinimumSpanningTree");
   const {primMST}=await import("../shared/decision/validate");
-  for(const level of [1,2,3])for(let seed=1;seed<=20;seed++){
-    const p=generateFromSeed(seed,()=>__problem.generate(level,{subTool:"constraints",options:{}}));
-    const net=p.network!;
-    const req=p.prompt.match(/include ([A-Z]{2})/i)?.[1],ban=p.prompt.match(/not use ([A-Z]{2})/)?.[1];
-    const edges=net.edges.filter(e=>e.id!==ban).map(e=>e.id===req?{...e,weight:0}:e);
-    const total=primMST({...net,edges}).total+(net.edges.find(e=>e.id===req)?.weight??0);
-    expect(p.answer.value).toBe(total);
-    expect(p.answer.edges).toHaveLength(net.nodes.length-1);
-    if(req)expect(p.answer.edges).toContain(req);
-    if(ban)expect(p.answer.edges).not.toContain(ban);
+  const seen=new Set<string>();
+  for(const level of [1,2,3] as const)for(let seed=1;seed<=80;seed++){
+    const p=generateFromSeed(seed,()=>__problem.generate(level,{subTool:"changes",options:{}}));
+    const net=p.network!, prompt=p.prompt;
+    const link=(a:string,b:string)=>[a,b].sort().join("");
+    const forced=prompt.match(/link ([A-Z]{2}) must/)?.[1];
+    const exists=prompt.match(/already joins ([A-Z]) and ([A-Z])/);
+    const free=exists?link(exists[1],exists[2]):undefined;
+    const banned=prompt.match(/link ([A-Z]{2}) cannot/)?.[1];
+    const gone=prompt.match(/at ([A-Z]) is no longer/)?.[1];
+    const offer=prompt.match(/between ([A-Z]) and ([A-Z]) is now possible/);
+    const zero=free??forced;
+    const nodes=net.nodes.filter(n=>n.id!==gone);
+    let edges=(offer?p.drawnNetwork!.edges:net.edges).filter(e=>e.id!==banned&&e.from!==gone&&e.to!==gone);
+    const paid=forced?net.edges.find(e=>e.id===forced)!.weight:0;
+    edges=edges.map(e=>e.id===zero?{...e,weight:0}:e);
+    const ref=primMST({nodes,edges}).total+paid;
+    expect(p.answer.value,prompt).toBe(ref);
+    expect(p.answer.edges,prompt).toHaveLength(nodes.length-1);
+    if(zero)expect(p.answer.edges).toContain(zero);
+    if(banned)expect(p.answer.edges).not.toContain(banned);
+    const last=p.teachingSteps![p.teachingSteps!.length-1];
+    expect(last.runningTotal,prompt).toBe(ref);
+    seen.add(`${level}${forced?"include":free?"free":banned?"banned":gone?"place":offer?"offered":"?"}${level===3?String(!!p.vertexOnlyQuestion):""}`);
   }
+  expect([...seen].sort()).toEqual(["1free","1include","2banned","2offered","2place","3freefalse","3freetrue"]);
 });
 
 it("DB3 traces every road and minimises over allowed finishes",async()=>{

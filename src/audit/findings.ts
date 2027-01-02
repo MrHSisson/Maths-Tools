@@ -102,10 +102,8 @@ export const FINDINGS: Record<string, Finding[]> = {
     { check: "Question variation", state: "pass", text: "A different network every time. Level 2 is set in context; Tree Types chooses minimum, maximum or both." },
     { check: "Coverage", state: "note", text: "Level 1 teaches the algorithm on 5–6 nodes; Level 2 is practice on 8–9 nodes, with the full working. The table stands with the question." },
   ],
-  "minimum-spanning-tree/constraints": [
-    { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on the restricted minimum tree; the restriction always changes it in 900 questions across every level and option (options changed one at a time)." },
-    { check: "Question variation", state: "note", text: "A different network every time (300 of 300 at each level). One wording, with no setting." },
-    { check: "Flag", state: "note", text: "Exam questions ask for the effect of a banned or free link on a tree already found, in context. This asks for a new tree from scratch. It overlaps “Changing a network”." },
+  "minimum-spanning-tree/changes": [
+    { check: "Coverage", state: "note", text: "New: a link forced in, free, banned or newly offered, a place removed, and building from an existing link. Not yet reviewed by you." },
   ],
   "route-inspection/classify": [
     { check: "Maths accuracy", state: "pass", text: "A separate calculation agreed on every degree and network type in 1,800 questions across every level and option (options changed one at a time)." },

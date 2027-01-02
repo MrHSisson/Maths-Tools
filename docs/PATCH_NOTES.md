@@ -90,6 +90,8 @@ On a phone each edge of Prim on a table is two steps (the table, then the networ
 
 Spanning trees is removed: Network terminology already asks whether a set of arcs is a spanning tree.
 
+New Changing the tree (in place of Constrained trees): what a forced, free, banned or newly offered link, or a removed place, does to a tree already found (Levels 1–2), and building from a link that already exists, on a network or a table (Level 3).
+
 Agent: Claude Code
 Notes: Generator in src/tools/Decision/MinimumSpanningTree.tsx; new DecisionProblem field maximum (the validator checks it). The level-by-level and exam-setting options and the two-minimum-trees exchange were removed.
 

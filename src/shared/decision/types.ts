@@ -109,6 +109,8 @@ interface GxViewState {
 export interface DecisionProblem {
   teachingSteps?: SolveStep[];
   givenMatrix?: DistanceTable;
+  /** edges marked on the question’s own picture (a tree that is already found) */
+  questionStates?: Record<string, EdgeState>;
   maximum?: boolean; // a spanning-tree question asking for the greatest total
   drawnNetwork?: Network; // the network the picture is laid out from, when the table holds more edges than are ever drawn (Prim on a table)
   compareDeletion?: string;

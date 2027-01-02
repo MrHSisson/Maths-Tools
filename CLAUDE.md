@@ -2,6 +2,8 @@
 
 Knowledge Base work: the records are in `specs/knowledge/reruns/<code>/`. For Decision Maths topics and any new knowledge base work, read [the handover](specs/knowledge/decision/HANDOVER.md), then [the runbook](specs/knowledge/decision/RUNBOOK.md), before planning. **A-level (7357) textbook work:** [its runbook](specs/knowledge/aqa-7357/RUNBOOK.md) first; follow it in full.
 
+**Auditing a tool, or checking one before it is published:** read [the auditing playbook](docs/playbooks/auditing.md) first. While iterating, run only the tests for what changed; the whole suite runs when Harry asks to merge.
+
 ## What this file is
 
 CLAUDE.md is read automatically by Claude Code at the start of every session. It holds the rules and a short **Rules checklist**, and it points to the reference files in `docs/reference/` that document every interface, type, export and convention in full, so no shared source files need to be read before starting work. **It is deliberately kept small** (a test caps its size): long reference goes in `docs/reference/`, not here. **The session workflow (start and end of a session, the record, kickoffs) is in `AGENTS.md`: read it at the start and end of every session.**

@@ -32,6 +32,17 @@ function finalBeat(net: Network, tree: GEdge[], total: number, start?: string, m
   };
 }
 
+/** the end of a build from a link that already exists: only the new links are added up */
+function builtBeat(net: Network, tree: GEdge[], total: number): SolveStep {
+  const added = tree.slice(1);
+  return {
+    ...finalBeat(net, tree, total),
+    caption: `${edgeName(tree[0])} already exists; build ${added.map(edgeName).join(", ")}.\nTotal to build = ${sumText(added)}`,
+    phase: "Links to build",
+    edgeOrder: orderBadges(added),
+  };
+}
+
 // ── Kruskal ──────────────────────────────────────────────────────────────────
 export function solveKruskal(net: Network, maximum = false): SolveStep[] {
   const run = kruskalTrace(net, maximum);
@@ -103,20 +114,21 @@ export function solveKruskal(net: Network, maximum = false): SolveStep[] {
 }
 
 // ── Prim on the network ──────────────────────────────────────────────────────
-export function solvePrimNetwork(net: Network, start: string, maximum = false): SolveStep[] {
-  const run = primTrace(net, start, maximum);
+export function solvePrimNetwork(net: Network, start: string, maximum = false, joined?: GEdge): SolveStep[] {
+  const run = primTrace(net, start, maximum, joined);
   const best = maximum ? "largest" : "smallest", Best = maximum ? "Largest" : "Smallest";
   const n = net.nodes.length;
   const steps: SolveStep[] = [];
-  const tree: GEdge[] = [];
+  const tree: GEdge[] = joined ? [joined] : [];
+  const had = tree.length;   // edges in the tree before any is chosen
   const roles = (inTree: string[], current?: string): Record<string, NodeRole> =>
     Object.fromEntries(inTree.map((v) => [v, (v === current ? "current" : "visited") as NodeRole]));
 
   steps.push({
-    caption: `Start at ${start}. Add the ${best} edge from the tree to a new vertex, until all ${n} are in.`,
+    caption: joined ? `${edgeName(joined)} already exists, so start with ${joined.from} and ${joined.to} in the tree. Add the ${best} edge to a new vertex, until all ${n} are in.` : `Start at ${start}. Add the ${best} edge from the tree to a new vertex, until all ${n} are in.`,
     phase: "Prim's algorithm",
-    edgeStates: idle(net),
-    nodeRoles: roles([start], start),
+    edgeStates: joined ? { ...idle(net), [joined.id]: "tree" } : idle(net),
+    nodeRoles: joined ? roles([joined.from, joined.to]) : roles([start], start),
     runningTotal: 0,
     totalLabel: "Weight",
   });
@@ -131,9 +143,9 @@ export function solvePrimNetwork(net: Network, start: string, maximum = false): 
     const others = en.candidates.slice(1);
     steps.push({
       caption: others.length ? `${Best} on offer: ${label(e)} → ${en.added}.` : `Only ${label(e)} on offer → ${en.added}.`,
-      phase: `Edge ${i + 1} of ${n - 1}`,
+      phase: `Edge ${i + 1} of ${run.entries.length}`,
       edgeStates: states,
-      edgeOrder: orderBadges(tree),
+      edgeOrder: orderBadges(tree.slice(had)),
       nodeRoles: roles([...en.inTree, en.added], en.added),
       list: {
         title: "Edges on offer",
@@ -145,7 +157,7 @@ export function solvePrimNetwork(net: Network, start: string, maximum = false): 
     });
   });
 
-  steps.push(finalBeat(net, run.tree, run.total, start, maximum));
+  steps.push(joined ? builtBeat(net, run.tree, run.total) : finalBeat(net, run.tree, run.total, start, maximum));
   return steps;
 }
 
@@ -153,26 +165,30 @@ export function solvePrimNetwork(net: Network, start: string, maximum = false): 
 // The table is the question; the working numbers columns and crosses out rows as vertices join the tree. Two beats per
 // edge: look down the numbered columns (candidates amber, the chosen entry ringed), then cross out the new row and number its column.
 // A phone takes the two in turn, table then network; a laptop shows both pictures, so it takes the second beat only, worded for both.
-export function solvePrimMatrix(net: Network, start: string, maximum = false): SolveStep[] {
-  const run = primTrace(net, start, maximum);
+export function solvePrimMatrix(net: Network, start: string, maximum = false, joined?: GEdge): SolveStep[] {
+  const run = primTrace(net, start, maximum, joined);
   const best = maximum ? "largest" : "smallest", Best = maximum ? "Largest" : "Smallest";
-  const n = net.nodes.length;
   const steps: SolveStep[] = [];
-  const tree: GEdge[] = [];
-  const order: Record<string, string> = { [start]: "1" };
-  const crossed: string[] = [start];
-  const circled: string[] = [];
+  const first = joined ? [joined.from, joined.to].sort() : [start];
+  const tree: GEdge[] = joined ? [joined] : [];
+  const had = tree.length;
+  const order: Record<string, string> = Object.fromEntries(first.map((v, i) => [v, String(i + 1)]));
+  const crossed: string[] = [...first];
+  const circled: string[] = joined ? [`${first[1]}|${first[0]}`] : [];
   // the student works from the dots alone: only the edges chosen so far are ever drawn (the positions come from the full network)
   const dots = (edges: GEdge[]): Network => ({ ...net, edges: [...edges] });
 
   steps.push({
-    caption: `Start at ${start}: write 1 above column ${start}, cross out row ${start}.\nRepeat: take the ${best} entry in the numbered columns, ignoring crossed-out rows.`,
+    caption: joined
+      ? `${edgeName(joined)} already exists: circle it, write 1 and 2 above columns ${first[0]} and ${first[1]}, and cross out both rows.\nRepeat: take the ${best} entry in the numbered columns, ignoring crossed-out rows.`
+      : `Start at ${start}: write 1 above column ${start}, cross out row ${start}.\nRepeat: take the ${best} entry in the numbered columns, ignoring crossed-out rows.`,
     phase: "Prim's algorithm on a table",
-    network: dots([]),
-    edgeStates: idle(net),
+    network: dots(tree),
+    edgeStates: joined ? { ...idle(net), [joined.id]: "tree" } : idle(net),
+    matrixCircled: [...circled],
     matrixOrder: { ...order },
     matrixCrossed: [...crossed],
-    nodeRoles: { [start]: "current" },
+    nodeRoles: Object.fromEntries(first.map((v) => [v, "current" as NodeRole])),
     runningTotal: 0,
     totalLabel: "Weight",
   });
@@ -191,7 +207,7 @@ export function solvePrimMatrix(net: Network, start: string, maximum = false): S
     const chosen = cell(e, "highlight");
     steps.push({
       caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}).`,
-      phase: `Edge ${i + 1} of ${n - 1}`,
+      phase: `Edge ${i + 1} of ${run.entries.length}`,
       lookUp: true,   // a phone turns from the table to the network between the two beats; a laptop shows one
       focus: "matrix",
       network: dots(tree),
@@ -200,28 +216,28 @@ export function solvePrimMatrix(net: Network, start: string, maximum = false): S
       matrixOrder: { ...order },
       matrixCrossed: [...crossed],
       matrixCells: en.candidates.slice(1).map((c) => cell(c, "considering")),
-      edgeOrder: orderBadges(tree),
+      edgeOrder: orderBadges(tree.slice(had)),
       nodeRoles: Object.fromEntries(en.inTree.map((v) => [v, "visited" as NodeRole])),
       runningTotal: i === 0 ? 0 : run.entries[i - 1].total,
       totalLabel: "Weight",
     });
     circled.push(`${chosen.r}|${chosen.c}`);
     tree.push(e);
-    order[en.added] = String(i + 2);
+    order[en.added] = String(i + 2 + had);
     crossed.push(en.added);
     const doneStates = idle(net);
     for (const t of tree) doneStates[t.id] = "tree";
     steps.push({
-      caption: `Add ${edgeName(e)}: write ${i + 2} above column ${en.added}, cross out row ${en.added}.`,
-      phase: `Edge ${i + 1} of ${n - 1}`,
+      caption: `Add ${edgeName(e)}: write ${i + 2 + had} above column ${en.added}, cross out row ${en.added}.`,
+      phase: `Edge ${i + 1} of ${run.entries.length}`,
       focus: "network",   // the smallest entry was found on the table; adding the edge is the tree growing, so the network is the large picture here
-      wide: { focus: "matrix", matrixCells: en.candidates.slice(1).map((c) => cell(c, "considering")), caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}): add ${edgeName(e)}.\nWrite ${i + 2} above column ${en.added}, cross out row ${en.added}.` },
+      wide: { focus: "matrix", matrixCells: en.candidates.slice(1).map((c) => cell(c, "considering")), caption: `${Best} entry ${e.weight} (row ${en.added}, column ${en.from}): add ${edgeName(e)}.\nWrite ${i + 2 + had} above column ${en.added}, cross out row ${en.added}.` },
       edgeStates: doneStates,
       network: dots(tree),
       matrixCircled: [...circled],
       matrixOrder: { ...order },
       matrixCrossed: [...crossed],
-      edgeOrder: orderBadges(tree),
+      edgeOrder: orderBadges(tree.slice(had)),
       nodeRoles: Object.fromEntries([...en.inTree, en.added].map((v) => [v, (v === en.added ? "current" : "visited") as NodeRole])),
       runningTotal: en.total,
       totalLabel: "Weight",
@@ -229,7 +245,7 @@ export function solvePrimMatrix(net: Network, start: string, maximum = false): S
   });
 
   // the marked-up table stays with the finished tree
-  steps.push({ ...finalBeat(net, run.tree, run.total, start, maximum), network: dots(run.tree), matrixOrder: { ...order }, matrixCrossed: [...crossed], matrixCircled: [...circled] });
+  steps.push({ ...(joined ? builtBeat(net, run.tree, run.total) : finalBeat(net, run.tree, run.total, start, maximum)), network: dots(run.tree), matrixOrder: { ...order }, matrixCrossed: [...crossed], matrixCircled: [...circled] });
   // a beat only speaks of the edges it draws
   return steps.map((s) => {
     const drawn = new Set(s.network!.edges.map((e) => e.id));

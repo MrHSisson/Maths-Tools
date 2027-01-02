@@ -251,7 +251,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   // the table a question gives (part-filled) stands until the working starts
   const tableStep = (st: SolveStep | undefined): SolveStep | undefined => st ?? (problem.givenMatrix ? { edgeStates: {}, caption: "", matrix: problem.givenMatrix } : undefined);   // a table-only question draws just the vertices
   const matrixMode = problem.matrixMode ?? (config.hideMatrix ? "off" : config.questionMatrix ? "question" : "working");
-  const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView drawingNetwork={problem.drawnNetwork ? problem.drawnNetwork : problem.matrixByQuestion ? netOf(problem) : st?.network ?? netOf(problem)} network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null);
+  const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView drawingNetwork={problem.drawnNetwork ? problem.drawnNetwork : problem.matrixByQuestion ? netOf(problem) : st?.network ?? netOf(problem)} network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st ?? (problem.questionStates && { caption: "", edgeStates: problem.questionStates })} background="#ffffff" /> : null);
   // a network and its matrix are two pictures at a step: the phone swipes between them as pages, the laptop keeps the network large and puts the matrix over the steps (PicturePair)
   const partsOf = (st: SolveStep | undefined): PicturePart[] | null => {
     // a game with its graph drawn: the pay-off table and the graph are two pictures, the graph the one a step is about

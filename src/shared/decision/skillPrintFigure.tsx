@@ -14,7 +14,7 @@ export function skillPrintFigure(p: DecisionProblem, renderCanvas: ((p: Decision
   if (p.dim || !(p.flow || p.network?.nodes.length)) return null;
   if (renderCanvas) return renderCanvas(p, undefined);
   const net = netOf(p);
-  const picture = <NetworkView drawingNetwork={p.drawnNetwork ?? net} network={p.questionNetwork ?? (p.vertexOnlyQuestion ? { ...net, edges: [] } : net)} background="#ffffff" printScale />;
+  const picture = <NetworkView step={p.questionStates && { caption: "", edgeStates: p.questionStates }} drawingNetwork={p.drawnNetwork ?? net} network={p.questionNetwork ?? (p.vertexOnlyQuestion ? { ...net, edges: [] } : net)} background="#ffffff" printScale />;
   // a question that gives a table (to draw from, or to complete) prints it under the picture
   if (p.matrixMode !== "question") return picture;
   const table = <div style={{ textAlign: "center" }}><MatrixView network={net} step={p.givenMatrix ? { edgeStates: {}, caption: "", matrix: p.givenMatrix } : undefined} bare missing="–" /></div>;

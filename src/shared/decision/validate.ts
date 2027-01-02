@@ -16,6 +16,7 @@
 // all-different weights; tspLower / tspBounds / tspTable: Dijkstra least distances, an independent deleted-vertex
 // lower bound, and — for ≤ 6 vertices — a permutation search proving lower ≤ optimal ≤ upper).
 
+import { treePath } from "./mst";
 import { sampleTemplate } from "./templating";
 import type { DecisionProblemExport, Network, NetworkTemplate } from "./types";
 import { netOf } from "./types";
@@ -148,7 +149,7 @@ export function referenceKruskalOrder(network: Network): string[] {
   return order;
 }
 
-function crossingEdges(network: Network): boolean {
+export function crossingEdges(network: Network): boolean {
   const at = Object.fromEntries(network.nodes.map((n) => [n.id, n]));
   const ccw = (a: { x: number; y: number }, b: { x: number; y: number }, c: { x: number; y: number }) => (c.y - a.y) * (b.x - a.x) - (b.y - a.y) * (c.x - a.x);
   for (let i = 0; i < network.edges.length; i++)
@@ -289,6 +290,15 @@ export function validateProblem(exp: DecisionProblemExport, levels = exp.levels 
           if (kind !== "kruskal" && (!p.start || !nodeIds.has(p.start))) errors.push(`${where} has no valid start vertex (${p.start})`);
           if ((p.answer.edges ?? []).join() !== want.join()) errors.push(`${where} answer.edges ${p.answer.edges?.join()} ≠ independent ${kind} order ${want.join()}`);
           if (want.length !== netOf(p).nodes.length - 1) errors.push(`${where}: a spanning tree should have n−1 edges`);
+        } else if (kind === "mstChange") {
+          // the change itself is re-derived from the wording in networkSkills.test.ts; here the answer must be a crossing-free set of links with no cycle
+          const picture = p.drawnNetwork ?? netOf(p);
+          const chosen = picture.edges.filter((e) => p.answer.edges?.includes(e.id));
+          const gone = netOf(p).nodes.length - 1 - chosen.length;   // 1 when a place has been removed
+          if (chosen.length !== p.answer.edges?.length || (gone !== 0 && gone !== 1) || chosen.some((e, i) => treePath(chosen.slice(0, i), e.from, e.to)))
+            errors.push(`${where} answer is not a tree`);
+          if (crossingEdges(picture)) errors.push(`${where} drew edges that cross`);
+          ref = { total: p.answer.value ?? NaN, name: "changed tree" };
         } else if (kind === "routeClassify" || kind === "routeClosed" || kind === "routeOpen") {
           if (crossingEdges(netOf(p))) errors.push(`${where} drew edges that cross`);
           const ends = kind === "routeOpen" && p.route?.end ? { start: p.route.start, end: p.route.end } : undefined;

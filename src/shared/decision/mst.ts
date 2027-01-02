@@ -110,11 +110,12 @@ interface PrimRun {
   total: number;
 }
 
-export function primTrace(net: Network, start: string, maximum = false): PrimRun {
-  const inTree = [start];
+/** `joined` is a link that already exists: both its ends start in the tree, it is listed in `tree`, and it adds nothing to the total */
+export function primTrace(net: Network, start: string, maximum = false, joined?: GEdge): PrimRun {
+  const inTree = joined ? [joined.from, joined.to].sort() : [start];
   const have = new Set(inTree);
   const entries: PrimEntry[] = [];
-  const tree: GEdge[] = [];
+  const tree: GEdge[] = joined ? [joined] : [];
   let total = 0;
   while (have.size < net.nodes.length) {
     const candidates = net.edges.filter((e) => have.has(e.from) !== have.has(e.to)).sort(order(maximum));

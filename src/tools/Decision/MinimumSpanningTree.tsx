@@ -1,4 +1,4 @@
-import { constrainedTree } from "../../shared/decision/mstSkills";
+import { changedTree, CHANGES_AT, type ChangeType } from "../../shared/decision/mstChanges";
 import { useDevMode } from "../../devMode";
 import NetworkView from "../../shared/decision/representations/NetworkView";
 import { skillPrintWorking } from "../../shared/decision/skillPrintFigure";
@@ -35,7 +35,7 @@ const SUB_TOOLS = [
   { key: "kruskal", label: "Kruskal's algorithm", blurb: "Add the cheapest edges that make no cycle", levels: 2 },
   { key: "primNetwork", label: "Prim's algorithm", blurb: "Grow the tree from one vertex on the network", levels: 2 },
   { key: "primMatrix", label: "Prim's on a table", blurb: "Grow the tree from a distance table", levels: 2 },
-  { key: "constraints", label: "Constrained trees", blurb: "Handle forbidden and compulsory links" },
+  { key: "changes", label: "Changing the tree", blurb: "What a change does to a spanning tree, without starting again" },
 ];
 
 const KIND: Record<string, MstKind> = { kruskal: "kruskal", primNetwork: "primNetwork", primMatrix: "primMatrix" };
@@ -59,9 +59,9 @@ const FLIP = { 1: 22, 2: 63 };
 
 function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const sub = ctx?.subTool ?? "kruskal";
-  if (sub === "constraints") {
+  if (sub === "changes") {
     const lv3 = Math.min(3, Math.max(1, level)) as 1 | 2 | 3;
-    return constrainedTree(generateMstNetwork(lv3, "kruskal").network, lv3);
+    return changedTree(lv3, ctx?.options[`change${lv3}`] || CHANGES_AT[lv3].join(","));
   }
   // Level 1 teaches the algorithm on a small network; Level 2 is practice on a larger one in context
   const lv = level <= 1 ? 1 : 2;
@@ -111,6 +111,8 @@ function solve(p: DecisionProblem): SolveStep[] {
     : p.kind === "primNetwork" ? solvePrimNetwork(netOf(p), p.start!, p.maximum) : solveKruskal(netOf(p), p.maximum);
 }
 
+const CHANGE_LABEL: Record<ChangeType, string> = { include: "Must Include", free: "Free Link", banned: "Link Banned", place: "Place Removed", offered: "New Link Offered", network: "Network", table: "Table" };
+
 const LEGEND: LegendItem[] = [
   { swatch: "tree", label: "In the tree" },
   { swatch: "considering", label: "Being weighed" },
@@ -144,7 +146,7 @@ export const minimumSpanningTreeProps: DecisionShellProps = {
         levelInfo: true,
         levelLabels: {
           default: ["Learn the algorithm", "Practise in context"],
-          constraints: ["Forbidden link","Compulsory link","Both restrictions"],
+          changes: ["A link is forced in, or free", "A link or place is lost, or a link offered", "Build from a link that exists"],
         },
         subTools: SUB_TOOLS,
         matrixMissing: "–",
@@ -154,6 +156,12 @@ export const minimumSpanningTreeProps: DecisionShellProps = {
             multi: true, defaultFor: () => "minimum,maximum",
             choices: [{ value: "minimum", label: "Minimum" }, { value: "maximum", label: "Maximum" }],
           },
+          ...([1, 2, 3] as const).map((lv) => ({
+            key: `change${lv}`, label: lv === 3 ? "Data Forms" : "Change Types",
+            info: lv === 3 ? "Whether the network is drawn or given as a table." : "Which changes the questions make to the tree.",
+            forSubTools: ["changes"], forLevels: [lv], multi: true, defaultFor: () => CHANGES_AT[lv].join(","),
+            choices: CHANGES_AT[lv].map((value) => ({ value, label: CHANGE_LABEL[value] })),
+          })),
         ],
         legend: LEGEND,
         legendInWorking: true,
@@ -163,17 +171,17 @@ export const minimumSpanningTreeProps: DecisionShellProps = {
 };
 
 export default function App() {
-  // Constrained trees is not audited yet: Developing-tools mode only
+  // Changing the tree is not audited yet: Developing-tools mode only
   const dev = useDevMode();
   const props = minimumSpanningTreeProps;
-  return <DecisionShell {...props} config={dev ? props.config : { ...props.config, subTools: SUB_TOOLS.filter((t) => t.key !== "constraints") }} />;
+  return <DecisionShell {...props} config={dev ? props.config : { ...props.config, subTools: SUB_TOOLS.filter((t) => t.key !== "changes") }} />;
 }
 
 // CI contract surface — discovered by src/tests/decision.test.ts.
 export const __problem: DecisionProblemExport = {
   templates: [],
   levels: [1, 2],
-  subTools: ["kruskal", "primNetwork", "primMatrix"],
+  subTools: ["kruskal", "primNetwork", "primMatrix", "changes"],
   generate,
   solve,
 };
